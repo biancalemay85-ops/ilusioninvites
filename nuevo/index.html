@@ -397,6 +397,21 @@ html, body { overflow-x: clip; }
 .pk-o.star .tick { top: 20px; }
 .pk-inc { margin-top: 12px; padding: 16px 18px; border-radius: 18px; background: rgba(255,255,255,.65); box-shadow: inset 0 0 0 1px rgba(182,138,78,.22); }
 .pk-inc[hidden] { display: none; }
+/* questions that fit the chosen package (inside "¿Qué no puede faltar?") */
+.im-pkq { margin-top: 22px; padding: 18px 18px 6px; border-radius: 18px; background: rgba(255,255,255,.6); box-shadow: inset 0 0 0 1px rgba(182,138,78,.22); }
+.im-pkq:empty { display: none; }
+.im-pkq h4 { margin: 0 0 4px; font: 500 10.5px var(--f-caps); letter-spacing: .22em; color: var(--gold); }
+.im-pkq .pq-why { margin: 0 0 14px; font: italic 400 15px/1.45 var(--f-serif); color: var(--ink2); }
+.im-pkq .pq { margin: 0 0 16px; }
+.im-pkq .pq > span { display: block; margin-bottom: 8px; font: 400 14.5px/1.4 var(--f-body); color: var(--ink); }
+.im-pkq .pq input[type=number], .im-pkq .pq input[type=tel], .im-pkq .pq input[type=text] { width: 100%; box-sizing: border-box; font: 400 16px var(--f-body); color: var(--ink); padding: 12px 16px; border-radius: 14px; border: 0; background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1px rgba(182,138,78,.3); }
+.im-pkq .pq input:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 0 4px rgba(233,207,149,.3); }
+.im-pkq .pq-ch { display: flex; flex-wrap: wrap; gap: 8px; }
+.im-pkq .pq-ch label { position: relative; cursor: pointer; }
+.im-pkq .pq-ch input { position: absolute; opacity: 0; inset: 0; }
+.im-pkq .pq-ch span { display: inline-block; padding: 9px 16px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(182,138,78,.3); font: 400 14px var(--f-body); color: var(--ink); }
+.im-pkq .pq-ch input:checked + span { background: var(--gold); color: #fff; box-shadow: none; }
+.im-pkq .pq-ch input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
 .pk-inc h4 { margin: 0 0 8px; font: 500 10.5px var(--f-caps); letter-spacing: .22em; color: var(--gold); }
 .pk-inc ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .pk-inc li { position: relative; padding-left: 20px; font: 400 14.5px/1.4 var(--f-body); color: var(--ink); letter-spacing: 0; }
@@ -1162,6 +1177,7 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
           <ol class="im-prog" id="im-prog"></ol>
           <p class="im-no" id="im-no" aria-live="polite"></p>
           <p class="im-dis" id="im-dis" hidden><span data-en="Chosen design:">Diseño elegido:</span> <b id="im-dis-n"></b></p>
+          <fieldset class="im-step" data-k="paquete"><legend tabindex="-1" data-en-html="Which <em>package</em> would you like?">¿Qué <em>paquete</em> te gustaría?</legend><p class="im-hint" data-en="Start here: we will only ask what your package needs.">Empieza aquí: solo te preguntaremos lo que tu paquete necesita.</p><div class="opts pk" data-opts="paquete"></div><div class="pk-inc" id="pk-inc" hidden></div></fieldset>
           <fieldset class="im-step" data-k="evento"><legend tabindex="-1" data-en-html="What are you <em>celebrating</em>?">¿Qué <em>celebras</em>?</legend><p class="im-hint" data-en="Choose your event.">Elige tu evento.</p><div class="opts c2 ev" data-opts="evento"></div></fieldset>
           <fieldset class="im-step" data-k="ambiente"><legend tabindex="-1" data-en-html="How do you imagine the <em>atmosphere</em>?">¿Cómo imaginas el <em>ambiente</em>?</legend><p class="im-hint" data-en="The feeling you want your guests to have when they open it.">Lo que quieres que sientan tus invitados al abrirla.</p><div class="opts c2" data-opts="ambiente"></div>
             <div class="fields im-idea"><label class="full"><span data-en="Something else in mind? Tell us in a few words">¿Tienes algo más en mente? Cuéntanos en pocas palabras</span><textarea id="im-idea" name="idea" maxlength="300" rows="2" placeholder="Ej. elegante pero divertido, con detalles dorados y mucha luz…" data-en-ph="E.g. elegant but fun, with gold details and lots of light…"></textarea></label></div>
@@ -1181,7 +1197,8 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
             </div></fieldset>
           <fieldset class="im-step" data-k="incluir"><legend tabindex="-1" data-en-html="What can't be <em>missing</em>?">¿Qué no puede <em>faltar</em>?</legend><p class="im-hint" data-en="Choose all you like. The envelope that opens is always included.">Elige todo lo que quieras. El sobre que se abre siempre va incluido.</p><div class="opts c2" data-opts="incluir"></div>
             <button type="button" class="opt-all" id="im-all" aria-pressed="false"><i aria-hidden="true">✦</i> <span data-en="I want it all">Lo quiero todo</span></button>
-            <div class="fields im-idea"><label class="full"><span data-en="Anything else you'd like on your invitation?">¿Algo más que quieras en tu invitación?</span><textarea id="im-extra" name="extra" maxlength="400" rows="2" placeholder="Ej. nuestra historia, hospedaje para invitados, transmisión en vivo…" data-en-ph="E.g. our story, guest accommodation, a live stream…"></textarea></label></div></fieldset>
+            <div class="fields im-idea"><label class="full"><span data-en="Anything else you'd like on your invitation?">¿Algo más que quieras en tu invitación?</span><textarea id="im-extra" name="extra" maxlength="400" rows="2" placeholder="Ej. nuestra historia, hospedaje para invitados, transmisión en vivo…" data-en-ph="E.g. our story, guest accommodation, a live stream…"></textarea></label></div>
+            <div class="im-pkq" id="im-pkq" aria-live="polite"></div></fieldset>
           <fieldset class="im-step" data-k="detalles"><legend tabindex="-1" data-en-html="The <em>details</em>">Los <em>detalles</em></legend><p class="im-hint" data-en="Whatever you know so far. Everything can change later.">Lo que ya sepas. Todo se puede cambiar después.</p>
             <div class="fields">
               <label class="full"><span data-en="Who is celebrating">Quién celebra</span><input id="im-nombres" name="nombres" autocomplete="off" maxlength="60" placeholder="Ana Sofía &amp; Emiliano" data-en-ph="Ana Sofía &amp; Emiliano"></label>
@@ -1199,8 +1216,6 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
             <p class="im-xh full" data-en="WHO WRITES THE MESSAGE FOR YOUR GUESTS?">¿QUIÉN ESCRIBE EL MENSAJE PARA TUS INVITADOS?</p>
               <div class="full"><div class="opts msg" data-opts="mensaje"></div><p class="msg-tip" id="im-msg-tip" hidden></p></div>
               <label class="full" id="im-texto-w" hidden><span id="im-texto-l"></span><textarea id="im-texto" name="texto" maxlength="800"></textarea></label>
-            <p class="im-xh full" data-en="WHICH PACKAGE WOULD YOU LIKE?">¿QUÉ PAQUETE TE GUSTARÍA?</p>
-              <div class="full"><div class="opts pk" data-opts="paquete"></div><div class="pk-inc" id="pk-inc" hidden></div></div>
             <p class="im-xh full" data-en="HOW DO WE REACH YOU?">¿CÓMO TE CONTACTAMOS?</p>
               <label class="full"><span data-en="Your name">Tu nombre</span><input id="im-contacto" name="contacto" autocomplete="name" maxlength="60" placeholder="Ana Sofía López" data-en-ph="Ana Sofía López"></label>
               <div class="full av"><span class="av-l" data-en="How would you like to get updates on your order?">¿Cómo prefieres que te avisemos de tu pedido?</span><div class="opts msg" data-opts="aviso"></div></div>
@@ -1225,6 +1240,7 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
               <li><i>2</i><span data-en="Within 24 hours we write to you by WhatsApp or email with your proposal.">En menos de 24 horas te escribimos por WhatsApp o correo con tu propuesta.</span></li>
               <li><i>3</i><span data-en="We design your invitation and adjust it until you love it.">Diseñamos tu invitación y la ajustamos hasta que te encante.</span></li>
             </ol>
+            <a class="btn btn-gold btn-sm d-full" id="im-done-pay" href="#" hidden data-en="Reserve my date: pay the deposit">Aparta tu fecha: paga tu anticipo</a>
             <a class="btn btn-gold btn-sm d-full" id="im-done-full" href="/ficha/" data-en="Get ahead: fill in all your details (in Spanish)">Adelántate: llena toda tu información</a>
             <a class="btn btn-line btn-sm" id="im-done-wa" href="#" target="_blank" rel="noopener" data-en="In a hurry? Message us on WhatsApp">¿Tienes prisa? Escríbenos por WhatsApp</a>
           </div>
@@ -1541,7 +1557,7 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
       color: [
         { v: 'marfil', seal: 'sello-marfil', t: ['#FBF6EF', '#3A2A26', '#B68A4E'], es: ['Marfil', 'en marfil y oro'], en: ['Ivory', 'in ivory and gold'] },
         { v: 'rubor', seal: 'sello-rubor', t: ['#FCF1F1', '#4A2633', '#B8798A'], es: ['Rubor', 'en tonos rubor'], en: ['Blush', 'in blush tones'] },
-        { v: 'oro', seal: 'sello-ilusion-oro-s', t: ['#FAF2E2', '#3A2A1A', '#B08440'], es: ['Champaña', 'en oro champaña'], en: ['Champagne', 'in champagne gold'] },
+        { v: 'oro', seal: 'sello-champana', t: ['#FAF2E2', '#3A2A1A', '#B08440'], es: ['Champaña', 'en oro champaña'], en: ['Champagne', 'in champagne gold'] },
         { v: 'vino', seal: 'sello-vino', t: ['#F8EDEE', '#4A1626', '#8E3A4E'], es: ['Vino', 'en vino y oro'], en: ['Wine', 'in wine and gold'] },
         { v: 'esmeralda', seal: 'sello-esmeralda', t: ['#F0F5F0', '#1F3A2E', '#3F6B55'], es: ['Esmeralda', 'en verde esmeralda'], en: ['Emerald', 'in emerald green'] },
         { v: 'marino', seal: 'sello-marino', t: ['#EFF2F7', '#1E2B45', '#3E5680'], es: ['Marino', 'en azul marino y oro'], en: ['Navy', 'in navy and gold'] }
@@ -1557,12 +1573,13 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
         { v: 'padrinos', es: ['Padrinos y familia'], en: ['Sponsors & family'] }
       ]
     };
-    var KEYS = ['evento', 'ambiente', 'color', 'incluir', 'detalles'];
-    var st = { step: 0, diseno: '', evento: '', ambiente: '', color: '', incluir: [], nombres: '', fecha: '', ciudad: '', sueno: '', idea: '', extra: '', codigos: [], contacto: '', correo: '', whatsapp: '', mensaje: '', texto: '', paquete: '', aviso: '' };
+    var KEYS = ['paquete', 'evento', 'ambiente', 'color', 'incluir', 'detalles'];
+    var st = { step: 0, diseno: '', evento: '', ambiente: '', color: '', incluir: [], nombres: '', fecha: '', ciudad: '', sueno: '', idea: '', extra: '', codigos: [], contacto: '', correo: '', whatsapp: '', mensaje: '', texto: '', paquete: '', aviso: '', pq: {} };
     // unfinished answers are kept for 12 hours, then the form starts fresh
     try { var sv = JSON.parse(localStorage.getItem('ilu-imagina') || 'null'); if (sv && typeof sv === 'object' && Date.now() - (+sv.t || 0) < 432e5) { for (var k in st) if (k in sv) st[k] = sv[k]; } else localStorage.removeItem('ilu-imagina'); } catch (e) {}
     if (!Array.isArray(st.incluir)) st.incluir = [];
     if (!Array.isArray(st.codigos)) st.codigos = [];
+    if (!st.pq || typeof st.pq !== 'object' || Array.isArray(st.pq)) st.pq = {};
     var fotos = []; // {file, url, tipo: 'inv' = to use in the invitation, 'insp' = color inspiration}
     function nFotos(t) { return fotos.filter(function (f) { return f.tipo === t; }).length; }
     // coming from a collection, a demo or the XV page: ?evento=xv-anos&diseno=Rosa%20Roja&paquete=ilusion
@@ -1573,17 +1590,18 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
         var qdn = String(qp.get('diseno') || '').slice(0, 60);
         if (st.evento !== qev.v || (st.diseno || '') !== qdn) {
           for (var qk in st) st[qk] = Array.isArray(st[qk]) ? [] : '';
-          st.step = 1;
+          st.pq = {}; st.step = 0;
         }
         st.evento = qev.v; st.diseno = qdn;
         var qpk = qp.get('paquete'); if (qpk && Q.paquete.some(function (o) { return o.v === qpk; })) st.paquete = qpk;
+        if (st.paquete && st.step < 2) st.step = 2;
       }
     } catch (e) {}
-    st.step = Math.max(0, Math.min(4, +st.step || 0));
+    st.step = Math.max(0, Math.min(KEYS.length - 1, +st.step || 0));
     function paintDis() { var b = document.getElementById('im-dis'); if (b) { b.hidden = !st.diseno; document.getElementById('im-dis-n').textContent = st.diseno || ''; } }
     setTimeout(paintDis, 0);
     function save() { try { localStorage.setItem('ilu-imagina', JSON.stringify(Object.assign({ t: Date.now() }, st))); } catch (e) {} showReset(); }
-    function showReset() { var b = document.getElementById('im-reset'); if (b) b.hidden = !(st.step || st.evento || st.ambiente || st.color || st.incluir.length || st.codigos.length || st.nombres || st.idea || st.extra || st.sueno || st.mensaje || st.texto || st.paquete); }
+    function showReset() { var b = document.getElementById('im-reset'); if (b) b.hidden = !(st.step || st.evento || st.ambiente || st.color || st.incluir.length || st.codigos.length || st.nombres || st.idea || st.extra || st.sueno || st.mensaje || st.texto || st.paquete || Object.keys(st.pq).length); }
     function L() { return document.documentElement.lang === 'en' ? 'en' : 'es'; }
     function find(list, v) { for (var i = 0; i < list.length; i++) if (list[i].v === v) return list[i]; return null; }
     function e2(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1592,7 +1610,7 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
     var back = document.getElementById('im-back'), next = document.getElementById('im-next'), send = document.getElementById('im-send');
     var note = document.getElementById('im-note');
     var card = document.getElementById('im-card'), $ = function (id) { return document.getElementById(id); };
-    var NAMES = { es: ['Celebración', 'Ambiente', 'Colores', 'Detalles', 'Datos'], en: ['Celebration', 'Atmosphere', 'Colors', 'Extras', 'Details'] };
+    var NAMES = { es: ['Paquete', 'Celebración', 'Ambiente', 'Colores', 'Tu paquete', 'Datos'], en: ['Package', 'Celebration', 'Atmosphere', 'Colors', 'Your package', 'Details'] };
 
     function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + '</svg>'; }
     function renderOpts() {
@@ -1613,11 +1631,11 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
       if (window.iluPaintPrices) iluPaintPrices();
       form.querySelectorAll('[data-en-ph]').forEach(function (el) { if (!el.dataset.esPh) el.dataset.esPh = el.placeholder; el.placeholder = l === 'en' ? el.dataset.enPh : el.dataset.esPh; });
     }
-    function filled(i) { var k = KEYS[i]; if (k === 'detalles') return !!(st.nombres || st.fecha || st.ciudad || st.sueno || st.mensaje || st.paquete); if (k === 'ambiente') return !!(st.ambiente || st.idea || nFotos('inv')); if (k === 'color') return !!(st.color || st.codigos.length || nFotos('insp')); if (k === 'incluir') return !!(st.incluir.length || st.extra); return !!st[k]; }
+    function filled(i) { var k = KEYS[i]; if (k === 'detalles') return !!(st.nombres || st.fecha || st.ciudad || st.sueno || st.mensaje || st.contacto); if (k === 'ambiente') return !!(st.ambiente || st.idea || nFotos('inv')); if (k === 'color') return !!(st.color || st.codigos.length || nFotos('insp')); if (k === 'incluir') return !!(st.incluir.length || st.extra); return !!st[k]; }
     function renderNav() {
       var l = L(), n = NAMES[l];
       prog.innerHTML = KEYS.map(function (k, i) { return '<li class="' + (i === st.step ? 'now' : filled(i) ? 'done' : '') + '"><button type="button" data-step="' + i + '" aria-label="' + (l === 'en' ? 'Step ' : 'Paso ') + (i + 1) + ': ' + n[i] + '"' + (i === st.step ? ' aria-current="step"' : '') + '><i></i></button></li>'; }).join('');
-      no.textContent = (l === 'en' ? 'STEP ' : 'PASO ') + (st.step + 1) + (l === 'en' ? ' OF 5 · ' : ' DE 5 · ') + n[st.step].toUpperCase();
+      no.textContent = (l === 'en' ? 'STEP ' : 'PASO ') + (st.step + 1) + (l === 'en' ? ' OF ' : ' DE ') + KEYS.length + ' · ' + n[st.step].toUpperCase();
       steps.forEach(function (f, i) { f.classList.toggle('on', i === st.step); });
       back.hidden = st.step === 0;
       var last = st.step === KEYS.length - 1;
@@ -1668,6 +1686,7 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
       if (fotos.length) out.push(en ? '• I have ' + fotos.length + ' photo' + (fotos.length > 1 ? 's' : '') + ' (attached)' : '• Tengo ' + fotos.length + ' foto' + (fotos.length > 1 ? 's' : '') + ' (las adjunto)');
       if (st.incluir.length) out.push((en ? '• Must have: ' : '• Quiero incluir: ') + st.incluir.map(function (v) { var o = find(Q.incluir, v); return o ? o[l][0] : ''; }).filter(Boolean).join(', '));
       if (st.extra) out.push((en ? '• Also: ' : '• Algo más: ') + st.extra);
+      pqText(l).forEach(function (x) { out.push('• ' + x); });
       var pq = find(Q.paquete, st.paquete);
       if (pq) out.push((en ? '• Package: ' : '• Paquete: ') + pq[l][0] + (st.paquete === 'ayuda' ? '' : ' (' + pq[l][1] + ')'));
       var ms = find(Q.mensaje, st.mensaje);
@@ -1718,6 +1737,39 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
     form.addEventListener('change', function (e) { if (e.target.name === 'im-mensaje') renderMsg(); });
     $('es').addEventListener('click', function () { setTimeout(renderMsg); }); $('en').addEventListener('click', function () { setTimeout(renderMsg); });
     renderMsg();
+    /* questions that fit the chosen package. lvl: 0 Esencial · 1 Ilusión · 2 Gala · 3 Experiencia. Answers go in the order text. */
+    var PKL = { esencial: 0, ilusion: 1, gala: 2, experiencia: 3 };
+    var PQ = [
+      { k: 'idioma', lvl: 1, t: 'chips', es: ['Idioma de la invitación', ['Español', 'Inglés', 'Los dos']], en: ['Invitation language', ['Spanish', 'English', 'Both']] },
+      { k: 'familias', lvl: 1, t: 'number', es: ['¿Cuántas familias o personas recibirán su propio link? (aprox.)'], en: ['How many families or people get their own link? (approx.)'] },
+      { k: 'rsvp_wa', lvl: 1, t: 'tel', es: ['¿A qué WhatsApp quieres que lleguen las confirmaciones? (si es el tuyo, déjalo vacío)'], en: ['Which WhatsApp should the RSVPs go to? (leave empty if it is yours)'] },
+      { k: 'mesas', lvl: 2, t: 'number', es: ['¿Cuántas mesas tendrás? (aprox.)'], en: ['How many tables will you have? (approx.)'] },
+      { k: 'imprimir', lvl: 2, t: 'text', es: ['¿Para qué fecha necesitas tu letrero, números de mesa y menú?'], en: ['By what date do you need your sign, table numbers and menu?'] },
+      { k: 'recordatorios', lvl: 2, t: 'chips', es: ['Recordatorios por WhatsApp a tus invitados: 1 semana, 1 día y 2 horas antes', ['Así está bien', 'Prefiero otras fechas']], en: ['WhatsApp reminders for your guests: 1 week, 1 day and 2 hours before', ['That works', 'I prefer other dates']] },
+      { k: 'cancion', lvl: 3, t: 'chips', es: ['¿Qué estilo te gustaría para tu canción?', ['Balada', 'Pop', 'Banda', 'Mariachi', 'Regional', 'Sorpréndanme']], en: ['What style would you like for your song?', ['Ballad', 'Pop', 'Banda', 'Mariachi', 'Regional', 'Surprise me']] },
+      { k: 'pantalla', lvl: 3, t: 'chips', es: ['¿El lugar tiene pantalla o proyector para tu video?', ['Sí', 'No', 'No sé todavía']], en: ['Does the venue have a screen or projector for your video?', ['Yes', 'No', 'Not sure yet']] },
+      { k: 'album', lvl: 3, t: 'chips', es: ['¿Quién podrá ver las fotos que suban tus invitados?', ['Solo la familia', 'Todos los invitados']], en: ['Who can see the photos your guests upload?', ['Just the family', 'All the guests']] }
+    ];
+    function pqList() { var lv = PKL[st.paquete]; return lv == null ? [] : PQ.filter(function (q) { return q.lvl <= lv; }); }
+    function pqText(l) { return pqList().filter(function (q) { return st.pq[q.k]; }).map(function (q) { var a = st.pq[q.k], i = q.es[1] ? q.es[1].indexOf(a) : -1; return q[l][0].replace(/ \(.*\)$/, '') + ': ' + (i > -1 && q[l][1] ? q[l][1][i] : a); }); }
+    function renderPkq() {
+      var box = $('im-pkq'), l = L(), en = l === 'en', o = find(Q.paquete, st.paquete); if (!box) return;
+      if (!o) { box.innerHTML = ''; return; }
+      if (o.v === 'ayuda') { box.innerHTML = '<p class="pq-why">' + (en ? 'Not sure which package yet? No problem: with your answers we will recommend the one that fits you best.' : '¿Aún no sabes qué paquete? Sin problema: con tus respuestas te recomendamos el ideal para ti.') + '</p>'; return; }
+      var qs = pqList();
+      var head = '<h4>' + (en ? 'FOR YOUR ' + o.en[0].toUpperCase() + ' PACKAGE' : 'PARA TU PAQUETE ' + o.es[0].toUpperCase()) + '</h4>';
+      if (!qs.length) { box.innerHTML = head + '<p class="pq-why">' + (en ? 'That is all your invitation needs for now. We will ask for the final details once we start designing.' : 'Es todo lo que tu invitación necesita por ahora. Los detalles finales te los pedimos al empezar a diseñarla.') + '</p>'; return; }
+      box.innerHTML = head + '<p class="pq-why">' + (en ? 'Just a few quick ones. Your guest list and the fine details come later, in your client form.' : 'Solo unas rápidas. Tu lista de invitados y los detalles finos van después, en tu ficha.') + '</p>' + qs.map(function (q) {
+        var lab = '<span>' + e2(q[l][0]) + '</span>', v = st.pq[q.k] || '';
+        if (q.t === 'chips') return '<div class="pq" role="radiogroup" aria-label="' + e2(q[l][0]) + '">' + lab + '<div class="pq-ch">' + q.es[1].map(function (x, i) { return '<label><input type="radio" name="pq-' + q.k + '" value="' + e2(x) + '"' + (v === x ? ' checked' : '') + '><span>' + e2(q[l][1][i]) + '</span></label>'; }).join('') + '</div></div>';
+        return '<label class="pq">' + lab + '<input type="' + q.t + '" name="pq-' + q.k + '" value="' + e2(v) + '"' + (q.t === 'number' ? ' min="1" max="5000" inputmode="numeric"' : q.t === 'tel' ? ' inputmode="tel" autocomplete="off"' : '') + ' maxlength="80"></label>';
+      }).join('');
+    }
+    function onPq(e) { var t = e.target; if (!t.name || t.name.indexOf('pq-') !== 0) return; st.pq[t.name.slice(3)] = t.value; save(); renderNav(); renderCard(); }
+    form.addEventListener('change', onPq); form.addEventListener('input', onPq);
+    form.addEventListener('change', function (e) { if (e.target.name === 'im-paquete') renderPkq(); });
+    $('es').addEventListener('click', function () { setTimeout(renderPkq); }); $('en').addEventListener('click', function () { setTimeout(renderPkq); });
+    renderPkq();
     /* package: show what the chosen one includes, right here (no need to leave the form) */
     function renderPk() {
       var o = find(Q.paquete, st.paquete), box = $('pk-inc'), l = L(), en = l === 'en';
@@ -1729,7 +1781,7 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
     $('es').addEventListener('click', function () { setTimeout(renderPk); }); $('en').addEventListener('click', function () { setTimeout(renderPk); });
     renderPk();
     document.querySelectorAll('[data-pk]').forEach(function (a) {
-      a.addEventListener('click', function () { st.paquete = a.getAttribute('data-pk'); save(); renderOpts(); renderPk(); renderNav(); });
+      a.addEventListener('click', function () { st.paquete = a.getAttribute('data-pk'); if (st.step === 0) st.step = 1; save(); renderOpts(); renderPk(); renderPkq(); renderNav(); });
     });
     /* "How do you imagine your invitation?": an example that fits the event + ideas that start a sentence */
     var SUENO = {
@@ -1900,9 +1952,9 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
     function payload(list) {
       var l = L(), ev = find(Q.evento, st.evento), mo = find(Q.ambiente, st.ambiente), co = find(Q.color, st.color);
       return { idioma: l, evento: ev ? ev[l][0] : '', ambiente: mo ? mo[l][0] : '', idea: (st.diseno ? (l === 'en' ? 'Design: ' : 'Diseño: ') + st.diseno + (st.idea ? '\n' : '') : '') + (st.idea || ''), color: co ? co[l][0] : '', codigos: st.codigos,
-        incluir: st.incluir.map(function (v) { var o = find(Q.incluir, v); return o ? o[l][0] : v; }), extra: st.extra, quien_celebra: st.nombres,
+        incluir: st.incluir.map(function (v) { var o = find(Q.incluir, v); return o ? o[l][0] : v; }), extra: [st.extra].concat(pqText(l)).filter(Boolean).join('\n'), quien_celebra: st.nombres,
         fecha_evento: st.fecha, ciudad: st.ciudad, sueno: st.sueno, mensaje: (find(Q.mensaje, st.mensaje) || { es: [''], en: [''] })[l][0], mensaje_texto: st.texto, paquete: (find(Q.paquete, st.paquete) || { es: [''], en: [''] })[l][0], aviso: (find(Q.aviso, st.aviso) || { es: [''], en: [''] })[l][0], contacto: st.contacto, correo: st.correo, whatsapp: st.whatsapp,
-        web: ($('im-web') || {}).value || '', ref: refCode(), fotos: list.filter(Boolean) };
+        web: ($('im-web') || {}).value || '', ref: refCode(), fotos: list.filter(Boolean), moneda: (function () { var c = ''; try { c = localStorage.getItem('ilu-cur') || ''; } catch (x) {} return /^(MXN|CAD|USD)$/.test(c) ? c : (l === 'en' ? 'CAD' : 'MXN'); })() };
     }
     var err = $('im-err');
     send.addEventListener('click', function (e) {
@@ -1932,6 +1984,10 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
         $('im-done-wa').href = 'https://wa.me/16048391163?text=' + encodeURIComponent(msg);
         $('im-done-full').href = '/ficha/?' + new URLSearchParams({ paquete: st.paquete || 'ayuda', evento: st.evento || '', n: st.nombres || '', diseno: st.diseno || '' }).toString();
         var first = String(st.contacto || '').trim().split(/\s+/)[0];
+        // with a package chosen, the next step is the deposit page (bank details come from the order system, not from this page)
+        var pay = $('im-done-pay'), canPay = !!(r.t && st.paquete && st.paquete !== 'ayuda');
+        pay.hidden = !canPay; if (canPay) pay.href = '/pago/?p=' + encodeURIComponent(r.pedido) + '&t=' + encodeURIComponent(r.t) + '&lang=' + (en ? 'en' : 'es');
+        $('im-done-full').className = 'btn btn-sm d-full ' + (canPay ? 'btn-line' : 'btn-gold');
         $('im-done-n').textContent = (en ? 'ORDER ' : 'PEDIDO ') + r.pedido;
         $('im-done-t').innerHTML = (en ? 'Thank you' : '¡Gracias') + (first ? ', ' + e2(first) : '') + (en ? '! <em>We received it</em>' : '! <em>Ya lo recibimos</em>');
         $('im-done-p').textContent = (en ? 'Your ideas' + (fotos.length ? ' and photos' : '') + ' reached us safely.' : 'Tus ideas' + (fotos.length ? ' y fotos' : '') + ' nos llegaron completas.') + (okMail ? (en ? ' We sent a copy to ' : ' Te enviamos una copia a ') + st.correo + '.' : (en ? ' We will message you on WhatsApp.' : ' Te escribiremos por WhatsApp.'));

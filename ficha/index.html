@@ -167,6 +167,10 @@ details.paste textarea{margin-top:8px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;max-width:88vw;text-align:center;z-index:9}
 .toast.on{opacity:1;transform:translateX(-50%)}
 [hidden]{display:none!important}
+/* deposit button on the thank-you (opens ilusioninvites.com/pago/) */
+.paybtn { display: flex; align-items: center; justify-content: center; min-height: 50px; margin: 18px auto 4px; max-width: 360px; padding: 12px 24px; border-radius: 999px; text-decoration: none; font: 600 15px 'Jost', system-ui, sans-serif; color: #3A2210;
+  background: linear-gradient(180deg, #F7E4B4 0%, #EBC988 34%, #D6A963 70%, #C4914D 100%); box-shadow: inset 0 0 0 1px rgba(170,120,55,.30), inset 0 -8px 16px rgba(160,105,40,.22), 0 10px 24px -12px rgba(140,95,40,.55); }
+.paybtn[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -198,6 +202,7 @@ details.paste textarea{margin-top:8px}
     <p class="sub" id="done-s">Recibimos tu información.</p>
     <span class="num" id="done-n"></span>
     <div class="next"><h3>Lo que sigue</h3><p class="pkn" id="done-pk"></p><p class="warn" id="done-w" hidden></p><ol id="done-l"></ol></div>
+    <a class="paybtn" id="done-pay" href="#" hidden>Aparta tu fecha: paga tu anticipo</a>
     <button type="button" id="again">Volver para completar o corregir</button>
   </div>
 </main>
@@ -660,7 +665,7 @@ details.paste textarea{margin-top:8px}
     var pct = progress();
     sendDatos().then(function () { return post({ ficha: 'fin', fid: st.fid, parcial: pct < 60, resumen: { paquete: pkName(), evento_n: C.E.n, pais: st.v.pais || '' } }); }).then(function (r) {
       if (!r.ok) throw 0;
-      st.enviado = new Date().toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); if (r.pedido) st.pedido = r.pedido; save();
+      st.enviado = new Date().toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); if (r.pedido) st.pedido = r.pedido; if (r.t) st.pt = r.t; save();
       thanks(pct);
     }).catch(function () { toast('No se pudo enviar. Revisa tu conexión e inténtalo otra vez. Tus respuestas siguen guardadas.'); })
       .then(function () { btn.disabled = false; btn.textContent = 'Enviar'; progress(); });
@@ -680,7 +685,7 @@ details.paste textarea{margin-top:8px}
       L.push(['En menos de 24 horas te escribimos por WhatsApp con el paquete ideal para tu evento.', 'Con lo que nos contaste vemos qué te conviene más.']);
       L.push(['Cuando lo elijas, aquí mismo aparecen las preguntas que falten.', 'Tus respuestas se quedan guardadas.']);
     } else {
-      L.push(['En menos de 24 horas te escribimos por WhatsApp para confirmar tu paquete.', 'Te enviamos el total y los datos para el anticipo.']);
+      L.push(st.pedido && st.pt ? ['Aparta tu fecha con tu anticipo, con el botón de abajo.', 'Puedes pagar en pesos, en dólares canadienses o con tarjeta, y subir tu comprobante ahí mismo.'] : ['En menos de 24 horas te escribimos por WhatsApp para confirmar tu paquete.', 'Te enviamos el total y los datos para el anticipo.']);
       L.push(['Diseñamos tu invitación' + (fotos ? ' con tus fotos' : '') + ' y te mandamos la primera versión.', fotos ? '' : 'Si aún no subiste tus fotos, puedes agregarlas aquí cuando quieras.']);
       if (lvl >= 1) L.push([guests ? 'Preparamos el link de cada familia (' + guests + (guests === 1 ? ' invitación' : ' invitaciones') + ') con sus lugares y su mensaje listo para WhatsApp.' : 'Cuando tengas tu lista de invitados, agrégala aquí para preparar el link de cada familia.', 'También tu lista de confirmados en vivo.']);
       if (lvl >= 1) L.push(['Creamos tu video invitación en vertical y cuadrado.', '']);
@@ -692,6 +697,7 @@ details.paste textarea{margin-top:8px}
       }
       L.push([lvl >= 1 ? 'Ajustamos todo hasta que te encante y te entregamos tu link listo para compartir.' : 'Te entregamos tu link listo para compartir por WhatsApp.', '']);
     }
+    var pay = $('done-pay'); pay.hidden = !(lvl >= 0 && st.pedido && st.pt); if (!pay.hidden) pay.href = '/pago/?p=' + encodeURIComponent(st.pedido) + '&t=' + encodeURIComponent(st.pt) + '&lang=es';
     $('done-l').innerHTML = L.map(function (x) { return '<li>' + esc(x[0]) + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</li>'; }).join('');
     ['head', 'chosen', 'steps', 'help-note'].forEach(function (id) { $(id).hidden = true; }); form.hidden = true; $('bar').hidden = true; $('done').classList.add('on'); window.scrollTo({ top: 0, behavior: 'smooth' });
   }

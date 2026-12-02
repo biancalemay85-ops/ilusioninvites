@@ -49,6 +49,8 @@ PAGES = [
      'Panel de ejemplo para el organizador: asistencia, encuesta y contactos. Sample organizer dashboard.'),
     ('../demos/empresa-noche-luces/encuesta.html', 'demos/empresa-noche-luces/encuesta', 'Encuesta · Noche de Luces · Ilusión Invites',
      'Encuesta de ejemplo para el día siguiente al evento. Sample next-day guest survey.'),
+    # the client's deposit page (opened from the order form and the emails with ?p=<order>&t=<private code>)
+    ('../website/pago.html', 'pago', 'Tu anticipo · Ilusión Invites', 'Aparta tu fecha con tu anticipo. Reserve your date with your deposit.'),
     # free wedding planning guide (one page, two links: English and Spanish open in their own language)
     ('../website/plan-boda.html', 'wedding-plan', 'Wedding Planning Guide · Ilusión Invites',
      'Free wedding planning guide: a month-by-month checklist with your own deadlines, a budget planner, when to send each invitation and the questions to ask every vendor.'),

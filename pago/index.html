@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Aparta tu fecha con tu anticipo. Reserve your date with your deposit.">
+<meta property="og:title" content="Tu anticipo · Ilusión Invites">
+<meta property="og:description" content="Aparta tu fecha con tu anticipo. Reserve your date with your deposit.">
+<meta property="og:image" content="https://ilusioninvites.com/pago/img/ilusion-logo.jpg">
+<meta property="og:url" content="https://ilusioninvites.com/pago/">
+<link rel="canonical" href="https://ilusioninvites.com/pago/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1E0916">
+<link rel="icon" href="img/ilusion-logo.jpg">
+<style>body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Tu anticipo · Ilusión Invites</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+/* The client's payment page: ilusioninvites.com/pago/?p=IL-0012&t=<private code>. Shows the deposit for their package, lets them pick
+   pesos (transfer to the Mexico account), Canadian dollars (Interac e-Transfer) or card (Stripe link), and send the receipt.
+   Bank details come from the "Pagos" tab of the orders sheet through the order system, never from this file. */
+:root {
+  --bg: #FBF6EF; --bg2: #F3EADD; --card: #FFFDF9; --ink: #3A2A26; --ink2: #6B5A52; --ink3: #94847A; --gold: #B68A4E; --goldD: #8E6630; --goldL: #E9CF95;
+  --line: rgba(182,138,78,.26); --ok: #4F7A4A;
+  --foil: linear-gradient(100deg, #9C7038 0%, #E9CF95 24%, #C29452 46%, #F3DFA9 64%, #B68A4E 82%, #E2C489 100%);
+  --f-caps: "Cinzel", Georgia, serif; --f-serif: "Cormorant Garamond", Georgia, serif; --f-body: "Jost", "Avenir Next", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--f-body); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60vw 50vh at 85% 0%, rgba(233,207,149,.3), transparent 70%), radial-gradient(50vw 60vh at 0% 80%, rgba(243,223,200,.55), transparent 70%); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.wrap { max-width: 620px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)) 60px max(16px, env(safe-area-inset-right, 0px)); }
+header { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 6px; }
+header img { width: 46px; height: auto; display: block; filter: drop-shadow(0 3px 5px rgba(80,50,20,.25)); }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang button { border: 0; background: none; padding: 6px 12px; font: 500 12px var(--f-body); color: var(--ink2); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--gold); color: #fff; }
+.eyebrow { font: 500 11px var(--f-caps); letter-spacing: .26em; color: var(--gold); margin: 22px 0 8px; }
+h1 { font: 500 clamp(36px, 8vw, 50px)/1.05 var(--f-serif); margin: 0; text-wrap: balance; }
+h1 em { font-style: italic; background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.lead { color: var(--ink2); font-size: 17px; margin: 12px 0 0; }
+.card { margin-top: 18px; padding: 20px; border-radius: 22px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line), 0 20px 40px -32px rgba(90,60,30,.5); }
+.sum { display: grid; gap: 4px; }
+.sum .pk { font: 500 24px var(--f-serif); }
+.sum .ev { font-size: 14px; color: var(--ink3); }
+.rows { margin-top: 14px; border-top: 1px solid var(--line); }
+.rows div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(182,138,78,.14); font-size: 15px; color: var(--ink2); }
+.rows div b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.rows .big { color: var(--ink); font-weight: 500; }
+.rows .big b { font: 600 28px var(--f-serif); color: var(--goldD); white-space: nowrap; }
+.rows .big span { align-self: center; }
+.rows div:last-child { border-bottom: 0; }
+.note { font-size: 13.5px; color: var(--ink3); margin-top: 8px; }
+h2 { font: 500 26px/1.15 var(--f-serif); margin: 30px 0 4px; }
+h2 small { display: block; font: 400 14.5px var(--f-body); color: var(--ink2); margin-top: 4px; }
+.opts { display: grid; gap: 10px; margin-top: 14px; }
+.opt { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+.opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.opt .ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--bg2); font-size: 20px; }
+.opt b { display: block; font-weight: 500; }
+.opt span span { font-size: 13.5px; color: var(--ink2); }
+.opt:has(input:checked) { box-shadow: inset 0 0 0 2px var(--gold), 0 10px 24px -18px rgba(140,95,40,.6); background: #fff; }
+.opt:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 3px; }
+.det { margin-top: 14px; padding: 6px 18px 16px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.det h3 { font: 500 11px var(--f-caps); letter-spacing: .2em; color: var(--gold); margin: 14px 0 6px; }
+.kv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(182,138,78,.14); }
+.kv:last-of-type { border-bottom: 0; }
+.kv small { grid-column: 1; font-size: 12.5px; color: var(--ink3); }
+.kv b { grid-column: 1; font: 500 17px var(--f-body); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.kv button { grid-row: 1 / span 2; grid-column: 2; border: 0; cursor: pointer; padding: 8px 14px; border-radius: 999px; font: 600 12.5px var(--f-body); color: var(--goldD); background: var(--bg2); }
+.kv button.done { background: #E4ECE1; color: var(--ok); }
+.steps { margin: 12px 0 0; padding-left: 20px; color: var(--ink2); font-size: 14.5px; display: grid; gap: 4px; }
+.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; border-radius: 999px; font: 600 14.5px var(--f-body); letter-spacing: .03em; text-decoration: none; cursor: pointer; border: 0; width: 100%; }
+.btn::before { content: ""; position: absolute; z-index: -1; left: 7%; right: 7%; top: 2px; height: 58%; border-radius: 999px; pointer-events: none; background: radial-gradient(ellipse 80% 100% at 50% 0%, rgba(255,255,255,.72), rgba(255,255,255,.22) 52%, rgba(255,255,255,0) 78%); }
+.btn-gold { background: linear-gradient(180deg, #F7E4B4 0%, #EBC988 34%, #D6A963 70%, #C4914D 100%); color: #3A2210; box-shadow: inset 0 0 0 1px rgba(170,120,55,.30), inset 0 -8px 16px rgba(160,105,40,.22), 0 10px 24px -12px rgba(140,95,40,.55), 0 0 20px rgba(236,204,140,.45); }
+.btn-line { background: rgba(255,255,255,.7); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(182,138,78,.5); }
+.btn[aria-busy="true"] { opacity: .7; pointer-events: none; }
+.up { display: grid; gap: 10px; margin-top: 14px; }
+.drop { display: grid; place-items: center; gap: 4px; text-align: center; padding: 22px 16px; border-radius: 18px; border: 1.5px dashed rgba(182,138,78,.55); background: rgba(255,255,255,.6); cursor: pointer; color: var(--ink2); font-size: 14.5px; }
+.drop b { color: var(--ink); font-weight: 500; font-size: 16px; }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop:focus-within { outline: 2px solid var(--gold); outline-offset: 3px; }
+.ok { display: grid; gap: 6px; justify-items: center; text-align: center; padding: 22px 16px; border-radius: 20px; background: #EEF3EC; color: #34512F; }
+.ok b { font: 500 24px var(--f-serif); color: #2E4A2A; }
+.err { color: #9A3B2A; font-size: 14px; }
+.state { text-align: center; padding: 70px 10px; color: var(--ink2); }
+.state b { display: block; font: 500 28px var(--f-serif); color: var(--ink); margin-bottom: 8px; }
+.trust { display: flex; gap: 10px; align-items: flex-start; margin-top: 26px; font-size: 13.5px; color: var(--ink3); }
+.trust svg { flex: none; width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.7; margin-top: 1px; }
+.foot { text-align: center; font-size: 13px; color: var(--ink3); margin-top: 30px; }
+.foot a { color: var(--ink2); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <a href="/nuevo/" aria-label="Ilusión Invites"><img src="/nuevo/img/sello-ilusion-oro-s.webp" alt="Ilusión Invites" width="140" height="139"></a>
+    <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+  </header>
+  <main id="app" aria-live="polite"><div class="state" id="loading"><b>Un momento…</b></div></main>
+  <p class="foot"><a href="/nuevo/">ilusioninvites.com</a></p>
+</div>
+
+<script>
+(function () {
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwLSkVg670lTXk73S5B_zP-ay8Kpwj7xFRDBXJPta3QF27T_Jy1zRBG3t_n2oZhiuc/exec';
+  var WA = '16048391163';
+  // same prices as the home page (website/inicio-claro.html), with the launch offer
+  var PRICES = { MXN: [1990, 3490, 4990, 7490], CAD: [119, 249, 349, 549], USD: [89, 179, 249, 399] };
+  var PROMO = { 0: 40 };
+  var NAMES = [['Esencial', 'Esencial'], ['Ilusión', 'Ilusión'], ['Gala', 'Gala'], ['Experiencia Ilusión', 'Ilusión Experience']];
+  var T = {
+    es: {
+      title: 'Tu anticipo · Ilusión Invites', loading: 'Un momento…', badT: 'Este link no abre', badP: 'Puede que esté incompleto. Escríbenos por WhatsApp con tu número de pedido y te ayudamos.',
+      netT: 'No pudimos cargar tu pedido', netP: 'Revisa tu conexión y vuelve a intentarlo.', retry: 'Intentar otra vez',
+      eyebrow: 'PEDIDO', h1: 'Aparta tu fecha<em>__N__</em>', lead: 'Con tu anticipo empezamos a diseñar tu invitación. El resto lo pagas cuando la recibas y te encante.',
+      ev: '', total: 'Total del paquete', from: 'desde ', dep: 'Anticipo para empezar (__P__%)', bal: 'Al entregarte tu invitación', paid: 'Ya pagaste',
+      tbc: 'Te confirmamos el precio exacto en menos de 24 horas. Si quieres adelantar, puedes enviar tu anticipo con estas opciones.',
+      expNote: 'La Experiencia Ilusión parte de este precio; te confirmamos el total según lo que elijas.',
+      how: '¿Cómo prefieres pagar?', howS: 'Elige la que te quede más cómoda.',
+      mx: ['Pesos mexicanos', 'Transferencia SPEI o depósito'], ca: ['Dólares canadienses', 'Interac e-Transfer'], card: ['Tarjeta', 'Visa, Mastercard, Amex, Apple Pay y Google Pay'],
+      none: 'Te enviamos los datos de pago por WhatsApp en un momento.', noneBtn: 'Pedir datos de pago por WhatsApp',
+      mxH: 'Datos para tu transferencia', banco: 'Banco', titular: 'A nombre de', clabe: 'CLABE interbancaria', tarjeta: 'Tarjeta (depósito en OXXO o tienda)', concepto: 'Concepto o referencia', monto: 'Monto',
+      mxSteps: ['Abre la app de tu banco y elige transferir a otra cuenta (SPEI).', 'Pega la CLABE y escribe tu número de pedido como concepto.', 'Guarda el comprobante y súbelo aquí abajo.'],
+      caH: 'Datos para tu Interac e-Transfer', caMail: 'Enviar a este correo', caName: 'A nombre de', caMsg: 'En el mensaje escribe',
+      caSteps: ['Abre la app de tu banco y elige Interac e-Transfer.', 'Agrega el correo, el monto y tu número de pedido en el mensaje.', 'Toma captura de la confirmación y súbela aquí abajo.'],
+      cardH: 'Pago con tarjeta', cardBtn: 'Pagar con tarjeta', cardNote: 'Se abre la página segura de pago. Escribe el monto de tu anticipo y tu número de pedido si te lo pide.',
+      copy: 'Copiar', copied: 'Copiado',
+      upH: '¿Ya pagaste?', upS: 'Sube tu comprobante y empezamos.', drop: 'Sube tu comprobante', dropS: 'Foto, captura o PDF', sending: 'Enviando…', send: 'Enviar comprobante',
+      upErr: 'No se pudo enviar. Inténtalo otra vez o mándalo por WhatsApp.', bigErr: 'El archivo es muy grande. Prueba con una captura de pantalla.',
+      orWa: 'O mándalo por WhatsApp',
+      okT: '¡Recibimos tu comprobante!', okP: 'Confirmamos tu pago en menos de 24 horas y empezamos a diseñar. Te avisamos por correo o WhatsApp.',
+      paidT: 'Anticipo recibido ✓', paidP: 'Ya estamos trabajando en tu invitación.', balT: 'Para liquidar tu saldo',
+      trust: 'Tu pago va directo a las cuentas de Ilusión Invites. Si tienes cualquier duda antes de pagar, escríbenos.',
+      waMsg: 'Hola Ilusión Invites ✨ Mi pedido es __ID__.', waSend: 'Hola Ilusión Invites ✨ Te mando el comprobante de mi pedido __ID__.', waAsk: 'Hola Ilusión Invites ✨ ¿Me pasan los datos de pago de mi pedido __ID__?',
+      loc: 'es-MX'
+    },
+    en: {
+      title: 'Your deposit · Ilusión Invites', loading: 'One moment…', badT: 'This link doesn’t open', badP: 'It may be incomplete. Message us on WhatsApp with your order number and we’ll help.',
+      netT: 'We couldn’t load your order', netP: 'Check your connection and try again.', retry: 'Try again',
+      eyebrow: 'ORDER', h1: 'Reserve your date<em>__N__</em>', lead: 'Your deposit lets us start designing your invitation. You pay the rest when you receive it and love it.',
+      total: 'Package total', from: 'from ', dep: 'Deposit to start (__P__%)', bal: 'When we deliver your invitation', paid: 'Already paid',
+      tbc: 'We’ll confirm your exact price within 24 hours. If you’d like to get ahead, you can send your deposit with these options.',
+      expNote: 'The Ilusión Experience starts at this price; we’ll confirm the total based on what you choose.',
+      how: 'How would you like to pay?', howS: 'Pick whichever is easiest for you.',
+      mx: ['Mexican pesos', 'SPEI transfer or deposit'], ca: ['Canadian dollars', 'Interac e-Transfer'], card: ['Card', 'Visa, Mastercard, Amex, Apple Pay and Google Pay'],
+      none: 'We’ll send you the payment details on WhatsApp in a moment.', noneBtn: 'Ask for payment details on WhatsApp',
+      mxH: 'Bank transfer details', banco: 'Bank', titular: 'Account holder', clabe: 'CLABE', tarjeta: 'Card (for OXXO or store deposits)', concepto: 'Reference', monto: 'Amount',
+      mxSteps: ['Open your bank app and choose a SPEI transfer.', 'Paste the CLABE and use your order number as the reference.', 'Save the receipt and upload it below.'],
+      caH: 'Interac e-Transfer details', caMail: 'Send to this email', caName: 'Name', caMsg: 'In the message, write',
+      caSteps: ['Open your bank app and choose Interac e-Transfer.', 'Add the email, the amount and your order number in the message.', 'Take a screenshot of the confirmation and upload it below.'],
+      cardH: 'Pay by card', cardBtn: 'Pay by card', cardNote: 'This opens the secure payment page. Enter your deposit amount and your order number if it asks.',
+      copy: 'Copy', copied: 'Copied',
+      upH: 'Already paid?', upS: 'Upload your receipt and we’ll get started.', drop: 'Upload your receipt', dropS: 'Photo, screenshot or PDF', sending: 'Sending…', send: 'Send receipt',
+      upErr: 'It didn’t send. Try again or send it on WhatsApp.', bigErr: 'The file is too large. Try a screenshot instead.',
+      orWa: 'Or send it on WhatsApp',
+      okT: 'We got your receipt!', okP: 'We’ll confirm your payment within 24 hours and start designing. We’ll let you know by email or WhatsApp.',
+      paidT: 'Deposit received ✓', paidP: 'We’re already working on your invitation.', balT: 'To pay your balance',
+      trust: 'Your payment goes straight to Ilusión Invites’ accounts. Any questions before paying? Just message us.',
+      waMsg: 'Hi Ilusión Invites ✨ My order is __ID__.', waSend: 'Hi Ilusión Invites ✨ Here is the receipt for my order __ID__.', waAsk: 'Hi Ilusión Invites ✨ Could you send me the payment details for my order __ID__?',
+      loc: 'en-CA'
+    }
+  };
+  var qs = new URLSearchParams(location.search), ID = (qs.get('p') || '').toUpperCase(), TOK = qs.get('t') || '';
+  var lang = qs.get('lang') === 'en' ? 'en' : qs.get('lang') === 'es' ? 'es' : null;
+  var O = null, method = '', sent = false, file = null;
+  var app = document.getElementById('app');
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function api(body) { return fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(Object.assign({ pedido: ID, t: TOK }, body)), credentials: 'omit' }).then(function (r) { return r.json(); }); }
+  function L() { return T[lang || 'es']; }
+  function pkIndex(p) { p = String(p || '').toLowerCase(); return /esencial/.test(p) ? 0 : /experien/.test(p) ? 3 : /gala/.test(p) ? 2 : /ilusi/.test(p) ? 1 : -1; }
+  function listPrice(cur) { var i = pkIndex(O.paquete); if (i < 0 || !PRICES[cur]) return 0; var p = PRICES[cur][i], pct = PROMO[i]; if (!pct) return p; var n = p * (1 - pct / 100); return cur === 'MXN' ? Math.round(n / 10) * 10 : Math.round(n); }
+  function money(n, cur) { return '$' + Math.round(n).toLocaleString(cur === 'MXN' ? 'es-MX' : 'en-US') + ' ' + cur; }
+  function wa(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text.replace('__ID__', ID)); }
+  function curOf(m) { return m === 'mx' ? 'MXN' : m === 'ca' ? 'CAD' : O.moneda; } // card keeps the order's currency (USD for the US)
+  function deposit() { return Math.round(O.precio * O.pct / 100); }
+
+  function state(t, p, retry) {
+    app.innerHTML = '<div class="state"><b>' + esc(t) + '</b>' + esc(p) + '<div style="max-width:320px;margin:22px auto 0;display:grid;gap:10px">' +
+      (retry ? '<button class="btn btn-gold" type="button" id="retry">' + esc(L().retry) + '</button>' : '') +
+      '<a class="btn btn-line" href="' + wa(L().waMsg) + '" target="_blank" rel="noopener">WhatsApp</a></div></div>';
+    var r = document.getElementById('retry'); if (r) r.onclick = load;
+  }
+  function kv(label, value, copyable) {
+    return '<div class="kv"><small>' + esc(label) + '</small><b>' + esc(value) + '</b>' + (copyable ? '<button type="button" data-copy="' + esc(String(value).replace(/\s+(MXN|CAD|USD)$/, '')) + '">' + esc(L().copy) + '</button>' : '') + '</div>';
+  }
+
+  function render() {
+    var l = L(), cur = O.moneda, dep = deposit(), first = O.nombre ? ', ' + O.nombre : '';
+    document.title = l.title; document.documentElement.lang = lang;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === lang)); });
+    var i = pkIndex(O.paquete), paidDeposit = O.pagado > 0 && O.pagado >= dep && dep > 0;
+    var h = '<p class="eyebrow">' + l.eyebrow + ' ' + esc(O.pedido) + '</p><h1>' + l.h1.replace('<em>__N__</em>', first ? '<em>' + esc(first) + '</em>' : '') + '</h1>';
+    h += '<p class="lead">' + l.lead + '</p>';
+    // summary
+    h += '<div class="card sum"><span class="pk">' + esc(i >= 0 ? NAMES[i][lang === 'en' ? 1 : 0] : (O.paquete || '')) + '</span>' + (O.evento ? '<span class="ev">' + esc(O.evento) + '</span>' : '');
+    if (O.precio > 0) {
+      h += '<div class="rows"><div><span>' + l.total + '</span><b>' + (i === 3 ? l.from : '') + money(O.precio, cur) + '</b></div>' +
+        (O.pagado > 0 ? '<div><span>' + l.paid + '</span><b>' + money(O.pagado, cur) + '</b></div>' : '') +
+        (paidDeposit ? '' : '<div class="big"><span>' + l.dep.replace('__P__', O.pct) + '</span><b>' + money(dep, cur) + '</b></div>') +
+        '<div><span>' + l.bal + '</span><b>' + money(Math.max(0, O.precio - Math.max(O.pagado, paidDeposit ? O.pagado : dep)), cur) + '</b></div></div>' +
+        (i === 3 ? '<p class="note">' + l.expNote + '</p>' : '');
+    } else h += '<p class="note">' + l.tbc + '</p>';
+    h += '</div>';
+    if (paidDeposit) {
+      h += '<div class="card ok" style="margin-top:18px"><b>' + l.paidT + '</b><span>' + l.paidP + '</span></div>';
+    }
+    if (sent || (O.comprobante && !paidDeposit)) {
+      h += '<div class="card ok" style="margin-top:18px"><b>' + l.okT + '</b><span>' + l.okP + '</span></div>';
+    } else if (!paidDeposit || O.pagado < O.precio) {
+      h += payBlock(paidDeposit);
+    }
+    h += '<p class="trust"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>' + l.trust + '</span></p>';
+    app.innerHTML = h;
+    wire();
+  }
+
+  function payBlock(paidDeposit) {
+    var l = L(), opts = [];
+    if (O.mx) opts.push(['mx', '🇲🇽', l.mx]);
+    if (O.ca) opts.push(['ca', '🇨🇦', l.ca]);
+    if (O.link) opts.push(['card', '💳', l.card]);
+    var h = '<h2>' + (paidDeposit ? l.balT : l.how) + '<small>' + l.howS + '</small></h2>';
+    if (!opts.length) return h + '<div class="card"><p style="margin:0 0 14px">' + l.none + '</p><a class="btn btn-gold" href="' + wa(l.waAsk) + '" target="_blank" rel="noopener">' + l.noneBtn + '</a></div>' + upBlock();
+    if (!opts.some(function (o) { return o[0] === method; })) method = (O.moneda === 'MXN' && O.mx) ? 'mx' : (O.moneda === 'CAD' && O.ca) ? 'ca' : (O.moneda === 'USD' && O.link) ? 'card' : opts[0][0];
+    h += '<div class="opts" role="radiogroup" aria-label="' + esc(l.how) + '">' + opts.map(function (o) {
+      return '<label class="opt"><input type="radio" name="m" value="' + o[0] + '"' + (o[0] === method ? ' checked' : '') + '><span class="ic" aria-hidden="true">' + o[1] + '</span><span><b>' + esc(o[2][0]) + '</b><span>' + esc(o[2][1]) + '</span></span></label>';
+    }).join('') + '</div>';
+    var amt = O.precio > 0 ? money(paidDeposit ? O.precio - O.pagado : deposit(), O.moneda) : '';
+    h += '<div class="det">';
+    if (method === 'mx') {
+      h += '<h3>' + l.mxH + '</h3>' + kv(l.banco, O.mx.banco) + kv(l.titular, O.mx.titular) + kv(l.clabe, O.mx.clabe, 1) + (O.mx.tarjeta ? kv(l.tarjeta, O.mx.tarjeta, 1) : '') + kv(l.concepto, O.pedido, 1) + (amt ? kv(l.monto, amt, 1) : '') +
+        '<ol class="steps">' + l.mxSteps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+    } else if (method === 'ca') {
+      h += '<h3>' + l.caH + '</h3>' + kv(l.caMail, O.ca.correo, 1) + (O.ca.nombre ? kv(l.caName, O.ca.nombre) : '') + kv(l.caMsg, O.pedido, 1) + (amt ? kv(l.monto, amt, 1) : '') +
+        '<ol class="steps">' + l.caSteps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+    } else {
+      var link = O.link + (O.link.indexOf('?') > -1 ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(O.pedido);
+      h += '<h3>' + l.cardH + '</h3>' + (amt ? kv(l.monto, amt, 1) : '') + kv(l.concepto, O.pedido, 1) + '<a class="btn btn-gold" style="margin-top:12px" href="' + esc(link) + '" target="_blank" rel="noopener">' + l.cardBtn + '</a><p class="note">' + l.cardNote + '</p>';
+    }
+    h += '</div>';
+    return h + upBlock();
+  }
+  function upBlock() {
+    var l = L(), h = '';
+    h += '<h2>' + l.upH + '<small>' + l.upS + '</small></h2><div class="up"><label class="drop"><input type="file" id="file" accept="image/*,application/pdf"><b id="fname">' + l.drop + '</b><span>' + l.dropS + '</span></label>' +
+      '<button class="btn btn-gold" type="button" id="send" hidden>' + l.send + '</button><p class="err" id="err" hidden></p>' +
+      '<a class="btn btn-line" href="' + wa(l.waSend) + '" target="_blank" rel="noopener">' + l.orWa + '</a></div>';
+    return h;
+  }
+
+  function wire() {
+    var l = L();
+    app.querySelectorAll('input[name=m]').forEach(function (r) { r.addEventListener('change', function () { method = r.value; setCurrency(curOf(method)); }); });
+    app.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-copy'), ok = function () { b.textContent = l.copied; b.classList.add('done'); setTimeout(function () { b.textContent = l.copy; b.classList.remove('done'); }, 1600); };
+        if (navigator.clipboard) navigator.clipboard.writeText(v).then(ok, function () { fb(v); ok(); }); else { fb(v); ok(); }
+      });
+    });
+    var f = document.getElementById('file'); if (!f) return;
+    f.addEventListener('change', function () { file = f.files[0] || null; document.getElementById('fname').textContent = file ? file.name : l.drop; document.getElementById('send').hidden = !file; document.getElementById('err').hidden = true; });
+    document.getElementById('send').addEventListener('click', upload);
+  }
+  function fb(t) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); }
+
+  // picking a method changes the currency; the package price in that currency goes to the order
+  function setCurrency(cur) {
+    if (!cur || O.pagado > 0) { render(); return; }
+    var pr = listPrice(cur) || 0;
+    if (cur !== O.moneda || (!O.precio && pr)) {
+      var same = cur === O.moneda; O.moneda = cur; if (pr) O.precio = pr; else if (!same) O.precio = 0;
+      api({ pago: 'moneda', moneda: cur, precio: pr }).catch(function () {});
+    }
+    render();
+  }
+
+  // photos are shrunk on the phone so even big screenshots arrive quickly; PDFs go as they are
+  function readFile(f) {
+    return new Promise(function (res, rej) {
+      if (f.type === 'application/pdf') { if (f.size > 9e6) return rej('big'); var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(f); return; }
+      var img = new Image(), u = URL.createObjectURL(f);
+      img.onload = function () { var s = Math.min(1, 2000 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', .85)); };
+      img.onerror = function () { URL.revokeObjectURL(u); if (f.size > 9e6) return rej('big'); var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(f); };
+      img.src = u;
+    });
+  }
+  function upload() {
+    var l = L(), b = document.getElementById('send'), err = document.getElementById('err');
+    if (!file) return;
+    b.setAttribute('aria-busy', 'true'); b.textContent = l.sending; err.hidden = true;
+    var amt = O.precio > 0 ? String(O.pagado > 0 ? O.precio - O.pagado : deposit()) : '';
+    readFile(file).then(function (data) { return api({ pago: 'comprobante', archivo: data, monto: amt }); }).then(function (r) {
+      if (!r || !r.ok) throw r && r.error === 'grande' ? 'big' : 'fail';
+      sent = true; O.comprobante = true; render(); scrollTo({ top: 0, behavior: 'smooth' });
+    }).catch(function (e) { b.removeAttribute('aria-busy'); b.textContent = l.send; err.textContent = e === 'big' ? l.bigErr : l.upErr; err.hidden = false; });
+  }
+
+  function load() {
+    app.innerHTML = '<div class="state"><b>' + esc(L().loading) + '</b></div>';
+    if (!/^IL-\d{4,}$/.test(ID) || !TOK) { state(L().badT, L().badP); return; }
+    api({ pago: 'datos' }).then(function (r) {
+      if (!r || !r.ok) { state(L().badT, L().badP); return; }
+      O = r; if (!lang) lang = r.idioma === 'en' ? 'en' : 'es';
+      // a first visit with no price yet: use the package price in the order's currency
+      if (!O.precio && !(O.pagado > 0) && listPrice(O.moneda)) setCurrency(O.moneda); else render();
+    }).catch(function () { state(L().netT, L().netP, true); });
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { lang = b.getAttribute('data-l'); if (O) render(); else load(); }); });
+  if (!lang) { try { if (localStorage.getItem('ilu-lang') === 'en') lang = 'en'; } catch (e) {} }
+  load();
+})();
+</script>
+
+</body>
+</html>
