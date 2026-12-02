@@ -391,7 +391,8 @@ function clienteSeed() {
 // what we deliver can change (new files, package): refresh it without touching what the client wrote
 function clienteSync(s) { s.v = CL.v; s.cfg.paquete = CL.cfg.paquete; s.cfg.mods = CL.cfg.mods; s.impr = (CL.impr || []).map(function (p, i) { return { id: 'p' + i, n: p[0], est: p[1] ? 'listo' : 'diseno', url: p[1] || '', det: p[2] || '', img: p[3] || '' }; }); }
 var S = load();
-if (!S) S = CL ? clienteSeed() : seed('xv');
+// ?boda=1 (links from the wedding planning guide) opens the wedding example on a first visit
+if (!S) S = CL ? clienteSeed() : seed(/[?&]boda=1/.test(location.search) ? 'boda' : 'xv');
 else if (CL && S.v !== CL.v) { clienteSync(S); save(); }
 var UI = { fp: 'todo', fi: 'todos', q: '' };
 
