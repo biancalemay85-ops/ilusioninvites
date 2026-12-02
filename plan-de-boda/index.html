@@ -587,10 +587,17 @@ p { margin: 0; text-wrap: pretty; }
   };
 
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
-  var lang = /[?&]lang=es/.test(location.search) ? 'es' : /[?&]lang=en/.test(location.search) ? 'en' : /plan-de-boda/.test(location.pathname) ? 'es' : /wedding/.test(location.pathname) ? 'en' : (ls('ilu-wp-lang') || ((navigator.language || '').slice(0, 2) === 'es' ? 'es' : 'en'));
+  // each link opens in its own language and currency: /plan-de-boda/ Spanish + pesos, /wedding-plan/ English + CAD, /wedding-plan-us/ English + USD
+  var P = location.pathname;
+  var lang = /[?&]lang=es/.test(location.search) ? 'es' : /[?&]lang=en/.test(location.search) ? 'en' : /plan-de-boda/.test(P) ? 'es' : /wedding/.test(P) ? 'en' : (ls('ilu-wp-lang') || ((navigator.language || '').slice(0, 2) === 'es' ? 'es' : 'en'));
+  var mc = location.search.match(/[?&]cur=(mxn|cad|usd)/i);
+  var PCUR = mc ? mc[1].toUpperCase() : /wedding-plan-us/.test(P) ? 'USD' : /plan-de-boda/.test(P) ? 'MXN' : /wedding-plan/.test(P) ? 'CAD' : null;
+  // the rest of the site (home, designs, create) reads these, so the visitor stays in the same language and prices
+  ls('ilu-lang', lang); if (PCUR) ls('ilu-cur', PCUR);
   var ticks = {}; try { ticks = JSON.parse(ls('ilu-wp-ticks') || '{}') || {}; } catch (e) { ticks = {}; }
   var wdate = ls('ilu-wp-date') || '';
   var bud = { tot: null, cur: null, g: 100 }; try { Object.assign(bud, JSON.parse(ls('ilu-wp-bud') || '{}')); } catch (e) {}
+  if (PCUR && bud.cur !== PCUR) { bud.cur = PCUR; bud.tot = null; } // arriving through a country link: its currency and a typical total
   var openSet = null; // which phases the visitor opened or closed (kept while switching language)
   var TOTAL = PH.reduce(function (n, p) { return n + p.it.length; }, 0);
   var $ = function (id) { return document.getElementById(id); };
@@ -658,7 +665,7 @@ p { margin: 0; text-wrap: pretty; }
     }
   }
 
-  function money(v) { return new Intl.NumberFormat(T[lang].loc, { style: 'currency', currency: bud.cur || T[lang].cur, maximumFractionDigits: 0 }).format(v); }
+  function money(v) { var c = bud.cur || T[lang].cur; return new Intl.NumberFormat(c === 'USD' ? 'en-US' : c === 'MXN' ? 'es-MX' : T[lang].loc, { style: 'currency', currency: bud.cur || T[lang].cur, maximumFractionDigits: 0 }).format(v); }
   function renderBud() {
     var tot = +$('bTot').value || 0, g = Math.max(1, +$('bG').value || 1), max = BUD[0][0];
     $('bars').innerHTML = BUD.map(function (b) {
@@ -682,20 +689,20 @@ p { margin: 0; text-wrap: pretty; }
     $('designs').innerHTML = DESIGNS.map(function (d) {
       return '<a class="design" href="/demos/' + d[0] + '/" target="_blank" rel="noopener"><span class="ph2"><img src="/nuevo/img/disenos/' + (d[4] || d[0]) + '.webp" alt="" width="520" height="1040" loading="lazy"></span><b>' + esc(d[1]) + '</b><span>' + esc(d[2]) + ' · ' + esc(d[3][lang === 'en' ? 0 : 1]) + '</span><span class="go">' + L.open + ' →</span></a>';
     }).join('');
-    if (!bud.cur) $('bCur').value = L.cur;
-    if (bud.tot == null) $('bTot').value = L.tot;
+    var c = bud.cur || L.cur; $('bCur').value = c;
+    if (bud.tot == null) $('bTot').value = c === 'MXN' ? 300000 : 30000;
     renderPlan(); renderBud();
   }
 
   // events
-  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { lang = b.getAttribute('data-l'); ls('ilu-wp-lang', lang); render(); }); });
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { lang = b.getAttribute('data-l'); ls('ilu-wp-lang', lang); ls('ilu-lang', lang); render(); }); });
   $('tl').addEventListener('change', function (e) { var id = e.target.getAttribute('data-id'); if (!id) return; if (e.target.checked) ticks[id] = 1; else delete ticks[id]; ls('ilu-wp-ticks', JSON.stringify(ticks)); keepOpen(); renderPlan(); });
   $('tl').addEventListener('toggle', function () { keepOpen(); }, true);
   function keepOpen() { openSet = {}; document.querySelectorAll('#tl details').forEach(function (d) { openSet[d.getAttribute('data-k')] = d.open; }); }
   var di = $('wdate'); di.value = wdate;
   di.addEventListener('change', function () { wdate = di.value; ls('ilu-wp-date', wdate || null); openSet = null; renderPlan(); });
-  ['bTot', 'bG', 'bCur'].forEach(function (id) { $(id).addEventListener('input', function () { bud = { tot: +$('bTot').value, cur: $('bCur').value, g: +$('bG').value }; ls('ilu-wp-bud', JSON.stringify(bud)); renderBud(); }); });
-  if (bud.tot != null) $('bTot').value = bud.tot; if (bud.cur) $('bCur').value = bud.cur; $('bG').value = bud.g || 100;
+  ['bTot', 'bG', 'bCur'].forEach(function (id) { $(id).addEventListener('input', function () { bud = { tot: +$('bTot').value, cur: $('bCur').value, g: +$('bG').value }; ls('ilu-wp-bud', JSON.stringify(bud)); if (this.id === 'bCur') ls('ilu-cur', bud.cur); renderBud(); }); });
+  if (bud.tot != null) $('bTot').value = bud.tot; $('bG').value = bud.g || 100;
   function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(function () { el.classList.remove('on'); }, 1800); }
   $('share').addEventListener('click', function () {
     var L = T[lang], url = location.origin + location.pathname;

@@ -52,6 +52,8 @@ PAGES = [
     # free wedding planning guide (one page, two links: English and Spanish open in their own language)
     ('../website/plan-boda.html', 'wedding-plan', 'Wedding Planning Guide · Ilusión Invites',
      'Free wedding planning guide: a month-by-month checklist with your own deadlines, a budget planner, when to send each invitation and the questions to ask every vendor.'),
+    ('../website/plan-boda.html', 'wedding-plan-us', 'Wedding Planning Guide · Ilusión Invites',
+     'Free wedding planning guide: a month-by-month checklist with your own deadlines, a budget planner in US dollars, when to send each invitation and the questions to ask every vendor.'),
     ('../website/plan-boda.html', 'plan-de-boda', 'Guía para planear su boda · Ilusión Invites',
      'Guía gratis para planear su boda: lista mes por mes con sus propias fechas, planeador de presupuesto, cuándo enviar cada invitación y preguntas para cada proveedor.'),
     ('../demos/boda-maritima/index.html', 'demos/boda-maritima', 'Boda marítima · Ilusión Invites',
@@ -230,6 +232,7 @@ OG = {
     'demos/boda-maritima': ('Claire & Mathieu · Halifax 2027 ⚓', 'Saturday, August 21, 2027 · Halifax, Nova Scotia. Tap the seal to open your invitation.', 'img/compartir.jpg', '/nuevo/img/ilusion-logo.jpg', '#0E1C33'),
     'empresas': ('Ilusión Invites · For companies', 'Luxury digital invitations for corporate events: RSVP, QR check-in, next-day survey and a results report. English, French and Spanish.', 'img/compartir.jpg', '/nuevo/img/ilusion-logo.jpg', '#F6F1E8'),
     'wedding-plan': ('Just engaged? Your wedding, month by month 💍', 'Free planning guide: a checklist with your own deadlines, a budget planner, when to send invitations and the questions to ask every vendor.', 'img/compartir.jpg', '/nuevo/img/sello-ilusion-oro-s.webp', '#FBF6EF'),
+    'wedding-plan-us': ('Just engaged? Your wedding, month by month 💍', 'Free planning guide: a checklist with your own deadlines, a budget planner, when to send invitations and the questions to ask every vendor.', 'img/compartir.jpg', '/nuevo/img/sello-ilusion-oro-s.webp', '#FBF6EF'),
     'plan-de-boda': ('¿Recién comprometidos? Su boda, mes por mes 💍', 'Guía gratis: lista con sus propias fechas, presupuesto, cuándo enviar la invitación y qué preguntarle a cada proveedor.', 'img/compartir.jpg', '/nuevo/img/sello-ilusion-oro-s.webp', '#FBF6EF'),
     'demos/boda-regina-emilio': ('Regina & Emilio · Nos casamos ✨', 'Sábado 17 de abril de 2027 · San Miguel de Allende. Toca para abrir tu invitación.', 'img/compartir.jpg', 'img/sello-corona.webp', '#F3ECE2'),
 }

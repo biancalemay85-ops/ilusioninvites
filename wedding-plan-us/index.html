@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Free wedding planning guide: a month-by-month checklist with your own deadlines, a budget planner in US dollars, when to send each invitation and the questions to ask every vendor.">
+<meta property="og:title" content="Just engaged? Your wedding, month by month 💍">
+<meta property="og:description" content="Free planning guide: a checklist with your own deadlines, a budget planner, when to send invitations and the questions to ask every vendor.">
+<meta property="og:image" content="https://ilusioninvites.com/wedding-plan-us/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Just engaged? Your wedding, month by month 💍">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://ilusioninvites.com/wedding-plan-us/">
+<link rel="canonical" href="https://ilusioninvites.com/wedding-plan-us/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FBF6EF">
+<link rel="icon" href="/nuevo/img/sello-ilusion-oro-s.webp">
+<link rel="apple-touch-icon" href="/nuevo/img/sello-ilusion-oro-s.webp">
+<style>body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Wedding Planning Guide · Ilusión Invites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+/* Free wedding planning guide (EN at /wedding-plan/, ES at /plan-de-boda/). Value first: dated month-by-month checklist that saves in the browser,
+   budget planner, when-to-send timeline, vendor questions. Then the invitations and Agenda Ilusión. Light brand: ivory, champagne, gold. */
+:root {
+  --bg: #FBF6EF; --bg2: #F3EADD; --card: #FFFDF9; --ink: #3A2A26; --ink2: #6B5A52; --ink3: #94847A; --gold: #B68A4E; --goldD: #8E6630; --goldL: #E9CF95;
+  --line: rgba(182,138,78,.26); --done: #6F8A6A;
+  --foil: linear-gradient(100deg, #9C7038 0%, #E9CF95 24%, #C29452 46%, #F3DFA9 64%, #B68A4E 82%, #E2C489 100%);
+  --f-caps: "Cinzel", Georgia, serif; --f-serif: "Cormorant Garamond", Georgia, serif; --f-script: "Great Vibes", cursive; --f-body: "Jost", "Avenir Next", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 118px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60vw 50vh at 85% 0%, rgba(233,207,149,.28), transparent 70%), radial-gradient(50vw 60vh at 0% 60%, rgba(243,223,200,.5), transparent 70%); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-serif); font-weight: 500; line-height: 1.08; margin: 0; text-wrap: balance; }
+h1 em, h2 em { font-style: italic; background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+p { margin: 0; text-wrap: pretty; }
+.eyebrow { font: 500 11px var(--f-caps); letter-spacing: .26em; color: var(--gold); margin: 0; text-transform: uppercase; }
+.sec { padding-block: 72px 8px; }
+.sec-head { display: grid; gap: 12px; max-width: 680px; margin-bottom: 30px; }
+.sec-head h2 { font-size: clamp(32px, 5vw, 48px); }
+.sec-head p { color: var(--ink2); font-size: 17px; }
+.seal { width: 20px; height: 20px; vertical-align: -4px; }
+
+/* bar */
+.bar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .3s; padding-top: env(safe-area-inset-top, 0px); }
+.bar.solid { border-color: var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
+.brand img { width: 44px; height: auto; display: block; filter: drop-shadow(0 3px 5px rgba(80,50,20,.25)); }
+.bar-r { display: flex; align-items: center; gap: 10px; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang button { border: 0; background: none; padding: 6px 12px; font: 500 12px var(--f-body); color: var(--ink2); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--gold); color: #fff; }
+.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; }
+.chips::-webkit-scrollbar { display: none; }
+.chips a { flex: none; text-decoration: none; padding: 6px 13px; border-radius: 999px; font: 500 13px var(--f-body); color: var(--ink2); background: rgba(255,255,255,.6); box-shadow: inset 0 0 0 1px var(--line); }
+.chips a:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--gold); }
+
+/* buttons (site epoxy style) */
+.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 12px 24px; border-radius: 999px; font: 600 14px var(--f-body); letter-spacing: .03em; text-decoration: none; cursor: pointer; border: 0; transition: box-shadow .35s, transform .35s; }
+.btn:hover { transform: translateY(-1px); }
+.btn::before { content: ""; position: absolute; z-index: -1; left: 7%; right: 7%; top: 2px; height: 58%; border-radius: 999px; pointer-events: none; background: radial-gradient(ellipse 80% 100% at 50% 0%, rgba(255,255,255,.72), rgba(255,255,255,.22) 52%, rgba(255,255,255,0) 78%); }
+.btn-gold { background: linear-gradient(180deg, #F7E4B4 0%, #EBC988 34%, #D6A963 70%, #C4914D 100%); color: #3A2210;
+  box-shadow: inset 0 0 0 1px rgba(170,120,55,.30), inset 0 -8px 16px rgba(160,105,40,.22), 0 10px 24px -12px rgba(140,95,40,.55), 0 0 20px rgba(236,204,140,.45); }
+.btn-line { background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.35)); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(182,138,78,.5), 0 8px 20px -14px rgba(0,0,0,.35); }
+.btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+
+/* hero */
+.hero { padding-block: 36px 24px; }
+.hero .wrap { display: grid; gap: 34px; align-items: center; }
+@media (min-width: 860px) { .hero .wrap { grid-template-columns: 1.1fr .9fr; gap: 56px; } }
+.hero h1 { font-size: clamp(44px, 7.4vw, 76px); margin-top: 14px; }
+.hero h1 .s { display: block; font: 400 .82em/1.1 var(--f-script); background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; padding: .06em .1em .1em 0; }
+.hero .lead { font-size: 18px; color: var(--ink2); margin-top: 16px; max-width: 34em; }
+.datebox { margin-top: 26px; padding: 18px; border-radius: 22px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line), 0 20px 40px -30px rgba(90,60,30,.5); display: grid; gap: 10px; max-width: 470px; }
+.datebox label { font: 500 11px var(--f-caps); letter-spacing: .2em; color: var(--gold); }
+.datebox .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.datebox input[type=date] { flex: 1 1 190px; min-width: 0; font: 400 16px var(--f-body); color: var(--ink); padding: 11px 14px; border-radius: 14px; border: 0; background: #fff; box-shadow: inset 0 0 0 1px rgba(182,138,78,.35); }
+.datebox input:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 0 4px rgba(233,207,149,.3); }
+.datebox .out { font: 500 15px var(--f-body); color: var(--ink); min-height: 1.5em; }
+.datebox .out b { font: 600 22px var(--f-serif); color: var(--goldD); }
+.datebox small { color: var(--ink3); font-size: 13px; }
+.hero .ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.arch { position: relative; max-width: 420px; justify-self: center; width: 100%; }
+.arch .win { aspect-ratio: 3/4; border-radius: 999px 999px 22px 22px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.7), 0 0 0 7px var(--bg), 0 0 0 8px var(--goldL), 0 40px 60px -40px rgba(90,60,30,.65); }
+.arch .win img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
+.arch .tag { position: absolute; left: -10px; bottom: 30px; padding: 12px 16px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line), 0 18px 30px -18px rgba(90,60,30,.5); display: flex; gap: 10px; align-items: center; font-size: 13.5px; line-height: 1.3; max-width: 230px; }
+.arch .tag img { width: 34px; height: 34px; flex: none; }
+.arch .tag b { display: block; font: 600 15px var(--f-body); }
+@media (max-width: 859px) { .arch { max-width: 300px; order: -1; } .arch .tag { left: auto; right: -6px; bottom: 16px; } }
+
+/* checklist */
+.status { display: grid; gap: 14px; padding: 18px 20px; border-radius: 20px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); margin-bottom: 26px; }
+@media (min-width: 720px) { .status { grid-template-columns: 1fr auto; align-items: center; } }
+.status .now { font: 500 16px var(--f-body); }
+.status .now b { color: var(--goldD); }
+.prog { display: flex; align-items: center; gap: 12px; }
+.prog .track { flex: 1; height: 8px; min-width: 140px; border-radius: 99px; background: var(--bg2); overflow: hidden; }
+.prog .fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #D6A963, #B68A4E); transition: width .5s cubic-bezier(.2,.7,.2,1); }
+.prog span { font: 500 14px var(--f-body); color: var(--ink2); white-space: nowrap; }
+.legend { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink2); grid-column: 1 / -1; }
+.tl { position: relative; display: grid; gap: 12px; }
+.status, .tl, .tl-foot { max-width: 820px; }
+.tl::before { content: ""; position: absolute; left: 15px; top: 20px; bottom: 20px; width: 1px; background: linear-gradient(var(--goldL), var(--gold), var(--goldL)); }
+.ph { position: relative; padding-left: 44px; }
+.ph::before { content: ""; position: absolute; left: 9px; top: 22px; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--gold); }
+.ph.here::before { background: var(--gold); box-shadow: 0 0 0 5px rgba(233,207,149,.45); }
+.ph.full::before { background: var(--done); box-shadow: none; }
+.ph details { border-radius: 20px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.ph summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 16px 18px; }
+.ph summary::-webkit-details-marker { display: none; }
+.ph .when { font: 500 11px var(--f-caps); letter-spacing: .2em; color: var(--gold); text-transform: uppercase; }
+.ph h3 { font-size: 26px; grid-column: 1; }
+.ph .meta { grid-row: 1 / span 2; grid-column: 2; display: flex; align-items: center; gap: 10px; }
+.ph .cnt { font: 500 13px var(--f-body); color: var(--ink3); white-space: nowrap; }
+.ph .chev { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.8; transition: transform .3s; }
+.ph details[open] .chev { transform: rotate(180deg); }
+.ph .dates { grid-column: 1; font-size: 13.5px; color: var(--ink2); }
+.badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 99px; font: 600 10.5px var(--f-body); letter-spacing: .06em; vertical-align: 2px; text-transform: uppercase; }
+.badge.here { background: var(--gold); color: #fff; }
+.badge.late { background: #F4E4D8; color: #8A4E2E; }
+.badge.ok { background: #E4ECE1; color: #3F5A3B; }
+.ph ul { list-style: none; margin: 0; padding: 0 18px 14px; display: grid; gap: 2px; }
+.ph li label { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: start; padding: 9px 4px; border-top: 1px solid rgba(182,138,78,.14); cursor: pointer; font-size: 15.5px; line-height: 1.45; }
+.ph li input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin: 0; border-radius: 7px; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(182,138,78,.55); cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+.ph li input::after { content: ""; width: 10px; height: 6px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
+.ph li input:checked { background: var(--done); box-shadow: none; }
+.ph li input:checked::after { opacity: 1; }
+.ph li input:checked ~ span { color: var(--ink3); text-decoration: line-through; text-decoration-color: rgba(111,138,106,.6); }
+.ph li .il { width: 22px; height: 22px; }
+.tl-foot { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; align-items: center; }
+.tl-foot small { color: var(--ink3); font-size: 13px; flex-basis: 100%; }
+
+/* budget */
+.bud { display: grid; gap: 22px; }
+@media (min-width: 880px) { .bud { grid-template-columns: 320px 1fr; align-items: start; } }
+.bud-in { padding: 20px; border-radius: 22px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 14px; }
+.bud-in label { display: grid; gap: 6px; font: 500 11px var(--f-caps); letter-spacing: .18em; color: var(--gold); }
+.bud-in input, .bud-in select { font: 400 17px var(--f-body); color: var(--ink); padding: 11px 14px; border-radius: 14px; border: 0; background: #fff; box-shadow: inset 0 0 0 1px rgba(182,138,78,.35); width: 100%; min-width: 0; }
+.bud-in input:focus, .bud-in select:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 0 4px rgba(233,207,149,.3); }
+.bud-in .two { display: grid; grid-template-columns: 1fr 110px; gap: 10px; }
+.bud-in .pp { padding-top: 12px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--ink2); }
+.bud-in .pp b { display: block; font: 600 26px var(--f-serif); color: var(--goldD); }
+.bars { padding: 10px 20px; border-radius: 22px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.bars .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 11px 0; border-bottom: 1px solid rgba(182,138,78,.14); }
+.bars .r:last-child { border-bottom: 0; }
+.bars .n { font-size: 15px; }
+.bars .n small { color: var(--ink3); margin-left: 6px; }
+.bars .v { font: 600 15px var(--f-body); font-variant-numeric: tabular-nums; text-align: right; }
+.bars .b { grid-column: 1 / -1; height: 8px; border-radius: 0 4px 4px 0; background: var(--bg2); }
+.bars .b i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--gold); transition: width .5s cubic-bezier(.2,.7,.2,1); }
+.bars .r.buf .b i { background: repeating-linear-gradient(135deg, var(--gold) 0 4px, var(--goldL) 4px 8px); }
+.note { font-size: 14px; color: var(--ink2); margin-top: 12px; }
+
+/* when to send */
+.send { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); counter-reset: s; }
+.send > div { position: relative; padding: 20px 18px 18px; border-radius: 999px 999px 20px 20px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); text-align: center; display: grid; gap: 6px; justify-items: center; }
+.send > div::before { counter-increment: s; content: counter(s); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--bg2); color: var(--goldD); font: 600 14px var(--f-body); margin-top: 18px; }
+.send b { font: 600 22px var(--f-serif); }
+.send .t { font: 500 15px var(--f-body); color: var(--goldD); }
+.send p { font-size: 14px; color: var(--ink2); }
+.send .il { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--ink2); margin-top: 4px; }
+
+/* vendor questions */
+.qs { display: grid; gap: 10px; }
+@media (min-width: 820px) { .qs { grid-template-columns: 1fr 1fr; align-items: start; } }
+.qs details { border-radius: 20px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.qs summary { list-style: none; cursor: pointer; padding: 16px 18px; display: flex; justify-content: space-between; gap: 12px; align-items: center; font: 500 22px var(--f-serif); }
+.qs summary::-webkit-details-marker { display: none; }
+.qs summary small { display: block; font: 400 13.5px var(--f-body); color: var(--ink3); }
+.qs details[open] .chev { transform: rotate(180deg); }
+.qs .chev { width: 18px; height: 18px; flex: none; stroke: var(--gold); fill: none; stroke-width: 1.8; transition: transform .3s; }
+.qs ol { margin: 0; padding: 0 22px 18px 40px; display: grid; gap: 8px; font-size: 15.5px; }
+.qs ol li::marker { color: var(--gold); font-weight: 600; }
+
+/* invitations */
+.inv-lead { display: grid; gap: 18px; margin-bottom: 26px; }
+@media (min-width: 860px) { .inv-lead { grid-template-columns: 1fr 1fr; align-items: end; } }
+.inv-lead ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.inv-lead li { display: flex; gap: 10px; font-size: 15.5px; color: var(--ink2); }
+.inv-lead li::before { content: "✦"; color: var(--gold); flex: none; }
+.designs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 210px); gap: 16px; overflow-x: auto; padding: 6px 2px 18px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.design { scroll-snap-align: start; text-decoration: none; display: grid; gap: 10px; }
+.design .ph2 { aspect-ratio: 1/2; border-radius: 26px; overflow: hidden; background: #111; box-shadow: 0 0 0 5px #1d1714, 0 0 0 6px rgba(182,138,78,.5), 0 24px 40px -24px rgba(60,40,20,.7); transition: transform .4s; }
+.design:hover .ph2 { transform: translateY(-4px); }
+.design .ph2 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.design b { font: 500 20px var(--f-serif); line-height: 1.15; margin-top: 6px; }
+.design span { font-size: 13.5px; color: var(--ink2); line-height: 1.4; }
+.design .go { font: 600 12.5px var(--f-body); color: var(--goldD); letter-spacing: .04em; }
+
+/* agenda */
+.ag { display: grid; gap: 30px; align-items: center; padding: 30px 22px; border-radius: 30px; background: linear-gradient(160deg, #FFFDF8, #F3E8D8); box-shadow: inset 0 0 0 1px var(--line); }
+@media (min-width: 860px) { .ag { grid-template-columns: 300px 1fr; padding: 40px 48px; gap: 52px; } }
+.ag .phone { width: 230px; justify-self: center; aspect-ratio: 600/1298; border-radius: 34px; overflow: hidden; box-shadow: 0 0 0 7px #1d1714, 0 0 0 8px rgba(182,138,78,.55), 0 34px 50px -26px rgba(60,40,20,.7); }
+.ag .phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ag h2 { font-size: clamp(30px, 4.6vw, 44px); margin: 10px 0 12px; }
+.ag > div > p { color: var(--ink2); font-size: 16.5px; }
+.feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 22px; margin: 20px 0 24px; padding: 0; list-style: none; }
+.feat li b { display: block; font: 600 15px var(--f-body); }
+.feat li { font-size: 14px; color: var(--ink2); padding-left: 16px; border-left: 1.5px solid var(--goldL); }
+.ag .ctas { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.ag small { display: block; color: var(--ink3); font-size: 13px; margin-top: 10px; }
+
+/* end */
+.end { text-align: center; padding-block: 80px 60px; display: grid; gap: 14px; justify-items: center; }
+.end img.s { width: 92px; filter: drop-shadow(0 8px 12px rgba(90,60,30,.3)); }
+.end h2 { font-size: clamp(32px, 5vw, 46px); }
+.end p { color: var(--ink2); max-width: 36em; font-size: 17px; }
+.end .ctas { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.foot { text-align: center; font-size: 13px; color: var(--ink3); padding: 0 16px 40px; }
+.foot a { color: var(--ink2); }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; transition: .3s; pointer-events: none; z-index: 50; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media print {
+  .bar, .hero .arch, .datebox, .ctas, #invitaciones, #agenda, .end, .foot, .tl-foot, #presupuesto, #preguntas, #tiempos { display: none !important; }
+  .ph details { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+  body::before { display: none; }
+}
+</style>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="/nuevo/" aria-label="Ilusión Invites"><img src="/nuevo/img/sello-ilusion-oro-s.webp" alt="Ilusión Invites" width="140" height="139"></a>
+    <div class="bar-r">
+      <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
+    </div>
+  </div>
+  <nav class="wrap chips" aria-label="Sections">
+    <a href="#plan" data-t="nPlan">Checklist</a><a href="#presupuesto" data-t="nBud">Budget</a><a href="#tiempos" data-t="nSend">When to send</a><a href="#preguntas" data-t="nQs">Vendor questions</a><a href="#invitaciones" data-t="nInv">Invitations</a><a href="#agenda" data-t="nApp">The app</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" data-t="eyebrow">Free wedding planning guide</p>
+      <h1 data-t="h1">Just engaged? <span class="s">Congratulations!</span></h1>
+      <p class="lead" data-t="lead">Here is your whole wedding, month by month: what to book and when, a checklist you can tick off as you go, a budget planner and the questions to ask every vendor. Free, and no sign-up.</p>
+      <div class="datebox">
+        <label for="wdate" data-t="dLabel">When is the big day?</label>
+        <div class="row"><input type="date" id="wdate"></div>
+        <div class="out" id="dOut" aria-live="polite"></div>
+        <small data-t="dHelp">Add your date and every step of the plan shows its own deadline. No date yet? That's fine, the plan still works.</small>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#plan" data-t="cta1">Start my checklist</a>
+        <a class="btn btn-line" href="#invitaciones" data-t="cta2">See the invitations</a>
+      </div>
+    </div>
+    <div class="arch">
+      <div class="win"><img src="/nuevo/img/hero-bodas.webp" alt="" width="1600" height="2134"></div>
+      <div class="tag"><img src="/nuevo/img/sello-ilusion-oro-s.webp" alt=""><span data-t="tag"><b>62 steps</b>from the yes to the thank-you cards</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="plan">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-t="pEy">The checklist</p>
+      <h2 data-t="pH">Your wedding, <em>month by month</em></h2>
+      <p data-t="pP">Tick things off as you go. Your ticks stay saved on this phone or computer, so you can come back any time.</p>
+    </div>
+    <div class="status">
+      <div class="now" id="now"></div>
+      <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span id="pct"></span></div>
+      <div class="legend"><img class="seal" src="/nuevo/img/sello-ilusion-oro-s.webp" alt=""><span data-t="legend">Wherever you see the seal, Ilusión can take care of it for you.</span></div>
+    </div>
+    <div class="tl" id="tl"></div>
+    <div class="tl-foot">
+      <a class="btn btn-line" id="pdf" href="/nuevo/listas/wedding-checklist.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span data-t="pdf">Printable checklist (PDF)</span></a>
+      <button class="btn btn-line" type="button" id="share"><svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4l4 4M6 12v7h12v-7"/></svg><span data-t="share">Send it to your partner</span></button>
+      <small data-t="shareNote">Sharing the link sends the guide. Your ticks stay only on your device.</small>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="presupuesto">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-t="bEy">The budget</p>
+      <h2 data-t="bH">Where the money <em>usually goes</em></h2>
+      <p data-t="bP">Type your total and see a common starting split. Every wedding is different: move money toward what matters most to the two of you.</p>
+    </div>
+    <div class="bud">
+      <div class="bud-in">
+        <label><span data-t="bTotal">Total budget</span>
+          <span class="two"><input id="bTot" type="number" inputmode="numeric" min="0" step="500"><select id="bCur" aria-label="Currency"><option>CAD</option><option>USD</option><option>MXN</option></select></span>
+        </label>
+        <label><span data-t="bGuests">Number of guests</span><input id="bG" type="number" inputmode="numeric" min="1" step="5"></label>
+        <div class="pp"><span data-t="bPer">That is about</span> <b id="bPer"></b><span data-t="bPer2">per guest, all in.</span></div>
+      </div>
+      <div>
+        <div class="bars" id="bars" role="list"></div>
+        <p class="note" data-t="bNote">Tip: the venue and food set the size of everything else. Choose the guest count first, then the venue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tiempos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-t="sEy">Your guests</p>
+      <h2 data-t="sH">When to send <em>what</em></h2>
+      <p data-t="sP">The dates people forget. If guests travel for your wedding, add a month or two to the first two.</p>
+    </div>
+    <div class="send" id="send"></div>
+  </div>
+</section>
+
+<section class="sec" id="preguntas">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-t="qEy">Before you sign</p>
+      <h2 data-t="qH">Questions to ask <em>every vendor</em></h2>
+      <p data-t="qP">Ask these before you pay a deposit. The answers that surprise you are the ones that save you money.</p>
+    </div>
+    <div class="qs" id="qs"></div>
+  </div>
+</section>
+
+<section class="sec" id="invitaciones">
+  <div class="wrap">
+    <div class="inv-lead">
+      <div class="sec-head" style="margin:0">
+        <p class="eyebrow" data-t="iEy">Where it all begins</p>
+        <h2 data-t="iH">Your invitation <em>sets the tone</em></h2>
+        <p data-t="iP">It's the first thing your guests see of your wedding. The colours, the feeling and the style you choose for it often become the style of the whole day, so it's a lovely place to start dreaming.</p>
+      </div>
+      <ul id="iList"></ul>
+    </div>
+    <div class="designs" id="designs"></div>
+    <div class="ctas" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <a class="btn btn-gold" href="/nuevo/coleccion/bodas/" data-t="iAll">See all wedding designs</a>
+      <a class="btn btn-line" href="/nuevo/crear/?c=bodas" data-t="iMine">Create mine</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="agenda">
+  <div class="wrap">
+    <div class="ag">
+      <div class="phone"><img src="/nuevo/img/agenda-boda.webp" alt="" width="600" height="1298" loading="lazy"></div>
+      <div>
+        <p class="eyebrow" data-t="aEy">Ilusión Planner</p>
+        <h2 data-t="aH">Everything in <em>one place</em>, on your phone</h2>
+        <p data-t="aP">This checklist is great for getting started. When planning gets real, Ilusión Planner keeps it all together, right next to your invitation, and you can both use it at the same time.</p>
+        <ul class="feat" id="feat"></ul>
+        <div class="ctas">
+          <a class="btn btn-gold" href="/mi-evento/demo/?boda=1" target="_blank" rel="noopener" data-t="aTry">Try the app</a>
+          <a class="btn btn-line" href="/nuevo/#paquetes" data-t="aPk">See packages</a>
+        </div>
+        <small data-t="aNote">Included with Experiencia Ilusión. The demo is in Spanish for now; the English version is on its way.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <img class="s" src="/nuevo/img/sello-ilusion-oro.webp" alt="" width="300" height="298" loading="lazy">
+  <h2 data-t="eH">We're here <em>if you need us</em></h2>
+  <p data-t="eP">Questions about your invitation, or just want ideas? Write to us, even if you're only looking. Congratulations again, and enjoy every step.</p>
+  <div class="ctas">
+    <a class="btn btn-gold" id="wa" href="https://wa.me/16048391163" target="_blank" rel="noopener" data-t="eWa">Message us on WhatsApp</a>
+    <a class="btn btn-line" href="https://instagram.com/ilusion_invites" target="_blank" rel="noopener">@ilusion_invites</a>
+  </div>
+</section>
+</main>
+<p class="foot"><a href="/nuevo/">ilusioninvites.com</a> · <span data-t="foot">Luxury digital invitations · Canada and Mexico</span></p>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var SEAL = '/nuevo/img/sello-ilusion-oro-s.webp';
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  // m = months before the wedding when the step starts ('yes' = now, -1 = after). Items starting with * are moments Ilusión takes care of.
+  var PH = [
+    { k: 'yes', m: null, en: ['Right after the yes', 'The first few weeks'], es: ['Recién comprometidos', 'Las primeras semanas'], it: [
+      ['Enjoy it: no big decisions this week', 'Disfrútenlo: nada de grandes decisiones esta semana'],
+      ['Tell parents and close friends before you post it', 'Cuéntenle a sus papás y amigos cercanos antes de publicarlo'],
+      ['Get the ring sized and insured', 'Ajusten y aseguren el anillo'],
+      ['Pick three words for how your day should feel', 'Elijan tres palabras para cómo quieren que se sienta su día'],
+      ['Talk budget: how much, and who is helping', 'Hablen del presupuesto: cuánto y quién ayuda'],
+      ['A first guest count, just the must-haves', 'Un primer número de invitados, solo los indispensables'],
+      ['Open one shared note for everything', 'Abran una sola nota compartida para todo'] ] },
+    { k: '12', m: 12, en: ['12 months or more', 'The big decisions'], es: ['12 meses o más', 'Las grandes decisiones'], it: [
+      ['Season and two or three possible dates', 'Temporada y dos o tres fechas posibles'],
+      ['Book the venue (it usually decides the date)', 'Aparten el lugar (casi siempre decide la fecha)'],
+      ['Ceremony: church, civil or officiant', 'Ceremonia: iglesia, juez civil u oficiante'],
+      ['Photographer and videographer (they book up first)', 'Fotógrafo y video (son los primeros que se llenan)'],
+      ['A planner or day-of coordinator, if you want one', 'Wedding planner o coordinador del día, si lo quieren'],
+      ['Choose your wedding party', 'Elijan padrinos, damas y caballeros'],
+      ['*Start the guest list, with phone numbers', '*Empiecen la lista de invitados, con teléfonos'] ] },
+    { k: '9', m: 9, en: ['9 to 7 months', 'The team'], es: ['9 a 7 meses', 'El equipo'], it: [
+      ['Caterer and menu tasting', 'Banquete y prueba de menú'],
+      ['DJ or band', 'DJ o grupo'],
+      ['Dress and suit (a dress can take 4 to 6 months)', 'Vestido y traje (el vestido puede tardar de 4 a 6 meses)'],
+      ['Hotel rooms for out-of-town guests', 'Hotel para los invitados de fuera'],
+      ['Gift registry', 'Mesa de regalos'],
+      ['Save the dates go out', 'Envíen el save the date'] ] },
+    { k: '6', m: 6, en: ['6 to 5 months', 'The look'], es: ['6 a 5 meses', 'El estilo'], it: [
+      ['Florist and decor', 'Flores y decoración'],
+      ['Cake and dessert table', 'Pastel y mesa de dulces'],
+      ['Book hair and makeup', 'Aparten peinado y maquillaje'],
+      ['Rentals: chairs, linens, lounge', 'Renta de sillas, mantelería y salas lounge'],
+      ['Transportation', 'Transporte'],
+      ['Engagement photos', 'Sesión de fotos de compromiso'],
+      ['Book the honeymoon', 'Reserven la luna de miel'] ] },
+    { k: '4', m: 4, en: ['4 to 3 months', 'The details'], es: ['4 a 3 meses', 'Los detalles'], it: [
+      ['*Send the invitation: one personal link per family', '*Envíen la invitación: un link personal para cada familia'],
+      ['*Dress code, map and hotel inside the invitation', '*Código de vestimenta, mapa y hotel dentro de la invitación'],
+      ['Rings', 'Anillos, lazo y arras'],
+      ['Marriage licence: check the rules where you marry', 'Trámites del civil: revisen los requisitos de donde se casan'],
+      ['Ceremony: readings and vows', 'Ceremonia: lecturas, lectores y votos'],
+      ['Gifts for your wedding party and parents', 'Detalles para padrinos y papás'] ] },
+    { k: '2', m: 2, en: ['2 months', 'The guests'], es: ['2 meses', 'Los invitados'], it: [
+      ['*Live RSVPs and automatic reminders', '*Confirmaciones en vivo y recordatorios automáticos'],
+      ['*Your own personalized song', '*Su canción personalizada'],
+      ['Hair and makeup trial', 'Prueba de peinado y maquillaje'],
+      ['Fittings begin', 'Empiezan las pruebas del vestido'],
+      ['Music: entrance, first dance and a do-not-play list', 'Música: entrada, primer baile y lo que no debe sonar'],
+      ['Write your vows', 'Escriban sus votos'] ] },
+    { k: '1', m: 1, en: ['1 month', 'The final numbers'], es: ['1 mes', 'Los números finales'], it: [
+      ['*Final guest count: your list already has it', '*Número final de invitados: su lista ya lo tiene'],
+      ['*Welcome sign, table numbers and menus', '*Letrero de bienvenida, números de mesa y menú'],
+      ['*Entrance video for the big screen', '*Video de entrada para la pantalla'],
+      ['Seating plan', 'Acomodo de mesas'],
+      ['Timeline of the day, hour by hour', 'Plan del día, hora por hora'],
+      ['Confirm every vendor and their arrival time', 'Confirmen a cada proveedor y su hora de llegada'],
+      ['Break in your shoes at home', 'Estrenen los zapatos en casa'] ] },
+    { k: 'w', m: 0.25, en: ['The last week', 'Breathe'], es: ['La última semana', 'Respiren'], it: [
+      ['*A reminder to guests the day before, with the map', '*Recordatorio a sus invitados un día antes, con el mapa'],
+      ['Final payments and tip envelopes', 'Pagos finales y sobres para propinas'],
+      ['Rehearsal', 'Ensayo'],
+      ['Emergency kit: sewing kit, safety pins, charger', 'Kit de emergencia: costurero, seguros, cargador'],
+      ['Give someone the timeline and the phone numbers', 'Denle a alguien el plan del día y los teléfonos'],
+      ['Sleep. Really.', 'Duerman. En serio.'] ] },
+    { k: 'd', m: 0, en: ['The big day', 'Enjoy it'], es: ['El gran día', 'Disfrútenlo'], it: [
+      ['*A QR on every table for the guest photo album', '*QR en cada mesa para el álbum de fotos'],
+      ['Eat a real breakfast', 'Desayunen bien'],
+      ['Someone else answers the phone, not you', 'Que otra persona conteste el teléfono, no ustedes'],
+      ['Five minutes alone together', 'Cinco minutos a solas, los dos'] ] },
+    { k: 'a', m: -1, en: ['After', 'The memories'], es: ['Después', 'Los recuerdos'], it: [
+      ['*All your guests’ photos in one album', '*Todas las fotos de sus invitados en un solo álbum'],
+      ['*Thank-you cards in your style', '*Tarjetas de agradecimiento con su estilo'],
+      ['Return the rentals and pay the last bills', 'Devuelvan lo rentado y paguen lo último'],
+      ['Leave reviews for your vendors', 'Dejen reseñas a sus proveedores'],
+      ['Name change, if you want to', 'Cambio de nombre, si lo desean'] ] }
+  ];
+  var BUD = [ // share of the total
+    [45, 'Venue, food and drinks', 'Lugar, banquete y bebidas'],
+    [12, 'Photo and video', 'Foto y video'],
+    [9, 'Attire, hair and makeup', 'Vestido, traje, peinado y maquillaje'],
+    [9, 'Flowers and decor', 'Flores y decoración'],
+    [7, 'Music and entertainment', 'Música y entretenimiento'],
+    [3, 'Invitations and stationery', 'Invitación y papelería'],
+    [3, 'Rings', 'Anillos'],
+    [2, 'Cake and desserts', 'Pastel y postres'],
+    [2, 'Transportation', 'Transporte'],
+    [2, 'Favours and gifts', 'Recuerdos y regalos'],
+    [6, 'Cushion for surprises', 'Colchón para imprevistos', 1]
+  ];
+  var SEND = [
+    { en: ['Save the date', '6 to 8 months before', 'Destination wedding: 9 to 12 months.'], es: ['Save the date', '6 a 8 meses antes', 'Boda fuera de la ciudad: 9 a 12 meses.'] },
+    { en: ['Invitation', '8 to 12 weeks before', 'Destination wedding: 3 to 4 months.'], es: ['Invitación', '8 a 12 semanas antes', 'Boda fuera de la ciudad: 3 a 4 meses.'], il: 1 },
+    { en: ['RSVP deadline', '3 to 4 weeks before', 'Your caterer will ask for the final count around then.'], es: ['Fecha límite para confirmar', '3 a 4 semanas antes', 'Más o menos cuando el banquete les pide el número final.'], il: 1 },
+    { en: ['Reminder', '1 week and 1 day before', 'With the time, the map and the dress code.'], es: ['Recordatorio', '1 semana y 1 día antes', 'Con la hora, el mapa y el código de vestimenta.'], il: 1 },
+    { en: ['Thank-you', 'Within 3 months', 'A photo from the day makes it personal.'], es: ['Agradecimiento', 'En los 3 meses siguientes', 'Una foto del día lo hace personal.'], il: 1 }
+  ];
+  var QS = [
+    { en: ['The venue', 'Before the deposit'], es: ['El lugar', 'Antes del anticipo'], q: [
+      ['What exactly is included: tables, chairs, linens, staff, cleanup?', '¿Qué incluye exactamente: mesas, sillas, mantelería, meseros, limpieza?'],
+      ['How many guests fit, seated and with a dance floor?', '¿Cuántos invitados caben sentados y con pista de baile?'],
+      ['What time must music stop and everyone leave?', '¿A qué hora se apaga la música y hay que salir?'],
+      ['What is the plan if it rains?', '¿Cuál es el plan si llueve?'],
+      ['Can we bring our own vendors, or only yours?', '¿Podemos traer nuestros proveedores o solo los suyos?'],
+      ['Deposit, payment dates and cancellation policy?', '¿Anticipo, fechas de pago y política de cancelación?'] ] },
+    { en: ['Photo and video', 'Look at full galleries'], es: ['Foto y video', 'Pidan galerías completas'], q: [
+      ['Can we see two full weddings, not just the best shots?', '¿Podemos ver dos bodas completas, no solo las mejores fotos?'],
+      ['How many hours, and what does overtime cost?', '¿Cuántas horas incluye y cuánto cuesta la hora extra?'],
+      ['Is there a second shooter?', '¿Viene un segundo fotógrafo?'],
+      ['When do we receive the photos and the video?', '¿Cuándo nos entregan las fotos y el video?'],
+      ['What happens if you get sick that day?', '¿Qué pasa si se enferman ese día?'] ] },
+    { en: ['Catering', 'The price per person'], es: ['El banquete', 'El precio por persona'], q: [
+      ['Is the price per person including service, tax and tips?', '¿El precio por persona incluye servicio, impuestos y propinas?'],
+      ['Is the tasting included, and for how many people?', '¿La prueba de menú está incluida y para cuántas personas?'],
+      ['Can you handle allergies, vegetarian and kids’ meals?', '¿Manejan alergias, menú vegetariano y menú infantil?'],
+      ['How many servers per table?', '¿Cuántos meseros por mesa?'],
+      ['When do you need the final count?', '¿Cuándo necesitan el número final de invitados?'] ] },
+    { en: ['Music', 'DJ or band'], es: ['La música', 'DJ o grupo'], q: [
+      ['Will you follow our do-not-play list?', '¿Respetan nuestra lista de canciones que no deben sonar?'],
+      ['Do you bring sound for the ceremony and the speeches?', '¿Traen sonido para la ceremonia y los discursos?'],
+      ['How many breaks, and what plays during them?', '¿Cuántos descansos y qué suena mientras?'],
+      ['Can you also be the MC?', '¿También pueden ser maestros de ceremonias?'] ] },
+    { en: ['Flowers and decor', 'Bring photos you love'], es: ['Flores y decoración', 'Lleven fotos que les gusten'], q: [
+      ['Which flowers are in season for our date?', '¿Qué flores son de temporada para nuestra fecha?'],
+      ['Can the ceremony flowers move to the reception?', '¿Las flores de la ceremonia pueden pasar a la recepción?'],
+      ['Is setup and pickup included?', '¿El montaje y la recolección están incluidos?'],
+      ['What is rented and what do we keep?', '¿Qué es rentado y qué nos quedamos?'] ] },
+    { en: ['Hair and makeup', 'Book the trial'], es: ['Peinado y maquillaje', 'Agenden la prueba'], q: [
+      ['Is the trial included?', '¿La prueba está incluida?'],
+      ['Do you come to us, and is travel extra?', '¿Vienen a donde estemos y el traslado es extra?'],
+      ['How many people can you do before the ceremony?', '¿A cuántas personas pueden arreglar antes de la ceremonia?'],
+      ['Do you stay for touch-ups?', '¿Se quedan para retoques?'] ] }
+  ];
+  var DESIGNS = [
+    ['boda-regina-emilio', 'Perla y Cristal', 'Regina & Emilio', ['Rose petals, linen doors and a pearl seal', 'Pétalos de rosa, puertas de lino y sello de perla']],
+    ['boda-maritima', 'Halifax Harbour', 'Claire & Mathieu', ['A lighthouse by the sea, in English and French', 'Un faro junto al mar, en inglés y francés'], 'emp-mar'],
+    ['boda-jardin-blanco', 'Jardín Blanco', 'Ana Sofía & Emiliano', ['Real white roses and a wax seal', 'Rosas blancas reales y sello de cera']],
+    ['boda-isabella-julian', 'Terciopelo Vino', 'Isabella & Julián', ['Velvet doors, wine and gold', 'Puertas de terciopelo, vino y oro']],
+    ['boda-camila-sebastian', 'Encaje y Perlas', 'Camila & Sebastián', ['Lace, blush ribbon and a pearl brooch', 'Encaje, listón rosa y broche de perlas']]
+  ];
+  var T = {
+    en: {
+      title: 'Wedding Planning Guide, month by month · Ilusión Invites',
+      nPlan: 'Checklist', nBud: 'Budget', nSend: 'When to send', nQs: 'Vendor questions', nInv: 'Invitations', nApp: 'The app',
+      eyebrow: 'Free wedding planning guide', h1: 'Just engaged? <span class="s">Congratulations!</span>',
+      lead: 'Here is your whole wedding, month by month: what to book and when, a checklist you can tick off as you go, a budget planner and the questions to ask every vendor. Free, and no sign-up.',
+      dLabel: 'When is the big day?', dHelp: 'Add your date and every step of the plan shows its own deadline. No date yet? That’s fine, the plan still works.',
+      cta1: 'Start my checklist', cta2: 'See the invitations', tag: '<b>__N__ steps</b>from the yes to the thank-you cards',
+      pEy: 'The checklist', pH: 'Your wedding, <em>month by month</em>', pP: 'Tick things off as you go. Your ticks stay saved on this phone or computer, so you can come back any time.',
+      legend: 'Wherever you see the seal, Ilusión can take care of it for you.', pdf: 'Printable checklist (PDF)', share: 'Send it to your partner',
+      shareNote: 'Sharing the link sends the guide. Your ticks stay only on your device.',
+      bEy: 'The budget', bH: 'Where the money <em>usually goes</em>', bP: 'Type your total and see a common starting split. Every wedding is different: move money toward what matters most to the two of you.',
+      bTotal: 'Total budget', bGuests: 'Number of guests', bPer: 'That is about', bPer2: 'per guest, all in.',
+      bNote: 'Tip: the venue and food set the size of everything else. Choose the guest count first, then the venue.',
+      sEy: 'Your guests', sH: 'When to send <em>what</em>', sP: 'The dates people forget. If guests travel for your wedding, add a month or two to the first two.',
+      qEy: 'Before you sign', qH: 'Questions to ask <em>every vendor</em>', qP: 'Ask these before you pay a deposit. The answers that surprise you are the ones that save you money.',
+      iEy: 'Where it all begins', iH: 'Your invitation <em>sets the tone</em>', iP: 'It’s the first thing your guests see of your wedding. The colours, the feeling and the style you choose for it often become the style of the whole day, so it’s a lovely place to start dreaming.',
+      iList: ['It opens like a real envelope, with your names and your colours', 'Each family gets its own link, with their names on it', 'RSVPs arrive live, and reminders go out for you', 'Map, dress code, hotel and registry, all inside'],
+      iAll: 'See all wedding designs', iMine: 'Create mine', open: 'Tap to see it open',
+      aEy: 'Ilusión Planner', aH: 'Everything in <em>one place</em>, on your phone',
+      aP: 'This checklist is great for getting started. When planning gets real, Ilusión Planner keeps it all together, right next to your invitation, and you can both use it at the same time.',
+      feat: [['This checklist, built in', 'Tick it off together, and add your own.'], ['Live guest list', 'Who said yes, how many are coming, who’s missing.'], ['Seating', 'Place every family and send the plan to the venue.'], ['Vendors and payments', 'Phones, what you’ve paid and what’s left.'], ['Plan of the day', 'Hour by hour, for you and your coordinator.'], ['Budget', 'What you planned and what you’ve spent.']],
+      aTry: 'Try the app', aPk: 'See packages', aNote: 'Included with Experiencia Ilusión. The demo is in Spanish for now; the English version is on its way.',
+      eH: 'We’re here <em>if you need us</em>', eP: 'Questions about your invitation, or just want ideas? Write to us, even if you’re only looking. Congratulations again, and enjoy every step.',
+      eWa: 'Message us on WhatsApp', foot: 'Luxury digital invitations · Canada and Mexico',
+      wa: 'Hi Ilusión! I saw your wedding planning guide and I’d love to know more about the invitations ✨',
+      pdfUrl: '/nuevo/listas/wedding-checklist.pdf', cur: 'CAD', tot: 30000, loc: 'en-CA',
+      noDate: 'Add your date above to see a deadline for every step.', toGo: '<b>__D__</b> days to go', inPh: 'You are in: <b>__P__</b>', past: 'Congratulations, newlyweds! Don’t forget the last steps.',
+      done: '__A__ of __B__ done', here: 'You are here', late: 'Catch up', ok: 'Done', now: 'Now', from: 'From __D__', weekOf: 'Week of __D__', after: 'After __D__',
+      shareT: 'Wedding planning guide, month by month', shareTxt: 'Look, our wedding plan month by month, with a checklist:', copied: 'Link copied'
+    },
+    es: {
+      title: 'Guía para planear su boda, mes por mes · Ilusión Invites',
+      nPlan: 'Lista', nBud: 'Presupuesto', nSend: 'Cuándo enviar', nQs: 'Preguntas', nInv: 'Invitaciones', nApp: 'La app',
+      eyebrow: 'Guía gratis para planear su boda', h1: '¿Recién comprometidos? <span class="s">¡Felicidades!</span>',
+      lead: 'Aquí está toda su boda, mes por mes: qué apartar y cuándo, una lista para ir palomeando, un planeador de presupuesto y las preguntas que hay que hacerle a cada proveedor. Gratis y sin registrarse.',
+      dLabel: '¿Cuándo es el gran día?', dHelp: 'Pongan su fecha y cada paso del plan les muestra su fecha límite. ¿Todavía no tienen fecha? No pasa nada, el plan funciona igual.',
+      cta1: 'Empezar mi lista', cta2: 'Ver las invitaciones', tag: '<b>__N__ pasos</b>desde el sí hasta las tarjetas de agradecimiento',
+      pEy: 'La lista', pH: 'Su boda, <em>mes por mes</em>', pP: 'Palomeen conforme avanzan. Lo que marquen se queda guardado en este celular o computadora, para que regresen cuando quieran.',
+      legend: 'Donde ven el sello, Ilusión puede encargarse por ustedes.', pdf: 'Lista para imprimir (PDF)', share: 'Mándasela a tu pareja',
+      shareNote: 'Al compartir el link se envía la guía. Lo que marcaron se queda solo en su dispositivo.',
+      bEy: 'El presupuesto', bH: 'A dónde se va <em>el dinero</em>', bP: 'Escriban su total y vean un reparto común para empezar. Cada boda es distinta: muevan el dinero hacia lo que más les importa a los dos.',
+      bTotal: 'Presupuesto total', bGuests: 'Número de invitados', bPer: 'Son más o menos', bPer2: 'por invitado, todo incluido.',
+      bNote: 'Consejo: el lugar y el banquete definen el tamaño de todo lo demás. Primero decidan cuántos invitados, luego el lugar.',
+      sEy: 'Sus invitados', sH: 'Cuándo enviar <em>cada cosa</em>', sP: 'Las fechas que más se olvidan. Si sus invitados viajan para la boda, súmenle uno o dos meses a las dos primeras.',
+      qEy: 'Antes de firmar', qH: 'Preguntas para <em>cada proveedor</em>', qP: 'Háganlas antes de dar un anticipo. Las respuestas que los sorprenden son las que les ahorran dinero.',
+      iEy: 'Donde todo empieza', iH: 'Su invitación <em>marca el tono</em>', iP: 'Es lo primero que sus invitados ven de su boda. Los colores, el sentimiento y el estilo que elijan para ella muchas veces se vuelven el estilo de todo el día, así que es el lugar perfecto para empezar a soñar.',
+      iList: ['Se abre como un sobre de verdad, con sus nombres y sus colores', 'Cada familia recibe su propio link, con su nombre', 'Las confirmaciones llegan en vivo y los recordatorios se envían solos', 'Mapa, código de vestimenta, hotel y mesa de regalos, todo adentro'],
+      iAll: 'Ver todos los diseños de boda', iMine: 'Crear la mía', open: 'Toca para verla abrir',
+      aEy: 'Agenda Ilusión', aH: 'Todo en <em>un solo lugar</em>, en su celular',
+      aP: 'Esta lista es perfecta para empezar. Cuando la organización se pone seria, la Agenda Ilusión lo junta todo, al lado de su invitación, y los dos pueden usarla a la vez.',
+      feat: [['Esta lista, ya incluida', 'Palomeen juntos y agreguen lo suyo.'], ['Invitados en vivo', 'Quién confirmó, cuántos vienen y quién falta.'], ['Mesas', 'Acomoden a cada familia y manden la lista al salón.'], ['Proveedores y pagos', 'Teléfonos, lo que ya pagaron y lo que falta.'], ['El plan del día', 'Hora por hora, para ustedes y su coordinador.'], ['Presupuesto', 'Lo que planearon y lo que llevan gastado.']],
+      aTry: 'Probar la app', aPk: 'Ver paquetes', aNote: 'Incluida en la Experiencia Ilusión.',
+      eH: 'Aquí estamos <em>para lo que necesiten</em>', eP: '¿Dudas sobre su invitación o solo quieren ideas? Escríbannos, aunque solo estén viendo. Felicidades otra vez, y disfruten cada paso.',
+      eWa: 'Escríbenos por WhatsApp', foot: 'Invitaciones digitales de lujo · Canadá y México',
+      wa: '¡Hola Ilusión! Vi su guía para planear la boda y me encantaría saber más de las invitaciones ✨',
+      pdfUrl: '/nuevo/listas/lista-boda.pdf', cur: 'MXN', tot: 300000, loc: 'es-MX',
+      noDate: 'Pongan su fecha arriba para ver la fecha límite de cada paso.', toGo: 'Faltan <b>__D__</b> días', inPh: 'Están en: <b>__P__</b>', past: '¡Felicidades, recién casados! No olviden los últimos pasos.',
+      done: '__A__ de __B__ listas', here: 'Están aquí', late: 'Pendiente', ok: 'Listo', now: 'Ahora', from: 'Desde __D__', weekOf: 'Semana del __D__', after: 'Después del __D__',
+      shareT: 'Guía para planear la boda, mes por mes', shareTxt: 'Mira, nuestro plan de boda mes por mes, con lista:', copied: 'Link copiado'
+    }
+  };
+
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  // each link opens in its own language and currency: /plan-de-boda/ Spanish + pesos, /wedding-plan/ English + CAD, /wedding-plan-us/ English + USD
+  var P = location.pathname;
+  var lang = /[?&]lang=es/.test(location.search) ? 'es' : /[?&]lang=en/.test(location.search) ? 'en' : /plan-de-boda/.test(P) ? 'es' : /wedding/.test(P) ? 'en' : (ls('ilu-wp-lang') || ((navigator.language || '').slice(0, 2) === 'es' ? 'es' : 'en'));
+  var mc = location.search.match(/[?&]cur=(mxn|cad|usd)/i);
+  var PCUR = mc ? mc[1].toUpperCase() : /wedding-plan-us/.test(P) ? 'USD' : /plan-de-boda/.test(P) ? 'MXN' : /wedding-plan/.test(P) ? 'CAD' : null;
+  // the rest of the site (home, designs, create) reads these, so the visitor stays in the same language and prices
+  ls('ilu-lang', lang); if (PCUR) ls('ilu-cur', PCUR);
+  var ticks = {}; try { ticks = JSON.parse(ls('ilu-wp-ticks') || '{}') || {}; } catch (e) { ticks = {}; }
+  var wdate = ls('ilu-wp-date') || '';
+  var bud = { tot: null, cur: null, g: 100 }; try { Object.assign(bud, JSON.parse(ls('ilu-wp-bud') || '{}')); } catch (e) {}
+  if (PCUR && bud.cur !== PCUR) { bud.cur = PCUR; bud.tot = null; } // arriving through a country link: its currency and a typical total
+  var openSet = null; // which phases the visitor opened or closed (kept while switching language)
+  var TOTAL = PH.reduce(function (n, p) { return n + p.it.length; }, 0);
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  function wd() { if (!wdate) return null; var d = new Date(wdate + 'T12:00:00'); return isNaN(d) ? null : d; }
+  function minus(d, months) { var x = new Date(d); var whole = Math.floor(months); x.setMonth(x.getMonth() - whole); x.setDate(x.getDate() - Math.round((months - whole) * 30.4)); return x; }
+  function fmt(d, withDay) { return d.toLocaleDateString(T[lang].loc, withDay ? { day: 'numeric', month: 'short', year: 'numeric' } : { month: 'short', year: 'numeric' }); }
+  // start date of each phase
+  function windows() {
+    var W = wd(); if (!W) return null;
+    var today = new Date(); today.setHours(12, 0, 0, 0);
+    return PH.map(function (p, i) {
+      var s = p.m === null ? null : p.m < 0 ? new Date(W.getTime() + 864e5) : minus(W, p.m);
+      if (p.m === 0) s = W;
+      return { s: s, today: today };
+    });
+  }
+  function phaseLabel(p, w) {
+    var L = T[lang];
+    if (!w) return '';
+    if (p.m === null) return L.now;
+    if (p.m === 0) return fmt(w.s, true);
+    if (p.m < 0) return L.after.replace('__D__', fmt(w.s, true));
+    if (p.m < 1) return L.weekOf.replace('__D__', fmt(w.s, true));
+    return L.from.replace('__D__', fmt(w.s));
+  }
+  function currentIndex(ws) {
+    if (!ws) return -1;
+    var t = ws[0].today, idx = 1;
+    for (var i = 1; i < PH.length; i++) { if (ws[i].s && ws[i].s <= t) idx = i; }
+    // more than 12 months away and still at the start: the first phase is where they are
+    if (ws[1].s > t) return 0;
+    return idx;
+  }
+
+  function renderPlan() {
+    var L = T[lang], ws = windows(), cur = currentIndex(ws), done = 0;
+    var html = PH.map(function (p, i) {
+      var n = 0, items = p.it.map(function (it, j) {
+        var id = p.k + '-' + j, raw = it[lang === 'en' ? 0 : 1], il = raw.charAt(0) === '*', txt = il ? raw.slice(1) : raw, on = !!ticks[id];
+        if (on) { n++; done++; }
+        return '<li><label><input type="checkbox" data-id="' + id + '"' + (on ? ' checked' : '') + '><span>' + esc(txt) + '</span>' + (il ? '<img class="il" src="' + SEAL + '" alt="Ilusión" title="Ilusión">' : '<i></i>') + '</label></li>';
+      }).join('');
+      var full = n === p.it.length, w = ws ? ws[i] : null, badge = '';
+      if (full) badge = '<span class="badge ok">' + L.ok + '</span>';
+      else if (i === cur) badge = '<span class="badge here">' + L.here + '</span>';
+      else if (ws && i < cur && i > 0) badge = '<span class="badge late">' + L.late + '</span>';
+      var open = openSet ? openSet[p.k] : (cur >= 0 ? (i === cur || i === cur + 1 || (i < cur && !full && i > 0)) : i < 2);
+      var ttl = p[lang];
+      return '<div class="ph' + (i === cur ? ' here' : '') + (full ? ' full' : '') + '"><details data-k="' + p.k + '"' + (open ? ' open' : '') + '><summary>' +
+        '<span class="when">' + esc(ttl[0]) + '</span><span class="meta"><span class="cnt">' + n + '/' + p.it.length + '</span>' + CHEV + '</span>' +
+        '<h3>' + esc(ttl[1]) + badge + '</h3>' + (w ? '<span class="dates">' + esc(phaseLabel(p, w)) + '</span>' : '') +
+        '</summary><ul>' + items + '</ul></details></div>';
+    }).join('');
+    $('tl').innerHTML = html;
+    $('fill').style.width = (done / TOTAL * 100) + '%';
+    $('pct').textContent = L.done.replace('__A__', done).replace('__B__', TOTAL);
+    var W = wd(), now = $('now'), out = $('dOut');
+    if (!W) { now.textContent = L.noDate; out.innerHTML = ''; }
+    else {
+      var days = Math.ceil((W - new Date()) / 864e5);
+      if (days < 0) { now.textContent = L.past; out.textContent = L.past; }
+      else { var tg = L.toGo.replace('__D__', days.toLocaleString(L.loc)); out.innerHTML = tg; now.innerHTML = tg + ' · ' + L.inPh.replace('__P__', esc(PH[Math.max(cur, 0)][lang][0])); }
+    }
+  }
+
+  function money(v) { var c = bud.cur || T[lang].cur; return new Intl.NumberFormat(c === 'USD' ? 'en-US' : c === 'MXN' ? 'es-MX' : T[lang].loc, { style: 'currency', currency: bud.cur || T[lang].cur, maximumFractionDigits: 0 }).format(v); }
+  function renderBud() {
+    var tot = +$('bTot').value || 0, g = Math.max(1, +$('bG').value || 1), max = BUD[0][0];
+    $('bars').innerHTML = BUD.map(function (b) {
+      var v = Math.round(tot * b[0] / 100 / 10) * 10, name = b[lang === 'en' ? 1 : 2];
+      return '<div class="r' + (b[3] ? ' buf' : '') + '" role="listitem" title="' + esc(name) + ': ' + money(v) + ' (' + b[0] + '%)"><span class="n">' + esc(name) + '<small>' + b[0] + '%</small></span><span class="v">' + money(v) + '</span><span class="b"><i style="width:' + (b[0] / max * 100) + '%"></i></span></div>';
+    }).join('');
+    $('bPer').textContent = money(tot / g);
+  }
+
+  function render() {
+    var L = T[lang];
+    document.documentElement.lang = lang; document.title = L.title;
+    document.querySelectorAll('[data-t]').forEach(function (el) { var v = L[el.getAttribute('data-t')]; if (typeof v === 'string') el.innerHTML = v.replace('__N__', TOTAL); });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === lang)); });
+    $('pdf').href = L.pdfUrl;
+    $('wa').href = 'https://wa.me/16048391163?text=' + encodeURIComponent(L.wa);
+    $('iList').innerHTML = L.iList.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    $('feat').innerHTML = L.feat.map(function (f) { return '<li><b>' + esc(f[0]) + '</b>' + esc(f[1]) + '</li>'; }).join('');
+    $('send').innerHTML = SEND.map(function (s) { var x = s[lang]; return '<div><b>' + esc(x[0]) + '</b><span class="t">' + esc(x[1]) + '</span><p>' + esc(x[2]) + '</p>' + (s.il ? '<span class="il"><img class="seal" src="' + SEAL + '" alt="">Ilusión</span>' : '') + '</div>'; }).join('');
+    $('qs').innerHTML = QS.map(function (q, i) { var h = q[lang]; return '<details' + (i === 0 ? ' open' : '') + '><summary><span>' + esc(h[0]) + '<small>' + esc(h[1]) + '</small></span>' + CHEV + '</summary><ol>' + q.q.map(function (x) { return '<li>' + esc(x[lang === 'en' ? 0 : 1]) + '</li>'; }).join('') + '</ol></details>'; }).join('');
+    $('designs').innerHTML = DESIGNS.map(function (d) {
+      return '<a class="design" href="/demos/' + d[0] + '/" target="_blank" rel="noopener"><span class="ph2"><img src="/nuevo/img/disenos/' + (d[4] || d[0]) + '.webp" alt="" width="520" height="1040" loading="lazy"></span><b>' + esc(d[1]) + '</b><span>' + esc(d[2]) + ' · ' + esc(d[3][lang === 'en' ? 0 : 1]) + '</span><span class="go">' + L.open + ' →</span></a>';
+    }).join('');
+    var c = bud.cur || L.cur; $('bCur').value = c;
+    if (bud.tot == null) $('bTot').value = c === 'MXN' ? 300000 : 30000;
+    renderPlan(); renderBud();
+  }
+
+  // events
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { lang = b.getAttribute('data-l'); ls('ilu-wp-lang', lang); ls('ilu-lang', lang); render(); }); });
+  $('tl').addEventListener('change', function (e) { var id = e.target.getAttribute('data-id'); if (!id) return; if (e.target.checked) ticks[id] = 1; else delete ticks[id]; ls('ilu-wp-ticks', JSON.stringify(ticks)); keepOpen(); renderPlan(); });
+  $('tl').addEventListener('toggle', function () { keepOpen(); }, true);
+  function keepOpen() { openSet = {}; document.querySelectorAll('#tl details').forEach(function (d) { openSet[d.getAttribute('data-k')] = d.open; }); }
+  var di = $('wdate'); di.value = wdate;
+  di.addEventListener('change', function () { wdate = di.value; ls('ilu-wp-date', wdate || null); openSet = null; renderPlan(); });
+  ['bTot', 'bG', 'bCur'].forEach(function (id) { $(id).addEventListener('input', function () { bud = { tot: +$('bTot').value, cur: $('bCur').value, g: +$('bG').value }; ls('ilu-wp-bud', JSON.stringify(bud)); if (this.id === 'bCur') ls('ilu-cur', bud.cur); renderBud(); }); });
+  if (bud.tot != null) $('bTot').value = bud.tot; $('bG').value = bud.g || 100;
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(function () { el.classList.remove('on'); }, 1800); }
+  $('share').addEventListener('click', function () {
+    var L = T[lang], url = location.origin + location.pathname;
+    if (navigator.share) { navigator.share({ title: L.shareT, text: L.shareTxt, url: url }).catch(function () {}); return; }
+    var done = function () { toast(L.copied); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { fallback(url); done(); }); else { fallback(url); done(); }
+  });
+  function fallback(t) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); }
+  var bar = $('bar'); addEventListener('scroll', function () { bar.classList.toggle('solid', scrollY > 10); }, { passive: true });
+  render();
+})();
+</script>
+
+</body>
+</html>

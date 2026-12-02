@@ -1960,11 +1960,11 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
 
   /* package prices: one place to change them. Spanish shows pesos, English shows Canadian dollars (or the visitor's choice) */
   (function () {
-    var PRICES = { MXN: [1990, 3490, 4990, 7490], CAD: [119, 249, 349, 549] };
+    var PRICES = { MXN: [1990, 3490, 4990, 7490], CAD: [119, 249, 349, 549], USD: [89, 179, 249, 399] };
     // launch offer: package index -> % off (Esencial 40%)
     var PROMO = { 0: 40 };
     function deal(c, i) { var p = PRICES[c][i], pct = PROMO[i]; if (!pct) return null; var n = p * (1 - pct / 100); n = c === 'MXN' ? Math.round(n / 10) * 10 : Math.round(n); return { was: p, now: n, save: p - n, pct: pct }; }
-    var chosen = null;
+    var chosen = null; try { var sc = localStorage.getItem('ilu-cur'); if (PRICES[sc]) chosen = sc; } catch (e) {} // set by the wedding guide links (MXN / CAD / USD)
     function cur() { return chosen || (document.documentElement.lang === 'en' ? 'CAD' : 'MXN'); }
     function fmt(n) { return '$' + n.toLocaleString('en-US'); }
     function paint() {
