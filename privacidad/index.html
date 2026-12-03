@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cómo medimos las visitas y cuidamos tus datos. How we measure visits and protect your data.">
+<meta property="og:title" content="Privacidad · Ilusión Invites">
+<meta property="og:description" content="Cómo medimos las visitas y cuidamos tus datos. How we measure visits and protect your data.">
+<meta property="og:image" content="https://ilusioninvites.com/privacidad/img/ilusion-logo.jpg">
+<meta property="og:url" content="https://ilusioninvites.com/privacidad/">
+<link rel="canonical" href="https://ilusioninvites.com/privacidad/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1E0916">
+<link rel="icon" href="img/ilusion-logo.jpg">
+<style>body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+<script src="/ruta.js"></script>
+</head>
+<body>
+<title>Privacidad · Ilusión Invites</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body{background:#FBF6EF;color:#3A2A26;font:400 16px/1.65 Jost,system-ui,sans-serif}
+  main{max-width:680px;margin:0 auto;padding:48px 20px 64px}
+  a{color:#9A6F3A}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+  .top img{width:52px;height:auto;filter:drop-shadow(0 3px 5px rgba(80,50,20,.25))}
+  .lang button{font:500 13px Jost,sans-serif;border:1px solid #E3D2B6;background:#fff;color:#7A5A3A;padding:6px 12px;border-radius:20px;cursor:pointer}
+  .lang button[aria-pressed=true]{background:#B68A4E;color:#fff;border-color:#B68A4E}
+  h1{font:600 40px/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+  h2{font:600 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:30px 0 6px}
+  .date{color:#8A7360;font-size:14px}
+  ul{padding-left:20px}
+  [data-l]{display:none} body.es [data-l=es], body.en [data-l=en]{display:block}
+</style>
+<main>
+  <div class="top"><a href="/nuevo/"><img src="/nuevo/img/sello-ilusion-oro-s.webp" alt="Ilusión Invites" width="140" height="139"></a>
+    <div class="lang"><button data-set="es">ES</button> <button data-set="en">EN</button></div></div>
+
+  <section data-l="es">
+    <h1>Privacidad</h1>
+    <p class="date">Actualizado el 3 de diciembre de 2026</p>
+    <h2>Lo que medimos</h2>
+    <p>Para mejorar nuestra página usamos <b>Microsoft Clarity</b>. Nos muestra, de forma anónima, cómo se usa el sitio: qué páginas se visitan, dónde se toca y hasta dónde se lee, de qué red social o página llegó la visita y el tipo de teléfono o computadora. Clarity guarda cookies en tu navegador para esto.</p>
+    <ul>
+      <li>No vemos tu nombre, correo ni teléfono a través de Clarity.</li>
+      <li>Lo que escribes en los formularios queda oculto en estas mediciones.</li>
+      <li>Las páginas de pago y de pedido no se miden.</li>
+    </ul>
+    <h2>Lo que tú nos das</h2>
+    <p>Cuando nos pides una invitación, usamos tus datos y fotos solo para hacerla, mandarte su avance y entregártela. No los vendemos ni los compartimos con nadie más.</p>
+    <h2>Tus opciones</h2>
+    <p>Puedes borrar las cookies de tu navegador cuando quieras, o bloquearlas. Microsoft explica cómo trata los datos en <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">privacy.microsoft.com</a>. Si quieres que borremos tus datos, escríbenos a <a href="mailto:ilusioninvites@gmail.com">ilusioninvites@gmail.com</a>.</p>
+  </section>
+
+  <section data-l="en">
+    <h1>Privacy</h1>
+    <p class="date">Updated December 3, 2026</p>
+    <h2>What we measure</h2>
+    <p>To improve our site we use <b>Microsoft Clarity</b>. It shows us, anonymously, how the site is used: which pages are visited, where people tap and how far they read, which social network or site the visit came from, and the type of phone or computer. Clarity stores cookies in your browser to do this.</p>
+    <ul>
+      <li>We don't see your name, email or phone number through Clarity.</li>
+      <li>What you type in forms is hidden from these measurements.</li>
+      <li>The payment and order pages are not measured.</li>
+    </ul>
+    <h2>What you give us</h2>
+    <p>When you order an invitation, we use your details and photos only to make it, keep you updated and deliver it. We never sell them or share them with anyone else.</p>
+    <h2>Your choices</h2>
+    <p>You can clear or block cookies in your browser at any time. Microsoft explains how it handles data at <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">privacy.microsoft.com</a>. If you'd like us to delete your details, write to <a href="mailto:ilusioninvites@gmail.com">ilusioninvites@gmail.com</a>.</p>
+  </section>
+</main>
+<script>
+(function(){
+  var l; try{ l = localStorage.getItem('ilu-lang'); }catch(e){}
+  if (!l) l = (navigator.language||'es').slice(0,2) === 'en' ? 'en' : 'es';
+  function set(x){ document.body.className = x; document.querySelectorAll('[data-set]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.set === x); }); }
+  document.querySelectorAll('[data-set]').forEach(function(b){ b.onclick = function(){ set(b.dataset.set); }; });
+  set(l === 'en' ? 'en' : 'es');
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+/* Ilusión · visitor journey ("ruta").
+   1) Works out WHERE each visitor came from: the ?de= tag on the link you shared (ig-historia, fb-comentario…),
+      or utm_*, or the referring site / in-app browser.
+   2) Remembers the FIRST place a person came from (localStorage), so a later visit still shows the origin.
+   3) Sends it to Microsoft Clarity as filters (fuente, primera_fuente, pagina, idioma) and marks key actions
+      as Clarity events (clic-whatsapp, puso-fecha, palomeo, descarga-pdf, clic-crear…), so you can watch
+      recordings of only the people from Facebook comments, or only those who tapped WhatsApp.
+   Clarity masks what people type. No names, emails or phone numbers are sent. */
+(function () {
+  var CLARITY_ID = '';                       // ← Microsoft Clarity project ID goes here
+  var w = window, d = document;
+  // your own phone/computer: open any page once with ?yo=1 and it is never recorded (?yo=0 undoes it)
+  try { var y = new URLSearchParams(location.search).get('yo'); if (y === '1') localStorage.setItem('ilu-yo', '1'); if (y === '0') localStorage.removeItem('ilu-yo'); } catch (e) {}
+  try { if (localStorage.getItem('ilu-yo') === '1') CLARITY_ID = ''; } catch (e) {}
+
+  // queue first, so tags/events set before Clarity loads are kept
+  w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+  if (CLARITY_ID) {
+    var s = d.createElement('script'); s.async = 1; s.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
+    (d.head || d.documentElement).appendChild(s);
+  }
+  function tag(k, v) { try { if (v) w.clarity('set', k, String(v).slice(0, 60)); } catch (e) {} }
+  function ev(name) { try { w.clarity('event', name); } catch (e) {} }
+  function store(kind, key, val) { try { if (val === undefined) return w[kind].getItem(key); w[kind].setItem(key, val); } catch (e) { return null; } }
+
+  // ---- where did this visit come from?
+  var q = new URLSearchParams(location.search);
+  var ua = navigator.userAgent || '';
+  var ref = d.referrer;
+  try { var r0 = sessionStorage.getItem('ilu-ref'); if (r0 !== null) { ref = r0; sessionStorage.removeItem('ilu-ref'); } } catch (e) {}  // from the ilusioninvites.com → /nuevo/ hop
+  var refHost = ''; try { refHost = ref ? new URL(ref).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+  var here = location.hostname.replace(/^www\./, '');
+  var internal = refHost && refHost === here;
+  var src = (q.get('de') || '').toLowerCase().replace(/[^a-z0-9\-_]/g, '').slice(0, 40);
+  if (!src && q.get('utm_source')) src = [q.get('utm_source'), q.get('utm_medium')].filter(Boolean).join('-').toLowerCase();
+  if (!src && !internal) {
+    var app = /Instagram/.test(ua) ? 'instagram' : /FBAN|FBAV|FB_IAB|FBIOS/.test(ua) ? 'facebook' : /musical_ly|TikTok|BytedanceWebview/i.test(ua) ? 'tiktok' : '';
+    src = /instagram\./.test(refHost) ? 'instagram'
+        : /facebook\.|fb\.me|fb\.com/.test(refHost) ? 'facebook'
+        : /google\./.test(refHost) ? 'google'
+        : /bing\.|duckduckgo|yahoo\./.test(refHost) ? 'buscador'
+        : /tiktok/.test(refHost) ? 'tiktok'
+        : /whatsapp|wa\.me/.test(refHost) ? 'whatsapp'
+        : /pinterest|pin\.it/.test(refHost) ? 'pinterest'
+        : refHost ? refHost
+        : app ? app                          // opened inside the Instagram / Facebook / TikTok app with no referrer
+        : 'directo';                         // typed, bookmarked, or a WhatsApp/SMS link without a tag
+  }
+  // a new outside source starts a new "visit source"; moving between our own pages keeps it
+  if (src) store('sessionStorage', 'ilu-src', src); else src = store('sessionStorage', 'ilu-src') || 'directo';
+  var first = store('localStorage', 'ilu-first');
+  if (!first) { first = src; store('localStorage', 'ilu-first', first); store('localStorage', 'ilu-first-date', new Date().toISOString().slice(0, 10)); }
+  var visits = (+store('localStorage', 'ilu-visits') || 0) + (internal ? 0 : 1); store('localStorage', 'ilu-visits', String(visits));
+
+  var page = location.pathname.replace(/^\/|\/$/g, '') || 'inicio';
+  tag('fuente', src);
+  tag('primera_fuente', first);
+  tag('pagina', page.split('/')[0] === 'demos' ? 'demo' : page);
+  tag('visita_num', visits > 5 ? '6+' : visits);
+  tag('idioma', (store('localStorage', 'ilu-lang') || d.documentElement.lang || '').slice(0, 2));
+  if (q.get('utm_campaign')) tag('campana', q.get('utm_campaign'));
+
+  // drop our ?de= tag from the address bar, so a visitor who re-shares the page doesn't carry our tag
+  if (q.has('de') && history.replaceState) {
+    q.delete('de'); var rest = q.toString();
+    history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+  }
+
+  // forms (orders, names, phones, photos): fully hidden in recordings, not just the typed text
+  function maskForms() { [].forEach.call(d.querySelectorAll('form'), function (f) { f.setAttribute('data-clarity-mask', 'true'); }); }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', maskForms); else maskForms();
+
+  // ---- what did they do?
+  var once = {};
+  function evOnce(n) { if (!once[n]) { once[n] = 1; ev(n); } }
+  d.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('a,button,[data-track]');
+    if (!el) return;
+    if (el.getAttribute('data-track')) return ev(el.getAttribute('data-track'));
+    var h = (el.getAttribute('href') || '').toLowerCase();
+    if (/wa\.me|whatsapp\.com/.test(h)) return ev('clic-whatsapp');
+    if (/instagram\.com/.test(h)) return ev('clic-instagram');
+    if (/facebook\.com/.test(h)) return ev('clic-facebook');
+    if (/\.pdf(\?|$)/.test(h)) return ev('descarga-pdf');
+    if (/\/nuevo\/crear/.test(h)) return ev('clic-crear');
+    if (/\/mi-evento\//.test(h)) return ev('clic-agenda');
+    if (/\/pago/.test(h)) return ev('clic-pago');
+    if (/\/demos\//.test(h)) return ev('abre-demo');
+    if (/^mailto:/.test(h)) return ev('clic-correo');
+  }, true);
+  // wedding guide: date, checklist ticks, budget
+  d.addEventListener('change', function (e) {
+    var t = e.target; if (!t) return;
+    if (t.id === 'wdate') return evOnce('puso-fecha');
+    if (t.type === 'checkbox' && t.getAttribute('data-id')) return evOnce('palomeo');
+    if (t.id === 'bTot' || t.id === 'bG' || t.id === 'bCur') return evOnce('uso-presupuesto');
+  }, true);
+  d.addEventListener('submit', function (e) { ev('envio-formulario' + (e.target && e.target.id ? '-' + e.target.id : '')); }, true);
+  // how far they read (once each)
+  w.addEventListener('scroll', function () {
+    var h = d.documentElement, p = (h.scrollTop + w.innerHeight) / h.scrollHeight;
+    if (p > .5) evOnce('leyo-mitad'); if (p > .92) evOnce('leyo-todo');
+  }, { passive: true });
+})();

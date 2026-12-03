@@ -58,6 +58,7 @@ PAGES = [
      'Free wedding planning guide: a month-by-month checklist with your own deadlines, a budget planner in US dollars, when to send each invitation and the questions to ask every vendor.'),
     ('../website/plan-boda.html', 'plan-de-boda', 'Guía para planear su boda · Ilusión Invites',
      'Guía gratis para planear su boda: lista mes por mes con sus propias fechas, planeador de presupuesto, cuándo enviar cada invitación y preguntas para cada proveedor.'),
+    ('../website/privacidad.html', 'privacidad', 'Privacidad · Ilusión Invites', 'Cómo medimos las visitas y cuidamos tus datos. How we measure visits and protect your data.'),
     ('../demos/boda-maritima/index.html', 'demos/boda-maritima', 'Boda marítima · Ilusión Invites',
      'Invitación de boda de ejemplo con tema marítimo. Maritime-themed wedding invitation sample.'),
 ]
@@ -241,6 +242,9 @@ OG = {
 # newer demos with their own pause button / calendar / RSVP form (and three languages)
 OWN_TOOLS = {'demos/empresa-noche-luces': ('pause', 'cal', 'rsvp'), 'demos/boda-maritima': ('pause', 'cal')}
 CORP_DEMOS = {'demos/empresa-noche-luces'}
+# visitor journey tracking (ruta.js → Microsoft Clarity). Not on pages with a client's private info.
+RUTA = '\n<script src="/ruta.js"></script>'
+NO_RUTA = {'pago', 'pedido-xv'}
 for src, out, title, desc in PAGES:
     if not os.path.exists(os.path.join(HERE, src)):
         print('skipped (not made yet)', out); continue
@@ -268,7 +272,7 @@ for src, out, title, desc in PAGES:
 <meta property="og:type" content="website">
 <meta name="theme-color" content="{theme}">
 <link rel="icon" href="{icon}">{apple}
-<style>body{{margin:0}} img{{max-width:100%}} [hidden]{{display:none!important}}</style>
+<style>body{{margin:0}} img{{max-width:100%}} [hidden]{{display:none!important}}</style>{RUTA if out not in NO_RUTA else ''}
 </head>
 <body>
 '''
@@ -304,7 +308,7 @@ ROOT = f"""<!doctype html>
 <link rel="canonical" href="{BASE}/nuevo/">
 <link rel="icon" href="nuevo/img/ilusion-logo.jpg">
 <meta http-equiv="refresh" content="0; url=/nuevo/">
-<script>location.replace('/nuevo/' + location.search + location.hash);</script>
+<script>try{{sessionStorage.setItem('ilu-ref',document.referrer)}}catch(e){{}}location.replace('/nuevo/' + location.search + location.hash);</script>
 <style>body{{margin:0;background:#FBF6EF;font-family:Georgia,serif;display:grid;place-items:center;min-height:100vh;color:#3A2A26}}a{{color:#B68A4E}}</style>
 </head>
 <body><p><a href="/nuevo/">Ilusión Invites ✨</a></p></body>
