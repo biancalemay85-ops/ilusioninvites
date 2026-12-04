@@ -52,6 +52,18 @@
   if (!first) { first = src; store('localStorage', 'ilu-first', first); store('localStorage', 'ilu-first-date', new Date().toISOString().slice(0, 10)); }
   var visits = (+store('localStorage', 'ilu-visits') || 0) + (internal ? 0 : 1); store('localStorage', 'ilu-visits', String(visits));
 
+  // ---- affiliate links (?ref=ana on ANY page): the code is remembered 90 days and travels with the order form;
+  //      the first visit from each link (per day, per browser) is counted on the socio's private panel
+  try {
+    var rf = (q.get('ref') || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+    if (rf) {
+      store('localStorage', 'ilu-ref', JSON.stringify({ c: rf, t: Date.now() }));
+      var last = JSON.parse(store('localStorage', 'ilu-ref-clic') || 'null');   // its own key: the home page also saves ilu-ref
+      if (!last || last.c !== rf || Date.now() - last.t > 864e5) store('localStorage', 'ilu-ref-clic', JSON.stringify({ c: rf, t: Date.now() })), fetch('https://script.google.com/macros/s/AKfycbwLSkVg670lTXk73S5B_zP-ay8Kpwj7xFRDBXJPta3QF27T_Jy1zRBG3t_n2oZhiuc/exec', { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, body: JSON.stringify({ socio: 'clic', c: rf }) }).catch(function () {});
+      tag('socio', rf);
+    }
+  } catch (e) {}
+
   var page = location.pathname.replace(/^\/|\/$/g, '') || 'inicio';
   tag('fuente', src);
   tag('primera_fuente', first);

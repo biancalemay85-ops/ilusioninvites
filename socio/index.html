@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Mi panel de socio · Ilusión Invites</title>
+<link rel="icon" href="/img/ilusion-logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* A socio's private panel (affiliate program). Opens with ?c=<code>&k=<key>; ?demo=1 shows sample numbers. Data comes from the order system. */
+  :root { --bg: #F6EDE4; --paper: #FBF5EC; --ink: #3A2A26; --ink2: #6E5B54; --ink3: #8E7B73; --gold: #A87D43; --line: rgba(182,138,78,.32); --plum: #4B1535; --plum2: #2E0B20;
+    --ok: #1E6B3A; --ok-bg: #E3F4E8; --wait: #7A5A2E; --wait-bg: #F3E6D2; --new: #5A2442; --new-bg: #EFE3F0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 Jost, system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 0 16px 60px; }
+  .hero { margin: 0 -16px 22px; padding: calc(30px + env(safe-area-inset-top, 0px)) 20px 34px; text-align: center; color: #F6EDE4;
+    background: radial-gradient(120% 90% at 50% 0%, #6B2450 0%, var(--plum) 45%, var(--plum2) 100%); border-radius: 0 0 28px 28px; position: relative; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(100deg, rgba(255,255,255,.035) 0 2px, transparent 2px 9px); pointer-events: none; }
+  .hero img { width: 74px; height: 74px; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+  .eyebrow { margin: 8px 0 0; font-size: 11.5px; letter-spacing: .32em; color: #E2C48C; text-transform: uppercase; }
+  h1 { margin: 2px 0 4px; font: 400 clamp(42px, 12vw, 60px)/1.1 'Pinyon Script', cursive; color: #FBF1E2; }
+  .hero p { margin: 0 auto; max-width: 420px; color: #E9D8CC; font-size: 14.5px; }
+  .hero .pct { display: inline-block; margin-top: 14px; padding: 7px 16px; border-radius: 99px; background: linear-gradient(180deg, #F7E4B4, #D6A963); color: #3A2210; font-weight: 600; font-size: 14px; position: relative; z-index: 1; }
+  h2 { margin: 30px 0 10px; font: 500 12px Jost; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+  .card { background: var(--paper); border-radius: 20px; padding: 18px; box-shadow: inset 0 0 0 1px var(--line), 0 14px 28px -22px rgba(60,30,20,.55); }
+  .link { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font: 500 15px Jost; color: var(--plum); word-break: break-all; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .btn { border: 0; cursor: pointer; padding: 11px 18px; border-radius: 99px; font: 500 14px Jost; color: #3A2210; background: linear-gradient(180deg, #F7E4B4, #D6A963); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .btn.ghost { background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); }
+  .qr { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .qr canvas { width: 120px; height: 120px; border-radius: 12px; background: #FFFDF8; box-shadow: inset 0 0 0 1px var(--line); }
+  .qr p { margin: 0 0 8px; color: var(--ink2); font-size: 13.5px; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stats div { background: var(--paper); border-radius: 18px; padding: 14px 16px; box-shadow: inset 0 0 0 1px var(--line); }
+  .stats b { display: block; font: 600 32px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums tabular-nums; margin-bottom: 6px; }
+  .stats span { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); }
+  .stats .big { grid-column: 1 / -1; text-align: center; background: linear-gradient(180deg, #FFF8EC, #F7E9D3); }
+  .stats .big b { font-size: 52px; color: var(--plum); }
+  .stats .big small { display: block; margin-top: 6px; color: var(--ink2); font-size: 13px; }
+  select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 0; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font: 400 15px Jost; color: var(--ink); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  li { display: flex; align-items: center; gap: 12px; background: var(--paper); border-radius: 14px; padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--line); }
+  li .who { flex: 1; min-width: 0; }
+  li b { display: block; font: 600 19px/1.2 'Cormorant Garamond', serif; }
+  li small { color: var(--ink3); font-size: 12.5px; }
+  li .amt { text-align: right; flex: none; }
+  li .amt strong { display: block; font: 600 18px 'Cormorant Garamond', serif; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .pill.pagada { background: var(--ok-bg); color: var(--ok); } .pill.ganada { background: #FFF1C9; color: #7A5A00; } .pill.proceso { background: var(--wait-bg); color: var(--wait); } .pill.nuevo { background: var(--new-bg); color: var(--new); }
+  .steps { counter-reset: s; display: grid; gap: 12px; }
+  .steps div { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+  .steps div::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--plum); color: #F1D9A8; font: 600 17px 'Cormorant Garamond', serif; }
+  .steps p { margin: 5px 0 0; color: var(--ink2); } .steps b { color: var(--ink); }
+  .cap { background: #fff; border-radius: 14px; padding: 14px; box-shadow: inset 0 0 0 1px var(--line); white-space: pre-line; color: var(--ink2); font-size: 14.5px; }
+  .cap + .btns { margin-bottom: 14px; }
+  .empty, .err { text-align: center; color: var(--ink3); padding: 26px 10px; }
+  .demo { margin: 0 0 14px; text-align: center; font-size: 13px; color: var(--wait); background: var(--wait-bg); border-radius: 12px; padding: 8px 12px; }
+  .foot { margin-top: 34px; text-align: center; font-size: 11px; letter-spacing: .26em; color: var(--ink3); text-transform: uppercase; }
+  #toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); opacity: 0; transition: .3s; background: var(--plum); color: #F6EDE4; padding: 10px 18px; border-radius: 99px; z-index: 20; font-size: 14px; pointer-events: none; }
+  #toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <img src="/nuevo/img/sello-ilusion-oro.webp" alt="Ilusión Invites">
+    <p class="eyebrow">Programa de socios</p>
+    <h1 id="hola">Hola</h1>
+    <p id="intro">Cargando tu panel…</p>
+    <span class="pct" id="pct" hidden></span>
+  </header>
+  <p class="demo" id="demo" hidden>Así se verá tu panel. Estos números son de ejemplo.</p>
+
+  <div id="app" hidden>
+    <h2>Tu link</h2>
+    <div class="card">
+      <div class="link" id="link"></div>
+      <div class="btns"><button class="btn" id="copy">Copiar link</button><button class="btn ghost" id="share">Compartir</button></div>
+      <div class="qr"><canvas id="qr" width="480" height="480"></canvas><div><p>Tu código QR, para historias, flyers o tu mesa de regalos.</p><button class="btn ghost" id="qrdl">Descargar QR</button></div></div>
+    </div>
+
+    <h2>Tus números</h2>
+    <div class="stats">
+      <div class="big"><b id="s-ganado">$0</b><span>Ganado en total</span><small id="s-cur"></small></div>
+      <div><b id="s-porpagar">$0</b><span>Por pagarte</span></div>
+      <div><b id="s-camino">$0</b><span>En camino</span></div>
+      <div><b id="s-pedidos">0</b><span>Pedidos con tu link</span></div>
+      <div><b id="s-visitas">0</b><span>Visitas a tu link</span></div>
+    </div>
+
+    <h2>Un link para cada diseño</h2>
+    <div class="card">
+      <select id="page" aria-label="Página">
+        <option value="/">Página principal</option>
+        <option value="/nuevo/coleccion/bodas/">Invitaciones de boda</option>
+        <option value="/nuevo/coleccion/xv-anos/">XV años</option>
+        <option value="/nuevo/coleccion/cumpleanos/">Cumpleaños</option>
+        <option value="/nuevo/coleccion/baby-shower/">Baby shower</option>
+        <option value="/nuevo/coleccion/otras/">Bautizos y otras celebraciones</option>
+        <option value="/nuevo/coleccion/navidad/">Navidad</option>
+        <option value="/nuevo/coleccion/ano-nuevo/">Año nuevo</option>
+        <option value="/empresas/">Empresas</option>
+        <option value="/plan-de-boda/">Guía gratis para planear tu boda</option>
+      </select>
+      <div class="link" id="plink" style="margin-top:10px"></div>
+      <div class="btns"><button class="btn" id="pcopy">Copiar este link</button></div>
+    </div>
+
+    <h2>Tus pedidos</h2>
+    <ul id="list"></ul>
+
+    <h2>Cómo funciona</h2>
+    <div class="card steps">
+      <div><p><b>Comparte tu link</b> en tus historias, publicaciones, biografía o por WhatsApp.</p></div>
+      <div><p><b>Tu link se recuerda 90 días.</b> Si la persona regresa días después y pide su invitación, cuenta como tuya.</p></div>
+      <div><p><b>Cuando la clienta termina de pagar</b>, tu comisión del <span class="pp">20%</span> aparece aquí y te llega un correo.</p></div>
+      <div><p><b>Te pagamos</b> por transferencia y te avisamos por correo. Todo queda registrado en este panel.</p></div>
+    </div>
+
+    <h2>Ideas para tus redes</h2>
+    <div class="cap" id="cap1">¿Tienes boda, XV o bautizo pronto? 💌 Las invitaciones digitales de Ilusión Invites se abren como un sobre de verdad, con confirmaciones en vivo y mapa. Yo ya las vi y son preciosas ✨ Pide la tuya aquí 👉 </div>
+    <div class="btns"><button class="btn ghost" data-cap="cap1">Copiar texto</button></div>
+    <div class="cap" id="cap2">Si vas a celebrar algo este año, mira esto antes de imprimir invitaciones 👀 Ilusión Invites las hace a tu medida y tus invitados confirman con un toque. Link 👉 </div>
+    <div class="btns"><button class="btn ghost" data-cap="cap2">Copiar texto</button></div>
+  </div>
+  <p class="err" id="err" hidden></p>
+  <p class="foot">Hecho con ilusión · Ilusión Invites</p>
+</main>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbwLSkVg670lTXk73S5B_zP-ay8Kpwj7xFRDBXJPta3QF27T_Jy1zRBG3t_n2oZhiuc/exec';
+  var q = new URLSearchParams(location.search), D = null;
+  function $(id) { return document.getElementById(id); }
+  function money(n, cur) { return '$' + Math.round(n || 0).toLocaleString('en-US') + (cur ? ' ' + cur : ''); }
+  function toast(t) { var e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove('on'); }, 2400); }
+  function copy(txt, ok) {
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast(ok); }, function () {
+      var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(ok); } catch (e) {} ta.remove();
+    });
+  }
+  var EST = { pagada: 'Pagada', ganada: 'Ganada · por pagarte', proceso: 'En proceso', nuevo: 'Pedido nuevo' };
+  function linkFor(path) { return 'https://ilusioninvites.com' + path + '?ref=' + D.codigo; }
+  function render() {
+    var first = String(D.nombre || '').split(' ')[0];
+    $('hola').textContent = 'Hola, ' + first;
+    $('intro').textContent = 'Aquí ves en vivo lo que tu link ha logrado. Este panel es solo para ti.';
+    $('pct').textContent = 'Ganas el ' + D.pct + '% de cada invitación'; $('pct').hidden = false;
+    document.querySelectorAll('.pp').forEach(function (e) { e.textContent = D.pct + '%'; });
+    $('link').textContent = D.link.replace('https://', '');
+    var curs = Object.keys(D.totales || {}); if (!curs.length) curs = [D.pais === 'CA' ? 'CAD' : 'MXN'];
+    var sum = function (k, cur) { return curs.map(function (c) { return money((D.totales[c] || {})[k], cur || curs.length > 1 ? c : ''); }).join(' + '); };
+    $('s-ganado').textContent = sum('ganada'); $('s-porpagar').textContent = sum('porPagar'); $('s-camino').textContent = sum('enCamino');
+    $('s-cur').textContent = 'Ya te pagamos ' + sum('pagada', true);
+    $('s-pedidos').textContent = D.pedidos.length; $('s-visitas').textContent = D.visitas || 0;
+    $('list').innerHTML = D.pedidos.length ? D.pedidos.map(function (o) {
+      var amt = o.estado === 'pagada' || o.estado === 'ganada' ? money(o.comision, o.moneda) : o.estimada ? '≈ ' + money(o.estimada, o.moneda) : '—';
+      var li = document.createElement('li');
+      li.innerHTML = '<div class="who"><b></b><small></small></div><div class="amt"><strong></strong><span class="pill"></span></div>';
+      li.querySelector('b').textContent = (o.evento || 'Invitación') + (o.paquete ? ' · ' + o.paquete : '');
+      li.querySelector('small').textContent = o.pedido + ' · ' + o.fecha + (o.pagada ? ' · te pagamos el ' + o.pagada : '');
+      li.querySelector('strong').textContent = amt;
+      var p = li.querySelector('.pill'); p.className = 'pill ' + o.estado; p.textContent = EST[o.estado] || o.estado;
+      return li.outerHTML;
+    }).join('') : '<li class="empty">Todavía no hay pedidos con tu link. ¡Compártelo y aquí aparecerán!</li>';
+    drawQR(D.link);
+    var upd = function () { $('plink').textContent = linkFor($('page').value).replace('https://', ''); }; $('page').onchange = upd; upd();
+    $('app').hidden = false;
+  }
+  function drawQR(url) {
+    if (!window.qrcode) return;
+    var qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+    var n = qr.getModuleCount(), cv = $('qr'), x = cv.getContext('2d'), pad = 36, s = (cv.width - pad * 2) / n;
+    x.fillStyle = '#FFFDF8'; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#4B1535';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) x.fillRect(Math.floor(pad + c * s), Math.floor(pad + r * s), Math.ceil(s), Math.ceil(s));
+  }
+  $('copy').onclick = function () { copy(D.link, 'Link copiado ✓'); };
+  $('share').onclick = function () { if (navigator.share) navigator.share({ title: 'Ilusión Invites', text: 'Invitaciones digitales que se abren como un sobre de verdad ✨', url: D.link }).catch(function () {}); else copy(D.link, 'Link copiado ✓'); };
+  $('pcopy').onclick = function () { copy(linkFor($('page').value), 'Link copiado ✓'); };
+  $('qrdl').onclick = function () { var a = document.createElement('a'); a.download = 'qr-ilusion-' + D.codigo + '.png'; a.href = $('qr').toDataURL('image/png'); a.click(); };
+  document.querySelectorAll('[data-cap]').forEach(function (b) { b.onclick = function () { copy($(b.dataset.cap).textContent + D.link, 'Texto copiado ✓'); }; });
+
+  if (q.get('demo') === '1') {
+    $('demo').hidden = false;
+    D = { nombre: 'Ana', codigo: 'ana', pct: 20, link: 'https://ilusioninvites.com/?ref=ana', visitas: 148, pais: 'MX',
+      totales: { MXN: { ganada: 1960, pagada: 980, porPagar: 980, enCamino: 1580 } },
+      pedidos: [
+        { pedido: 'IL-0031', fecha: '2026-12-03', evento: 'Boda', paquete: 'Gala', moneda: 'MXN', estado: 'nuevo', comision: 0, estimada: 1180 },
+        { pedido: 'IL-0027', fecha: '2026-11-28', evento: 'XV años', paquete: 'Ilusión', moneda: 'MXN', estado: 'proceso', comision: 0, estimada: 400 },
+        { pedido: 'IL-0022', fecha: '2026-11-20', evento: 'Bautizo', paquete: 'Ilusión', moneda: 'MXN', estado: 'ganada', comision: 980, estimada: 980 },
+        { pedido: 'IL-0018', fecha: '2026-11-12', evento: 'Cumpleaños', paquete: 'Ilusión', moneda: 'MXN', estado: 'pagada', comision: 980, estimada: 980, pagada: '2026-11-30' } ] };
+    render(); return;
+  }
+  if (!q.get('c') || !q.get('k')) { $('intro').textContent = 'Abre este panel con el link que te enviamos.'; return; }
+  function load() {
+    fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ socio: 'panel', c: q.get('c'), k: q.get('k') }) }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok) throw new Error(d.error || 'Sin respuesta');
+      D = d; render();
+    }).catch(function (e) { $('intro').textContent = 'No se pudo abrir tu panel.'; $('err').textContent = 'Revisa que el link esté completo (' + e.message + ').'; $('err').hidden = false; });
+  }
+  load(); setInterval(function () { if (!document.hidden && D) load(); }, 120000);
+})();
+</script>
+</body>
+</html>

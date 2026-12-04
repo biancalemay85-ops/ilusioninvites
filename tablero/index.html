@@ -61,11 +61,20 @@
 details.fi { margin-top: 12px; } details.fi summary { cursor: pointer; color: var(--gold); font-size: 14px; }
   details.fi pre { white-space: pre-wrap; font: 400 13.5px/1.5 Jost, sans-serif; background: #fff; border-radius: 10px; padding: 12px; box-shadow: inset 0 0 0 1px var(--line); max-height: 60vh; overflow: auto; }
   .card .tag.fi { background: #EFE3F0; color: #5A2442; }
+.so { padding: 14px; margin-bottom: 10px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .so-h { display: flex; align-items: baseline; gap: 8px; } .so-h b { font: 500 22px 'Cormorant Garamond', serif; flex: 1; } .so-h small { color: var(--ink3); }
+  .so-n { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; text-align: center; }
+  .so-n div { background: var(--paper); border-radius: 10px; padding: 8px 4px; } .so-n b { display: block; font: 600 20px 'Cormorant Garamond', serif; } .so-n span { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+  .so-n .owe b { color: #7A5A00; }
+  .so .contact { margin-top: 6px; } .so .btn { padding: 7px 13px; font-size: 13px; }
+  .so ol { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink2); }
+  .so .pay { background: linear-gradient(180deg, #E9F7EC, #CBEBD4); color: #1E6B3A; }
+  .so .pay.sure { background: #1E6B3A; color: #fff; }
 .refnote { margin: 0; font-size: 14px; color: #6F5A4E; background: #FBF3E4; border-radius: 8px; padding: 8px 10px; }
 </style>
 </head>
 <body>
-<header><h1>Tablero <em>Ilusión</em></h1><span class="sp"></span><input id="q" type="search" placeholder="Buscar nombre, pedido, evento…"><button class="btn ghost" id="reload">Actualizar</button></header>
+<header><h1>Tablero <em>Ilusión</em></h1><span class="sp"></span><input id="q" type="search" placeholder="Buscar nombre, pedido, evento…"><button class="btn ghost" id="socios">★ Socios</button><button class="btn ghost" id="reload">Actualizar</button></header>
 <main class="board" id="board"><p class="empty">Cargando pedidos…</p></main>
 <div class="veil" id="veil"></div>
 <aside id="panel" aria-hidden="true"></aside>
@@ -98,7 +107,7 @@ details.fi { margin-top: 12px; } details.fi summary { cursor: pointer; color: va
       var cards = list.filter(function (o) { return (o.etapa || 'consulta') === s[0]; }).sort(function (a, b) { return String(b.recibido).localeCompare(String(a.recibido)); });
       return '<section class="col"><h2>' + esc(s[1]) + ' <b>' + cards.length + '</b></h2>' + (cards.length ? cards.map(function (o) {
         var when = o.fecha_evento ? 'Evento ' + esc(o.fecha_evento) : 'Recibido ' + esc(String(o.recibido).slice(0, 10));
-        return '<button class="card" data-id="' + esc(o.pedido) + '"><small>' + esc(o.pedido) + ' · ' + when + '</small><b>' + esc(o.quien_celebra || o.contacto) + '</b><span>' + esc(o.evento || '') + (o.ciudad ? ' · ' + esc(o.ciudad) : '') + '</span>' + (o.entrega_estimada ? '<br><span class="tag">Lista el ' + esc(o.entrega_estimada) + '</span>' : '') + (o.comprobante && !(parseFloat(o.pagado) > 0) ? '<br><span class="tag wa">💳 Comprobante por revisar</span>' : '') + (/whatsapp|ambos|both/i.test(o.aviso || '') ? '<br><span class="tag wa">Prefiere WhatsApp</span>' : '') + (o.referido ? '<br><span class="tag">Recomendada por ' + esc(o.referido) + '</span>' : '') + (o.ficha ? '<br><span class="tag fi">Ficha completa ✓</span>' : '') + '</button>';
+        return '<button class="card" data-id="' + esc(o.pedido) + '"><small>' + esc(o.pedido) + ' · ' + when + '</small><b>' + esc(o.quien_celebra || o.contacto) + '</b><span>' + esc(o.evento || '') + (o.ciudad ? ' · ' + esc(o.ciudad) : '') + '</span>' + (o.entrega_estimada ? '<br><span class="tag">Lista el ' + esc(o.entrega_estimada) + '</span>' : '') + (o.comprobante && !(parseFloat(o.pagado) > 0) ? '<br><span class="tag wa">💳 Comprobante por revisar</span>' : '') + (/whatsapp|ambos|both/i.test(o.aviso || '') ? '<br><span class="tag wa">Prefiere WhatsApp</span>' : '') + (o.referido ? '<br><span class="tag">★ Socio: ' + esc(o.referido) + '</span>' : '') + (o.ficha ? '<br><span class="tag fi">Ficha completa ✓</span>' : '') + '</button>';
       }).join('') : '<p class="empty">—</p>') + '</section>';
     }).join('');
   }
@@ -176,6 +185,68 @@ details.fi { margin-top: 12px; } details.fi summary { cursor: pointer; color: va
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   $('q').addEventListener('input', render);
   $('reload').onclick = load;
+  // ---------- affiliate program: socios with their link, private panel, numbers; add/edit; mark paid ----------
+  var SO = [], soPct = 20;
+  function money(n, c) { return '$' + Math.round(n || 0).toLocaleString('en-US') + (c ? ' ' + c : ''); }
+  function soSum(t, k) { var cs = Object.keys(t || {}); return cs.length ? cs.map(function (c) { return money(t[c][k], c); }).join(' + ') : '$0'; }
+  function soOwe(t) { var x = 0; for (var c in t) x += t[c].porPagar; return x; }
+  function socios() {
+    cur = null;
+    $('panel').innerHTML = '<div class="dh"><h3><small>PROGRAMA DE SOCIOS</small>Socios Ilusión</h3><button class="x" id="close" aria-label="Cerrar">×</button></div><div class="sec" id="so-list"><p class="empty">Cargando socios…</p></div><div class="sec" id="so-form"></div>';
+    $('panel').classList.add('on'); $('veil').classList.add('on'); $('panel').setAttribute('aria-hidden', 'false'); $('close').onclick = close;
+    soForm(null);
+    api('socios').then(function (r) { SO = r.data; soPct = r.pct; soList(); soForm(null); }).catch(function (e) { $('so-list').innerHTML = '<p class="empty">No se pudo cargar: ' + esc(e.message) + '</p>'; });
+  }
+  function soList() {
+    var el = $('so-list'); if (!el) return;
+    el.innerHTML = '<h4>Tus socios · ' + SO.length + '</h4>' + (SO.length ? SO.map(function (a, i) {
+      var owe = soOwe(a.totales), wa = digits(a.wa); if (wa.length === 10) wa = (a.pais === 'CA' ? '1' : '52') + wa;
+      var msg = 'Hola ' + String(a.n).split(' ')[0] + ' ✨ Este es tu panel privado de socio de Ilusión Invites. Ahí está tu link, tu QR y tus comisiones en vivo: ' + a.panel;
+      return '<div class="so"><div class="so-h"><b>' + esc(a.n) + '</b><small>' + esc(a.c) + ' · ' + esc(a.pctEf) + '%' + (a.pct ? '' : ' (general)') + '</small></div>' +
+        '<div class="so-n"><div><b>' + esc(a.visitas) + '</b><span>Visitas</span></div><div><b>' + esc(a.pedidos) + '</b><span>Pedidos</span></div><div><b>' + esc(soSum(a.totales, 'ganada')) + '</b><span>Ganado</span></div><div class="owe"><b>' + esc(soSum(a.totales, 'porPagar')) + '</b><span>Por pagar</span></div></div>' +
+        (a.lista.length ? '<ol>' + a.lista.slice(0, 6).map(function (o) { return '<li>' + esc(o.pedido) + ' · ' + esc(o.evento || '') + ' · ' + esc({ pagada: 'pagada ' + o.pagada, ganada: 'ganada ' + money(o.comision, o.moneda), proceso: 'en proceso', nuevo: 'nuevo' }[o.estado]) + '</li>'; }).join('') + '</ol>' : '') +
+        '<div class="contact">' + (owe > 0 ? '<button class="btn pay" data-pay="' + i + '">Ya le pagué ' + esc(soSum(a.totales, 'porPagar')) + '</button>' : '') +
+        '<button class="btn ghost" data-cp="' + esc(a.link) + '">Copiar link</button><button class="btn ghost" data-cp="' + esc(a.panel) + '">Copiar panel</button>' +
+        (wa.length >= 11 ? '<a class="btn ghost wa" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(msg) + '">Mandarle su panel</a>' : '') +
+        '<a class="btn ghost" target="_blank" rel="noopener" href="' + esc(a.panel) + '">Ver panel</a><button class="btn ghost" data-ed="' + i + '">Editar</button></div>' +
+        (a.pago ? '<p class="phh" style="margin-top:8px">Pagarle a: ' + esc(a.pago) + '</p>' : '') + '</div>';
+    }).join('') : '<p class="empty">Aún no hay socios. Agrega el primero abajo.</p>');
+  }
+  function soForm(a) {
+    var el = $('so-form'); if (!el) return; a = a || {};
+    var f = function (id, label, val, ph, type) { return '<label' + (id === 'pago' ? ' class="full"' : '') + '>' + label + '<input id="so-' + id + '" type="' + (type || 'text') + '" value="' + esc(val) + '" placeholder="' + esc(ph || '') + '"></label>'; };
+    el.innerHTML = '<h4>' + (a.c ? 'Editar a ' + esc(a.n) : 'Agregar socio') + '</h4><div class="f">' +
+      f('nombre', 'Nombre', a.n || '', 'Ana López') + f('codigo', 'Código del link (una palabra)', a.c || '', 'ana') +
+      f('correo', 'Correo (le llegan los avisos)', a.correo || '', 'ana@correo.com', 'email') + f('whatsapp', 'WhatsApp', a.wa || '', '10 dígitos') +
+      '<label>País<select id="so-pais"><option value="MX"' + (a.pais !== 'CA' ? ' selected' : '') + '>México (MXN)</option><option value="CA"' + (a.pais === 'CA' ? ' selected' : '') + '>Canadá (CAD)</option></select></label>' +
+      f('pct', 'Su % (vacío = ' + soPct + '% general)', a.pct || '', String(soPct), 'number') +
+      f('pago', 'Cómo pagarle (lo escribes tú: banco/CLABE o correo e-Transfer)', a.pago || '', '') +
+      '<p class="full phh" id="so-link"></p>' +
+      '</div><div class="contact" style="margin-top:12px"><button class="btn" id="so-save">' + (a.c ? 'Guardar cambios' : 'Agregar socio') + '</button>' + (a.c ? '<button class="btn ghost" id="so-new">Nuevo socio</button>' : '') + '</div>';
+    var lk = function () { var c = $('so-codigo').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9_-]/g, ''); $('so-link').textContent = c ? 'Su link: ilusioninvites.com/?ref=' + c : ''; };
+    $('so-codigo').oninput = lk; lk();
+    if ($('so-new')) $('so-new').onclick = function () { soForm(null); };
+    $('so-save').onclick = function () {
+      var b = this, body = { antes: a.c || '' }; ['nombre', 'codigo', 'correo', 'whatsapp', 'pais', 'pct', 'pago'].forEach(function (k) { body[k] = $('so-' + k).value.trim(); });
+      if (!body.codigo || !body.nombre) { toast('Escribe nombre y código'); return; }
+      b.disabled = true; b.textContent = 'Guardando…';
+      api('socio_guardar', body).then(function (r) { toast(r.nuevo ? 'Socio agregado ✓' + (body.correo ? ' Le mandamos la bienvenida' : '') : 'Guardado ✓'); socios(); })
+        .catch(function (e) { toast(e.message); b.disabled = false; b.textContent = 'Guardar'; });
+    };
+  }
+  $('socios').onclick = socios;
+  $('panel').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-cp],[data-ed],[data-pay]'); if (!t) return;
+    if (t.dataset.cp) { (navigator.clipboard ? navigator.clipboard.writeText(t.dataset.cp) : Promise.reject()).then(function () { toast('Copiado ✓'); }, function () { toast(t.dataset.cp); }); }
+    if (t.dataset.ed) { soForm(SO[+t.dataset.ed]); $('so-form').scrollIntoView({ behavior: 'smooth' }); }
+    if (t.dataset.pay) {
+      // two taps instead of a confirm dialog
+      if (!t.classList.contains('sure')) { t.classList.add('sure'); t._txt = t.textContent; t.textContent = '¿Seguro? Toca otra vez'; setTimeout(function () { if (t.isConnected) { t.classList.remove('sure'); t.textContent = t._txt; } }, 4000); return; }
+      var a = SO[+t.dataset.pay]; t.disabled = true; t.textContent = 'Guardando…';
+      api('socio_pagar', { codigo: a.c }).then(function (r) { toast(r.pagados ? 'Listo: ' + r.monto + ' marcado como pagado' + (a.correo ? ' · le avisamos por correo' : '') : 'No había nada por pagar'); socios(); load(); })
+        .catch(function (e) { toast(e.message); t.disabled = false; });
+    }
+  });
   load();
   setInterval(function () { if (!cur && !document.hidden) load(); }, 60000);
 </script>

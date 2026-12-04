@@ -626,6 +626,8 @@ details.paste textarea{margin-top:8px}
   }
 
   /* ---------- send ---------- */
+  // affiliate code from a socio's link (?ref=), remembered 90 days by ruta.js / the home page
+  function refCode() { try { var u = new URLSearchParams(location.search).get('ref'); if (u) localStorage.setItem('ilu-ref', JSON.stringify({ c: u.toLowerCase().slice(0, 30), t: Date.now() })); var r = JSON.parse(localStorage.getItem('ilu-ref') || 'null'); if (r && Date.now() - r.t < 90 * 864e5) return r.c; } catch (e) {} return ''; }
   function pkName() { var p = pkO(); return p ? (p.help ? 'Paquete por definir' : p.n) : ''; }
   function texto() {
     var out = ['FICHA · ' + pkName() + ' · ' + C.E.n + ' · ' + (st.v.festejada || '') + (st.v.fecha ? ' · ' + st.v.fecha : ''), ''];
@@ -663,7 +665,7 @@ details.paste textarea{margin-top:8px}
     if (miss) { miss.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('Solo falta tu nombre, tu WhatsApp y ' + C.E.falta + '.'); return; }
     var btn = $('send'); btn.disabled = true; btn.textContent = 'Enviando…';
     var pct = progress();
-    sendDatos().then(function () { return post({ ficha: 'fin', fid: st.fid, parcial: pct < 60, resumen: { paquete: pkName(), evento_n: C.E.n, pais: st.v.pais || '' } }); }).then(function (r) {
+    sendDatos().then(function () { return post({ ficha: 'fin', fid: st.fid, parcial: pct < 60, resumen: { paquete: pkName(), evento_n: C.E.n, pais: st.v.pais || '', ref: refCode() } }); }).then(function (r) {
       if (!r.ok) throw 0;
       st.enviado = new Date().toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); if (r.pedido) st.pedido = r.pedido; if (r.t) st.pt = r.t; save();
       thanks(pct);
