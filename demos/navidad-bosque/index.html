@@ -666,6 +666,7 @@ html:not(.locked) #snow { z-index: 3; }
 #ilu-back svg{width:16px;height:16px}
 #ilu-cta{left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:0 22px;min-height:46px;font-weight:600;font-size:14px;color:#3A2210;background:linear-gradient(180deg,#F7E4B4 0%,#EBC988 34%,#D6A963 70%,#C4914D 100%);box-shadow:inset 0 0 0 1px rgba(170,120,55,.3),0 12px 26px -12px rgba(110,70,30,.65),0 0 22px rgba(236,204,140,.5);white-space:nowrap}
 #ilu-cta.off{opacity:0;transform:translate(-50%,24px);pointer-events:none}
+html.ilu-guest #ilu-back,html.ilu-guest #ilu-cta,html.ilu-guest #ilu-freeze{display:none!important}
 @media (prefers-reduced-motion: reduce){#ilu-back,#ilu-cta{transition:none}}
 </style>
 <a id="ilu-back" href="/nuevo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Volver</span></a>
@@ -675,6 +676,7 @@ html:not(.locked) #snow { z-index: 3; }
 (function(){
   if (window.top !== window) return; /* inside the preview on the collection page: it has its own buttons */
   var q = new URLSearchParams(location.search), c = q.get('c') || 'navidad', d = q.get('d') || 'navidad-bosque';
+  if (q.has('invitado')) { document.documentElement.classList.add('ilu-guest'); return; } /* ?invitado=1: exactly what a client's guest receives, no demo buttons */
   var lg = 'es'; try { lg = (q.get('lang') || localStorage.getItem('ilu-lang') || 'es').slice(0, 2); } catch (e) {} var en = lg === 'en', fr = lg === 'fr';
   var nav = document.getElementById('ilu-nav'), back = document.getElementById('ilu-back'), cta = document.getElementById('ilu-cta');
   back.href = '/nuevo/coleccion/' + c + '/#disenos'; cta.href = '/nuevo/?evento=' + c + '&diseno=' + encodeURIComponent('Navidad en el Bosque') + '#imagina';
