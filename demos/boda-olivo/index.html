@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Invitación de boda de ejemplo: Relieve de Olivo, papel de algodón con olivos en relieve, listón de seda salvia y sello de cera.">
+<meta property="og:title" content="Sofía & Mateo · Nos casamos 🌿">
+<meta property="og:description" content="Sábado 12 de junio de 2027 · Hacienda San Gabriel, Querétaro. Toca el sello para abrir tu invitación.">
+<meta property="og:image" content="https://ilusioninvites.com/demos/boda-olivo/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sofía & Mateo · Nos casamos 🌿">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://ilusioninvites.com/demos/boda-olivo/">
+<link rel="canonical" href="https://ilusioninvites.com/demos/boda-olivo/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F4EDE1">
+<link rel="icon" href="img/sello.webp">
+<link rel="apple-touch-icon" href="img/sello.webp">
+<style>body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+<script src="/ruta.js"></script>
+</head>
+<body>
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Sofía &amp; Mateo · Ilusión Invites</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
+<link rel="preload" as="image" href="img/sobre.webp">
+<style>
+/* Relieve de Olivo · ivory cotton paper blind-embossed with olive branches, sage silk ribbon, sage wax seal.
+   Everything the guest touches is a real photographed object; code only moves it.
+   Touch moments: seal press → ribbon slides off → four flaps open · scratch the gold foil · flip through printed
+   photos · lift the vellum · seal your RSVP with wax. */
+:root {
+  --paper: #F4EDE1; --paper-2: #EDE3D3; --ivory: #FBF7EF;
+  --sage: #7F8C6A; --sage-d: #56614A; --sage-l: #B7C1A2; --olive-ink: #4A5340;
+  --gold: #B8935A; --gold-l: #E3C690; --ink: #3E3A31; --ink-soft: #6E6758;
+  --f-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --f-head: 'Cormorant Garamond', Georgia, serif;
+  --f-caps: 'Cinzel', 'Trajan Pro', serif;
+  --f-body: 'Jost', 'Avenir Next', system-ui, sans-serif;
+  --slow: cubic-bezier(.45, .05, .2, 1);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+html { background: #E9DFCD; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--f-body); color: var(--ink); background: var(--paper) url(img/papel.webp) center top / 900px auto repeat; overflow-x: hidden; }
+html.locked, html.locked body { overflow: hidden; height: 100%; }
+/* soft window light over the whole page, like the envelope photo */
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(120% 70% at 15% -5%, rgba(255,251,240,.75), transparent 60%), radial-gradient(90% 60% at 100% 110%, rgba(150,130,95,.13), transparent 70%); }
+main { position: relative; z-index: 1; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+
+/* ================= COVER: the screen IS the envelope ================= */
+.intro { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: transparent; perspective: 1600px; touch-action: none; }
+.intro.gone { opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s; }
+/* a box with the photo's own 9:16 shape, scaled to cover the screen; flaps are cut from it in % */
+.scene { position: absolute; left: 50%; top: 50%; width: var(--sw, 100vw); height: var(--sh, 177.8vw); transform: translate(-50%, -50%); transform-style: preserve-3d; }
+.open .under { opacity: 0; transition: opacity .5s ease .15s; }
+.under { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, #F7F1E6 0%, #EADFCB 70%, #DCCDB3 100%); }
+.under::after { content: ''; position: absolute; inset: 0; background: url(img/papel.webp) center / 60% auto; opacity: .55; mix-blend-mode: multiply; }
+.flap { position: absolute; inset: 0; background: url(img/sobre.webp) center / 100% 100% no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 1.25s var(--slow), filter 1.25s var(--slow), opacity .5s ease 1s; will-change: transform; }
+.flap.l { clip-path: polygon(0 0, 50% 49.6%, 0 100%); transform-origin: 0 49.6%; z-index: 4; }
+.flap.r { clip-path: polygon(100% 0, 50% 49.6%, 100% 100%); transform-origin: 100% 49.6%; z-index: 4; }
+.flap.t { clip-path: polygon(0 0, 100% 0, 50% 49.6%); transform-origin: 50% 0; z-index: 3; }
+.flap.b { clip-path: polygon(0 100%, 100% 100%, 50% 49.6%); transform-origin: 50% 100%; z-index: 2; }
+.flap { transition: transform 1.05s cubic-bezier(.5,.02,.3,1), filter 1.05s ease, opacity .25s ease .85s; }
+.open .flap.l { transform: rotateY(104deg); filter: brightness(.62); }
+.open .flap.r { transform: rotateY(-104deg); filter: brightness(.62); }
+.open .flap.t { transform: rotateX(-104deg); filter: brightness(.66); transition-delay: .18s, .18s, 1.03s; }
+.open .flap.b { transform: rotateX(104deg); filter: brightness(.66); transition-delay: .26s, .26s, 1.11s; }
+.open .flap { opacity: 0; }
+/* light that drifts with the finger / phone tilt: brings the relief to life */
+.glint { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: url(img/sobre.webp) center / 100% 100%; filter: contrast(2.1) brightness(1.18) saturate(.6); mix-blend-mode: soft-light; opacity: .9;
+  -webkit-mask: radial-gradient(circle at var(--lx, 30%) var(--ly, 28%), #000 0, rgba(0,0,0,.55) 16%, transparent 38%); mask: radial-gradient(circle at var(--lx, 30%) var(--ly, 28%), #000 0, rgba(0,0,0,.55) 16%, transparent 38%); transition: opacity .6s; }
+.sheen { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: radial-gradient(circle at var(--lx, 30%) var(--ly, 28%), rgba(255,250,236,.28), transparent 32%); mix-blend-mode: screen; }
+.open .glint, .open .sheen { opacity: 0; }
+/* silk ribbon around the envelope */
+.ribbon { position: absolute; left: 0; right: 0; top: 49.6%; height: var(--rh, 5.4%); transform: translateY(-50%); z-index: 7; pointer-events: none; }
+.ribbon i { position: absolute; top: 0; bottom: 0; width: 50%; background: url(img/liston.webp) center / auto 100% repeat-x; filter: drop-shadow(0 3px 4px rgba(70,60,40,.28)); transition: transform 1s var(--slow), opacity .7s ease .35s; }
+.ribbon i:first-child { left: 0; background-position: right center; }
+.ribbon i:last-child { right: 0; background-position: left center; }
+.untie .ribbon i:first-child { transform: translateX(-108%) rotate(-7deg); opacity: 0; }
+.untie .ribbon i:last-child { transform: translateX(108%) rotate(7deg); opacity: 0; }
+/* seal */
+.seal { position: absolute; left: 50%; top: 49.6%; width: min(34vw, 190px); aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 9; border: 0; padding: 0; background: none; cursor: pointer; transition: transform .16s ease; }
+.seal img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 7px rgba(50,44,30,.38)) drop-shadow(0 1px 1px rgba(40,36,24,.5)); }
+.seal::before { content: ''; position: absolute; inset: -14%; border-radius: 50%; border: 1px solid rgba(255,250,235,.85); animation: ring 2.4s ease-out infinite; }
+@keyframes ring { 0% { transform: scale(.82); opacity: .9; } 100% { transform: scale(1.25); opacity: 0; } }
+.seal:active, .seal.press { transform: translate(-50%, -50%) scale(.94); }
+.lift .seal { transform: translate(-50%, -78%) scale(1.12); opacity: 0; transition: transform 1s var(--slow), opacity .8s ease .25s; }
+.lift .seal::before { display: none; }
+.hint { position: absolute; left: 0; right: 0; top: calc(49.6% + min(21vw, 118px)); z-index: 8; text-align: center; font: 500 11px/1 var(--f-caps); letter-spacing: .34em; color: #6C6250; text-shadow: 0 1px 0 rgba(255,255,255,.6); pointer-events: none; transition: opacity .4s; }
+.lift .hint { opacity: 0; }
+/* debossed guest name on the bottom flap */
+.to { position: absolute; left: 0; right: 0; top: 70%; z-index: 5; text-align: center; pointer-events: none; transition: opacity .4s; }
+.to small { display: block; font: 500 10px/1 var(--f-caps); letter-spacing: .36em; color: rgba(92,82,64,.72); margin-bottom: 10px; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+.to b { font: 400 clamp(30px, 8.6vw, 46px)/1.05 var(--f-script); color: rgba(96,86,66,.78); text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 -1px 0 rgba(60,50,30,.22); }
+.lift .to { opacity: 0; }
+.lang { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; z-index: 12; display: flex; gap: 2px; padding: 3px; border-radius: 20px; background: rgba(251,247,239,.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 1px 4px rgba(60,50,30,.15); }
+.lang button { border: 0; background: none; font: 500 11px var(--f-body); letter-spacing: .08em; padding: 6px 10px; border-radius: 16px; color: #6C6250; cursor: pointer; }
+.lang button[aria-pressed=true] { background: var(--sage); color: #fff; }
+.lift .lang { opacity: 0; pointer-events: none; transition: opacity .4s; }
+
+/* ================= INSIDE ================= */
+main { opacity: 0; }
+html.shown main { opacity: 1; transition: opacity .35s ease; }
+section { position: relative; padding: 64px 22px; }
+.wrap { max-width: 560px; margin: 0 auto; text-align: center; }
+.eyebrow { font: 500 11px/1.4 var(--f-caps); letter-spacing: .32em; color: var(--sage-d); margin: 0 0 14px; }
+h2 { font: 400 clamp(38px, 10vw, 56px)/1.05 var(--f-script); color: var(--olive-ink); margin: 0 0 14px; font-weight: 400; }
+p { font: 400 16px/1.7 var(--f-body); color: var(--ink-soft); margin: 0 auto 10px; max-width: 30em; }
+.deboss { color: rgba(74,83,64,.92); text-shadow: 0 1px 0 rgba(255,255,255,.65), 0 -1px 0 rgba(40,44,30,.16); }
+.sprig { width: 150px; margin: 0 auto 18px; opacity: .95; filter: drop-shadow(0 3px 4px rgba(60,60,30,.18)); }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s var(--slow); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* 1 · the embossed card that was inside the envelope */
+.hero { padding: 28px 14px 30px; min-height: 100svh; display: flex; align-items: center; justify-content: center; }
+.card { position: relative; width: min(92%, 470px); aspect-ratio: 1448 / 2400; background: url(img/tarjeta.webp) center / 100% 100% no-repeat; filter: drop-shadow(0 18px 22px rgba(90,70,40,.18)); transform: rotate(-.8deg); }
+html:not(.shown) .card { transform: scale(.95) rotate(-.8deg); }
+.card { transition: transform 1.6s var(--slow); }
+.card-in { position: absolute; left: 25%; right: 25%; top: 19%; bottom: 25%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.card .fam { font: 400 italic clamp(14px, 3.9vw, 18px)/1.45 var(--f-head); color: var(--ink-soft); margin: 0 0 6px; }
+.card .names { font: 400 clamp(46px, 13.6vw, 74px)/.98 var(--f-script); color: var(--olive-ink); margin: 6px 0; text-shadow: 0 1px 0 rgba(255,255,255,.7), 0 -1px 0 rgba(30,36,20,.18); }
+.card .names em { display: block; font: 400 italic clamp(20px, 5.6vw, 28px)/1 var(--f-head); color: var(--gold); margin: 2px 0; }
+.card .cas { font: 500 clamp(10px, 2.8vw, 12px)/1.6 var(--f-caps); letter-spacing: .3em; color: var(--sage-d); margin: 10px 0 4px; }
+.card .date { font: 500 clamp(18px, 5vw, 25px)/1.2 var(--f-head); color: var(--ink); margin: 0; white-space: nowrap; }
+.card .year { font: 500 clamp(11px, 3vw, 13px)/1.6 var(--f-caps); letter-spacing: .42em; color: var(--gold); margin: 4px 0 0 .42em; }
+.card .place { font: 400 clamp(13px, 3.6vw, 16px)/1.5 var(--f-body); color: var(--ink-soft); margin: 8px 0 0; }
+.scroll-cue { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); font: 500 10px var(--f-caps); letter-spacing: .3em; color: var(--ink-soft); opacity: .8; }
+.scroll-cue::after { content: ''; display: block; width: 1px; height: 22px; margin: 8px auto 0; background: linear-gradient(var(--sage), transparent); animation: cue 1.8s ease-in-out infinite; }
+@keyframes cue { 0%, 100% { transform: scaleY(.4); transform-origin: top; } 50% { transform: scaleY(1); } }
+
+/* 2 · scratch the gold foil */
+.scratch { position: relative; width: min(86vw, 380px); aspect-ratio: 4 / 5; margin: 26px auto 0; border-radius: 4px; padding: 12px; background: #FBF8F1 url(img/papel.webp) center / 500px; box-shadow: 0 2px 2px rgba(60,50,30,.12), 0 18px 34px -12px rgba(60,50,30,.38); transform: rotate(.8deg); }
+.scratch .photo { position: absolute; inset: 12px; background: center / cover; border-radius: 2px; }
+.scratch .stamp { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 40px 10px 14px; background: linear-gradient(transparent, rgba(30,26,16,.62)); color: #FFF9EC; text-align: center; border-radius: 0 0 2px 2px; opacity: 0; transition: opacity .8s ease .3s; }
+.scratch .stamp b { display: block; font: 400 34px/1 var(--f-script); }
+.scratch .stamp span { font: 500 12px var(--f-caps); letter-spacing: .3em; }
+.scratch.done .stamp { opacity: 1; }
+.scratch canvas { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); border-radius: 2px; touch-action: none; cursor: grab; transition: opacity 1s ease; }
+.scratch.done canvas { opacity: 0; pointer-events: none; }
+.flakes { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.flakes i { position: absolute; width: 5px; height: 4px; border-radius: 1px; background: linear-gradient(135deg, #F5DFA8, #B98E4C 60%, #E9CB8A); }
+.scratch-help { font: 500 11px var(--f-caps); letter-spacing: .3em; color: var(--sage-d); margin-top: 18px; }
+
+/* 3 · countdown in pressed paper */
+.count { display: flex; justify-content: center; gap: clamp(8px, 3vw, 16px); margin: 22px auto 0; flex-wrap: nowrap; }
+.count div { width: clamp(64px, 19vw, 92px); padding: 14px 0 12px; border-radius: 16px; background: rgba(251,247,239,.72); box-shadow: inset 0 2px 4px rgba(80,70,50,.18), inset 0 -1px 0 rgba(255,255,255,.8), 0 1px 0 rgba(255,255,255,.7); }
+.count b { display: block; font: 500 clamp(26px, 7.8vw, 38px)/1 var(--f-head); color: var(--olive-ink); font-variant-numeric: lining-nums tabular-nums; }
+.count small { font: 500 9.5px var(--f-caps); letter-spacing: .2em; color: var(--ink-soft); }
+
+/* 4 · the day: a branch that grows as you scroll */
+.day { position: relative; max-width: 440px; margin: 28px auto 0; text-align: left; }
+.day::before { content: ''; position: absolute; left: 31px; top: 12px; bottom: 12px; width: 2px; border-radius: 2px; background: linear-gradient(var(--sage-l), var(--sage)); transform-origin: top; transform: scaleY(var(--grow, 0)); }
+.step { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; padding: 14px 0; }
+.step .leaf { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFFDF7, #EFE6D4); box-shadow: inset 0 1px 0 #fff, 0 6px 12px -4px rgba(60,50,30,.3); position: relative; z-index: 1; }
+.step .leaf img { width: 44px; height: 44px; object-fit: contain; }
+.step h3 { font: 500 22px/1.15 var(--f-head); color: var(--ink); margin: 0; }
+.step time { font: 500 11px var(--f-caps); letter-spacing: .24em; color: var(--gold); }
+.step p { font-size: 14.5px; margin: 2px 0 0; text-align: left; }
+
+/* 5 · printed photos you flip through */
+.prints { position: relative; width: min(78vw, 340px); aspect-ratio: 4 / 5; margin: 30px auto 0; }
+.print { position: absolute; inset: 0; padding: 12px 12px 54px; background: #FCFAF5 url(img/papel.webp) center / 420px; border-radius: 2px; box-shadow: 0 1px 1px rgba(60,50,30,.15), 0 14px 26px -10px rgba(60,50,30,.42); transition: transform .7s var(--slow), opacity .5s; cursor: pointer; touch-action: pan-y; user-select: none; }
+.print .ph { width: 100%; height: 100%; background: center / cover; border-radius: 1px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); }
+.print figcaption { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font: 400 26px/1 var(--f-script); color: #5A5446; }
+.prints-help { font: 500 11px var(--f-caps); letter-spacing: .3em; color: var(--sage-d); margin-top: 22px; }
+
+/* 6 · vellum over the place */
+.venue { position: relative; width: min(88vw, 420px); margin: 26px auto 0; border-radius: 6px; overflow: hidden; background: #FBF8F1 url(img/papel.webp) center / 500px; box-shadow: 0 16px 30px -14px rgba(60,50,30,.4); }
+.venue .vimg { aspect-ratio: 4 / 3; background: url(img/hacienda.webp) center / cover; }
+.venue .vtxt { padding: 20px 18px 22px; }
+.venue h3 { font: 500 24px/1.2 var(--f-head); margin: 0 0 4px; color: var(--ink); }
+.vellum { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
+  background: linear-gradient(180deg, rgba(250,247,240,.74), rgba(243,238,226,.82)); backdrop-filter: blur(7px) saturate(.9); -webkit-backdrop-filter: blur(7px) saturate(.9);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9); transition: transform 1.1s var(--slow), opacity .9s ease .2s; cursor: pointer; touch-action: pan-y; }
+.vellum::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: linear-gradient(transparent, rgba(255,255,255,.35)); }
+.vellum .eyebrow { margin-bottom: 8px; }
+.vellum b { font: 400 40px/1.05 var(--f-script); color: var(--olive-ink); }
+.vellum small { margin-top: 14px; font: 500 10.5px var(--f-caps); letter-spacing: .3em; color: var(--sage-d); }
+.venue.lifted .vellum { transform: translateY(-104%) rotate(-2deg); opacity: 0; pointer-events: none; }
+.btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 40px; border: 0; text-decoration: none; cursor: pointer;
+  font: 500 14px var(--f-body); letter-spacing: .04em; color: #fff; background: linear-gradient(180deg, #8E9B78, #6E7B5A); box-shadow: 0 8px 16px -8px rgba(70,80,50,.6), inset 0 1px 0 rgba(255,255,255,.35); }
+.btn.line { background: rgba(255,255,255,.55); color: var(--sage-d); box-shadow: inset 0 0 0 1px var(--sage-l); }
+
+/* 7 · dress code & gifts */
+.duo { display: grid; gap: 16px; max-width: 520px; margin: 26px auto 0; }
+.note { position: relative; padding: 26px 20px; border-radius: 4px; background: rgba(251,248,241,.82) url(img/papel.webp) center / 500px; box-shadow: 0 10px 22px -12px rgba(60,50,30,.35); }
+.note h3 { font: 500 22px var(--f-head); margin: 0 0 6px; color: var(--ink); }
+.swatches { display: flex; justify-content: center; gap: 10px; margin: 14px 0 4px; }
+.swatches i { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 1px 2px rgba(255,255,255,.6), 0 2px 5px rgba(60,50,30,.25); }
+
+/* 8 · RSVP sealed with wax */
+.rsvp { position: relative; max-width: 460px; margin: 26px auto 0; padding: 30px 22px 34px; border-radius: 4px; background: #FCF9F2 url(img/papel.webp) center / 500px; box-shadow: 0 2px 2px rgba(60,50,30,.1), 0 22px 40px -18px rgba(60,50,30,.45); text-align: left; }
+.rsvp label { display: block; font: 500 10.5px var(--f-caps); letter-spacing: .24em; color: var(--ink-soft); margin: 14px 0 6px; }
+.rsvp input, .rsvp select, .rsvp textarea { width: 100%; font: 400 16px var(--f-body); color: var(--ink); padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(127,140,106,.35); background: rgba(255,255,255,.7); outline: none; }
+.rsvp input:focus, .rsvp select:focus, .rsvp textarea:focus { border-color: var(--sage); box-shadow: 0 0 0 3px rgba(127,140,106,.18); }
+.yn { display: flex; gap: 10px; }
+.yn button { flex: 1; min-height: 46px; border-radius: 12px; border: 1px solid rgba(127,140,106,.35); background: rgba(255,255,255,.6); cursor: pointer; font: 500 14px var(--f-body); color: var(--ink-soft); }
+.yn button[aria-pressed=true] { background: var(--sage); color: #fff; border-color: var(--sage); }
+.rsvp .btn { width: 100%; margin-top: 22px; }
+.stamp-seal { position: absolute; right: 16px; top: -34px; width: 104px; opacity: 0; transform: scale(1.9) rotate(-14deg); pointer-events: none; filter: drop-shadow(0 6px 6px rgba(50,44,30,.35)); }
+.rsvp.sealed .stamp-seal { animation: stampIn .5s cubic-bezier(.3,1.6,.5,1) forwards; }
+@keyframes stampIn { 0% { opacity: 0; transform: scale(1.9) rotate(-14deg); } 70% { opacity: 1; transform: scale(.94) rotate(-8deg); } 100% { opacity: 1; transform: scale(1) rotate(-9deg); } }
+.rsvp .thanks { display: none; text-align: center; font: 400 italic 18px/1.5 var(--f-head); color: var(--sage-d); margin-top: 14px; }
+.rsvp.sealed .thanks { display: block; }
+
+footer { padding: 46px 22px 110px; text-align: center; }
+footer .names { font: 400 44px/1 var(--f-script); color: var(--olive-ink); }
+footer p { font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) { .flap, .ribbon i, .seal, .reveal { transition-duration: .01s !important; } .seal::before { animation: none; } }
+</style>
+
+<script>document.documentElement.classList.add('locked'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+
+<section class="intro" id="intro" aria-label="Invitación sellada">
+  <div class="scene" id="scene">
+    <div class="under"></div>
+    <div class="flap b"></div><div class="flap t"></div><div class="flap l"></div><div class="flap r"></div>
+    <div class="glint"></div><div class="sheen"></div>
+    <div class="ribbon"><i></i><i></i></div>
+    <div class="to"><small data-en="FOR">PARA</small><b id="guest">Familia Ramírez</b></div>
+  </div>
+  <button class="seal" id="seal" aria-label="Abrir la invitación"><img src="img/sello.webp" alt=""></button>
+  <div class="hint" data-en="TAP THE SEAL">TOCA EL SELLO</div>
+  <div class="lang"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div>
+</section>
+
+<main id="main">
+  <section class="hero">
+    <div class="card" id="card">
+      <div class="card-in">
+        <p class="fam" data-en="Together with their families">Junto con sus familias</p>
+        <p class="names">Sofía <em>&amp;</em> Mateo</p>
+        <p class="cas" data-en="ARE GETTING MARRIED ON">SE CASAN EL</p>
+        <p class="date" data-en="Saturday, June 12">Sábado 12 de junio</p>
+        <p class="year">2027</p>
+        <p class="place">Hacienda San Gabriel<br>Querétaro</p>
+      </div>
+    </div>
+    <div class="scroll-cue" data-en="SCROLL">DESLIZA</div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="eyebrow" data-en="A LITTLE SURPRISE">UNA PEQUEÑA SORPRESA</p>
+      <h2 data-en="Scratch the gold">Rasca el oro</h2>
+      <div class="scratch" id="scratch">
+        <div class="photo" style="background-image:url(img/foto-1.webp)"></div>
+        <div class="stamp"><b data-en="We said yes!">¡Dijimos que sí!</b><span>12 · 06 · 2027</span></div>
+        <canvas id="foil" aria-label="Lámina de oro para rascar"></canvas>
+        <div class="flakes" id="flakes"></div>
+      </div>
+      <p class="scratch-help" id="scratchHelp" data-en="SCRATCH WITH YOUR FINGER">RASCA CON TU DEDO</p>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap reveal">
+      <p class="eyebrow" data-en="COUNTING THE DAYS">CONTANDO LOS DÍAS</p>
+      <div class="count" id="count">
+        <div><b id="cd-d">000</b><small data-en="DAYS">DÍAS</small></div>
+        <div><b id="cd-h">00</b><small data-en="HOURS">HORAS</small></div>
+        <div><b id="cd-m">00</b><small data-en="MIN">MIN</small></div>
+        <div><b id="cd-s">00</b><small data-en="SEC">SEG</small></div>
+      </div>
+      <div class="btns"><a class="btn line" id="cal" target="_blank" rel="noopener" href="#" data-en="Add to my calendar">Agregar a mi calendario</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <img class="sprig reveal" src="img/ramita.webp" alt="">
+      <p class="eyebrow reveal" data-en="THE DAY">EL GRAN DÍA</p>
+      <h2 class="reveal" data-en="Our celebration">Nuestra celebración</h2>
+      <div class="day" id="day">
+        <div class="step reveal"><div class="leaf"><img src="img/m-anillos.webp" alt=""></div><div><time>5:00 PM</time><h3 data-en="Ceremony">Ceremonia</h3><p data-en="In the hacienda chapel, under the olive trees.">En la capilla de la hacienda, bajo los olivos.</p></div></div>
+        <div class="step reveal"><div class="leaf"><img src="img/m-copas.webp" alt=""></div><div><time>6:30 PM</time><h3 data-en="Cocktail hour">Cóctel</h3><p data-en="Drinks in the garden at sunset.">Bebidas en el jardín al atardecer.</p></div></div>
+        <div class="step reveal"><div class="leaf"><img src="img/m-mesa.webp" alt=""></div><div><time>8:00 PM</time><h3 data-en="Dinner">Cena</h3><p data-en="A long table beneath the lights.">Una mesa larga bajo las luces.</p></div></div>
+        <div class="step reveal"><div class="leaf"><img src="img/m-baile.webp" alt=""></div><div><time>10:00 PM</time><h3 data-en="Party">Fiesta</h3><p data-en="Dance with us until late.">A bailar con nosotros hasta tarde.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="eyebrow" data-en="OUR STORY">NUESTRA HISTORIA</p>
+      <h2 data-en="Little moments">Pequeños momentos</h2>
+      <div class="prints" id="prints">
+        <figure class="print"><div class="ph" style="background-image:url(img/foto-2.webp)"></div><figcaption data-en="Where it began">Donde empezó</figcaption></figure>
+        <figure class="print"><div class="ph" style="background-image:url(img/foto-3.webp)"></div><figcaption data-en="Our walks">Nuestros paseos</figcaption></figure>
+        <figure class="print"><div class="ph" style="background-image:url(img/foto-4.webp)"></div><figcaption data-en="The yes">El sí</figcaption></figure>
+        <figure class="print"><div class="ph" style="background-image:url(img/foto-1.webp)"></div><figcaption data-en="Forever">Para siempre</figcaption></figure>
+      </div>
+      <p class="prints-help" data-en="SWIPE THE PHOTOS">DESLIZA LAS FOTOS</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="eyebrow" data-en="WHERE">DÓNDE</p>
+      <h2 data-en="The place">El lugar</h2>
+      <div class="venue" id="venue">
+        <div class="vimg"></div>
+        <div class="vtxt">
+          <h3>Hacienda San Gabriel</h3>
+          <p data-en="Km 12 Highway to Bernal, Querétaro, Mexico">Km 12 Carretera a Bernal, Querétaro, México</p>
+          <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Bernal%2C%20Quer%C3%A9taro" data-en="How to get there">Cómo llegar</a></div>
+        </div>
+        <div class="vellum" id="vellum"><p class="eyebrow" data-en="THE PLACE">EL LUGAR</p><b>San Gabriel</b><small data-en="LIFT THE VELLUM">LEVANTA EL PAPEL</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="duo">
+      <div class="note reveal">
+        <p class="eyebrow" data-en="DRESS CODE">CÓDIGO DE VESTIMENTA</p>
+        <h3 data-en="Garden formal">Formal de jardín</h3>
+        <p data-en="Earth, sage and soft tones. Please save white for the bride. The ceremony is on the lawn: block heels are best.">Tonos tierra, salvia y suaves. Dejemos el blanco para la novia. La ceremonia es en el pasto: mejor tacón ancho.</p>
+        <div class="swatches"><i style="background:#8E9B78"></i><i style="background:#C9B99A"></i><i style="background:#E6D8C3"></i><i style="background:#A88A6A"></i><i style="background:#6E6B5A"></i></div>
+      </div>
+      <div class="note reveal">
+        <p class="eyebrow" data-en="GIFTS">REGALOS</p>
+        <h3 data-en="Your presence is our gift">Tu presencia es nuestro regalo</h3>
+        <p data-en="If you would like to give us something, there will be an envelope box at the reception, or you can find our registry here.">Si deseas obsequiarnos algo, habrá una caja de sobres en la recepción, o puedes ver nuestra mesa de regalos aquí.</p>
+        <div class="btns"><a class="btn line" href="#" onclick="return false" data-en="See the registry">Ver mesa de regalos</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="eyebrow" data-en="WILL YOU JOIN US?">¿NOS ACOMPAÑAS?</p>
+      <h2 data-en="Confirm your seat">Confirma tu lugar</h2>
+      <p id="rsvpby" data-en="Please let us know before May 1, 2027.">Por favor confírmanos antes del 1 de mayo de 2027.</p>
+      <form class="rsvp" id="rsvp" onsubmit="return false">
+        <img class="stamp-seal" src="img/sello.webp" alt="">
+        <label for="rn" data-en="YOUR NAME">TU NOMBRE</label>
+        <input id="rn" autocomplete="name" required>
+        <label data-en="WILL YOU COME?">¿VIENES?</label>
+        <div class="yn" id="yn"><button type="button" data-v="si" aria-pressed="true" data-en="Yes, I'll be there">Sí, ahí estaré</button><button type="button" data-v="no" aria-pressed="false" data-en="I can't make it">No podré ir</button></div>
+        <label for="rp" data-en="HOW MANY PEOPLE">CUÁNTAS PERSONAS</label>
+        <select id="rp"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+        <label for="rm" data-en="A MESSAGE FOR US (OPTIONAL)">UN MENSAJE PARA NOSOTROS (OPCIONAL)</label>
+        <textarea id="rm" rows="2"></textarea>
+        <button class="btn" id="seal-it" type="submit" data-en="Seal my answer">Sellar mi respuesta</button>
+        <p class="thanks" data-en="Sealed! We're opening WhatsApp so you can send it.">¡Sellado! Abrimos WhatsApp para que lo envíes.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <img class="sprig" src="img/ramita.webp" alt="">
+    <div class="names">Sofía &amp; Mateo</div>
+    <p data-en="With love, we're waiting for you.">Con mucho cariño, te esperamos.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var CONFIG = { bride: 'Sofía', groom: 'Mateo', date: '2027-06-12T17:00:00-06:00', end: '2027-06-13T02:00:00-06:00', place: 'Hacienda San Gabriel, Querétaro', whatsapp: '16048391163' };
+  var root = document.documentElement, $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  if (q.get('para')) $('guest').textContent = q.get('para').slice(0, 60);
+
+  // ---------- language ----------
+  var lang = 'es';
+  function setLang(l) {
+    lang = l;
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      if (!el.hasAttribute('data-es')) el.setAttribute('data-es', el.textContent);
+      el.textContent = el.getAttribute(l === 'en' ? 'data-en' : 'data-es');
+    });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l); });
+    root.lang = l;
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); setLang(b.dataset.l); }); });
+  if (q.get('lang') === 'en') setLang('en');   // the couple's language first; guests can switch on the cover
+
+  // ---------- sound (made in the browser, no files) ----------
+  var ac;
+  function audio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} return ac; }
+  function noise(dur, f1, f2, gain, q2) {
+    var a = audio(); if (!a) return;
+    var n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 1.6);
+    var s = a.createBufferSource(); s.buffer = buf;
+    var f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = q2 || 0.8; f.frequency.setValueAtTime(f1, a.currentTime); f.frequency.exponentialRampToValueAtTime(f2, a.currentTime + dur);
+    var g = a.createGain(); g.gain.value = gain;
+    s.connect(f); f.connect(g); g.connect(a.destination); s.start();
+  }
+  function snap() { noise(.09, 2400, 900, .55, 1.4); setTimeout(function () { noise(.05, 1600, 700, .3, 2); }, 40); }   // wax giving way
+  function rustle() { noise(.9, 900, 3200, .16, .6); setTimeout(function () { noise(.7, 1200, 2600, .12, .6); }, 260); }  // paper flaps
+  function thud() { var a = audio(); if (!a) return; var o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(140, a.currentTime); o.frequency.exponentialRampToValueAtTime(55, a.currentTime + .18); g.gain.setValueAtTime(.5, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .22); o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .25); noise(.06, 1200, 500, .25); }
+  function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+
+  // ---------- cover: fit the 9:16 photo over the screen ----------
+  var IMG_R = 2560 / 1440, scene = $('scene'), intro = $('intro');
+  function fit() {
+    var vw = innerWidth, vh = innerHeight, w = vw, h = vw * IMG_R;
+    if (h < vh) { h = vh; w = vh / IMG_R; }
+    scene.style.setProperty('--sw', w + 'px'); scene.style.setProperty('--sh', h + 'px');
+    // the seal and hint follow the flap point (50%, 49.6% of the photo)
+    var cy = vh / 2 + (0.496 - 0.5) * h;
+    $('seal').style.top = cy + 'px';
+    document.querySelector('.hint').style.top = (cy + Math.min(vw * .21, 118)) + 'px';
+  }
+  fit(); addEventListener('resize', fit);
+
+  // light that follows the finger, the mouse or the phone's tilt; drifts slowly on its own
+  var lx = 30, ly = 28, tx = 30, ty = 28, auto = true, t0 = performance.now(), opened = false;
+  function aim(x, y) { tx = Math.max(5, Math.min(95, x)); ty = Math.max(5, Math.min(95, y)); auto = false; clearTimeout(aim.t); aim.t = setTimeout(function () { auto = true; }, 2500); }
+  intro.addEventListener('pointermove', function (e) { var r = scene.getBoundingClientRect(); aim((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); });
+  addEventListener('deviceorientation', function (e) { if (e.gamma == null || opened) return; aim(50 + e.gamma * 1.4, 45 + (e.beta - 40) * 1.1); });
+  (function loop(now) {
+    if (opened) return;
+    if (auto) { var k = (now - t0) / 1000; tx = 50 + Math.sin(k * .35) * 30; ty = 40 + Math.sin(k * .23 + 1) * 22; }
+    lx += (tx - lx) * .06; ly += (ty - ly) * .06;
+    scene.style.setProperty('--lx', lx.toFixed(1) + '%'); scene.style.setProperty('--ly', ly.toFixed(1) + '%');
+    requestAnimationFrame(loop);
+  })(t0);
+
+  // ---------- open ----------
+  function open() {
+    if (opened) return; opened = true;
+    audio(); buzz(14); snap();
+    $('seal').classList.add('press');
+    setTimeout(function () { intro.classList.add('lift', 'untie'); }, 140);
+    // the real card is already waiting under the flaps: nothing swaps, the envelope just opens onto it
+    setTimeout(function () { scrollTo(0, 0); root.classList.add('shown'); rustle(); intro.classList.add('open'); }, 430);
+    setTimeout(function () { root.classList.remove('locked'); intro.style.pointerEvents = 'none'; }, 1700);
+    setTimeout(function () { intro.classList.add('gone'); }, 2300);
+  }
+  $('seal').addEventListener('click', open);
+  if (q.get('vista') === 'sobre') { document.querySelector('.lang').style.display = 'none'; document.querySelector('.hint').style.display = 'none'; }
+  if (q.get('vista') === 'dentro') { opened = true; intro.classList.add('gone'); root.classList.remove('locked'); root.classList.add('shown'); }
+
+  // ---------- reveal on scroll + growing branch ----------
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .18 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  var day = $('day');
+  addEventListener('scroll', function () { var r = day.getBoundingClientRect(), p = (innerHeight * .8 - r.top) / r.height; day.style.setProperty('--grow', Math.max(0, Math.min(1, p)).toFixed(3)); }, { passive: true });
+
+  // ---------- scratch the gold foil ----------
+  (function () {
+    var box = $('scratch'), cv = $('foil'), ctx = cv.getContext('2d'), flakes = $('flakes'), foil = new Image(), ready = false, done = false, moves = 0, last = null, scrSnd = 0;
+    function size() {
+      var r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); paint(r.width, r.height);
+    }
+    function paint(w, h) {
+      ctx.globalCompositeOperation = 'source-over';
+      if (foil.complete && foil.naturalWidth) { var s = Math.max(w / foil.naturalWidth, h / foil.naturalHeight); ctx.drawImage(foil, (w - foil.naturalWidth * s) / 2, (h - foil.naturalHeight * s) / 2, foil.naturalWidth * s, foil.naturalHeight * s); }
+      else { var g = ctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#E9CF94'); g.addColorStop(.5, '#B8914F'); g.addColorStop(1, '#E2C283'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); }
+      // pressed lettering in the foil
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '400 ' + Math.round(w * .15) + 'px "Pinyon Script", cursive';
+      ctx.fillStyle = 'rgba(255,244,214,.55)'; ctx.fillText(lang === 'en' ? 'Scratch here' : 'Rasca aquí', w / 2, h / 2 + 1);
+      ctx.fillStyle = 'rgba(110,80,30,.42)'; ctx.fillText(lang === 'en' ? 'Scratch here' : 'Rasca aquí', w / 2, h / 2 - 1);
+      ready = true;
+    }
+    foil.onload = function () { if (!done) size(); }; foil.src = 'img/oro.webp';
+    function pt(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    function brush(a, b) {
+      ctx.globalCompositeOperation = 'destination-out'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(28, cv.clientWidth * .11); ctx.strokeStyle = '#000';
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    function flake(p) {
+      if (flakes.childElementCount > 40) return;
+      var i = document.createElement('i'), dx = (Math.random() - .5) * 60, dy = 40 + Math.random() * 70, rot = Math.random() * 540;
+      i.style.left = (p.x + 12) + 'px'; i.style.top = (p.y + 12) + 'px'; flakes.appendChild(i);
+      i.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)', opacity: 0 }], { duration: 700 + Math.random() * 500, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = function () { i.remove(); };
+    }
+    function cleared() {
+      var w = cv.width, h = cv.height, data = ctx.getImageData(0, 0, w, h).data, step = 24, n = 0, c = 0;
+      for (var y = 0; y < h; y += step) for (var x = 0; x < w; x += step) { n++; if (data[(y * w + x) * 4 + 3] < 40) c++; }
+      return c / n;
+    }
+    function finish() {
+      if (done) return; done = true; box.classList.add('done'); buzz([10, 40, 10]);
+      for (var k = 0; k < 26; k++) setTimeout(function () { flake({ x: Math.random() * cv.clientWidth, y: Math.random() * cv.clientHeight * .6 }); }, k * 25);
+      $('scratchHelp').style.visibility = 'hidden';
+    }
+    cv.addEventListener('pointerdown', function (e) { if (done) return; try { cv.setPointerCapture(e.pointerId); } catch (x) {} last = pt(e); audio(); });
+    cv.addEventListener('pointermove', function (e) {
+      if (!last || done) return; var p = pt(e); brush(last, p);
+      var dist = Math.hypot(p.x - last.x, p.y - last.y);
+      if (Math.random() < .5) flake(p);
+      if (performance.now() - scrSnd > 70 && dist > 2) { scrSnd = performance.now(); noise(.07, 3200, 2200, Math.min(.12, dist / 200), 1.2); }
+      last = p; if (++moves % 14 === 0 && cleared() > .48) finish();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (t) { cv.addEventListener(t, function () { last = null; if (!done && cleared() > .48) finish(); }); });
+    var ro = new ResizeObserver(function () { if (!done && moves === 0) size(); }); ro.observe(cv);
+  })();
+
+  // ---------- countdown + calendar ----------
+  var T = new Date(CONFIG.date).getTime();
+  function pad(n, l) { n = String(n); while (n.length < l) n = '0' + n; return n; }
+  (function tick() {
+    var d = Math.max(0, T - Date.now()), s = Math.floor(d / 1000);
+    $('cd-d').textContent = pad(Math.floor(s / 86400), 2); $('cd-h').textContent = pad(Math.floor(s % 86400 / 3600), 2);
+    $('cd-m').textContent = pad(Math.floor(s % 3600 / 60), 2); $('cd-s').textContent = pad(s % 60, 2);
+    setTimeout(tick, 1000);
+  })();
+  function gcal(d) { return new Date(d).toISOString().replace(/[-:]|\.\d{3}/g, ''); }
+  $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Boda ' + CONFIG.bride + ' & ' + CONFIG.groom) +
+    '&dates=' + gcal(CONFIG.date) + '/' + gcal(CONFIG.end) + '&location=' + encodeURIComponent(CONFIG.place);
+
+  // ---------- printed photos: swipe or tap the top one away ----------
+  (function () {
+    var stack = Array.prototype.slice.call(document.querySelectorAll('#prints .print'));
+    var tilts = [-4, 3, -1.5, 5];
+    function lay() { stack.forEach(function (p, i) { p.style.zIndex = 10 - i; p.style.transform = 'rotate(' + tilts[i % 4] + 'deg) translateY(' + (i * 3) + 'px)'; }); }
+    lay();
+    function toss(dir) {
+      var top = stack[0]; top.style.transform = 'translateX(' + (dir * 120) + '%) rotate(' + (dir * 24) + 'deg)'; top.style.opacity = '0'; noise(.25, 1800, 900, .08, .7);
+      setTimeout(function () { stack.push(stack.shift()); top.style.transition = 'none'; top.style.opacity = '1'; lay(); void top.offsetWidth; top.style.transition = ''; }, 520);
+    }
+    var sx = null, dragging = null;
+    stack.forEach(function (p) {
+      p.addEventListener('pointerdown', function (e) { if (p !== stack[0]) return; sx = e.clientX; dragging = p; p.style.transition = 'none'; });
+      p.addEventListener('pointermove', function (e) { if (dragging !== p || sx == null) return; var dx = e.clientX - sx; p.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx / 14) + 'deg)'; });
+      p.addEventListener('pointerup', function (e) { if (dragging !== p) return; var dx = e.clientX - sx; p.style.transition = ''; dragging = null; sx = null; if (Math.abs(dx) > 50) toss(dx > 0 ? 1 : -1); else if (Math.abs(dx) < 6) toss(1); else lay(); });
+      p.addEventListener('pointercancel', function () { dragging = null; sx = null; p.style.transition = ''; lay(); });
+    });
+  })();
+
+  // ---------- vellum ----------
+  (function () {
+    var v = $('vellum'), venue = $('venue'), sy = null;
+    function lift() { if (venue.classList.contains('lifted')) return; venue.classList.add('lifted'); noise(.6, 2400, 4200, .07, .5); }
+    v.addEventListener('click', lift);
+    v.addEventListener('pointerdown', function (e) { sy = e.clientY; });
+    v.addEventListener('pointermove', function (e) { if (sy != null && sy - e.clientY > 30) { sy = null; lift(); } });
+  })();
+
+  // ---------- RSVP sealed with wax → WhatsApp ----------
+  var going = 'si';
+  document.querySelectorAll('#yn button').forEach(function (b) { b.addEventListener('click', function () { going = b.dataset.v; document.querySelectorAll('#yn button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $('rp').disabled = going === 'no'; }); });
+  if (q.get('para')) $('rn').value = q.get('para').slice(0, 60);
+  $('rsvp').addEventListener('submit', function () {
+    var name = $('rn').value.trim(); if (!name) { $('rn').focus(); return; }
+    var f = $('rsvp'); f.classList.remove('sealed'); void f.offsetWidth; f.classList.add('sealed');
+    setTimeout(function () { thud(); buzz(30); }, 330);
+    var msg = going === 'si'
+      ? (lang === 'en' ? 'Hi! I confirm for Sofía & Mateo\'s wedding: ' + name + ', ' + $('rp').value + ' people.' : '¡Hola! Confirmo para la boda de Sofía y Mateo: ' + name + ', ' + $('rp').value + ' personas.')
+      : (lang === 'en' ? 'Hi! ' + name + ' here. Sadly I can\'t make it to Sofía & Mateo\'s wedding.' : '¡Hola! Soy ' + name + '. Lamentablemente no podré ir a la boda de Sofía y Mateo.');
+    if ($('rm').value.trim()) msg += '\n' + $('rm').value.trim();
+    setTimeout(function () { window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); }, 1400);
+  });
+})();
+</script>
+
+<div id="ilu-nav" hidden>
+<style>
+#ilu-back,#ilu-cta{position:fixed;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;border-radius:999px;text-decoration:none;font:500 13px/1 Jost,"Avenir Next",system-ui,sans-serif;letter-spacing:.03em;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .5s ease,transform .5s ease;-webkit-font-smoothing:antialiased}
+#ilu-back{top:calc(12px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));padding:0 15px 0 11px;background:rgba(255,252,246,.88);color:#3A2A26;box-shadow:0 8px 20px -10px rgba(40,25,20,.5),inset 0 0 0 1px rgba(182,138,78,.45)}
+#ilu-back svg{width:16px;height:16px}
+#ilu-cta{left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:0 22px;min-height:46px;font-weight:600;font-size:14px;color:#3A2210;background:linear-gradient(180deg,#F7E4B4 0%,#EBC988 34%,#D6A963 70%,#C4914D 100%);box-shadow:inset 0 0 0 1px rgba(170,120,55,.3),0 12px 26px -12px rgba(110,70,30,.65),0 0 22px rgba(236,204,140,.5);white-space:nowrap}
+#ilu-cta.off{opacity:0;transform:translate(-50%,24px);pointer-events:none}
+@media (prefers-reduced-motion: reduce){#ilu-back,#ilu-cta{transition:none}}
+</style>
+<a id="ilu-back" href="/nuevo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Volver</span></a>
+<a id="ilu-cta" class="off" href="/nuevo/crear/">Quiero una así ✨</a>
+</div>
+<script>
+(function(){
+  if (window.top !== window) return; /* inside the preview on the collection page: it has its own buttons */
+  var q = new URLSearchParams(location.search), c = q.get('c') || 'bodas', d = q.get('d') || 'relieve-olivo';
+  var lg = 'es'; try { lg = (q.get('lang') || localStorage.getItem('ilu-lang') || 'es').slice(0, 2); } catch (e) {} var en = lg === 'en', fr = lg === 'fr';
+  var nav = document.getElementById('ilu-nav'), back = document.getElementById('ilu-back'), cta = document.getElementById('ilu-cta');
+  back.href = '/nuevo/coleccion/' + c + '/#disenos'; cta.href = '/nuevo/?evento=' + c + '&diseno=' + encodeURIComponent('Relieve de Olivo') + '#imagina';
+  back.querySelector('span').textContent = fr ? 'Retour' : en ? 'Back' : 'Volver'; cta.textContent = fr ? 'J’en veux une comme ça ✨' : en ? 'I want one like this ✨' : 'Quiero una así ✨';
+  if ('0' === '1') { back.href = '/empresas/#demos'; cta.href = '/empresas/#propuesta'; }
+  back.addEventListener('click', function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} });
+  nav.hidden = false;
+  var last = scrollY, shown = false;
+  if ('1' === '1') shown = true; /* these demos have their own "scroll" hint at the bottom: the button waits for the guest to scroll */
+  else setTimeout(function () { shown = true; cta.classList.remove('off'); }, 3500);
+  addEventListener('scroll', function () { if (!shown) return; var y = scrollY; if (y > last + 8) cta.classList.add('off'); else if (y < last - 8 || innerHeight + y >= document.documentElement.scrollHeight - 40) cta.classList.remove('off'); last = y; }, { passive: true });
+})();
+</script>
+
+<div id="ilu-freeze">
+<style>
+#ilu-pause{position:fixed;z-index:2147483001;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;padding:0;color:#3A2A26;background:rgba(255,252,246,.82);box-shadow:inset 0 0 0 1px rgba(182,138,78,.45),0 8px 18px -8px rgba(40,25,20,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}
+#ilu-pause svg{width:15px;height:15px}
+#ilu-pause .pl{display:none} html.ilu-frozen #ilu-pause .pa{display:none} html.ilu-frozen #ilu-pause .pl{display:block}
+html.ilu-frozen *,html.ilu-frozen *::before,html.ilu-frozen *::after{animation-play-state:paused!important}
+</style>
+<button id="ilu-pause" type="button" aria-pressed="false" aria-label="Pausar animación"><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+<script>
+/* pause button: freezes every animation so a guest (or the designer) can stop at any moment */
+(function(){
+  var raf=window.requestAnimationFrame.bind(window), q=[], frozen=false, paused=[];
+  window.requestAnimationFrame=function(cb){ if(frozen){ q.push(cb); return 0; } return raf(cb); };
+  var b=document.getElementById('ilu-pause'), en=false; try{ en=localStorage.getItem('ilu-lang')==='en'||localStorage.getItem('ilusion-lang')==='en'; }catch(e){}
+  function label(){ b.setAttribute('aria-label', frozen ? (en?'Resume animation':'Continuar animación') : (en?'Pause animation':'Pausar animación')); b.setAttribute('aria-pressed', String(frozen)); }
+  b.addEventListener('click', function(e){
+    e.stopPropagation(); frozen=!frozen; document.documentElement.classList.toggle('ilu-frozen', frozen);
+    if(frozen){ paused=(document.getAnimations?document.getAnimations():[]).filter(function(a){ return a.playState==='running'; }); paused.forEach(function(a){ try{a.pause();}catch(x){} }); }
+    else { paused.forEach(function(a){ try{a.play();}catch(x){} }); paused=[]; var cbs=q; q=[]; cbs.forEach(function(cb){ raf(cb); }); }
+    label();
+  });
+  label();
+})();
+</script>
+</div>
+
+</body>
+</html>
