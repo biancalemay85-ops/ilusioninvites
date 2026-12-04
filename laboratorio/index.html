@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Laboratorio de interacciones · Ilusión Invites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
+<style>
+/* Ilusión · interaction lab: four touch prototypes for future invitations.
+   1 lovebirds that draw a heart · 2 silk that ripples · 3 stained glass lit by the phone's tilt · 4 thick crystal over a photo */
+:root { --ink: #3E3A31; --soft: #6E6758; --sage: #6E7B5A; --gold: #B8935A; --paper: #F4EDE1; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--paper) url(img/papel.webp) center / 700px; color: var(--ink); font-family: Jost, system-ui, sans-serif; }
+header { padding: 34px 22px 8px; text-align: center; }
+header small { font: 500 11px Cinzel, serif; letter-spacing: .32em; color: var(--sage); }
+header h1 { font: 400 46px/1.05 'Pinyon Script', cursive; margin: 10px 0 8px; color: #4A5340; font-weight: 400; }
+header p { margin: 0 auto; max-width: 30em; font-size: 15px; line-height: 1.6; color: var(--soft); }
+.motion { display: inline-flex; align-items: center; gap: 8px; margin: 16px auto 0; min-height: 44px; padding: 0 20px; border: 0; border-radius: 40px; font: 500 14px Jost, sans-serif; color: #fff; background: linear-gradient(180deg, #8E9B78, #6E7B5A); box-shadow: 0 8px 16px -8px rgba(70,80,50,.6); cursor: pointer; }
+.motion[hidden] { display: none; }
+section { padding: 30px 0 10px; }
+.label { text-align: center; padding: 0 22px 12px; }
+.label b { display: block; font: 500 11px Cinzel, serif; letter-spacing: .3em; color: var(--sage); }
+.label h2 { font: 500 26px/1.2 'Cormorant Garamond', serif; margin: 6px 0 2px; }
+.label p { margin: 0; font-size: 14px; color: var(--soft); }
+.stage { position: relative; width: min(100%, 520px); height: min(78svh, 760px); margin: 0 auto; overflow: hidden; touch-action: none; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hint { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font: 500 10.5px Cinzel, serif; letter-spacing: .3em; color: rgba(62,58,49,.7); pointer-events: none; transition: opacity .6s; }
+.dark .hint { color: rgba(255,248,232,.8); }
+.names { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+.names.on { opacity: 1; }
+.names b { display: block; font: 400 44px/1 'Pinyon Script', cursive; color: #4A5340; font-weight: 400; }
+.names span { font: 500 11px Cinzel, serif; letter-spacing: .32em; color: var(--gold); }
+.story { position: absolute; left: 50%; bottom: 52px; transform: translate(-50%, 10px); padding: 12px 20px; border-radius: 16px; background: rgba(255,251,242,.9); box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); text-align: center; opacity: 0; transition: opacity .5s, transform .5s; pointer-events: none; white-space: nowrap; }
+.story.on { opacity: 1; transform: translate(-50%, 0); }
+.story b { display: block; font: 500 11px Cinzel, serif; letter-spacing: .26em; color: var(--gold); }
+.story span { font: 500 19px 'Cormorant Garamond', serif; color: var(--ink); }
+.fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 30px; text-align: center; color: var(--soft); }
+footer { padding: 30px 22px 60px; text-align: center; font-size: 13px; color: var(--soft); }
+</style>
+</head>
+<body>
+<header>
+  <small>ILUSIÓN INVITES</small>
+  <h1>Laboratorio</h1>
+  <p>Cuatro detalles que responden a tu dedo y al movimiento de tu teléfono. Pruébalos y dime cuáles quieres en las próximas invitaciones.</p>
+  <button class="motion" id="motion" hidden>Activar el movimiento del teléfono</button>
+</header>
+
+<section>
+  <div class="label"><b>1 · PALOMAS</b><h2>Vuelan y dibujan un corazón</h2><p>Toca una paloma. Después arrástrala: la otra la sigue.</p></div>
+  <div class="stage" id="birds"><canvas id="cvBirds"></canvas>
+    <div class="names" id="birdNames"><b>Sofía &amp; Mateo</b><span>12 · 06 · 2027</span></div>
+    <div class="hint" id="birdHint">TOCA LAS PALOMAS</div></div>
+</section>
+
+<section>
+  <div class="label"><b>2 · SEDA</b><h2>Seda que respira</h2><p>Pasa el dedo: la tela se mueve como agua. Inclina el teléfono y cambia el brillo.</p></div>
+  <div class="stage" id="silk"><canvas id="cvSilk"></canvas><div class="hint">TOCA LA SEDA</div></div>
+</section>
+
+<section>
+  <div class="label"><b>3 · VITRAL</b><h2>La luz pasa por el vidrio</h2><p>Inclina el teléfono (o arrastra) para mover el sol. Toca un vidrio para ver un momento de su historia.</p></div>
+  <div class="stage dark" id="glass" style="height:min(92svh,860px)"><canvas id="cvGlass"></canvas>
+    <div class="story" id="story"><b id="storyY">2019</b><span id="storyT">Nos conocimos</span></div>
+    <div class="hint">INCLINA O TOCA EL VITRAL</div></div>
+</section>
+
+<section>
+  <div class="label"><b>4 · CRISTAL</b><h2>Un cristal grueso sobre su foto</h2><p>Arrastra el cristal: aumenta, dobla la luz y brilla en el borde.</p></div>
+  <div class="stage dark" id="lens"><canvas id="cvLens"></canvas><div class="hint">ARRASTRA EL CRISTAL</div></div>
+</section>
+
+<footer>Prototipos · Ilusión Invites · diciembre 2026</footer>
+
+<script>
+(function () {
+  // ================= shared: tilt (phone) with finger / auto fallback =================
+  var tilt = { x: 0, y: 0, tx: 0, ty: 0, live: false };
+  function onOri(e) { if (e.gamma == null) return; tilt.live = true; tilt.tx = Math.max(-1, Math.min(1, e.gamma / 30)); tilt.ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); }
+  var mb = document.getElementById('motion');
+  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+    mb.hidden = false;
+    mb.onclick = function () { DeviceOrientationEvent.requestPermission().then(function (s) { if (s === 'granted') { addEventListener('deviceorientation', onOri); mb.hidden = true; } }).catch(function () {}); };
+  } else addEventListener('deviceorientation', onOri);
+  var T0 = performance.now();
+  function tickTilt(now) {
+    if (!tilt.live) { var k = (now - T0) / 1000; tilt.tx = Math.sin(k * .45) * .7; tilt.ty = Math.sin(k * .31 + 1) * .5; }
+    tilt.x += (tilt.tx - tilt.x) * .08; tilt.y += (tilt.ty - tilt.y) * .08;
+  }
+  function visible(el) { var r = el.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50; }
+  function fit(cv) { var r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); var w = Math.round(r.width * d), h = Math.round(r.height * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return d; }
+  function img(src) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
+  var ac; function bell(f) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); [1, 2.76, 5.4].forEach(function (m, i) { var o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f * m; g.gain.setValueAtTime(.12 / (i + 1), ac.currentTime); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + 2.2 - i * .5); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 2.3); }); } catch (e) {} }
+
+  // ================= WebGL helper =================
+  function gl(cv, frag) {
+    var g = cv.getContext('webgl', { premultipliedAlpha: false, antialias: false }); if (!g) return null;
+    function sh(t, s) { var o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(o)); return o; }
+    var p = g.createProgram(); g.attachShader(p, sh(g.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Position=vec4(a,0,1);}')); g.attachShader(p, sh(g.FRAGMENT_SHADER, 'precision highp float;varying vec2 v;' + frag)); g.linkProgram(p); g.useProgram(p);
+    var b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
+    var loc = g.getAttribLocation(p, 'a'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
+    var U = {}; function u(n) { return U[n] || (U[n] = g.getUniformLocation(p, n)); }
+    function tex(im, unit, name) { var t = g.createTexture(); g.activeTexture(g.TEXTURE0 + unit); g.bindTexture(g.TEXTURE_2D, t); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); g.uniform1i(u(name), unit); g.uniform2f(u(name + 'S'), im.naturalWidth, im.naturalHeight); }
+    return { g: g, u: u, tex: tex, draw: function () { g.viewport(0, 0, cv.width, cv.height); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); } };
+  }
+  // cover-fit uv helper used in shaders
+  var COVER = 'vec2 cover(vec2 uv,vec2 res,vec2 ts){float r=res.x/res.y,t=ts.x/ts.y;vec2 s=r>t?vec2(1.,t/r):vec2(r/t,1.);return (uv-.5)*s+.5;}';
+
+  // ================= 1 · LOVEBIRDS =================
+  (async function () {
+    var cv = document.getElementById('cvBirds'), stage = document.getElementById('birds'), ctx = cv.getContext('2d');
+    var frames = await Promise.all([1, 2, 3, 4].map(function (i) { return img('img/paloma-' + i + '.webp'); }));
+    var sprig = await img('img/ramita.webp');
+    if (frames.some(function (f) { return !f; })) { stage.insertAdjacentHTML('beforeend', '<div class="fallback">Faltan las imágenes de las palomas.</div>'); return; }
+    var W = 0, H = 0, dpr = 1, trail = [], state = 'idle', t0 = 0, names = document.getElementById('birdNames'), hint = document.getElementById('birdHint');
+    function heart(t) { var x = 16 * Math.pow(Math.sin(t), 3), y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); return { x: W / 2 + x * W * .026, y: H * .43 - y * W * .026 }; }
+    function Bird(side) { this.side = side; this.x = 0; this.y = 0; this.vx = 0; this.vy = 0; this.face = side; this.phase = Math.random() * 4; this.flap = 1; }
+    var A = new Bird(1), B = new Bird(-1), drag = null;
+    function home(b) { return { x: W / 2 + b.side * W * .2, y: H * .74 - (b.side > 0 ? 6 : 0) }; }
+    function resize() { dpr = fit(cv); W = cv.width / dpr; H = cv.height / dpr; [A, B].forEach(function (b) { if (!b.x) { var h = home(b); b.x = h.x; b.y = h.y; } }); names.style.top = (H * .43 - W * .026 * 1.5 - 30) + 'px'; }
+    resize(); addEventListener('resize', resize);
+    function steer(b, tx, ty, k, dt) { var ax = (tx - b.x) * k - b.vx * 2 * Math.sqrt(k), ay = (ty - b.y) * k - b.vy * 2 * Math.sqrt(k); b.vx += ax * dt; b.vy += ay * dt; b.x += b.vx * dt; b.y += b.vy * dt; }
+    function go() { if (state === 'drawing') return; state = 'drawing'; t0 = performance.now(); trail = []; names.classList.remove('on'); hint.style.opacity = 0; bell(660); }
+    stage.addEventListener('pointerdown', function (e) {
+      var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      var hit = [A, B].filter(function (b) { return Math.hypot(b.x - x, b.y - y) < 60; })[0];
+      if (hit && state !== 'drawing') { drag = hit; try { stage.setPointerCapture(e.pointerId); } catch (x) {} if (state === 'idle') { state = 'free'; hint.style.opacity = 0; } }
+      else if (state === 'idle' || state === 'done' || state === 'free') go();
+    });
+    stage.addEventListener('pointermove', function (e) { if (!drag) return; var r = cv.getBoundingClientRect(); drag.tx = e.clientX - r.left; drag.ty = e.clientY - r.top; });
+    ['pointerup', 'pointercancel'].forEach(function (t) { stage.addEventListener(t, function () { if (drag) { drag.tx = drag.ty = null; drag = null; } }); });
+    var last = performance.now(), DUR = 4200;
+    function frame(now) {
+      requestAnimationFrame(frame); if (!visible(stage)) { last = now; return; }
+      var dt = Math.min(.05, (now - last) / 1000); last = now; resize();
+      if (state === 'drawing') {
+        var p = Math.min(1, (now - t0) / DUR), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, t = e * Math.PI;
+        var pa = heart(t), pb = heart(-t);
+        steer(A, pa.x, pa.y, 160, dt); steer(B, pb.x, pb.y, 160, dt);
+        if (p < 1) { trail.push({ a: heart(t), b: heart(-t) }); }
+        if (p >= 1 && now - t0 > DUR + 600) { state = 'done'; names.classList.add('on'); bell(880); setTimeout(function () { bell(1175); }, 280); }
+      } else if (state === 'done') {
+        var top = heart(0), off = 26 + Math.sin(now / 900) * 3;
+        steer(A, top.x + off, top.y - 40 + Math.sin(now / 500) * 4, 30, dt); steer(B, top.x - off, top.y - 40 + Math.cos(now / 520) * 4, 30, dt);
+      } else {
+        [A, B].forEach(function (b) {
+          var other = b === A ? B : A, tx, ty;
+          if (b.tx != null) { tx = b.tx; ty = b.ty; }
+          else if (drag && drag !== b) { tx = drag.x - drag.side * 70 * (drag.face); ty = drag.y + 10; tx = drag.x + (b.side - drag.side) * 34 * -1; ty = drag.y + 18 + Math.sin(now / 300) * 6; }
+          else { var h = home(b); tx = h.x; ty = h.y + Math.sin(now / 700 + b.side) * 5; }
+          steer(b, tx, ty, b.tx != null ? 90 : 26, dt);
+        });
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      if (sprig) { var sw = W * .9, shh = sw * sprig.naturalHeight / sprig.naturalWidth; ctx.globalAlpha = .9; ctx.drawImage(sprig, (W - sw) / 2, H * .8, sw, shh); ctx.globalAlpha = 1; }
+      // golden heart trail
+      if (trail.length > 1) {
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        [['a'], ['b']].forEach(function (k) {
+          ctx.beginPath(); trail.forEach(function (q, i) { var pt = q[k[0]]; i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y); });
+          ctx.shadowColor = 'rgba(214,170,90,.9)'; ctx.shadowBlur = 14; ctx.strokeStyle = 'rgba(206,162,88,.95)'; ctx.lineWidth = 2.2; ctx.stroke();
+          ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,240,205,.9)'; ctx.lineWidth = .8; ctx.stroke();
+        });
+        for (var s = 0; s < 6; s++) { var q = trail[Math.floor(Math.random() * trail.length)], pt = q[Math.random() < .5 ? 'a' : 'b']; ctx.fillStyle = 'rgba(255,236,190,' + (.4 + Math.random() * .6) + ')'; ctx.beginPath(); ctx.arc(pt.x + (Math.random() - .5) * 4, pt.y + (Math.random() - .5) * 4, Math.random() * 1.6, 0, 7); ctx.fill(); }
+      }
+      // birds
+      [B, A].forEach(function (b) {
+        var sp = Math.hypot(b.vx, b.vy); if (Math.abs(b.vx) > 8) b.face = b.vx > 0 ? 1 : -1; else if (state === 'done') b.face = b === A ? -1 : 1; else if (!drag && state !== 'drawing') b.face = -b.side;
+        b.phase += dt * (6 + Math.min(10, sp / 25)); var f = frames[Math.floor(b.phase) % 4];
+        var bw = Math.min(W * .24, 120), bh = bw * f.naturalHeight / f.naturalWidth;
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.max(-.35, Math.min(.35, b.vy / 600)) * b.face); ctx.scale(b.face, 1);
+        ctx.shadowColor = 'rgba(60,50,30,.25)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 8; ctx.drawImage(f, -bw / 2, -bh / 2, bw, bh); ctx.restore();
+      });
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  // ================= 2 · SILK =================
+  (async function () {
+    var cv = document.getElementById('cvSilk'), stage = document.getElementById('silk'), im = await img('img/seda.webp');
+    var G = gl(cv, COVER + `
+uniform sampler2D tx;uniform vec2 txS;uniform vec2 res;uniform float t;uniform vec2 tilt;uniform vec4 rp[12];uniform vec3 press;
+float hgt(vec2 p){float a=res.x/res.y;vec2 q=vec2(p.x*a,p.y);float h=.55*sin(q.x*2.4+q.y*3.9+t*.42)+.38*sin(-q.x*3.3+q.y*2.2+t*.31+1.3)+.14*sin(q.x*6.2-q.y*4.8+t*.66)+.07*sin(q.x*11.-q.y*9.+t*.9);
+ for(int i=0;i<12;i++){vec4 r=rp[i];float age=t-r.z;if(r.w<.5||age<0.||age>4.)continue;vec2 d=q-vec2(r.x*a,r.y);float L=length(d);float front=age*.32;h+=.75*sin((L-front)*30.)*exp(-abs(L-front)*9.)*exp(-age*.9)*smoothstep(0.,.05,front-L+.08);}
+ if(press.z>.5){vec2 d=q-vec2(press.x*a,press.y);h-=.6*exp(-dot(d,d)*70.);}
+ return h;}
+void main(){vec2 e=vec2(1.5/res.y,0.);float h=hgt(v),hx=hgt(v+e.xy)-hgt(v-e.xy),hy=hgt(v+e.yx)-hgt(v-e.yx);vec3 n=normalize(vec3(-hx*7.,-hy*7.,1.));
+ vec2 uv=cover(v+n.xy*.028,res,txS);vec3 base=texture2D(tx,uv).rgb;
+ vec3 L=normalize(vec3(.35+tilt.x*.7,-.45+tilt.y*.6,.75));vec3 V=vec3(0,0,1);vec3 H=normalize(L+V);
+ float dif=.62+.5*max(dot(n,L),0.);float sh=pow(max(dot(n,H),0.),40.)*.55+pow(max(dot(n,H),0.),8.)*.12;
+ float k=dot(n.xy,vec2(5.,3.))+tilt.x*2.+tilt.y*1.5+h*1.4;vec3 iri=.5+.5*cos(vec3(0.,2.1,4.2)+k);
+ vec3 col=base*dif+sh*mix(vec3(1.,.97,.92),iri,.55)+.05*iri*smoothstep(.2,1.,h);
+ col*=.92+.08*h;gl_FragColor=vec4(col,1.);}`);
+    if (!G || !im) { stage.insertAdjacentHTML('beforeend', '<div class="fallback">Este teléfono no puede mostrar la seda.</div>'); return; }
+    G.tex(im, 0, 'tx');
+    var rp = new Float32Array(48), ri = 0, lastAdd = 0, pressing = [0, 0, 0], t0 = performance.now();
+    function uvOf(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
+    function add(u, now) { rp.set([u[0], u[1], (now - t0) / 1000, 1], (ri++ % 12) * 4); }
+    stage.addEventListener('pointerdown', function (e) { try { stage.setPointerCapture(e.pointerId); } catch (x) {} var u = uvOf(e), now = performance.now(); add(u, now); pressing = [u[0], u[1], 1]; });
+    stage.addEventListener('pointermove', function (e) { var now = performance.now(), u = uvOf(e); if (pressing[2]) pressing = [u[0], u[1], 1]; if (now - lastAdd > 90 && (pressing[2] || e.pointerType === 'mouse')) { lastAdd = now; add(u, now); } });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { stage.addEventListener(t, function () { pressing[2] = 0; }); });
+    (function loop(now) {
+      requestAnimationFrame(loop); tickTilt(now); if (!visible(stage)) return; fit(cv);
+      G.g.uniform2f(G.u('res'), cv.width, cv.height); G.g.uniform1f(G.u('t'), (now - t0) / 1000); G.g.uniform2f(G.u('tilt'), tilt.x, tilt.y);
+      G.g.uniform4fv(G.u('rp'), rp); G.g.uniform3f(G.u('press'), pressing[0], pressing[1], pressing[2]); G.draw();
+    })(t0);
+  })();
+
+  // ================= 3 · STAINED GLASS =================
+  (async function () {
+    var cv = document.getElementById('cvGlass'), stage = document.getElementById('glass'), im = await img('img/vitral.webp'), paper = await img('img/papel.webp');
+    var G = gl(cv, COVER + `
+uniform sampler2D tx;uniform vec2 txS;uniform sampler2D pp;uniform vec2 ppS;uniform vec2 res;uniform float t;uniform vec2 sun;uniform vec3 pulse;
+float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
+vec3 win(vec2 uv){return texture2D(tx,uv).rgb;}
+void main(){float split=.7;vec3 col;
+ if(v.y<split){vec2 wv=vec2(v.x,v.y/split);vec2 uv=cover(wv,vec2(res.x,res.y*split),txS);
+  vec2 sp=vec2(.5+sun.x*.45,.28+sun.y*.35);float d=distance(wv*vec2(res.x/(res.y*split),1.),sp*vec2(res.x/(res.y*split),1.));
+  vec2 seed=vec2(sin(uv.y*90.+sun.x*3.),cos(uv.x*80.+sun.y*3.))*.0012;vec3 c=win(uv+seed);
+  float lead=1.-smoothstep(.10,.22,lum(c));
+  float e=1.2/res.y;float gx=lum(win(uv+vec2(e,0.)))-lum(win(uv-vec2(e,0.)));float gy=lum(win(uv+vec2(0.,e)))-lum(win(uv-vec2(0.,e)));
+  vec3 n=normalize(vec3(-gx*6.,-gy*6.,1.));vec3 L=normalize(vec3(sun.x*.8,-sun.y*.8,.6));float glint=pow(max(dot(reflect(-L,n),vec3(0,0,1)),0.),14.)*(1.-lead)*.9;
+  float I=.36+.85*exp(-d*d*5.)+.22*exp(-d*d*.8);
+  if(pulse.z>0.){float pd=distance(wv,pulse.xy);I+=pulse.z*1.4*exp(-pd*pd*22.);}
+  col=c*I*(1.-lead*.55)+glint*vec3(1.,.96,.88)+c*c*.35*exp(-d*d*6.);
+ } else {float fy=(v.y-split)/(1.-split);vec2 puv=cover(v,res,ppS);vec3 floorc=texture2D(pp,fract(puv*3.)).rgb;
+  float w=.5+fy*.55;vec2 wv=vec2((v.x-.5-sun.x*.18*(.3+fy))/w+.5,1.-(fy-.06+sun.y*.05)/.9);
+  vec3 acc=vec3(0.);for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){acc+=win(cover(clamp(wv+vec2(float(i),float(j))*.006,0.,1.),vec2(res.x,res.y*split),txS));}acc/=9.;
+  float m=smoothstep(-.02,.03,wv.x)*smoothstep(1.02,.97,wv.x)*smoothstep(-.02,.03,wv.y)*smoothstep(1.02,.97,wv.y);
+  float I=(.7+.6*exp(-dot(wv-vec2(.5+sun.x*.3,.4),wv-vec2(.5+sun.x*.3,.4))*3.));
+  col=floorc*(.5+.08*fy)+floorc*acc*1.25*m*I+acc*acc*.18*m*I;col*=1.-.18*fy;}
+ gl_FragColor=vec4(col,1.);}`);
+    if (!G || !im) { stage.insertAdjacentHTML('beforeend', '<div class="fallback">Este teléfono no puede mostrar el vitral.</div>'); return; }
+    G.tex(im, 0, 'tx'); if (paper) G.tex(paper, 1, 'pp');
+    var sun = { x: 0, y: 0 }, fx = null, pulse = [0, 0, 0], pt0 = 0, t0 = performance.now(), story = document.getElementById('story');
+    var MOM = [['2019', 'Nos conocimos', 'We met'], ['2022', 'Nuestro primer viaje', 'Our first trip'], ['2026', '¡Dijo que sí!', 'She said yes!']];
+    var down = null;
+    stage.addEventListener('pointerdown', function (e) { try { stage.setPointerCapture(e.pointerId); } catch (x) {} var r = cv.getBoundingClientRect(); down = [e.clientX, e.clientY, performance.now()]; fx = [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1]; });
+    stage.addEventListener('pointermove', function (e) { if (!down) return; var r = cv.getBoundingClientRect(); fx = [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1]; });
+    stage.addEventListener('pointerup', function (e) {
+      if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8) {
+        var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height / .7;
+        if (y < 1) { pulse = [x, y, 1]; pt0 = performance.now(); var m = MOM[Math.min(2, Math.floor(y * 3))]; document.getElementById('storyY').textContent = m[0]; document.getElementById('storyT').textContent = m[1]; story.classList.add('on'); clearTimeout(story.t); story.t = setTimeout(function () { story.classList.remove('on'); }, 2600); bell(990); }
+      }
+      down = null; setTimeout(function () { if (!down) fx = null; }, 1500);
+    });
+    (function loop(now) {
+      requestAnimationFrame(loop); tickTilt(now); if (!visible(stage)) return; fit(cv);
+      var tx = fx ? fx[0] : tilt.x, ty = fx ? fx[1] * .8 : tilt.y; sun.x += (tx - sun.x) * .1; sun.y += (ty - sun.y) * .1;
+      var pz = pulse[2] ? Math.max(0, 1 - (now - pt0) / 1400) : 0;
+      G.g.uniform2f(G.u('res'), cv.width, cv.height); G.g.uniform1f(G.u('t'), (now - t0) / 1000); G.g.uniform2f(G.u('sun'), sun.x, sun.y); G.g.uniform3f(G.u('pulse'), pulse[0], pulse[1], pz); G.draw();
+    })(t0);
+  })();
+
+  // ================= 4 · CRYSTAL OVER A PHOTO =================
+  (async function () {
+    var cv = document.getElementById('cvLens'), stage = document.getElementById('lens'), im = await img('img/foto.webp');
+    var G = gl(cv, COVER + `
+uniform sampler2D tx;uniform vec2 txS;uniform vec2 res;uniform vec2 c;uniform float R;uniform vec2 tilt;uniform float pr;
+vec3 ph(vec2 uv){return texture2D(tx,cover(uv,res,txS)).rgb;}
+void main(){vec2 px=v*res;vec2 d=(px-c)/R;float r=length(d);vec3 col=ph(v);
+ vec2 Ld=normalize(vec2(-.55+tilt.x*.6,-.7+tilt.y*.5)+1e-4);
+ // shadow + caustic on the photo around the dome
+ float sd=length((px-c+Ld*R*-.18)/R);col*=1.-.5*smoothstep(1.32,.96,sd)*step(1.,r);
+ float cd=length((px-c-Ld*R*.55)/R);col+=vec3(1.,.95,.85)*.22*smoothstep(1.18,1.0,cd)*smoothstep(.96,1.04,cd)*step(1.,r);
+ if(r<1.){float z=sqrt(1.-r*r);vec2 n=d;float mag=.78;
+  vec2 base=c/res+(v-c/res)*mag;float k=pow(1.-z,1.6)*.55;
+  vec3 g;g.r=ph(base-n*k*1.00*R/res.y*vec2(res.y/res.x,1.)).r;g.g=ph(base-n*k*1.06*R/res.y*vec2(res.y/res.x,1.)).g;g.b=ph(base-n*k*1.13*R/res.y*vec2(res.y/res.x,1.)).b;
+  float fres=pow(1.-z,3.);vec3 N=normalize(vec3(d,z));vec3 L=normalize(vec3(Ld*-1.,.9));float sp=pow(max(dot(reflect(-L,N),vec3(0,0,1)),0.),60.);float sp2=pow(max(dot(reflect(-L,N),vec3(0,0,1)),0.),9.);
+  col=g*(1.02+.06*z)+fres*.32*vec3(1.,.98,.95)+sp*.9+sp2*.08;
+  float rim=smoothstep(.86,1.,r);col=mix(col,col*.6+vec3(.05),rim*.7);float bev=smoothstep(.8,.9,r)*smoothstep(.97,.9,r)*max(dot(normalize(d+1e-4),-Ld),0.);col+=vec3(1.,.97,.9)*bev*.35;col+=vec3(1.)*smoothstep(.975,.995,r)*smoothstep(1.,.995,r)*.55;
+  col*=1.-pr*.04;}
+ gl_FragColor=vec4(col,1.);}`);
+    if (!G || !im) { stage.insertAdjacentHTML('beforeend', '<div class="fallback">Este teléfono no puede mostrar el cristal.</div>'); return; }
+    G.tex(im, 0, 'tx');
+    var c = null, target = null, drag = false, pr = 0;
+    function px(e) { var r = cv.getBoundingClientRect(), d = cv.width / r.width; return [(e.clientX - r.left) * d, (e.clientY - r.top) * d]; }
+    stage.addEventListener('pointerdown', function (e) { try { stage.setPointerCapture(e.pointerId); } catch (x) {} drag = true; target = px(e); });
+    stage.addEventListener('pointermove', function (e) { if (drag) target = px(e); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { stage.addEventListener(t, function () { drag = false; }); });
+    (function loop(now) {
+      requestAnimationFrame(loop); tickTilt(now); if (!visible(stage)) return; fit(cv);
+      var R = Math.min(cv.width, cv.height) * .27;
+      if (!c) c = [cv.width * .5, cv.height * .36];
+      var tg = target || [cv.width * .5 + Math.sin(now / 2200) * cv.width * .05, cv.height * .36 + Math.cos(now / 2600) * cv.height * .03];
+      c[0] += (tg[0] - c[0]) * (drag ? .3 : .06); c[1] += (tg[1] - c[1]) * (drag ? .3 : .06);
+      pr += ((drag ? 1 : 0) - pr) * .15;
+      G.g.uniform2f(G.u('res'), cv.width, cv.height); G.g.uniform2f(G.u('c'), c[0], c[1]); G.g.uniform1f(G.u('R'), R * (1 + pr * .04)); G.g.uniform2f(G.u('tilt'), tilt.x, tilt.y); G.g.uniform1f(G.u('pr'), pr); G.draw();
+    })(performance.now());
+  })();
+})();
+</script>
+</body>
+</html>
