@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Invitación de XV años de ejemplo: sobre lila en relieve, satén, perlas y plata.">
+<meta name="description" content="Invitación de XV años de ejemplo: sobre lila en relieve, cortinas de satén con moño, perlas y plata.">
 <meta property="og:title" content="Mis XV · Ana Paula 💜">
-<meta property="og:description" content="Sábado 6 de marzo de 2027 · Hacienda Los Lirios, Puebla. Rompe el sello de mariposa y desata el moño para abrir tu invitación.">
+<meta property="og:description" content="Sábado 6 de marzo de 2027 · Hacienda Los Lirios, Puebla. Rompe el sello de mariposa y jala el listón para abrir las cortinas de tu invitación.">
 <meta property="og:image" content="https://ilusioninvites.com/demos/xv-caja-musica/img/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,7 +34,8 @@
 <style>
 /* XV Ana Paula · lilac relief envelope, lavender satin and pearls, polished silver.
    Real photographed objects; code only moves them. Moments with a purpose:
-   break the butterfly seal → the envelope opens onto satin · untie the bow → the satin slides off like water and glitter falls
+   break the butterfly seal → the envelope opens onto two satin curtains tied with a ribbon · pull the ribbon's loose end →
+   the bow comes undone and the curtains glide apart to the sides while glitter falls · her waltz, "Sobre las olas", plays throughout
    · touch the satin sections and they ripple · tap her cameo to see her whole dress · your RSVP prints your pass. */
 :root {
   --lav: #B9A7D6; --lav-d: #7D6AA3; --lav-l: #E7DFF3; --plum: #4B3A63; --silver: #C9CBD3; --silver-d: #8D909B; --pearl: #F7F3FA;
@@ -54,12 +55,11 @@ button { font: inherit; color: inherit; }
 /* ================= COVER: the screen IS the envelope ================= */
 .intro { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: transparent; perspective: 1600px; touch-action: none; }
 .intro.gone { visibility: hidden; }
-/* lavender satin over the card, waiting under the flaps; it ripples like water and later slides away */
-.satin { position: absolute; left: 0; right: 0; top: -34px; bottom: 0; transition: transform 1.7s cubic-bezier(.55, .02, .35, 1); }
-.satin canvas { display: block; width: 100%; height: 100%; background: #CDBFE3 url(img/saten.webp) center / cover;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 34' preserveAspectRatio='none'%3E%3Cpath d='M0 20C40 8 80 6 130 16S220 30 260 20V34H0Z'/%3E%3C/svg%3E") 0 0 / 260px 34px repeat-x, linear-gradient(#000, #000) 0 33px / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 34' preserveAspectRatio='none'%3E%3Cpath d='M0 20C40 8 80 6 130 16S220 30 260 20V34H0Z'/%3E%3C/svg%3E") 0 0 / 260px 34px repeat-x, linear-gradient(#000, #000) 0 33px / 100% 100% no-repeat; }
-.untied .satin { transform: translateY(112%); filter: drop-shadow(0 -8px 14px rgba(50, 30, 90, .4)); }
+/* two lavender satin curtains over the card, waiting under the flaps; they ripple like water and later glide apart (drawn in WebGL) */
+.satin { position: absolute; inset: 0; }
+.satin canvas { display: block; width: 100%; height: 100%; background: #CDBFE3 url(img/saten.webp) center / cover; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; padding: 0; }
+.nogl.untied .satin { opacity: 0; transition: opacity 1.4s ease .2s; }
 .scene { position: absolute; left: 50%; top: 50%; width: var(--sw, 100vw); height: var(--sh, 177.8vw); transform: translate(-50%, -50%); transform-style: preserve-3d; pointer-events: none; }
 .flap { position: absolute; inset: 0; background: url(img/sobre.webp) center / 100% 100% no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform; transition: transform 1.1s cubic-bezier(.5, .02, .3, 1), filter 1.1s ease, opacity .25s ease .9s; }
 .flap.l { clip-path: polygon(0 0, 50% 49.6%, 0 100%); transform-origin: 0 49.6%; z-index: 4; }
@@ -83,13 +83,12 @@ button { font: inherit; color: inherit; }
 .seal.press { transform: translate(-50%, -50%) scale(.93); }
 .lift .seal { transform: translate(-50%, -80%) scale(1.12); opacity: 0; transition: transform 1s var(--slow), opacity .8s ease .25s; pointer-events: none; }
 .lift .seal::before { display: none; }
-/* the bow on the satin: appears once the flaps are open */
-.bow { position: absolute; left: 50%; top: 48%; width: min(64vw, 330px); aspect-ratio: 900 / 991; transform: translate(-50%, -50%) scale(.9); z-index: 3; border: 0; padding: 0; background: none; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .8s ease .9s, transform 1s cubic-bezier(.3, 1.3, .5, 1) .9s; }
-.bow img { width: 100%; height: 100%; filter: drop-shadow(0 14px 14px rgba(50, 30, 90, .38)) drop-shadow(0 2px 2px rgba(50, 30, 90, .3)); }
-.open .bow { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
-.open .bow img { animation: breathe 3.4s ease-in-out 2s infinite; }
-@keyframes breathe { 50% { transform: scale(1.025) rotate(-.6deg); } }
-.untied .bow { transition: transform 1s cubic-bezier(.5, 0, .7, .4), opacity .7s ease .2s; transform: translate(-50%, 40%) scale(.7) rotate(14deg); opacity: 0; pointer-events: none; }
+/* the ribbon that ties the curtains: drawn live so the loose end can be pulled and the bow really comes undone */
+.ribbon { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .7s ease .75s; }
+.open .ribbon { opacity: 1; }
+.tailspark { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; z-index: 4; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity .5s; }
+.open .tailspark { opacity: 1; transition-delay: 1.6s; }
+.untied .tailspark { opacity: 0; transition-delay: 0s; }
 .hint { position: absolute; left: 0; right: 0; top: calc(49.6% + min(22vw, 122px)); z-index: 8; text-align: center; font: 600 11px/1 var(--f-caps); letter-spacing: .34em; color: #5D4A82; text-shadow: 0 0 8px rgba(255, 255, 255, .9), 0 1px 0 rgba(255, 255, 255, .8); pointer-events: none; transition: opacity .4s; }
 .hint.b { opacity: 0; top: auto; bottom: calc(max(26px, env(safe-area-inset-bottom)) + 8px); color: #fff; text-shadow: 0 1px 6px rgba(50, 30, 90, .6); }
 .lift .hint.a { opacity: 0; }
@@ -265,7 +264,7 @@ html.revealed .scroll-cue { opacity: 1; }
 footer { padding: 54px 22px 110px; text-align: center; }
 footer img { width: 92px; margin: 0 auto 6px; filter: drop-shadow(0 6px 6px rgba(50, 30, 80, .35)); }
 footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
-@media (prefers-reduced-motion: reduce) { .flap, .bow, .satin, .reveal, .ev, .vd img, .card-in > * { transition-duration: .01s !important; } .seal::before, .nacar::before, .btn::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .flap, .ribbon, .satin, .reveal, .ev, .vd img, .card-in > * { transition-duration: .01s !important; } .seal::before, .nacar::before, .btn::after { animation: none; } }
 </style>
 
 <script>document.documentElement.classList.add('locked'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
@@ -276,14 +275,17 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
     <div class="flap b"></div><div class="flap t"></div><div class="flap l"></div><div class="flap r"></div>
     <div class="glint"></div><div class="sheen"></div>
   </div>
-  <button class="bow glit" id="bow" aria-label="Desatar el moño"><img src="img/mono.webp" alt=""></button>
+  <canvas class="ribbon" id="ribbon" aria-hidden="true"></canvas>
+  <div class="tailspark glit" id="tailspark" aria-hidden="true"></div>
+  <button class="sr" id="untieBtn" aria-label="Desatar el listón y abrir las cortinas"></button>
   <button class="seal glit" id="seal" aria-label="Abrir la invitación"><img src="img/sello.webp" alt=""></button>
   <div class="hint a" data-en="TAP THE SEAL">TOCA EL SELLO</div>
-  <div class="hint b" data-en="UNTIE THE BOW">DESATA EL MOÑO</div>
+  <div class="hint b" data-en="PULL THE RIBBON">JALA EL LISTÓN</div>
   <div class="to"><small data-en="FOR">PARA</small><b id="guest">Familia Ramírez</b></div>
   <div class="lang"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div>
 </section>
 <canvas id="glitter" aria-hidden="true"></canvas>
+<audio id="song" src="musica/sobre-las-olas.m4a" loop preload="none"></audio>
 <button class="music glit" id="music" aria-label="Música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></svg></button>
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Foto de Ana Paula"><img src="img/retrato-completo.webp" alt="Ana Paula con su vestido de XV" loading="lazy"></div>
 
@@ -435,18 +437,17 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
   function setLang(l) { lang = l; document.querySelectorAll('[data-en]').forEach(function (el) { if (!el.hasAttribute('data-es')) el.setAttribute('data-es', el.innerHTML); el.innerHTML = el.getAttribute(l === 'en' ? 'data-en' : 'data-es'); }); document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l); }); root.lang = l; }
   document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); setLang(b.dataset.l); }); });
 
-  // ---------- sound, all made in the browser: her original music-box waltz, wax, paper, satin ----------
-  var ac, master, playing = false, timer = null, next = 0, step = 0;
+  // ---------- sound: her waltz (a recording) + wax, paper and satin made in the browser ----------
+  var ac, master, playing = false;
   function audio() { try { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = .5; var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200; master.connect(lp); lp.connect(ac.destination); } if (ac.state === 'suspended') ac.resume(); } catch (e) {} return ac; }
-  function tine(f, t, v) { var o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 4.02; var g2 = ac.createGain(); g2.gain.value = .18; o2.connect(g2); g2.connect(g); o.connect(g); g.connect(master); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .004); g.gain.exponentialRampToValueAtTime(.0005, t + 1.6); o.start(t); o2.start(t); o.stop(t + 1.7); o2.stop(t + 1.7); }
-  function n(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-  var MEL = [76, 0, 78, 76, 0, 73, 74, 0, 76, 71, 0, 0, 73, 0, 74, 73, 0, 69, 71, 0, 73, 68, 0, 0, 76, 0, 78, 76, 0, 81, 80, 0, 78, 76, 0, 73, 74, 0, 73, 71, 0, 69, 68, 0, 71, 69, 0, 0];
-  var BASS = [[57, 64, 69], [57, 64, 69], [54, 61, 66], [54, 61, 66], [50, 57, 62], [50, 57, 62], [52, 59, 64], [52, 59, 64], [57, 64, 69], [57, 64, 69], [54, 61, 66], [54, 61, 66], [50, 57, 62], [52, 59, 64], [57, 64, 69], [57, 64, 69]];
-  var BEAT = .42;
-  function sched() { while (next < ac.currentTime + .25) { var bar = Math.floor(step / 3) % 16, beat = step % 3, m = MEL[step % 48]; tine(n(BASS[bar][beat]), next, beat ? .07 : .1); if (m) tine(n(m), next, .16); step++; next += BEAT; } timer = setTimeout(sched, 60); }
-  function play() { if (!audio()) return; if (playing) return; playing = true; next = ac.currentTime + .05; sched(); $('music').style.opacity = 1; }
-  function stop() { playing = false; clearTimeout(timer); $('music').style.opacity = .55; }
+  // her waltz: "Sobre las olas" (Juventino Rosas, 1888, public domain), arranged for harp and strings
+  var song = $('song'), wantMusic = false;
+  function play() { wantMusic = true; try { song.volume = .8; var pr = song.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} $('music').style.opacity = 1; playing = true; }
+  function stop() { wantMusic = false; playing = false; song.pause(); $('music').style.opacity = .55; }
   $('music').addEventListener('click', function () { playing ? stop() : play(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) song.pause(); else if (wantMusic) play(); });
+  // start fetching the song at the first touch so it is ready when the seal breaks
+  addEventListener('pointerdown', function warm() { removeEventListener('pointerdown', warm, true); if (song.preload === 'none') { song.preload = 'auto'; song.load(); } }, true);
   function noise(dur, f1, f2, gain, q2) {
     var a = audio(); if (!a) return;
     var len = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
@@ -463,25 +464,42 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
 
   // ---------- satin that moves like water (WebGL): gentle folds that drift, rings where you touch ----------
   function waterSilk(cv, src, host) {
-    var g = cv.getContext('webgl', { premultipliedAlpha: false, antialias: false }); if (!g) return null;
+    var g = cv.getContext('webgl', { premultipliedAlpha: false, antialias: false, alpha: true }); if (!g) return null;
     function sh(t, s) { var o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); return o; }
     var p = g.createProgram();
     g.attachShader(p, sh(g.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Position=vec4(a,0,1);}'));
-    g.attachShader(p, sh(g.FRAGMENT_SHADER, 'precision highp float;varying vec2 v;uniform sampler2D tx;uniform vec2 txS;uniform vec2 res;uniform float t;uniform float amp;uniform vec4 rp[10];' +
+    // cur = 1 turns the satin into two curtains: opT/opB = how far they are open at the top/bottom (the hem trails behind),
+    // pin = how tightly the ribbon gathers them at the knot (pinY)
+    g.attachShader(p, sh(g.FRAGMENT_SHADER, 'precision highp float;varying vec2 v;uniform sampler2D tx;uniform vec2 txS;uniform vec2 res;uniform float t;uniform float amp;uniform vec4 rp[10];uniform float cur,opT,opB,pin,pinY;' +
       'vec2 cover(vec2 uv){float r=res.x/res.y,s=txS.x/txS.y;vec2 k=r>s?vec2(1.,s/r):vec2(r/s,1.);return (uv-.5)*k+.5;}' +
-      'float hgt(vec2 p){float a=res.x/res.y;vec2 q=vec2(p.x*a,p.y);float h=amp*(.55*sin(q.x*2.4+q.y*3.9+t*.42)+.38*sin(-q.x*3.3+q.y*2.2+t*.31+1.3)+.14*sin(q.x*6.2-q.y*4.8+t*.66)+.07*sin(q.x*11.-q.y*9.+t*.9));' +
-      'for(int i=0;i<10;i++){vec4 r=rp[i];float age=t-r.z;if(r.w<.05||age<0.||age>4.)continue;vec2 d=q-vec2(r.x*a,r.y);float L=length(d);float f=age*.34;h+=r.w*.7*sin((L-f)*30.)*exp(-abs(L-f)*8.)*exp(-age*.85)*smoothstep(0.,.05,f-L+.08);}return h;}' +
+      'float gapAt(float y){return mix(opT,opB,pow(clamp(y,0.,1.),1.25))*.6;}' +
+      'float outAt(float g){return max(.5,g+.075);}' +
+      // where this point of the screen sits on the closed curtain (x as if closed), and how gathered the fabric is there
+      'vec3 loc(vec2 p){if(cur<.5)return vec3(p,1.);float ax=abs(p.x-.5),sd=p.x<.5?-1.:1.,g=gapAt(p.y),o=outAt(g);float s=clamp((ax-g)/(o-g),0.,1.)*.5;return vec3(.5+sd*s,p.y,.5/(o-g));}' +
+      'float hgt(vec2 p){vec3 l=loc(p);float a=res.x/res.y;vec2 q=vec2(l.x*a,l.y);float h=amp*(.55*sin(q.x*2.4+q.y*3.9+t*.42)+.38*sin(-q.x*3.3+q.y*2.2+t*.31+1.3)+.14*sin(q.x*6.2-q.y*4.8+t*.66)+.07*sin(q.x*11.-q.y*9.+t*.9));' +
+      'if(cur>.5){float s=abs(l.x-.5);h+=.2*sin(s*46.+.7*sin(l.y*3.+t*.5))+min(l.z-1.,5.)*.16*sin(s*128.);h+=.16*sin(s*150.)*smoothstep(.035,0.,l.y);' +
+      'vec2 dk=vec2((p.x-.5)*a,p.y-pinY);float dl=length(dk);h+=pin*.6*sin(atan(dk.y,dk.x)*14.)*exp(-dl*4.5)*smoothstep(0.,.07,dl);}' +
+      'for(int i=0;i<10;i++){vec4 r=rp[i];float age=t-r.z;if(r.w<.05||age<0.||age>4.)continue;vec2 d=vec2(p.x*a,p.y)-vec2(r.x*a,r.y);float L=length(d);float f=age*.34;h+=r.w*.7*sin((L-f)*30.)*exp(-abs(L-f)*8.)*exp(-age*.85)*smoothstep(0.,.05,f-L+.08);}return h;}' +
       'void main(){vec2 e=vec2(1.5/res.y,0.);float h=hgt(v),hx=hgt(v+e.xy)-hgt(v-e.xy),hy=hgt(v+e.yx)-hgt(v-e.yx);vec3 nn=normalize(vec3(-hx*7.,-hy*7.,1.));' +
-      'vec3 base=texture2D(tx,cover(v+nn.xy*.03)).rgb;vec3 L=normalize(vec3(.35,-.45,.75));vec3 H=normalize(L+vec3(0,0,1));' +
-      'float dif=.68+.42*max(dot(nn,L),0.);float sp=pow(max(dot(nn,H),0.),40.)*.5+pow(max(dot(nn,H),0.),8.)*.1;' +
+      'vec3 l=loc(v);vec2 sp=l.xy;float px=1e4;' +
+      'if(cur>.5){float ax=abs(v.x-.5),g=gapAt(v.y),o=outAt(g);px=(ax-g)*res.x;' +
+      'if(px<0.){gl_FragColor=vec4(.2,.12,.32,.42*exp(px/(res.x*.045))*smoothstep(0.,.01,g));return;}' +
+      'if(ax>o){gl_FragColor=vec4(0.);return;}' +
+      'vec2 dk=vec2(v.x-.5,v.y-pinY);sp.x-=(v.x<.5?-1.:1.)*pin*.03*exp(-dot(dk*vec2(1.5,1.),dk*vec2(1.5,1.))*26.);}' +
+      'vec3 base=texture2D(tx,cover(sp+nn.xy*.03)).rgb;vec3 L=normalize(vec3(.35,-.45,.75));vec3 H=normalize(L+vec3(0,0,1));' +
+      'float dif=.68+.42*max(dot(nn,L),0.);float spc=pow(max(dot(nn,H),0.),40.)*.5+pow(max(dot(nn,H),0.),8.)*.1;' +
       'float k=dot(nn.xy,vec2(5.,3.))+h*1.4;vec3 iri=.5+.5*cos(vec3(0.,2.1,4.2)+k);' +
-      'vec3 col=base*dif+sp*mix(vec3(1.,.97,1.),iri,.4);gl_FragColor=vec4(col,1.);}'));
+      'vec3 col=base*dif+spc*mix(vec3(1.,.97,1.),iri,.4);' +
+      'if(cur>.5){float d=px/max(1.,res.x/400.);col*=mix(vec3(.78,.72,.86),vec3(1.),smoothstep(0.,3.,d));col+=vec3(.05,.04,.07)*smoothstep(8.,4.,d)*smoothstep(1.5,4.,d);col=col*.93-spc*.12;col*=1.-.1*clamp((l.z-1.)*.25,0.,1.);' +
+      'float oe=(outAt(gapAt(v.y))-abs(v.x-.5))*res.x/max(1.,res.x/400.);col*=mix(.75,1.,smoothstep(0.,10.,oe));}' +
+      'gl_FragColor=vec4(col,1.);}'));
     g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return null; g.useProgram(p);
     var b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
     var loc = g.getAttribLocation(p, 'a'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
     var U = {}; function u(nm) { return U[nm] || (U[nm] = g.getUniformLocation(p, nm)); }
     var ready = false, rp = new Float32Array(40), ri = 0, t0 = performance.now(), last = 0, amp = 1, ampT = 1, on = true;
-    var im = new Image(); im.onload = function () { var tx = g.createTexture(); g.bindTexture(g.TEXTURE_2D, tx); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); g.uniform1i(u('tx'), 0); g.uniform2f(u('txS'), im.naturalWidth, im.naturalHeight); ready = true; }; im.src = src;
+    var cu = { cur: 0, opT: 0, opB: 0, pin: 0, pinY: .5 };
+    var im = new Image(); im.onload = function () { var tx = g.createTexture(); g.bindTexture(g.TEXTURE_2D, tx); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); g.uniform1i(u('tx'), 0); g.uniform2f(u('txS'), im.naturalWidth, im.naturalHeight); ready = true; if (cu.cur) cv.style.background = 'none'; }; im.src = src;
     function ripple(x, y, w) { rp.set([x, y, (performance.now() - t0) / 1000, w || 1], (ri++ % 10) * 4); }
     function uvOf(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
     host.addEventListener('pointerdown', function (e) { var a = uvOf(e); ripple(a[0], a[1]); });
@@ -493,11 +511,12 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
       if (!w || !h) return;
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       amp += (ampT - amp) * .04;
-      g.viewport(0, 0, w, h); g.uniform2f(u('res'), w, h); g.uniform1f(u('t'), (now - t0) / 1000); g.uniform1f(u('amp'), amp); g.uniform4fv(u('rp'), rp); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+      g.viewport(0, 0, w, h); g.uniform2f(u('res'), w, h); g.uniform1f(u('t'), (now - t0) / 1000); g.uniform1f(u('amp'), amp); g.uniform4fv(u('rp'), rp); for (var kk in cu) g.uniform1f(u(kk), cu[kk]); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
     })(t0);
-    return { ripple: ripple, swell: function (k) { ampT = k; }, stop: function () { on = false; } };
+    return { ripple: ripple, swell: function (k) { ampT = k; }, stop: function () { on = false; }, set: function (o) { for (var k in o) cu[k] = o[k]; if (o.cur && ready) cv.style.background = 'none'; } };
   }
   var satinFx = waterSilk($('satin'), 'img/saten.webp', $('intro'));
+  if (satinFx) satinFx.set({ cur: 1, pin: 1 }); else $('intro').classList.add('nogl');
   ['w1', 'w2'].forEach(function (id) { var s = $(id); waterSilk(s.querySelector('canvas'), 'img/saten.webp', s); });
 
   // ---------- glitter: twinkles on everything you can touch, bursts when you do, and a cascade when the satin falls ----------
@@ -557,30 +576,183 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
     requestAnimationFrame(loop);
   })(t0);
 
-  // break the seal → the flaps fold open onto lavender satin with a bow
+  // break the seal → the flaps fold open onto two satin curtains tied with a ribbon
   function open() {
     if (opened) return; opened = true;
     audio(); buzz(14); snap(); play();
     $('seal').classList.add('press');
     setTimeout(function () { intro.classList.add('lift'); }, 140);
-    setTimeout(function () { scrollTo(0, 0); root.classList.add('shown'); rustle(); intro.classList.add('open'); if (satinFx) satinFx.ripple(.5, .48, 1.2); }, 430);
-  }
-  // untie the bow → the satin slides off like water, glitter cascades, her card appears
-  function untie() {
-    if (untied || !opened) return; untied = true;
-    buzz(10); silk(); chime();
-    if (satinFx) { satinFx.swell(2.6); satinFx.ripple(.5, .48, 1.4); setTimeout(function () { satinFx.ripple(.3, .7, 1); satinFx.ripple(.7, .65, 1); }, 220); }
-    var r = $('bow').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .35, 40);
-    intro.classList.add('untied');
-    setTimeout(function () { root.classList.add('revealed'); cascadeUntil = performance.now() + 2600; heroFall = true; }, 700);
-    setTimeout(function () { root.classList.remove('locked'); intro.style.pointerEvents = 'none'; }, 1700);
-    setTimeout(function () { intro.classList.add('gone'); if (satinFx) satinFx.stop(); }, 2000);
+    setTimeout(function () { scrollTo(0, 0); root.classList.add('shown'); rustle(); intro.classList.add('open'); if (satinFx) satinFx.ripple(.5, .48, 1.2); idleT0 = performance.now(); }, 430);
   }
   $('seal').addEventListener('click', open);
-  $('bow').addEventListener('click', untie);
-  // a downward swipe on the satin also unties it
-  var sy = null; intro.addEventListener('pointerdown', function (e) { sy = e.clientY; });
-  intro.addEventListener('pointerup', function (e) { if (sy != null && opened && e.clientY - sy > 60) untie(); sy = null; });
+
+  // ---------- the ribbon: one satin bow holds both curtains. Pull its loose end: the ribbon slides through the knot,
+  // the right loop shrinks, the bow comes undone, and the curtains glide apart to the sides. ----------
+  var rc = $('ribbon'), rx = rc.getContext('2d'), RW = 0, RH = 0, RD = 1, S = 1, K = { x: 0, y: 0 };
+  function rsize() { RD = Math.min(2, devicePixelRatio || 1); RW = innerWidth; RH = innerHeight; rc.width = Math.round(RW * RD); rc.height = Math.round(RH * RD); S = Math.min(RW, 440) / 390; K = { x: RW / 2, y: RH * .47 }; if (satinFx) satinFx.set({ pinY: K.y / RH }); }
+  rsize(); addEventListener('resize', rsize);
+  function V(x, y) { return { x: x, y: y }; }
+  function KP(x, y) { return V(Kx + x * S, Ky + y * S); }
+  var Kx = 0, Ky = 0;
+  function bez(p0, p1, p2, p3, n, out, skipFirst) { for (var i = skipFirst ? 1 : 0; i <= n; i++) { var u = i / n, a = 1 - u, b0 = a * a * a, b1 = 3 * a * a * u, b2 = 3 * a * u * u, b3 = u * u * u; out.push(V(b0 * p0.x + b1 * p1.x + b2 * p2.x + b3 * p3.x, b0 * p0.y + b1 * p1.y + b2 * p2.y + b3 * p3.y)); } return out; }
+  // a loop of the bow: out from the knot, round, and back; k = how much ribbon is still in it
+  function loopPts(sd, k) { var o = [], m = .1 + .9 * k; bez(KP(sd * 5, -3), KP(sd * 40 * m, -66 * m), KP(sd * 122 * m, -64 * m), KP(sd * 110 * m, -9 * m), 18, o); bez(KP(sd * 110 * m, -9 * m), KP(sd * 101 * m, 34 * m), KP(sd * 42 * m, 30 * m), KP(sd * 5, 6), 14, o, true); return o; }
+  // a tail: from the knot to its end, a soft S that droops when there is slack
+  function tailPts(sd, E) { var dx = E.x - Kx, dy = E.y - Ky, d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d, slack = Math.max(0, 1 - d / (REST * 1.02)); var o = [];
+    bez(KP(sd * 3, 7), V(Kx + dx * .3 - nx * 12 * S * sd, Ky + dy * .3 - ny * 12 * S * sd + 30 * S * slack), V(Kx + dx * .66 + nx * 9 * S * sd, Ky + dy * .66 + ny * 9 * S * sd + 46 * S * slack), E, 22, o); return o; }
+  function bandPts(sd) { var o = []; bez(KP(sd * 6, 1), KP(sd * 90, 2), V(Kx + sd * RW * .32, Ky + 8 * S), V(Kx + sd * (RW * .5 + 30), Ky + 16 * S), 22, o); return o; }
+  // satin shading: light catches the ribbon by its direction, with a slow twist along its length
+  var C0 = [100, 76, 150], C1 = [160, 136, 206], C2 = [240, 235, 252];
+  function satinCol(l, a) { var c = l < .5 ? C0.map(function (v, i) { return v + (C1[i] - v) * l * 2; }) : C1.map(function (v, i) { return v + (C2[i] - v) * (l - .5) * 2; }); return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')'; }
+  function strip(pts, w, o) {
+    o = o || {}; var n = pts.length; if (n < 2) return; var al = o.alpha == null ? 1 : o.alpha, L = [], R = [], cum = 0;
+    for (var i = 0; i < n; i++) { var a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, u = i / (n - 1);
+      var ww = w * (o.taper ? (.55 + .45 * Math.sin(Math.PI * u)) : 1) * .5; L.push(V(pts[i].x - dy / d * ww, pts[i].y + dx / d * ww)); R.push(V(pts[i].x + dy / d * ww, pts[i].y - dx / d * ww)); }
+    // soft shadow on the satin underneath (drawn far away, cast back by the shadow offset)
+    rx.save(); rx.shadowColor = 'rgba(48, 26, 84, ' + (.34 * al).toFixed(3) + ')'; rx.shadowBlur = 9 * RD; rx.shadowOffsetX = 5000 * RD; rx.shadowOffsetY = 6 * S * RD;
+    rx.beginPath(); rx.moveTo(L[0].x - 5000, L[0].y); for (i = 1; i < n; i++) rx.lineTo(L[i].x - 5000, L[i].y); for (i = n - 1; i >= 0; i--) rx.lineTo(R[i].x - 5000, R[i].y); rx.fillStyle = '#000'; rx.fill(); rx.restore();
+    for (i = 0; i < n - 1; i++) {
+      var p = pts[i], q2 = pts[i + 1], ang = Math.atan2(q2.y - p.y, q2.x - p.x), sl = Math.hypot(q2.x - p.x, q2.y - p.y) || 1; cum += sl;
+      var l = .52 + .3 * Math.cos(2 * (ang - .55) + (o.ph || 0)) + .1 * Math.sin(cum / (60 * S) + (o.ph || 0) * 2);
+      l = Math.max(.05, Math.min(.98, l));
+      // overlap each piece a hair along the ribbon so no seams show
+      var ex = (q2.x - p.x) / sl * .7, ey = (q2.y - p.y) / sl * .7;
+      var ml = V((L[i].x + L[i + 1].x) / 2, (L[i].y + L[i + 1].y) / 2), mr = V((R[i].x + R[i + 1].x) / 2, (R[i].y + R[i + 1].y) / 2);
+      var gr = rx.createLinearGradient(ml.x, ml.y, mr.x, mr.y);
+      gr.addColorStop(0, satinCol(Math.max(0, l - .13), al)); gr.addColorStop(.12, satinCol(l, al)); gr.addColorStop(.5, satinCol(Math.min(1, l + .05), al)); gr.addColorStop(.88, satinCol(l - .02, al)); gr.addColorStop(1, satinCol(Math.max(0, l - .15), al));
+      rx.fillStyle = gr; rx.beginPath(); rx.moveTo(L[i].x - ex, L[i].y - ey); rx.lineTo(L[i + 1].x + ex, L[i + 1].y + ey); rx.lineTo(R[i + 1].x + ex, R[i + 1].y + ey); rx.lineTo(R[i].x - ex, R[i].y - ey); rx.closePath(); rx.fill();
+    }
+    // woven selvedge: a fine bright line along both edges
+    rx.strokeStyle = 'rgba(255, 252, 255, ' + (.32 * al).toFixed(3) + ')'; rx.lineWidth = .8;
+    [L, R].forEach(function (E) { rx.beginPath(); rx.moveTo(E[0].x, E[0].y); for (var j = 1; j < n; j++) rx.lineTo(E[j].x, E[j].y); rx.stroke(); });
+    // fishtail cut at the free ends
+    [o.cutStart ? 0 : -1, o.cutEnd ? n - 1 : -1].forEach(function (k) { if (k < 0) return; var a = pts[k], b = pts[k ? k - 1 : 1], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy) || 1, nt = V(a.x - dx / d * w * .5, a.y - dy / d * w * .5);
+      rx.fillStyle = satinCol(.35, al); rx.beginPath(); rx.moveTo(L[k].x, L[k].y); rx.lineTo(nt.x, nt.y); rx.lineTo(R[k].x, R[k].y); rx.lineTo(R[k].x + dx / d * 3, R[k].y + dy / d * 3); rx.lineTo(L[k].x + dx / d * 3, L[k].y + dy / d * 3); rx.closePath();
+      rx.globalCompositeOperation = 'destination-out'; rx.fill(); rx.globalCompositeOperation = 'source-over'; });
+  }
+  function knot(al) {
+    var w = 23 * S, h = 19 * S; rx.save(); rx.translate(Kx, Ky); rx.rotate(-.06);
+    rx.save(); rx.shadowColor = 'rgba(48, 26, 84, ' + (.4 * al) + ')'; rx.shadowBlur = 8 * RD; rx.shadowOffsetY = 5 * S * RD; rx.fillStyle = satinCol(.4, al);
+    rx.beginPath(); rx.ellipse(0, 0, w, h, 0, 0, 6.283); rx.fill(); rx.restore();
+    var gr = rx.createLinearGradient(-w, -h, w * .6, h); gr.addColorStop(0, satinCol(.95, al)); gr.addColorStop(.45, satinCol(.62, al)); gr.addColorStop(1, satinCol(.18, al));
+    rx.fillStyle = gr; rx.beginPath(); rx.ellipse(0, 0, w, h, 0, 0, 6.283); rx.fill();
+    rx.strokeStyle = 'rgba(80, 56, 128, ' + (.45 * al) + ')'; rx.lineWidth = 1.2 * S;
+    [-1, 1].forEach(function (k) { rx.beginPath(); rx.moveTo(k * w * .42, -h * .92); rx.quadraticCurveTo(k * w * .2, 0, k * w * .4, h * .92); rx.stroke(); });
+    rx.fillStyle = 'rgba(255, 255, 255, ' + (.4 * al) + ')'; rx.beginPath(); rx.ellipse(-w * .25, -h * .45, w * .32, h * .2, -.3, 0, 6.283); rx.fill();
+    rx.restore();
+  }
+
+  // state
+  var REST = 0, E0 = V(0, 0), End = V(0, 0), endV = V(0, 0), mode = 'idle', dragId = null, grabOff = V(0, 0), pulled = 0, lastTick = 0, idleT0 = 0, ap = null, ropes = null, tUntie = 0, autoPin = null;
+  function restEnd() { return KP(66, 168); }
+  function layout() { Kx = K.x; Ky = K.y; E0 = restEnd(); REST = Math.hypot(E0.x - Kx, E0.y - Ky); }
+  layout(); End = V(E0.x, E0.y); addEventListener('resize', function () { layout(); if (mode !== 'drag') End = V(E0.x, E0.y); });
+  var LOOPLEN = 118;
+  function loopK() { return Math.max(0, 1 - pulled / (LOOPLEN * S)); }
+
+  function grab(e) {
+    if (!opened || untied || mode === 'auto') return false;
+    var d = Math.hypot(e.clientX - End.x, e.clientY - End.y), tp = tailPts(1, End), near = d < 54 * S + 10;
+    for (var i = 8; i < tp.length && !near; i++) if (Math.hypot(e.clientX - tp[i].x, e.clientY - tp[i].y) < 26 * S) near = true;
+    return near;
+  }
+  intro.addEventListener('pointerdown', function (e) {
+    if (!opened || untied) return;
+    if (grab(e)) { mode = 'drag'; dragId = e.pointerId; grabOff = V(End.x - e.clientX, End.y - e.clientY); try { intro.setPointerCapture(e.pointerId); } catch (x) {} silkTick(1); e.preventDefault(); return; }
+    // a tap on the bow itself: the ribbon unties by itself (for anyone who doesn't drag)
+    if (Math.hypot(e.clientX - Kx, e.clientY - (Ky - 20 * S)) < 120 * S) { tapAt = performance.now(); tapXY = V(e.clientX, e.clientY); }
+  });
+  var tapAt = 0, tapXY = null;
+  intro.addEventListener('pointermove', function (e) { if (mode === 'drag' && e.pointerId === dragId) { End = V(e.clientX + grabOff.x, e.clientY + grabOff.y); } else if (mode === 'free' && autoPin === 'finger' && e.pointerId === dragId) { pinTo = V(e.clientX + grabOff.x, e.clientY + grabOff.y); } });
+  function letGo(e) {
+    if (e.pointerId === dragId) { dragId = null; if (mode === 'drag') mode = 'spring'; if (autoPin === 'finger') autoPin = null; }
+    if (tapXY && performance.now() - tapAt < 450 && Math.hypot(e.clientX - tapXY.x, e.clientY - tapXY.y) < 12) autoPull();
+    tapXY = null;
+  }
+  intro.addEventListener('pointerup', letGo); intro.addEventListener('pointercancel', letGo);
+  $('untieBtn').addEventListener('click', function () { if (!opened) open(); setTimeout(autoPull, opened ? 0 : 1500); });
+  function autoPull() { if (untied || !opened || mode === 'drag') return; mode = 'auto'; ap = { t0: performance.now(), from: V(End.x, End.y) }; silkTick(1); }
+  function silkTick(force) { var now = performance.now(); if (!force && now - lastTick < 90) return; lastTick = now; noise(.08, 2800, 1700, .06, .8); buzz(4); }
+
+  // the curtains glide apart once the knot lets go
+  function ease(x) { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function untie() {
+    if (untied) return; untied = true; tUntie = performance.now();
+    buzz(12); silk(); chime(); setTimeout(rustle, 250);
+    burst(Kx, Ky, 46);
+    // what is left of the ribbon becomes a free satin ribbon that slips away under gravity
+    var lt = tailPts(-1, KP(-62, 170)).reverse(), lp = loopPts(-1, 1), rt = tailPts(1, End);
+    var a = lt.concat(lp.slice(1), rt.slice(1)), b = bandPts(-1).reverse().concat(bandPts(1).slice(1));
+    ropes = [mkRope(a, true), mkRope(b, false)];
+    autoPin = mode === 'drag' ? 'finger' : mode === 'auto' ? 'auto' : null; pinTo = V(End.x, End.y);
+    mode = 'free';
+    if (satinFx) { satinFx.swell(1.35); satinFx.ripple(.5, Ky / RH, 1.5); setTimeout(function () { satinFx.ripple(.28, .62, 1); satinFx.ripple(.72, .58, 1); }, 260); }
+    intro.classList.add('untied');
+    setTimeout(function () { root.classList.add('revealed'); cascadeUntil = performance.now() + 2600; heroFall = true; }, 900);
+    setTimeout(function () { root.classList.remove('locked'); intro.style.pointerEvents = 'none'; }, 2500);
+    setTimeout(function () { intro.classList.add('gone'); if (satinFx) satinFx.stop(); }, 2900);
+  }
+  var pinTo = V(0, 0);
+  function mkRope(pts, pinEnd) { var r = { p: pts.map(function (q) { return { x: q.x, y: q.y, px: q.x, py: q.y }; }), d: [], d2: [], pinEnd: pinEnd }; for (var i = 0; i < pts.length - 1; i++) r.d.push(Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y)); for (i = 0; i < pts.length - 2; i++) r.d2.push(Math.hypot(pts[i + 2].x - pts[i].x, pts[i + 2].y - pts[i].y)); return r; }
+  function stepRope(r, dt, pinned) {
+    var G = 1500 * S, P = r.p, n = P.length;
+    for (var i = 0; i < n; i++) { var q = P[i], vx = (q.x - q.px) * .992, vy = (q.y - q.py) * .992; q.px = q.x; q.py = q.y; q.x += vx; q.y += vy + G * dt * dt; }
+    for (var it = 0; it < 12; it++) {
+      if (pinned) { P[n - 1].x = pinTo.x; P[n - 1].y = pinTo.y; }
+      for (i = 0; i < n - 1; i++) {
+        var a = P[i], b = P[i + 1], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1e-3, k = (d - r.d[i]) / d;
+        if (pinned && i === n - 2) { a.x += dx * k; a.y += dy * k; } else { a.x += dx * k * .5; a.y += dy * k * .5; b.x -= dx * k * .5; b.y -= dy * k * .5; }
+      }
+      // a little stiffness so the satin bends in soft curves instead of folding flat
+      for (i = 0; i < n - 2; i++) { var c = P[i], e2 = P[i + 2], ex = e2.x - c.x, ey = e2.y - c.y, dd = Math.hypot(ex, ey) || 1e-3; if (dd < r.d2[i] * .8) { var kk = (dd - r.d2[i] * .8) / dd * .04; c.x += ex * kk; c.y += ey * kk; e2.x -= ex * kk; e2.y -= ey * kk; } }
+    }
+  }
+
+  var lastR = performance.now();
+  (function ribbonLoop(now) {
+    if (intro.classList.contains('gone')) return;
+    requestAnimationFrame(ribbonLoop);
+    var dt = Math.min(.033, (now - lastR) / 1000); lastR = now;
+    // where the loose end is
+    if (mode === 'idle' || mode === 'spring') {
+      var it2 = (now - idleT0) / 1000, tug = opened && it2 > 2.2 ? Math.pow(Math.max(0, Math.sin((it2 - 2.2) * 1.6)), 8) * ((Math.floor((it2 - 2.2) * 1.6 / Math.PI) % 2) ? 0 : 1) : 0;
+      var dir = V((E0.x - Kx) / REST, (E0.y - Ky) / REST), tx = E0.x + Math.sin(now / 900) * 3 * S + dir.x * tug * 16 * S, ty = E0.y + Math.sin(now / 700 + 1) * 2 * S + dir.y * tug * 16 * S;
+      if (mode === 'spring') { endV.x = (endV.x + (tx - End.x) * 120 * dt) * .86; endV.y = (endV.y + (ty - End.y) * 120 * dt) * .86; End.x += endV.x * dt * 6; End.y += endV.y * dt * 6; if (Math.hypot(tx - End.x, ty - End.y) < 1) mode = 'idle'; }
+      else { End.x = tx; End.y = ty; }
+    }
+    if (ap && (mode === 'auto' || autoPin === 'auto')) {
+      var ak = Math.min(1, (now - ap.t0) / 1300), ae = ak * ak * (3 - 2 * ak), ad = V((E0.x - Kx) / REST * .55 + .5, (E0.y - Ky) / REST * .55 + .25), al2 = Math.hypot(ad.x, ad.y);
+      End = V(ap.from.x + ad.x / al2 * ae * (LOOPLEN + 40) * S, ap.from.y + ad.y / al2 * ae * (LOOPLEN + 40) * S);
+    }
+    if (!untied) {
+      var dNow = Math.hypot(End.x - Kx, End.y - Ky), np = Math.max(0, dNow - REST);
+      if (np > pulled + 8 * S && mode !== 'spring') silkTick();
+      pulled = mode === 'idle' || mode === 'spring' ? Math.max(0, dNow - REST) : np;
+      if (satinFx && mode === 'drag' && Math.random() < .05) satinFx.ripple(Kx / RW, Ky / RH, .5);
+      if (loopK() < .1) untie();
+    } else if (autoPin === 'auto') { pinTo = V(End.x, End.y); if (now - ap.t0 > 1500) autoPin = null; }
+    $('tailspark').style.transform = 'translate(' + End.x.toFixed(1) + 'px,' + End.y.toFixed(1) + 'px)';
+
+    rx.setTransform(RD, 0, 0, RD, 0, 0); rx.clearRect(0, 0, RW, RH);
+    if (!untied) {
+      // the knot leans a little toward the pull
+      var pk = Math.min(1, pulled / (LOOPLEN * S)), ux = (End.x - K.x), uy = (End.y - K.y), ul = Math.hypot(ux, uy) || 1;
+      Kx = K.x + ux / ul * pk * 7 * S; Ky = K.y + uy / ul * pk * 5 * S;
+      strip(bandPts(-1), 26 * S, { ph: .4 }); strip(bandPts(1), 26 * S, { ph: 1.1 });
+      strip(tailPts(-1, KP(-62, 170)), 25 * S, { cutEnd: true, ph: 2 });
+      strip(tailPts(1, End), 25 * S, { cutEnd: true, ph: .8 });
+      strip(loopPts(-1, 1), 27 * S, { taper: true, ph: 1.6 });
+      strip(loopPts(1, loopK()), 27 * S * (.7 + .3 * loopK()), { taper: true, ph: .2 });
+      knot(1);
+    } else {
+      var tu = (now - tUntie) / 1000, fade = Math.max(0, 1 - Math.max(0, tu - 1.1) / .9);
+      for (var sub = 0; sub < 2; sub++) { stepRope(ropes[0], dt / 2, !!autoPin); stepRope(ropes[1], dt / 2, false); }
+      if (fade > 0) { strip(ropes[1].p, 26 * S, { ph: .7, alpha: fade }); strip(ropes[0].p, 25 * S, { cutStart: true, cutEnd: true, ph: 1.3, alpha: fade }); }
+      // the curtains: the top runs first, the hem follows, the knot's gather lets go
+      if (satinFx) satinFx.set({ opT: ease((tu - .18) / 2.2), opB: ease((tu - .42) / 2.25), pin: Math.max(0, 1 - tu / .5) });
+      if (tu > .8 && satinFx) satinFx.swell(1);
+    }
+  })(lastR);
   if (q.get('vista') === 'sobre') { document.querySelector('.lang').style.display = 'none'; document.querySelectorAll('.hint').forEach(function (h) { h.style.display = 'none'; }); }
   if (q.get('vista') === 'dentro') { opened = untied = true; intro.classList.add('gone'); root.classList.remove('locked'); root.classList.add('shown', 'revealed'); heroFall = true; $('music').style.opacity = .55; if (satinFx) satinFx.stop(); }
 
