@@ -25,6 +25,7 @@
   .tot .big b { font-size: 56px; color: var(--plum); }
   .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
   .chip { border: 0; cursor: pointer; padding: 8px 14px; border-radius: 99px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font: 500 13px Jost; color: var(--ink2); }
+  .tot [hidden], .chip[hidden] { display: none; }
   .chip[aria-pressed="true"] { background: var(--plum); color: #fff; box-shadow: none; }
   .bar .sp { flex: 1; }
   .ref { border: 0; background: none; cursor: pointer; color: var(--gold); font: 500 13px Jost; padding: 8px 4px; }
@@ -47,14 +48,14 @@
   <div class="tot" id="tot" hidden>
     <div class="big"><b id="n-per">0</b><span>personas confirmadas</span></div>
     <div><b id="n-si">0</b><span>Invitaciones confirmadas</span></div>
-    <div><b id="n-pen">0</b><span>Sin responder</span></div>
+    <div class="gp"><b id="n-pen">0</b><span>Sin responder</span></div>
     <div><b id="n-no">0</b><span>No asistirán</span></div>
-    <div><b id="n-lug">0</b><span>Lugares invitados</span></div>
+    <div class="gp"><b id="n-lug">0</b><span>Lugares invitados</span></div>
   </div>
   <div class="bar" id="bar" hidden>
     <button class="chip" data-f="" aria-pressed="true">Todos</button>
     <button class="chip" data-f="si" aria-pressed="false">Confirmados</button>
-    <button class="chip" data-f="pen" aria-pressed="false">Sin responder</button>
+    <button class="chip gp" data-f="pen" aria-pressed="false">Sin responder</button>
     <button class="chip" data-f="no" aria-pressed="false">No asistirán</button>
     <span class="sp"></span><button class="ref" id="ref" type="button">Actualizar ↻</button>
   </div>
@@ -79,7 +80,12 @@
     if (!ev || !key) { $('upd').textContent = 'Abre esta página con el link que te enviamos.'; return; }
     fetch(API, { method: 'POST', body: JSON.stringify({ lista: 1, evento: ev, k: key }), credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d.ok) throw new Error(d.error || 'Sin respuesta');
-      rows = d.invitados.concat((d.extra || []).map(function (x) { x.l = 0; return x; }));
+      // one general link: guests type their own name, so the same person may answer twice; the latest answer wins
+      var seen = {}, extra = [];
+      (d.extra || []).forEach(function (x) { x.l = 0; var k = String(x.n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); if (k in seen) extra[seen[k]] = x; else { seen[k] = extra.length; extra.push(x); } });
+      rows = d.invitados.concat(extra.reverse());
+      // no guest codes (one link for everyone): nobody is "pending", and there are no seats to count
+      document.querySelectorAll('.gp').forEach(function (e) { e.hidden = !d.invitados.length; });
       var si = rows.filter(function (r) { return st(r) === 'si'; });
       $('t').textContent = d.titulo || 'Tus invitados'; document.title = 'Confirmados · ' + (d.titulo || 'Ilusión Invites');
       $('n-per').textContent = si.reduce(function (a, r) { return a + (r.personas || 0); }, 0);

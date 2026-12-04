@@ -146,6 +146,8 @@ html.revealed .scroll-cue { opacity: .85; }
 .yn button { flex: 1; padding: 11px 0; border-radius: 10px; border: 0; cursor: pointer; font: 600 11px var(--f-caps); letter-spacing: .14em; color: var(--rose-d); background: #FFFDF9; box-shadow: inset 0 0 0 1px rgba(196, 160, 98, .55); }
 .yn button[aria-pressed="true"] { color: #fff; background: linear-gradient(180deg, #D79AA5, #B46A7A); box-shadow: none; }
 .rsvp form .btn { width: 100%; justify-content: center; }
+.rsvp form .btn:disabled { opacity: .6; }
+.rsvp .sent { margin: 14px 0 0; text-align: center; font: italic 500 19px var(--f-head); color: var(--gold-d); }
 .printer { position: relative; width: min(70vw, 300px); margin: 0 auto; display: none; }
 .printer.on { display: block; margin-top: 34px; }
 .printer .machine { position: relative; z-index: 2; width: 100%; filter: drop-shadow(0 18px 16px rgba(90, 50, 40, .3)); }
@@ -252,6 +254,7 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
       <label for="rp">Personas</label>
       <select id="rp"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
       <button class="btn glit" type="submit">Imprimir mi pase</button>
+      <p class="sent" id="sent" hidden></p>
     </form>
     <div class="printer" id="printer">
       <img class="machine" src="img/maquina.webp" alt="">
@@ -280,7 +283,8 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
 
 <script>
 (function () {
-  var CONFIG = { date: '2026-12-26T12:00:00-06:00', end: '2026-12-26T19:00:00-06:00', place: 'Parroquia San Juan Bosco, Colonia La Albarrada', whatsapp: '16048391163' };
+  var CONFIG = { date: '2026-12-26T12:00:00-06:00', end: '2026-12-26T19:00:00-06:00', place: 'Parroquia San Juan Bosco, Colonia La Albarrada', whatsapp: '' }; // whatsapp: '' = answers only go to the family's private list; put a number to also open WhatsApp
+  var EVENTO = 'bautizo-eliette', API = 'https://script.google.com/macros/s/AKfycbwLSkVg670lTXk73S5B_zP-ay8Kpwj7xFRDBXJPta3QF27T_Jy1zRBG3t_n2oZhiuc/exec';
   var root = document.documentElement, $ = function (id) { return document.getElementById(id); }, q = new URLSearchParams(location.search);
   if (q.get('para')) { $('guest').textContent = q.get('para').slice(0, 60); $('to').hidden = false; }
   function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
@@ -409,9 +413,17 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
       $('printer').classList.add('on'); printPass();
       setTimeout(function () { $('printer').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 400);
     }
+    // save the answer to the family's live list (ilusioninvites.com/lista/)
+    var btn = this.querySelector('.btn'); btn.disabled = true;
+    fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ rsvp: 1, evento: EVENTO, codigo: '', invitado: name, asiste: going, personas: going === 'si' ? seats : 0 }) })
+      .then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) throw 0; showSent(going === 'si' ? '¡Listo! Tu confirmación quedó guardada.' : 'Gracias por avisarnos, ' + name.split(' ')[0] + '. Te vamos a extrañar.'); })
+      .catch(function () { showSent('No se pudo guardar. Revisa tu conexión e inténtalo otra vez.'); })
+      .then(function () { btn.disabled = false; });
+    if (!CONFIG.whatsapp) return;
     var msg = going === 'si' ? '¡Hola! Confirmo para el bautizo de Eliette Alejandra: ' + name + ', ' + seats + (seats === 1 ? ' persona.' : ' personas.') : '¡Hola! Soy ' + name + '. Lamentablemente no podré ir al bautizo de Eliette Alejandra.';
     setTimeout(function () { window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); }, going === 'si' ? 3600 : 400);
   });
+  function showSent(t) { var e = $('sent'); e.textContent = t; e.hidden = false; }
   function printPass() {
     var feed = $('feed'), t = $('ticket'), pr = $('printer'), H = t.offsetHeight, k = 0, N = 22, mh = pr.querySelector('.machine').offsetHeight;
     pr.style.marginBottom = Math.max(0, H - mh * .324 + 24) + 'px'; feed.style.height = '0px'; t.style.transform = 'translateY(-100%)';
