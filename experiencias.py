@@ -425,7 +425,7 @@ def page(slug, d):
 </head>
 <body>
 '''
-    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(head + body + '\n</body>\n</html>\n')
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(head + body + ('' if '/ruta.js' in head + body else '\n<script src="/ruta.js"></script>') + '\n</body>\n</html>\n')
 
 
 ready = [s for s in EXP if all(os.path.exists(os.path.join(HERE, 'nuevo', 'img', f'exp-{s}-{k}.webp')) for k in ('pantalla', 'letrero', 'pieza', 'selfie'))]

@@ -42,6 +42,8 @@ for c in cols:
         page = page.replace(k, v)
     out = os.path.join(HERE, 'nuevo', 'coleccion', c['slug'])
     os.makedirs(out, exist_ok=True)
+    # visitor journey + socio links (?ref=) — same script build.py adds to every other page
+    if '/ruta.js' not in page: page = page.replace('</body>', '<script src="/ruta.js"></script>\n</body>', 1)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
     print('built coleccion/' + c['slug'])
 
