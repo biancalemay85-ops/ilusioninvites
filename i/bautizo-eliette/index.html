@@ -75,6 +75,7 @@ button { font: inherit; color: inherit; }
 
 /* ================= INSIDE ================= */
 main { opacity: 0; }
+@media (min-aspect-ratio: 7/10) { main { max-width: 480px; margin: 0 auto; background: linear-gradient(180deg, #FAF4EC, #F3E7DE); box-shadow: 0 0 60px rgba(120, 80, 70, .18); } .hero { height: min(100svh, 853px); } body { background: radial-gradient(80% 60% at 50% 30%, #F9F1E9, #E9D9CC) fixed; } }
 html.shown main { opacity: 1; }
 section { position: relative; padding: 70px 22px; text-align: center; }
 .kicker { font: 600 11px var(--f-caps); letter-spacing: .42em; margin-right: -.42em; color: var(--gold-d); }
@@ -312,6 +313,8 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
   var intro = $('intro'), env = $('env'), IMG_R = 16 / 9, opened = false;
   function fit() {
     var vw = innerWidth, vh = innerHeight, w = vw, h = vw * IMG_R; if (h < vh) { h = vh; w = vh / IMG_R; }
+    // the seal must always be on screen: on wide or short screens show the whole envelope instead of filling the width
+    if (vh / 2 - h / 2 + h * .272 < vh * .16 || vw / vh > .68) { h = Math.min(vh * .96, vw * IMG_R); w = h / IMG_R; }
     env.style.setProperty('--sw', w + 'px'); env.style.setProperty('--sh', h + 'px');
     var sealY = vh / 2 - h / 2 + h * .272, sealR = Math.min(vw * .17, 95);
     $('hint').style.top = (sealY + sealR + 22) + 'px';
@@ -331,7 +334,8 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
       var r = $('card').getBoundingClientRect(), f = document.createElement('div'); f.className = 'fly';
       f.style.left = r.left + 'px'; f.style.top = r.top + 'px'; f.style.width = r.width + 'px'; f.style.height = r.height + 'px';
       document.body.appendChild(f); $('card').style.visibility = 'hidden'; intro.classList.add('out'); buzz(8);
-      requestAnimationFrame(function () { requestAnimationFrame(function () { f.style.left = '0px'; f.style.top = '0px'; f.style.width = innerWidth + 'px'; f.style.height = innerHeight + 'px'; }); });
+      var hr = $('hero').getBoundingClientRect();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { f.style.left = hr.left + 'px'; f.style.top = '0px'; f.style.width = hr.width + 'px'; f.style.height = Math.min(hr.height, innerHeight) + 'px'; }); });
       setTimeout(function () { intro.classList.add('gone'); root.classList.remove('locked'); root.classList.add('revealed'); cascadeUntil = performance.now() + 2400; burst(innerWidth / 2, innerHeight * .4, 30); f.style.opacity = '0'; setTimeout(function () { f.remove(); }, 600); }, 1050);
     }, 2650);
   }
