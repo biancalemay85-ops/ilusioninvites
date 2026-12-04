@@ -35,7 +35,7 @@
 /* XV Ana Paula · lilac relief envelope, lavender satin and pearls, polished silver.
    Real photographed objects; code only moves them. Moments with a purpose:
    break the butterfly seal → the envelope opens onto two satin curtains tied with a ribbon · pull the ribbon's loose end →
-   the bow comes undone and the curtains glide apart to the sides while glitter falls · her waltz, "Sobre las olas", plays throughout
+   the bow comes undone and the curtains glide apart to the sides while glitter falls
    · touch the satin sections and they ripple · tap her cameo to see her whole dress · your RSVP prints your pass. */
 :root {
   --lav: #B9A7D6; --lav-d: #7D6AA3; --lav-l: #E7DFF3; --plum: #4B3A63; --silver: #C9CBD3; --silver-d: #8D909B; --pearl: #F7F3FA;
@@ -83,8 +83,8 @@ button { font: inherit; color: inherit; }
 .seal.press { transform: translate(-50%, -50%) scale(.93); }
 .lift .seal { transform: translate(-50%, -80%) scale(1.12); opacity: 0; transition: transform 1s var(--slow), opacity .8s ease .25s; pointer-events: none; }
 .lift .seal::before { display: none; }
-/* the ribbon that ties the curtains: drawn live so the loose end can be pulled and the bow really comes undone */
-.ribbon { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .7s ease .75s; }
+/* the real satin bow that ties the curtains: photo pieces moved live so the loose end can be pulled and the bow really comes undone */
+.ribbon { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; opacity: 0; filter: drop-shadow(0 10px 9px rgba(48, 26, 84, .38)) drop-shadow(0 2px 2px rgba(48, 26, 84, .3)); transition: opacity .7s ease .75s; }
 .open .ribbon { opacity: 1; }
 .tailspark { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; z-index: 4; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity .5s; }
 .open .tailspark { opacity: 1; transition-delay: 1.6s; }
@@ -215,6 +215,13 @@ html.revealed .scroll-cue { opacity: 1; }
 .plate { max-width: 460px; margin: 26px auto 0; padding: 18px 18px 26px; background: #FCFAFD; box-shadow: 0 1px 1px rgba(60, 40, 90, .12), 0 24px 36px -20px rgba(50, 30, 80, .5); position: relative; }
 .plate::before { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(125, 106, 163, .4); outline: 1px solid rgba(125, 106, 163, .2); outline-offset: 4px; pointer-events: none; }
 .plate .etch { width: 100%; aspect-ratio: 1.25; background: url(img/hacienda.webp) center 42% / cover; mix-blend-mode: multiply; -webkit-mask: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%); mask: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%); }
+/* touch the engraving: the real place blooms into color from your finger, like paint spreading on paper */
+.plate .etch { position: relative; cursor: pointer; touch-action: pan-y; }
+.tint { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.etch-hint { position: absolute; left: 50%; bottom: 10%; transform: translateX(-50%); display: none; padding: 7px 14px 6px; border-radius: 20px; font: 600 9.5px/1 var(--f-caps); letter-spacing: .3em; white-space: nowrap; color: var(--plum); background: rgba(252, 250, 253, .86); box-shadow: 0 2px 10px rgba(60, 40, 90, .18); animation: hintPulse 2.4s ease-in-out infinite; transition: opacity .6s; }
+.etch.can .etch-hint { display: block; }
+.etch.painted .etch-hint { opacity: 0; animation: none; }
+@keyframes hintPulse { 50% { transform: translateX(-50%) scale(1.05); } }
 .plate h3 { font: 500 26px var(--f-head); margin: 6px 0 0; color: var(--ink); }
 .plate .addr { font: 600 10.5px var(--f-caps); letter-spacing: .26em; color: var(--lav-d); margin: 4px 0 10px; }
 
@@ -285,8 +292,6 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
   <div class="lang"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div>
 </section>
 <canvas id="glitter" aria-hidden="true"></canvas>
-<audio id="song" src="musica/sobre-las-olas.m4a" loop preload="none"></audio>
-<button class="music glit" id="music" aria-label="Música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></svg></button>
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Foto de Ana Paula"><img src="img/retrato-completo.webp" alt="Ana Paula con su vestido de XV" loading="lazy"></div>
 
 <main id="main">
@@ -362,7 +367,7 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
       <p class="eyebrow" data-en="WHERE">DÓNDE</p>
       <h2 data-en="The place">El lugar</h2>
       <div class="plate">
-        <div class="etch" role="img" aria-label="Hacienda Los Lirios"></div>
+        <div class="etch" id="etch" role="img" aria-label="Hacienda Los Lirios"><canvas class="tint" id="tint" aria-hidden="true"></canvas><span class="etch-hint" id="etchHint" data-en="TOUCH THE DRAWING">TOCA EL DIBUJO</span></div>
         <h3>Hacienda Los Lirios</h3>
         <div class="addr" data-en="PUEBLA · MEXICO">PUEBLA · MÉXICO</div>
         <div class="btns"><a class="btn glit" target="_blank" rel="noopener" href="https://maps.google.com/?q=Puebla%2C%20Mexico" data-en="How to get there">Cómo llegar</a></div>
@@ -437,17 +442,11 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
   function setLang(l) { lang = l; document.querySelectorAll('[data-en]').forEach(function (el) { if (!el.hasAttribute('data-es')) el.setAttribute('data-es', el.innerHTML); el.innerHTML = el.getAttribute(l === 'en' ? 'data-en' : 'data-es'); }); document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l); }); root.lang = l; }
   document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); setLang(b.dataset.l); }); });
 
-  // ---------- sound: her waltz (a recording) + wax, paper and satin made in the browser ----------
-  var ac, master, playing = false;
+  // ---------- sound: wax, paper and satin, made in the browser ----------
+  var ac, master;
   function audio() { try { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = .5; var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200; master.connect(lp); lp.connect(ac.destination); } if (ac.state === 'suspended') ac.resume(); } catch (e) {} return ac; }
-  // her waltz: "Sobre las olas" (Juventino Rosas, 1888, public domain), arranged for harp and strings
-  var song = $('song'), wantMusic = false;
-  function play() { wantMusic = true; try { song.volume = .8; var pr = song.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} $('music').style.opacity = 1; playing = true; }
-  function stop() { wantMusic = false; playing = false; song.pause(); $('music').style.opacity = .55; }
-  $('music').addEventListener('click', function () { playing ? stop() : play(); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) song.pause(); else if (wantMusic) play(); });
-  // start fetching the song at the first touch so it is ready when the seal breaks
-  addEventListener('pointerdown', function warm() { removeEventListener('pointerdown', warm, true); if (song.preload === 'none') { song.preload = 'auto'; song.load(); } }, true);
+  // no background song for now (she'll choose a real recording); only the small sounds of wax, paper and satin
+  function play() {}
   function noise(dur, f1, f2, gain, q2) {
     var a = audio(); if (!a) return;
     var len = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
@@ -586,84 +585,72 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
   }
   $('seal').addEventListener('click', open);
 
-  // ---------- the ribbon: one satin bow holds both curtains. Pull its loose end: the ribbon slides through the knot,
-  // the right loop shrinks, the bow comes undone, and the curtains glide apart to the sides. ----------
-  var rc = $('ribbon'), rx = rc.getContext('2d'), RW = 0, RH = 0, RD = 1, S = 1, K = { x: 0, y: 0 };
-  function rsize() { RD = Math.min(2, devicePixelRatio || 1); RW = innerWidth; RH = innerHeight; rc.width = Math.round(RW * RD); rc.height = Math.round(RH * RD); S = Math.min(RW, 440) / 390; K = { x: RW / 2, y: RH * .47 }; if (satinFx) satinFx.set({ pinY: K.y / RH }); }
-  rsize(); addEventListener('resize', rsize);
+  // ---------- the bow: a real photographed satin bow (with its pearls) holds both curtains. It is cut into three
+  // pieces: the right wing, the right tail (straightened so it can bend along the finger) and the rest.
+  // Pull the tail's end: more ribbon slides out of the knot, the right wing shrinks, the bow comes undone,
+  // and the curtains glide apart to the sides. ----------
+  var rc = $('ribbon'), rx = rc.getContext('2d'), RW = 0, RH = 0, RD = 1, S = 1, K = { x: 0, y: 0 }, sc = .25, Kx = 0, Ky = 0;
+  // positions inside the bow photo (1200 px wide): knot, where the tail leaves the knot, the tail's end
+  var BOW = { knot: [573, 287], T: [854.5, 433.1], E: [507.2, 1260.8], texW: 380, rowT: 80, rowE: 968, wing: [482, 222] };
+  var IM = {}; ['bow-a', 'bow-c', 'bow-tail'].forEach(function (n) { var im = new Image(); im.onload = function () { im.ok = true; }; im.src = 'img/' + n + '.webp'; IM[n] = im; });
   function V(x, y) { return { x: x, y: y }; }
-  function KP(x, y) { return V(Kx + x * S, Ky + y * S); }
-  var Kx = 0, Ky = 0;
-  function bez(p0, p1, p2, p3, n, out, skipFirst) { for (var i = skipFirst ? 1 : 0; i <= n; i++) { var u = i / n, a = 1 - u, b0 = a * a * a, b1 = 3 * a * a * u, b2 = 3 * a * u * u, b3 = u * u * u; out.push(V(b0 * p0.x + b1 * p1.x + b2 * p2.x + b3 * p3.x, b0 * p0.y + b1 * p1.y + b2 * p2.y + b3 * p3.y)); } return out; }
-  // a loop of the bow: out from the knot, round, and back; k = how much ribbon is still in it
-  function loopPts(sd, k) { var o = [], m = .1 + .9 * k; bez(KP(sd * 5, -3), KP(sd * 40 * m, -66 * m), KP(sd * 122 * m, -64 * m), KP(sd * 110 * m, -9 * m), 18, o); bez(KP(sd * 110 * m, -9 * m), KP(sd * 101 * m, 34 * m), KP(sd * 42 * m, 30 * m), KP(sd * 5, 6), 14, o, true); return o; }
-  // a tail: from the knot to its end, a soft S that droops when there is slack
-  function tailPts(sd, E) { var dx = E.x - Kx, dy = E.y - Ky, d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d, slack = Math.max(0, 1 - d / (REST * 1.02)); var o = [];
-    bez(KP(sd * 3, 7), V(Kx + dx * .3 - nx * 12 * S * sd, Ky + dy * .3 - ny * 12 * S * sd + 30 * S * slack), V(Kx + dx * .66 + nx * 9 * S * sd, Ky + dy * .66 + ny * 9 * S * sd + 46 * S * slack), E, 22, o); return o; }
-  function bandPts(sd) { var o = []; bez(KP(sd * 6, 1), KP(sd * 90, 2), V(Kx + sd * RW * .32, Ky + 8 * S), V(Kx + sd * (RW * .5 + 30), Ky + 16 * S), 22, o); return o; }
-  // satin shading: light catches the ribbon by its direction, with a slow twist along its length
-  var C0 = [100, 76, 150], C1 = [160, 136, 206], C2 = [240, 235, 252];
-  function satinCol(l, a) { var c = l < .5 ? C0.map(function (v, i) { return v + (C1[i] - v) * l * 2; }) : C1.map(function (v, i) { return v + (C2[i] - v) * (l - .5) * 2; }); return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')'; }
-  function strip(pts, w, o) {
-    o = o || {}; var n = pts.length; if (n < 2) return; var al = o.alpha == null ? 1 : o.alpha, L = [], R = [], cum = 0;
-    for (var i = 0; i < n; i++) { var a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, u = i / (n - 1);
-      var ww = w * (o.taper ? (.55 + .45 * Math.sin(Math.PI * u)) : 1) * .5; L.push(V(pts[i].x - dy / d * ww, pts[i].y + dx / d * ww)); R.push(V(pts[i].x + dy / d * ww, pts[i].y - dx / d * ww)); }
-    // soft shadow on the satin underneath (drawn far away, cast back by the shadow offset)
-    rx.save(); rx.shadowColor = 'rgba(48, 26, 84, ' + (.34 * al).toFixed(3) + ')'; rx.shadowBlur = 9 * RD; rx.shadowOffsetX = 5000 * RD; rx.shadowOffsetY = 6 * S * RD;
-    rx.beginPath(); rx.moveTo(L[0].x - 5000, L[0].y); for (i = 1; i < n; i++) rx.lineTo(L[i].x - 5000, L[i].y); for (i = n - 1; i >= 0; i--) rx.lineTo(R[i].x - 5000, R[i].y); rx.fillStyle = '#000'; rx.fill(); rx.restore();
-    for (i = 0; i < n - 1; i++) {
-      var p = pts[i], q2 = pts[i + 1], ang = Math.atan2(q2.y - p.y, q2.x - p.x), sl = Math.hypot(q2.x - p.x, q2.y - p.y) || 1; cum += sl;
-      var l = .52 + .3 * Math.cos(2 * (ang - .55) + (o.ph || 0)) + .1 * Math.sin(cum / (60 * S) + (o.ph || 0) * 2);
-      l = Math.max(.05, Math.min(.98, l));
-      // overlap each piece a hair along the ribbon so no seams show
-      var ex = (q2.x - p.x) / sl * .7, ey = (q2.y - p.y) / sl * .7;
-      var ml = V((L[i].x + L[i + 1].x) / 2, (L[i].y + L[i + 1].y) / 2), mr = V((R[i].x + R[i + 1].x) / 2, (R[i].y + R[i + 1].y) / 2);
-      var gr = rx.createLinearGradient(ml.x, ml.y, mr.x, mr.y);
-      gr.addColorStop(0, satinCol(Math.max(0, l - .13), al)); gr.addColorStop(.12, satinCol(l, al)); gr.addColorStop(.5, satinCol(Math.min(1, l + .05), al)); gr.addColorStop(.88, satinCol(l - .02, al)); gr.addColorStop(1, satinCol(Math.max(0, l - .15), al));
-      rx.fillStyle = gr; rx.beginPath(); rx.moveTo(L[i].x - ex, L[i].y - ey); rx.lineTo(L[i + 1].x + ex, L[i + 1].y + ey); rx.lineTo(R[i + 1].x + ex, R[i + 1].y + ey); rx.lineTo(R[i].x - ex, R[i].y - ey); rx.closePath(); rx.fill();
-    }
-    // woven selvedge: a fine bright line along both edges
-    rx.strokeStyle = 'rgba(255, 252, 255, ' + (.32 * al).toFixed(3) + ')'; rx.lineWidth = .8;
-    [L, R].forEach(function (E) { rx.beginPath(); rx.moveTo(E[0].x, E[0].y); for (var j = 1; j < n; j++) rx.lineTo(E[j].x, E[j].y); rx.stroke(); });
-    // fishtail cut at the free ends
-    [o.cutStart ? 0 : -1, o.cutEnd ? n - 1 : -1].forEach(function (k) { if (k < 0) return; var a = pts[k], b = pts[k ? k - 1 : 1], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy) || 1, nt = V(a.x - dx / d * w * .5, a.y - dy / d * w * .5);
-      rx.fillStyle = satinCol(.35, al); rx.beginPath(); rx.moveTo(L[k].x, L[k].y); rx.lineTo(nt.x, nt.y); rx.lineTo(R[k].x, R[k].y); rx.lineTo(R[k].x + dx / d * 3, R[k].y + dy / d * 3); rx.lineTo(L[k].x + dx / d * 3, L[k].y + dy / d * 3); rx.closePath();
-      rx.globalCompositeOperation = 'destination-out'; rx.fill(); rx.globalCompositeOperation = 'source-over'; });
+  function B2S(ax, ay) { return V(Kx + (ax - BOW.knot[0]) * sc, Ky + (ay - BOW.knot[1]) * sc); }
+  function rsize() { RD = Math.min(2, devicePixelRatio || 1); RW = innerWidth; RH = innerHeight; rc.width = Math.round(RW * RD); rc.height = Math.round(RH * RD); S = Math.min(RW, 440) / 390; sc = Math.min(RW * .8, 360, RH * .42) / 1200; K = { x: RW / 2, y: RH * .4 }; if (satinFx) satinFx.set({ pinY: K.y / RH }); }
+  rsize(); addEventListener('resize', rsize);
+  function bez(p0, p1, p2, p3, n) { var out = []; for (var i = 0; i <= n; i++) { var u = i / n, a = 1 - u, b0 = a * a * a, b1 = 3 * a * a * u, b2 = 3 * a * u * u, b3 = u * u * u; out.push(V(b0 * p0.x + b1 * p1.x + b2 * p2.x + b3 * p3.x, b0 * p0.y + b1 * p1.y + b2 * p2.y + b3 * p3.y)); } return out; }
+  // the tail's path: straight at rest (exactly as photographed), a soft curve that droops when there is slack
+  function tailPts(E) { var T = B2S(BOW.T[0], BOW.T[1]), dx = E.x - T.x, dy = E.y - T.y, d = Math.hypot(dx, dy) || 1, slack = Math.max(0, 1 - d / (REST_T * 1.01));
+    return bez(T, V(T.x + dx * .33, T.y + dy * .33 + 40 * S * slack), V(T.x + dx * .67, T.y + dy * .67 + 60 * S * slack), E, 26); }
+  // lay the real ribbon photo along a path: the cut end stays at the last point; when the tail is longer than in
+  // the photo, plain ribbon from its middle keeps sliding out of the knot
+  // the twist near the knot stays at the knot, the cut end stays at the end, plain satin fills the middle
+  function texRow(st, Lc) {
+    var k = (BOW.rowE - BOW.rowT) / (Lc0() / sc), fe = BOW.rowE - (Lc - st) / sc * k; if (fe >= 420) return fe;
+    var fs = BOW.rowT + st / sc * k; if (fs <= 420) return fs;
+    // extra ribbon in the middle: plain satin, the same as where the twist ends, so both joins match
+    return 421 + ((fs - 420) % 4) * .5;
   }
-  function knot(al) {
-    var w = 23 * S, h = 19 * S; rx.save(); rx.translate(Kx, Ky); rx.rotate(-.06);
-    rx.save(); rx.shadowColor = 'rgba(48, 26, 84, ' + (.4 * al) + ')'; rx.shadowBlur = 8 * RD; rx.shadowOffsetY = 5 * S * RD; rx.fillStyle = satinCol(.4, al);
-    rx.beginPath(); rx.ellipse(0, 0, w, h, 0, 0, 6.283); rx.fill(); rx.restore();
-    var gr = rx.createLinearGradient(-w, -h, w * .6, h); gr.addColorStop(0, satinCol(.95, al)); gr.addColorStop(.45, satinCol(.62, al)); gr.addColorStop(1, satinCol(.18, al));
-    rx.fillStyle = gr; rx.beginPath(); rx.ellipse(0, 0, w, h, 0, 0, 6.283); rx.fill();
-    rx.strokeStyle = 'rgba(80, 56, 128, ' + (.45 * al) + ')'; rx.lineWidth = 1.2 * S;
-    [-1, 1].forEach(function (k) { rx.beginPath(); rx.moveTo(k * w * .42, -h * .92); rx.quadraticCurveTo(k * w * .2, 0, k * w * .4, h * .92); rx.stroke(); });
-    rx.fillStyle = 'rgba(255, 255, 255, ' + (.4 * al) + ')'; rx.beginPath(); rx.ellipse(-w * .25, -h * .45, w * .32, h * .2, -.3, 0, 6.283); rx.fill();
+  function Lc0() { return Math.hypot(BOW.E[0] - BOW.T[0], BOW.E[1] - BOW.T[1]) * sc; }
+  function ribbonAlong(pts, al) {
+    var tex = IM['bow-tail']; if (!tex.ok) return; var n = pts.length, cum = [0];
+    for (var i = 1; i < n; i++) cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+    var Lc = cum[n - 1]; rx.save(); rx.globalAlpha = al;
+    for (i = n - 2; i >= 0; i--) {
+      var p = pts[i], q = pts[i + 1], len = cum[i + 1] - cum[i]; if (len < .01) continue;
+      var tx = (q.x - p.x) / len, ty = (q.y - p.y) / len, nx = ty, ny = -tx, r0 = texRow(cum[i], Lc), dr = Math.max(1, texRow(cum[i + 1], Lc) - r0);
+      if (r0 + dr > tex.height) dr = tex.height - r0; if (dr <= 0) continue;
+      var k = len / dr;
+      rx.setTransform(RD * nx * sc, RD * ny * sc, RD * tx * k, RD * ty * k, RD * (p.x - BOW.texW / 2 * sc * nx - r0 * k * tx), RD * (p.y - BOW.texW / 2 * sc * ny - r0 * k * ty));
+      var sh = Math.min(dr + (dr > 2 ? 1.5 : 0), tex.height - r0); rx.drawImage(tex, 0, r0, BOW.texW, sh, 0, r0, BOW.texW, dr > 2 ? sh : dr + .6);
+    }
     rx.restore();
+  }
+  function piece(name, ox, oy, scl, rot, al) { // a bow piece, scaled/rotated around a point of the photo
+    var im = IM[name]; if (!im.ok) return; var o = B2S(ox, oy);
+    rx.save(); rx.globalAlpha = al; rx.setTransform(RD, 0, 0, RD, 0, 0); rx.translate(o.x, o.y); rx.rotate(rot || 0); rx.scale(sc * scl, sc * scl); rx.drawImage(im, -ox, -oy); rx.restore();
   }
 
   // state
-  var REST = 0, E0 = V(0, 0), End = V(0, 0), endV = V(0, 0), mode = 'idle', dragId = null, grabOff = V(0, 0), pulled = 0, lastTick = 0, idleT0 = 0, ap = null, ropes = null, tUntie = 0, autoPin = null;
-  function restEnd() { return KP(66, 168); }
-  function layout() { Kx = K.x; Ky = K.y; E0 = restEnd(); REST = Math.hypot(E0.x - Kx, E0.y - Ky); }
+  var REST = 0, REST_T = 0, E0 = V(0, 0), End = V(0, 0), endV = V(0, 0), mode = 'idle', dragId = null, grabOff = V(0, 0), pulled = 0, lastTick = 0, idleT0 = 0, ap = null, rope = null, tUntie = 0, autoPin = null, pinTo = V(0, 0), fallC = null;
+  function layout() { Kx = K.x; Ky = K.y; E0 = B2S(BOW.E[0], BOW.E[1]); var T = B2S(BOW.T[0], BOW.T[1]); REST = Math.hypot(E0.x - Kx, E0.y - Ky); REST_T = Math.hypot(E0.x - T.x, E0.y - T.y); }
   layout(); End = V(E0.x, E0.y); addEventListener('resize', function () { layout(); if (mode !== 'drag') End = V(E0.x, E0.y); });
   var LOOPLEN = 118;
   function loopK() { return Math.max(0, 1 - pulled / (LOOPLEN * S)); }
 
   function grab(e) {
     if (!opened || untied || mode === 'auto') return false;
-    var d = Math.hypot(e.clientX - End.x, e.clientY - End.y), tp = tailPts(1, End), near = d < 54 * S + 10;
-    for (var i = 8; i < tp.length && !near; i++) if (Math.hypot(e.clientX - tp[i].x, e.clientY - tp[i].y) < 26 * S) near = true;
+    var near = Math.hypot(e.clientX - End.x, e.clientY - End.y) < 60 * S + 10, tp = tailPts(End);
+    for (var i = 10; i < tp.length && !near; i++) if (Math.hypot(e.clientX - tp[i].x, e.clientY - tp[i].y) < 40 * S) near = true;
     return near;
   }
   intro.addEventListener('pointerdown', function (e) {
     if (!opened || untied) return;
     if (grab(e)) { mode = 'drag'; dragId = e.pointerId; grabOff = V(End.x - e.clientX, End.y - e.clientY); try { intro.setPointerCapture(e.pointerId); } catch (x) {} silkTick(1); e.preventDefault(); return; }
     // a tap on the bow itself: the ribbon unties by itself (for anyone who doesn't drag)
-    if (Math.hypot(e.clientX - Kx, e.clientY - (Ky - 20 * S)) < 120 * S) { tapAt = performance.now(); tapXY = V(e.clientX, e.clientY); }
+    if (Math.hypot(e.clientX - Kx, e.clientY - Ky) < 150 * S) { tapAt = performance.now(); tapXY = V(e.clientX, e.clientY); }
   });
   var tapAt = 0, tapXY = null;
-  intro.addEventListener('pointermove', function (e) { if (mode === 'drag' && e.pointerId === dragId) { End = V(e.clientX + grabOff.x, e.clientY + grabOff.y); } else if (mode === 'free' && autoPin === 'finger' && e.pointerId === dragId) { pinTo = V(e.clientX + grabOff.x, e.clientY + grabOff.y); } });
+  intro.addEventListener('pointermove', function (e) { if (e.pointerId !== dragId) return; var f = V(e.clientX + grabOff.x, e.clientY + grabOff.y); if (mode === 'drag') End = f; else if (autoPin === 'finger') pinTo = f; });
   function letGo(e) {
     if (e.pointerId === dragId) { dragId = null; if (mode === 'drag') mode = 'spring'; if (autoPin === 'finger') autoPin = null; }
     if (tapXY && performance.now() - tapAt < 450 && Math.hypot(e.clientX - tapXY.x, e.clientY - tapXY.y) < 12) autoPull();
@@ -680,10 +667,9 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
     if (untied) return; untied = true; tUntie = performance.now();
     buzz(12); silk(); chime(); setTimeout(rustle, 250);
     burst(Kx, Ky, 46);
-    // what is left of the ribbon becomes a free satin ribbon that slips away under gravity
-    var lt = tailPts(-1, KP(-62, 170)).reverse(), lp = loopPts(-1, 1), rt = tailPts(1, End);
-    var a = lt.concat(lp.slice(1), rt.slice(1)), b = bandPts(-1).reverse().concat(bandPts(1).slice(1));
-    ropes = [mkRope(a, true), mkRope(b, false)];
+    // the loose tail becomes a free ribbon (real photo laid along a falling rope); the rest of the bow drops away
+    rope = mkRope(tailPts(End));
+    fallC = { x: 0, y: 0, vx: (Math.random() - .5) * 60, vy: -40, r: 0, vr: (Math.random() < .5 ? -1 : 1) * .9 };
     autoPin = mode === 'drag' ? 'finger' : mode === 'auto' ? 'auto' : null; pinTo = V(End.x, End.y);
     mode = 'free';
     if (satinFx) { satinFx.swell(1.35); satinFx.ripple(.5, Ky / RH, 1.5); setTimeout(function () { satinFx.ripple(.28, .62, 1); satinFx.ripple(.72, .58, 1); }, 260); }
@@ -692,19 +678,18 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
     setTimeout(function () { root.classList.remove('locked'); intro.style.pointerEvents = 'none'; }, 2500);
     setTimeout(function () { intro.classList.add('gone'); if (satinFx) satinFx.stop(); }, 2900);
   }
-  var pinTo = V(0, 0);
-  function mkRope(pts, pinEnd) { var r = { p: pts.map(function (q) { return { x: q.x, y: q.y, px: q.x, py: q.y }; }), d: [], d2: [], pinEnd: pinEnd }; for (var i = 0; i < pts.length - 1; i++) r.d.push(Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y)); for (i = 0; i < pts.length - 2; i++) r.d2.push(Math.hypot(pts[i + 2].x - pts[i].x, pts[i + 2].y - pts[i].y)); return r; }
+  function mkRope(pts) { var r = { p: pts.map(function (q) { return { x: q.x, y: q.y, px: q.x, py: q.y }; }), d: [], d2: [] }; for (var i = 0; i < pts.length - 1; i++) r.d.push(Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y)); for (i = 0; i < pts.length - 2; i++) r.d2.push(Math.hypot(pts[i + 2].x - pts[i].x, pts[i + 2].y - pts[i].y)); return r; }
   function stepRope(r, dt, pinned) {
-    var G = 1500 * S, P = r.p, n = P.length;
-    for (var i = 0; i < n; i++) { var q = P[i], vx = (q.x - q.px) * .992, vy = (q.y - q.py) * .992; q.px = q.x; q.py = q.y; q.x += vx; q.y += vy + G * dt * dt; }
+    var G = 1500 * S, P = r.p, n = P.length, i;
+    for (i = 0; i < n; i++) { var q = P[i], vx = (q.x - q.px) * .992, vy = (q.y - q.py) * .992; q.px = q.x; q.py = q.y; q.x += vx; q.y += vy + G * dt * dt; }
     for (var it = 0; it < 12; it++) {
       if (pinned) { P[n - 1].x = pinTo.x; P[n - 1].y = pinTo.y; }
       for (i = 0; i < n - 1; i++) {
         var a = P[i], b = P[i + 1], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1e-3, k = (d - r.d[i]) / d;
         if (pinned && i === n - 2) { a.x += dx * k; a.y += dy * k; } else { a.x += dx * k * .5; a.y += dy * k * .5; b.x -= dx * k * .5; b.y -= dy * k * .5; }
       }
-      // a little stiffness so the satin bends in soft curves instead of folding flat
-      for (i = 0; i < n - 2; i++) { var c = P[i], e2 = P[i + 2], ex = e2.x - c.x, ey = e2.y - c.y, dd = Math.hypot(ex, ey) || 1e-3; if (dd < r.d2[i] * .8) { var kk = (dd - r.d2[i] * .8) / dd * .04; c.x += ex * kk; c.y += ey * kk; e2.x -= ex * kk; e2.y -= ey * kk; } }
+      // satin is a little stiff: it bends in soft curves instead of folding flat
+      for (i = 0; i < n - 2; i++) { var c = P[i], e2 = P[i + 2], ex = e2.x - c.x, ey = e2.y - c.y, dd = Math.hypot(ex, ey) || 1e-3; if (dd < r.d2[i] * .9) { var kk = (dd - r.d2[i] * .9) / dd * .08; c.x += ex * kk; c.y += ey * kk; e2.x -= ex * kk; e2.y -= ey * kk; } }
     }
   }
 
@@ -716,18 +701,18 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
     // where the loose end is
     if (mode === 'idle' || mode === 'spring') {
       var it2 = (now - idleT0) / 1000, tug = opened && it2 > 2.2 ? Math.pow(Math.max(0, Math.sin((it2 - 2.2) * 1.6)), 8) * ((Math.floor((it2 - 2.2) * 1.6 / Math.PI) % 2) ? 0 : 1) : 0;
-      var dir = V((E0.x - Kx) / REST, (E0.y - Ky) / REST), tx = E0.x + Math.sin(now / 900) * 3 * S + dir.x * tug * 16 * S, ty = E0.y + Math.sin(now / 700 + 1) * 2 * S + dir.y * tug * 16 * S;
+      var dir = V((E0.x - Kx) / REST, (E0.y - Ky) / REST), tx = E0.x + Math.sin(now / 900) * 2 * S + dir.x * tug * 16 * S, ty = E0.y + Math.sin(now / 700 + 1) * 1.5 * S + dir.y * tug * 16 * S;
       if (mode === 'spring') { endV.x = (endV.x + (tx - End.x) * 120 * dt) * .86; endV.y = (endV.y + (ty - End.y) * 120 * dt) * .86; End.x += endV.x * dt * 6; End.y += endV.y * dt * 6; if (Math.hypot(tx - End.x, ty - End.y) < 1) mode = 'idle'; }
       else { End.x = tx; End.y = ty; }
     }
     if (ap && (mode === 'auto' || autoPin === 'auto')) {
-      var ak = Math.min(1, (now - ap.t0) / 1300), ae = ak * ak * (3 - 2 * ak), ad = V((E0.x - Kx) / REST * .55 + .5, (E0.y - Ky) / REST * .55 + .25), al2 = Math.hypot(ad.x, ad.y);
+      var ak = Math.min(1, (now - ap.t0) / 1300), ae = ak * ak * (3 - 2 * ak), ad = V((E0.x - Kx) / REST * .55 + .45, (E0.y - Ky) / REST * .55 + .3), al2 = Math.hypot(ad.x, ad.y);
       End = V(ap.from.x + ad.x / al2 * ae * (LOOPLEN + 40) * S, ap.from.y + ad.y / al2 * ae * (LOOPLEN + 40) * S);
     }
     if (!untied) {
       var dNow = Math.hypot(End.x - Kx, End.y - Ky), np = Math.max(0, dNow - REST);
       if (np > pulled + 8 * S && mode !== 'spring') silkTick();
-      pulled = mode === 'idle' || mode === 'spring' ? Math.max(0, dNow - REST) : np;
+      pulled = np;
       if (satinFx && mode === 'drag' && Math.random() < .05) satinFx.ripple(Kx / RW, Ky / RH, .5);
       if (loopK() < .1) untie();
     } else if (autoPin === 'auto') { pinTo = V(End.x, End.y); if (now - ap.t0 > 1500) autoPin = null; }
@@ -736,25 +721,27 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
     rx.setTransform(RD, 0, 0, RD, 0, 0); rx.clearRect(0, 0, RW, RH);
     if (!untied) {
       // the knot leans a little toward the pull
-      var pk = Math.min(1, pulled / (LOOPLEN * S)), ux = (End.x - K.x), uy = (End.y - K.y), ul = Math.hypot(ux, uy) || 1;
+      var pk = Math.min(1, pulled / (LOOPLEN * S)), ux = End.x - K.x, uy = End.y - K.y, ul = Math.hypot(ux, uy) || 1;
       Kx = K.x + ux / ul * pk * 7 * S; Ky = K.y + uy / ul * pk * 5 * S;
-      strip(bandPts(-1), 26 * S, { ph: .4 }); strip(bandPts(1), 26 * S, { ph: 1.1 });
-      strip(tailPts(-1, KP(-62, 170)), 25 * S, { cutEnd: true, ph: 2 });
-      strip(tailPts(1, End), 25 * S, { cutEnd: true, ph: .8 });
-      strip(loopPts(-1, 1), 27 * S, { taper: true, ph: 1.6 });
-      strip(loopPts(1, loopK()), 27 * S * (.7 + .3 * loopK()), { taper: true, ph: .2 });
-      knot(1);
+      ribbonAlong(tailPts(End), 1);
+      var lk = loopK(); piece('bow-a', BOW.wing[0], BOW.wing[1], .14 + .86 * lk, (1 - lk) * .25, Math.min(1, lk * 4));
+      piece('bow-c', BOW.knot[0], BOW.knot[1], 1, -pk * .04, 1);
     } else {
-      var tu = (now - tUntie) / 1000, fade = Math.max(0, 1 - Math.max(0, tu - 1.1) / .9);
-      for (var sub = 0; sub < 2; sub++) { stepRope(ropes[0], dt / 2, !!autoPin); stepRope(ropes[1], dt / 2, false); }
-      if (fade > 0) { strip(ropes[1].p, 26 * S, { ph: .7, alpha: fade }); strip(ropes[0].p, 25 * S, { cutStart: true, cutEnd: true, ph: 1.3, alpha: fade }); }
+      var tu = (now - tUntie) / 1000, fade = Math.max(0, 1 - Math.max(0, tu - 1.2) / .8);
+      for (var sub = 0; sub < 2; sub++) stepRope(rope, dt / 2, !!autoPin);
+      fallC.vy += 1500 * S * dt; fallC.x += fallC.vx * dt; fallC.y += fallC.vy * dt; fallC.r += fallC.vr * dt;
+      if (fade > 0) {
+        ribbonAlong(rope.p, fade);
+        var o = B2S(BOW.knot[0], BOW.knot[1]); Kx += fallC.vx * dt; Ky += fallC.vy * dt;
+        piece('bow-c', BOW.knot[0], BOW.knot[1], 1 - Math.min(.15, tu * .1), fallC.r, fade);
+      }
       // the curtains: the top runs first, the hem follows, the knot's gather lets go
       if (satinFx) satinFx.set({ opT: ease((tu - .18) / 2.2), opB: ease((tu - .42) / 2.25), pin: Math.max(0, 1 - tu / .5) });
       if (tu > .8 && satinFx) satinFx.swell(1);
     }
   })(lastR);
   if (q.get('vista') === 'sobre') { document.querySelector('.lang').style.display = 'none'; document.querySelectorAll('.hint').forEach(function (h) { h.style.display = 'none'; }); }
-  if (q.get('vista') === 'dentro') { opened = untied = true; intro.classList.add('gone'); root.classList.remove('locked'); root.classList.add('shown', 'revealed'); heroFall = true; $('music').style.opacity = .55; if (satinFx) satinFx.stop(); }
+  if (q.get('vista') === 'dentro') { opened = untied = true; intro.classList.add('gone'); root.classList.remove('locked'); root.classList.add('shown', 'revealed'); heroFall = true; if (satinFx) satinFx.stop(); }
 
   // the silver name catches the light as it appears, then keeps a slow glint
   var g0 = null;
@@ -766,6 +753,38 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
   cameo.addEventListener('pointerleave', function () { cameo.style.setProperty('--rx', '0deg'); cameo.style.setProperty('--ry', '0deg'); });
   cameo.addEventListener('click', function () { lb.classList.add('on'); chime(); });
   lb.addEventListener('click', function () { lb.classList.remove('on'); });
+
+  // ---------- the engraving blooms into a real photo of the place, starting where you touch ----------
+  (function () {
+    var etch = $('etch'), cv = $('tint'), cx = cv.getContext('2d'), photo = new Image(), mask = document.createElement('canvas'), mx = mask.getContext('2d'), blooms = [], running = false, done = false, D = 1;
+    photo.onload = function () { etch.classList.add('can'); size(); };
+    photo.src = 'img/hacienda-color.webp';
+    function size() { D = Math.min(2, devicePixelRatio || 1); var w = Math.round(etch.clientWidth * D), h = Math.round(etch.clientHeight * D); if (!w || !h || (cv.width === w && cv.height === h)) return; var old = cv.width ? mask : null; cv.width = mask.width = w; cv.height = mask.height = h; if (done) { mx.fillStyle = '#000'; mx.fillRect(0, 0, w, h); } draw(); }
+    addEventListener('resize', size);
+    function draw() {
+      if (!photo.complete || !photo.naturalWidth) return;
+      var w = cv.width, h = cv.height, r = Math.max(w / photo.naturalWidth, h / photo.naturalHeight), dw = photo.naturalWidth * r, dh = photo.naturalHeight * r;
+      cx.globalCompositeOperation = 'source-over'; cx.clearRect(0, 0, w, h); cx.drawImage(photo, (w - dw) / 2, (h - dh) * .42, dw, dh);
+      cx.globalCompositeOperation = 'destination-in'; cx.drawImage(mask, 0, 0); cx.globalCompositeOperation = 'source-over';
+    }
+    function blot(x, y, r, a) { var g = mx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(0,0,0,' + a + ')'); g.addColorStop(.6, 'rgba(0,0,0,' + a * .8 + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); mx.fillStyle = g; mx.beginPath(); mx.arc(x, y, r, 0, 6.283); mx.fill(); }
+    function at(e) { var b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * D, (e.clientY - b.top) * D]; }
+    function start(x, y, big) { blooms.push({ x: x, y: y, t0: performance.now(), big: big }); etch.classList.add('painted'); if (!running) { running = true; requestAnimationFrame(tick); } }
+    function tick(now) {
+      var w = cv.width, h = cv.height, R = Math.hypot(w, h), alive = false;
+      blooms.forEach(function (b) {
+        var k = Math.min(1, (now - b.t0) / (b.big ? 3600 : 900)); if (k >= 1 && b.end) return; if (k >= 1) b.end = true; alive = true;
+        var e = k * k * (3 - 2 * k) * .6 + k * .4, rr = (b.big ? R * .72 : 46 * D) * e;
+        // paint spreads unevenly: blots around the wet edge, a few stray drops beyond it
+        for (var i = 0; i < 9; i++) { var an = Math.random() * 6.283, d = rr * (.55 + Math.random() * .5); blot(b.x + Math.cos(an) * d, b.y + Math.sin(an) * d, rr * (.22 + Math.random() * .25) + 6 * D, .28); }
+        blot(b.x, b.y, rr * .8 + 4 * D, .6);
+      });
+      draw();
+      if (alive) requestAnimationFrame(tick); else { running = false; if (blooms.some(function (b) { return b.big; })) { done = true; mx.fillStyle = '#000'; mx.fillRect(0, 0, w, h); draw(); } }
+    }
+    etch.addEventListener('pointerdown', function (e) { if (!etch.classList.contains('can')) return; size(); var p = at(e); start(p[0], p[1], true); chime(); });
+    etch.addEventListener('pointermove', function (e) { if (!etch.classList.contains('can') || done || !e.buttons) return; var p = at(e); if (Math.random() < .5) start(p[0], p[1], false); });
+  })();
 
   // ---------- reveals ----------
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .2 });
