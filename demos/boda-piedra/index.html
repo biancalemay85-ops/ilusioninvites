@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Invitación de boda de ejemplo: Piedra y Ágata, caja de travertino, ágata con oro y piedras de río.">
+<meta property="og:title" content="Mariana & Tomás · Nos casamos 🤍">
+<meta property="og:description" content="Sábado 18 de septiembre de 2027 · Tepoztlán, Morelos. Desliza la piedra para abrir tu invitación.">
+<meta property="og:image" content="https://ilusioninvites.com/demos/boda-piedra/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mariana & Tomás · Nos casamos 🤍">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://ilusioninvites.com/demos/boda-piedra/">
+<link rel="canonical" href="https://ilusioninvites.com/demos/boda-piedra/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E8DCC8">
+<link rel="icon" href="/nuevo/img/ilusion-logo.jpg">
+<link rel="apple-touch-icon" href="/nuevo/img/ilusion-logo.jpg">
+<style>body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+<script src="/ruta.js"></script>
+</head>
+<body>
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Mariana &amp; Tomás · Ilusión Invites</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
+<link rel="preload" as="image" href="img/tapa.webp">
+<style>
+/* Piedra y Ágata · a box carved from travertine, a polished agate slice inside, river stones, carved Roman capitals.
+   Everything is a photographed stone; code moves it. Touch moments with a purpose:
+   slide the heavy lid to open · the schedule is a cairn that stacks itself · your RSVP adds a stone to theirs. */
+:root {
+  --trav: #E8DCC8; --trav-2: #D9CAB1; --sand: #C9B391; --slate: #4A4741; --charcoal: #34312C;
+  --agate: #B9A9B8; --gold: #A9843F; --gold-l: #E2C68A; --ink: #3B3731; --soft: #6D665B; --sage: #7F8C6A;
+  --f-script: 'Pinyon Script', cursive; --f-head: 'Cormorant Garamond', Georgia, serif; --f-caps: 'Cinzel', 'Trajan Pro', serif; --f-body: 'Jost', system-ui, sans-serif;
+  --slow: cubic-bezier(.45, .05, .2, 1);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+html { background: #D8CAB2; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--f-body); color: var(--ink); background: var(--trav) url(img/travertino.webp) center top / max(100vw, 640px) auto repeat-y; overflow-x: hidden; }
+html.locked, html.locked body { overflow: hidden; height: 100%; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+/* carved into stone: dark recess + light lower lip */
+.carve { color: rgba(70, 62, 50, .78); text-shadow: 0 1px 0 rgba(255, 250, 238, .75), 0 -1px 1px rgba(40, 32, 22, .35); }
+.carve-l { color: rgba(80, 72, 60, .62); text-shadow: 0 1px 0 rgba(255, 250, 238, .7), 0 -1px 1px rgba(40, 32, 22, .28); }
+.gilt { background: linear-gradient(180deg, #F3DEA6 0%, #C99E52 42%, #8E6A2C 68%, #D9B470 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(60, 40, 10, .35)); }
+
+/* ================= COVER: the screen is the stone lid ================= */
+.intro { position: fixed; inset: 0; z-index: 50; overflow: hidden; touch-action: none; }
+.intro.gone { visibility: hidden; }
+.lid { position: absolute; inset: -2%; background: url(img/tapa.webp) center / cover; will-change: transform;
+  box-shadow: 0 -30px 60px rgba(30, 24, 16, .55), 0 0 0 1px rgba(80, 66, 46, .25); transition: transform 1.7s cubic-bezier(.6, .02, .25, 1); }
+.lid::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--lx, 30%) var(--ly, 25%), rgba(255, 249, 234, .32), transparent 45%); mix-blend-mode: soft-light; }
+.lid.lift { transition: transform .3s ease; transform: scale(1.012); }
+.lid.slide { transform: translate(6%, 112%) rotate(-5deg); }
+.lid-in { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; }
+.mono { font: 500 clamp(64px, 20vw, 108px)/1 var(--f-caps); letter-spacing: .04em; }
+.mono i { font-style: normal; font-size: .5em; vertical-align: .38em; padding: 0 .12em; }
+.lid .rule { width: 46%; height: 2px; margin: 22px auto; border-radius: 2px; background: rgba(60, 50, 36, .22); box-shadow: 0 1px 0 rgba(255, 250, 238, .7); }
+.lid .para { font: 500 11px var(--f-caps); letter-spacing: .4em; margin-bottom: 10px; }
+.lid .guest { font: 500 clamp(22px, 6.4vw, 30px)/1.2 var(--f-caps); letter-spacing: .14em; }
+.pull { position: absolute; left: 50%; bottom: max(30px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font: 500 10.5px var(--f-caps); letter-spacing: .34em; }
+.pull span::before { content: ''; display: block; width: 1px; height: 30px; margin: 0 auto 10px; background: linear-gradient(transparent, rgba(60, 50, 36, .55)); animation: cue 1.8s ease-in-out infinite; }
+@keyframes cue { 0%, 100% { transform: translateY(-6px); opacity: .4; } 50% { transform: translateY(4px); opacity: 1; } }
+.dust { position: absolute; inset: 0; pointer-events: none; }
+.lang { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; z-index: 3; display: flex; gap: 2px; padding: 3px; border-radius: 20px; background: rgba(240, 232, 218, .7); box-shadow: inset 0 1px 2px rgba(60, 50, 36, .25); }
+.lang button { border: 0; background: none; font: 500 11px var(--f-body); letter-spacing: .08em; padding: 6px 10px; border-radius: 16px; color: #6C6250; cursor: pointer; }
+.lang button[aria-pressed=true] { background: var(--slate); color: #F2EAD9; }
+.intro.moving .lang, .intro.moving .pull { opacity: 0; transition: opacity .3s; }
+
+/* ================= INSIDE ================= */
+main { opacity: 0; }
+html.shown main { opacity: 1; transition: opacity .3s; }
+section { position: relative; padding: 64px 22px; }
+.wrap { max-width: 560px; margin: 0 auto; text-align: center; }
+.eyebrow { font: 500 11px/1.4 var(--f-caps); letter-spacing: .34em; margin: 0 0 12px; }
+h2 { font: 500 clamp(30px, 8.4vw, 42px)/1.12 var(--f-caps); letter-spacing: .06em; margin: 0 0 14px; }
+p { font: 400 16px/1.7 var(--f-body); color: var(--soft); margin: 0 auto 10px; max-width: 30em; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s var(--slow); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* 1 · inside the box: the agate slice */
+.hero { padding: 0; height: 100svh; min-height: 560px; background: url(img/caja.webp) center / cover; }
+.agate { position: absolute; left: 50%; top: 54.5%; transform: translate(-50%, -50%); width: min(48vw, 46svh * .5625 * .5); max-width: 300px; text-align: center; }
+.agate .fam { font: 400 italic clamp(15px, 4vw, 18px)/1.4 var(--f-head); color: rgba(70, 60, 64, .85); margin: 0 0 8px; }
+.agate .names { display: inline-block; white-space: nowrap; font: 400 clamp(38px, 10.8vw, 60px)/1 var(--f-script); margin: 0; padding: .06em .18em .16em; }
+.agate .amp { display: block; font: 500 clamp(14px, 3.8vw, 17px) var(--f-caps); letter-spacing: .3em; color: rgba(110, 90, 60, .9); margin: 2px 0 4px; }
+.agate .date { font: 500 clamp(10px, 2.8vw, 12px)/1.6 var(--f-caps); letter-spacing: .34em; color: rgba(62, 54, 56, .8); margin: 14px 0 0; }
+.agate .day { font: 600 clamp(12px, 3.4vw, 15px)/1.4 var(--f-caps); letter-spacing: .14em; color: rgba(62, 54, 56, .92); margin: 0 0 8px; white-space: nowrap; }
+.agate .place { font: 400 clamp(14px, 3.8vw, 16px)/1.5 var(--f-head); font-style: italic; color: rgba(70, 60, 64, .85); margin: 0; }
+.scroll-cue { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font: 500 10px var(--f-caps); letter-spacing: .3em; color: rgba(255, 250, 240, .85); text-shadow: 0 1px 4px rgba(0, 0, 0, .4); }
+
+/* 2 · countdown carved in tiles */
+.count { display: flex; justify-content: center; gap: clamp(8px, 3vw, 14px); margin: 22px auto 0; }
+.count div { width: clamp(66px, 19vw, 90px); padding: 14px 0 12px; border-radius: 14px; background: url(img/travertino.webp) center / 420px; box-shadow: 0 1px 0 rgba(255, 250, 238, .8) inset, 0 -1px 0 rgba(80, 66, 46, .25) inset, 0 10px 18px -10px rgba(50, 40, 26, .55), 0 2px 3px rgba(50, 40, 26, .2); }
+.count b { display: block; font: 600 clamp(26px, 7.6vw, 36px)/1 var(--f-caps); font-variant-numeric: lining-nums tabular-nums; }
+.count small { font: 500 9px var(--f-caps); letter-spacing: .22em; }
+.btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 40px; border: 0; cursor: pointer; text-decoration: none;
+  font: 500 14px var(--f-body); letter-spacing: .04em; color: #F4EDE0; background: linear-gradient(180deg, #5C5850, #3F3C36); box-shadow: 0 10px 18px -10px rgba(30, 26, 20, .7), inset 0 1px 0 rgba(255, 255, 255, .18); }
+.btn.line { color: var(--slate); background: rgba(250, 245, 236, .55); box-shadow: inset 0 0 0 1px rgba(74, 71, 65, .35); }
+
+/* 3 · the day: a cairn that stacks itself */
+.cairn { position: relative; width: min(100%, 440px); height: 400px; margin: 26px auto 0; }
+.stone { position: absolute; left: 50%; transform: translate(-50%, -260px) rotate(var(--r, 0deg)); opacity: 0; filter: drop-shadow(0 10px 8px rgba(40, 32, 22, .38)); transition: transform .9s cubic-bezier(.3, 1.35, .5, 1), opacity .3s; }
+.stone.in { transform: translate(-50%, 0) rotate(var(--r, 0deg)); opacity: 1; }
+.stone img { width: 100%; }
+.tag { position: absolute; width: 29%; text-align: left; opacity: 0; transition: opacity .8s ease .5s; }
+.tag.in { opacity: 1; }
+.tag.l { text-align: right; }
+.tag time { font: 500 12px var(--f-caps); letter-spacing: .24em; color: var(--gold); }
+.tag h3 { font: 600 16px/1.15 var(--f-caps); letter-spacing: .06em; margin: 2px 0; }
+.tag p { font-size: 12.5px; line-height: 1.4; margin: 0; text-align: inherit; }
+
+/* 4 · photos: arch on top, then a row of two */
+.gal { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 460px; margin: 26px auto 0; }
+.gal figure { margin: 0; padding: 8px; border-radius: 6px; background: url(img/travertino.webp) center / 420px; box-shadow: 0 1px 0 rgba(255, 250, 238, .8) inset, 0 14px 24px -14px rgba(50, 40, 26, .6); }
+.gal figure:first-child { grid-column: 1 / -1; border-radius: 200px 200px 6px 6px; padding: 10px; }
+.gal .ph { aspect-ratio: 4 / 5; background: center / cover; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
+.gal figure:first-child .ph { aspect-ratio: 4 / 4.6; border-radius: 190px 190px 3px 3px; }
+
+/* 5 · place */
+.venue { max-width: 460px; margin: 26px auto 0; border-radius: 8px; overflow: hidden; background: url(img/travertino.webp) center / 420px; box-shadow: 0 16px 30px -16px rgba(50, 40, 26, .6); }
+.venue .vimg { aspect-ratio: 4 / 3; background: url(img/lugar.webp) center / cover; }
+.venue .vtxt { padding: 20px 18px 24px; }
+.venue h3 { font: 600 20px var(--f-caps); letter-spacing: .08em; margin: 0 0 4px; }
+
+/* 6 · notes on stone tablets */
+.duo { display: grid; gap: 16px; max-width: 520px; margin: 0 auto; }
+.tablet { padding: 28px 20px 24px; border-radius: 10px; background: url(img/travertino.webp) center / 420px; box-shadow: 0 1px 0 rgba(255, 250, 238, .85) inset, 0 -2px 0 rgba(80, 66, 46, .18) inset, 0 16px 26px -16px rgba(50, 40, 26, .55); text-align: center; }
+.tablet h3 { font: 600 18px var(--f-caps); letter-spacing: .1em; margin: 0 0 8px; }
+.swatches { display: flex; justify-content: center; gap: 10px; margin: 14px 0 4px; }
+.swatches i { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 2px 3px rgba(255, 255, 255, .35), inset 0 -2px 3px rgba(0, 0, 0, .2), 0 3px 6px rgba(40, 32, 22, .3); }
+
+/* 7 · RSVP: leave your stone */
+.rsvp { position: relative; max-width: 460px; margin: 26px auto 0; padding: 30px 22px 34px; border-radius: 10px; background: url(img/travertino.webp) center / 420px; box-shadow: 0 1px 0 rgba(255, 250, 238, .85) inset, 0 22px 40px -20px rgba(50, 40, 26, .6); text-align: left; }
+.rsvp label { display: block; font: 500 10.5px var(--f-caps); letter-spacing: .24em; margin: 14px 0 6px; }
+.rsvp input, .rsvp select, .rsvp textarea { width: 100%; font: 400 16px var(--f-body); color: var(--ink); padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(74, 71, 65, .25); background: rgba(255, 252, 246, .75); outline: none; box-shadow: inset 0 1px 3px rgba(60, 50, 36, .15); }
+.rsvp input:focus, .rsvp select:focus, .rsvp textarea:focus { border-color: var(--slate); }
+.yn { display: flex; gap: 10px; }
+.yn button { flex: 1; min-height: 46px; border-radius: 12px; border: 1px solid rgba(74, 71, 65, .25); background: rgba(255, 252, 246, .6); cursor: pointer; font: 500 14px var(--f-body); color: var(--soft); }
+.yn button[aria-pressed=true] { background: var(--slate); color: #F4EDE0; border-color: var(--slate); }
+.rsvp .btn { width: 100%; margin-top: 22px; }
+.leave { position: absolute; right: 18px; top: -40px; width: 92px; opacity: 0; pointer-events: none; filter: drop-shadow(0 8px 7px rgba(40, 32, 22, .4)); }
+.rsvp.sent .leave { animation: drop .7s cubic-bezier(.3, 1.4, .5, 1) forwards; }
+@keyframes drop { 0% { opacity: 0; transform: translateY(-160px) rotate(-18deg); } 60% { opacity: 1; transform: translateY(4px) rotate(4deg); } 100% { opacity: 1; transform: translateY(0) rotate(0); } }
+.rsvp .thanks { display: none; text-align: center; font: 400 italic 18px/1.5 var(--f-head); color: var(--soft); margin-top: 14px; }
+.rsvp.sent .thanks { display: block; }
+footer { padding: 40px 22px 110px; text-align: center; }
+footer .names { font: 400 46px/1 var(--f-script); }
+@media (prefers-reduced-motion: reduce) { .lid, .stone, .reveal { transition-duration: .01s !important; } }
+</style>
+
+<script>document.documentElement.classList.add('locked'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+
+<section class="intro" id="intro" aria-label="Caja de piedra cerrada">
+  <div class="lid" id="lid">
+    <div class="lid-in">
+      <div class="mono carve">M<i>&amp;</i>T</div>
+      <div class="rule"></div>
+      <div class="para carve-l" data-en="FOR">PARA</div>
+      <div class="guest carve" id="guest">Familia Ramírez</div>
+    </div>
+  </div>
+  <canvas class="dust" id="dust"></canvas>
+  <div class="pull carve-l"><span data-en="SLIDE THE STONE">DESLIZA LA PIEDRA</span></div>
+  <div class="lang"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div>
+</section>
+
+<main id="main">
+  <section class="hero" id="hero">
+    <div class="agate">
+      <p class="fam" data-en="Together with their families">Junto con sus familias</p>
+      <div><span class="names gilt">Mariana</span></div>
+      <span class="amp">&amp;</span>
+      <div><span class="names gilt">Tomás</span></div>
+      <p class="date" data-en="SATURDAY">SÁBADO</p>
+      <p class="day" data-en="SEPTEMBER 18 · 2027">18 SEPTIEMBRE 2027</p>
+      <p class="place">Casa de Piedra<br>Tepoztlán</p>
+    </div>
+    <div class="scroll-cue" data-en="SCROLL">DESLIZA</div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="eyebrow carve-l" data-en="COUNTING THE DAYS">CONTANDO LOS DÍAS</p>
+      <div class="count carve">
+        <div><b id="cd-d">000</b><small data-en="DAYS">DÍAS</small></div>
+        <div><b id="cd-h">00</b><small data-en="HOURS">HORAS</small></div>
+        <div><b id="cd-m">00</b><small data-en="MIN">MIN</small></div>
+        <div><b id="cd-s">00</b><small data-en="SEC">SEG</small></div>
+      </div>
+      <div class="btns"><a class="btn line" id="cal" target="_blank" rel="noopener" href="#" data-en="Add to my calendar">Agregar a mi calendario</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow carve-l reveal" data-en="THE DAY">EL GRAN DÍA</p>
+      <h2 class="carve reveal" data-en="Stone by stone">Piedra a piedra</h2>
+      <p class="reveal" data-en="Like everything that lasts, our day is built one moment at a time.">Como todo lo que dura, nuestro día se construye un momento a la vez.</p>
+      <div class="cairn" id="cairn"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="eyebrow carve-l" data-en="OUR STORY">NUESTRA HISTORIA</p>
+      <h2 class="carve" data-en="Solid ground">Tierra firme</h2>
+      <div class="gal">
+        <figure><div class="ph" style="background-image:url(img/foto-1.webp)"></div></figure>
+        <figure><div class="ph" style="background-image:url(img/foto-2.webp)"></div></figure>
+        <figure><div class="ph" style="background-image:url(img/foto-3.webp)"></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="eyebrow carve-l" data-en="WHERE">DÓNDE</p>
+      <h2 class="carve" data-en="The place">El lugar</h2>
+      <div class="venue">
+        <div class="vimg"></div>
+        <div class="vtxt">
+          <h3 class="carve">Casa de Piedra</h3>
+          <p data-en="Tepoztlán, Morelos, Mexico · at the foot of the mountains">Tepoztlán, Morelos, México · al pie de los cerros</p>
+          <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Tepoztl%C3%A1n%2C%20Morelos" data-en="How to get there">Cómo llegar</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="duo">
+      <div class="tablet reveal">
+        <p class="eyebrow carve-l" data-en="DRESS CODE">CÓDIGO DE VESTIMENTA</p>
+        <h3 class="carve" data-en="Formal · stone tones">Formal · tonos piedra</h3>
+        <p data-en="Sand, slate, terracotta and sage. The garden has stone paths: block heels are best.">Arena, pizarra, terracota y salvia. El jardín tiene caminos de piedra: mejor tacón ancho.</p>
+        <div class="swatches"><i style="background:#D8C7A8"></i><i style="background:#8C8478"></i><i style="background:#B4775A"></i><i style="background:#8E9B78"></i><i style="background:#4A4741"></i></div>
+      </div>
+      <div class="tablet reveal">
+        <p class="eyebrow carve-l" data-en="GIFTS">REGALOS</p>
+        <h3 class="carve" data-en="Your presence is our gift">Tu presencia es nuestro regalo</h3>
+        <p data-en="If you'd like to give us something, there will be an envelope box at the reception, or see our registry.">Si deseas obsequiarnos algo, habrá caja de sobres en la recepción, o puedes ver nuestra mesa de regalos.</p>
+        <div class="btns"><a class="btn line" href="#" onclick="return false" data-en="See the registry">Ver mesa de regalos</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="eyebrow carve-l" data-en="WILL YOU JOIN US?">¿NOS ACOMPAÑAS?</p>
+      <h2 class="carve" data-en="Leave your stone">Deja tu piedra</h2>
+      <p data-en="Every guest adds a stone to our cairn. Please reply before August 1, 2027.">Cada invitado suma una piedra a la nuestra. Confírmanos antes del 1 de agosto de 2027.</p>
+      <form class="rsvp" id="rsvp" onsubmit="return false">
+        <img class="leave" src="img/piedra-5.webp" alt="">
+        <label for="rn" class="carve-l" data-en="YOUR NAME">TU NOMBRE</label>
+        <input id="rn" autocomplete="name" required>
+        <label class="carve-l" data-en="WILL YOU COME?">¿VIENES?</label>
+        <div class="yn" id="yn"><button type="button" data-v="si" aria-pressed="true" data-en="Yes, I'll be there">Sí, ahí estaré</button><button type="button" data-v="no" aria-pressed="false" data-en="I can't make it">No podré ir</button></div>
+        <label for="rp" class="carve-l" data-en="HOW MANY PEOPLE">CUÁNTAS PERSONAS</label>
+        <select id="rp"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+        <label for="rm" class="carve-l" data-en="A MESSAGE FOR US (OPTIONAL)">UN MENSAJE PARA NOSOTROS (OPCIONAL)</label>
+        <textarea id="rm" rows="2"></textarea>
+        <button class="btn" type="submit" data-en="Leave my stone">Dejar mi piedra</button>
+        <p class="thanks" data-en="Your stone is with ours. We're opening WhatsApp so you can send it.">Tu piedra ya está con la nuestra. Abrimos WhatsApp para que lo envíes.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="names gilt">Mariana &amp; Tomás</div>
+    <p data-en="With love, we're waiting for you.">Con mucho cariño, te esperamos.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var CONFIG = { bride: 'Mariana', groom: 'Tomás', date: '2027-09-18T17:00:00-06:00', end: '2027-09-19T02:00:00-06:00', place: 'Casa de Piedra, Tepoztlán, Morelos', whatsapp: '16048391163' };
+  var root = document.documentElement, $ = function (id) { return document.getElementById(id); }, q = new URLSearchParams(location.search);
+  if (q.get('para')) $('guest').textContent = q.get('para').slice(0, 60);
+
+  // ---------- language ----------
+  var lang = 'es';
+  function setLang(l) { lang = l; document.querySelectorAll('[data-en]').forEach(function (el) { if (!el.hasAttribute('data-es')) el.setAttribute('data-es', el.textContent); el.textContent = el.getAttribute(l === 'en' ? 'data-en' : 'data-es'); }); document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l); }); root.lang = l; buildCairn(); }
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); setLang(b.dataset.l); }); b.addEventListener('pointerdown', function (e) { e.stopPropagation(); }); });
+
+  // ---------- sound (made in the browser) ----------
+  var ac; function audio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} return ac; }
+  function noise(dur, f1, f2, gain, type) { var a = audio(); if (!a) return; var n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.min(1, i / (n * .08)) * Math.pow(1 - i / n, 1.2); var s = a.createBufferSource(); s.buffer = b; var f = a.createBiquadFilter(); f.type = type || 'lowpass'; f.frequency.setValueAtTime(f1, a.currentTime); f.frequency.exponentialRampToValueAtTime(f2, a.currentTime + dur); var g = a.createGain(); g.gain.value = gain; s.connect(f); f.connect(g); g.connect(a.destination); s.start(); }
+  function grind() { noise(1.5, 420, 160, .5); noise(1.4, 1800, 700, .07, 'bandpass'); }      // heavy stone sliding
+  function knock() { var a = audio(); if (!a) return; var o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(190, a.currentTime); o.frequency.exponentialRampToValueAtTime(70, a.currentTime + .12); g.gain.setValueAtTime(.45, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .18); o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .2); noise(.08, 2500, 900, .18, 'bandpass'); }
+  function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+
+  // ---------- cover: drag or tap the stone lid ----------
+  var intro = $('intro'), lid = $('lid'), opened = false, startY = null, dy = 0;
+  var dust = $('dust'), dctx = dust.getContext('2d'), motes = [];
+  function puff(y) { var w = dust.width = innerWidth * 2, h = dust.height = innerHeight * 2; for (var i = 0; i < 90; i++) motes.push({ x: Math.random() * w, y: y * 2 + (Math.random() - .5) * 20, vx: (Math.random() - .5) * 2.4, vy: -Math.random() * 2.2 - .3, r: Math.random() * 2.4 + .6, a: .5 + Math.random() * .4 }); (function step() { dctx.clearRect(0, 0, w, h); motes.forEach(function (m) { m.x += m.vx; m.y += m.vy; m.vy += .015; m.a *= .985; dctx.fillStyle = 'rgba(214,200,174,' + m.a + ')'; dctx.beginPath(); dctx.arc(m.x, m.y, m.r, 0, 7); dctx.fill(); }); motes = motes.filter(function (m) { return m.a > .03; }); if (motes.length) requestAnimationFrame(step); else dctx.clearRect(0, 0, w, h); })(); }
+  function open() {
+    if (opened) return; opened = true; audio(); buzz(18);
+    scrollTo(0, 0); root.classList.add('shown'); intro.classList.add('moving');
+    lid.style.transition = ''; lid.style.transform = ''; lid.classList.add('lift');
+    setTimeout(function () { lid.classList.remove('lift'); lid.classList.add('slide'); grind(); puff(innerHeight * .08); }, 300);
+    setTimeout(function () { root.classList.remove('locked'); intro.style.pointerEvents = 'none'; }, 1700);
+    setTimeout(function () { intro.classList.add('gone'); }, 2100);
+  }
+  intro.addEventListener('pointerdown', function (e) { if (opened) return; startY = e.clientY; dy = 0; lid.style.transition = 'none'; try { intro.setPointerCapture(e.pointerId); } catch (x) {} });
+  intro.addEventListener('pointermove', function (e) { if (startY == null || opened) return; dy = Math.max(0, e.clientY - startY); lid.style.transform = 'translate(' + (dy * .05) + 'px,' + dy + 'px) rotate(' + (-dy / innerHeight * 4) + 'deg)'; });
+  intro.addEventListener('pointerup', function () { if (startY == null || opened) return; startY = null; if (dy > innerHeight * .12 || dy < 8) open(); else { lid.style.transition = 'transform .5s var(--slow)'; lid.style.transform = ''; } });
+  // soft light drifting over the carved lid
+  (function loop(t) { if (opened) return; lid.style.setProperty('--lx', (40 + Math.sin(t / 2600) * 25) + '%'); lid.style.setProperty('--ly', (30 + Math.sin(t / 3400 + 1) * 18) + '%'); requestAnimationFrame(loop); })(0);
+  if (q.get('vista') === 'dentro') { opened = true; intro.classList.add('gone'); root.classList.remove('locked'); root.classList.add('shown'); }
+  if (q.get('vista') === 'sobre') { document.querySelector('.lang').style.display = 'none'; document.querySelector('.pull').style.display = 'none'; }
+
+  // ---------- reveals ----------
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .18 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // ---------- the cairn: each moment of the day is a stone that lands as you scroll ----------
+  var STEPS = [
+    { t: '5:00 PM', es: ['Ceremonia', 'En el jardín de piedra, frente a los cerros.'], en: ['Ceremony', 'In the stone garden, facing the mountains.'], img: 1, w: 38 },
+    { t: '6:30 PM', es: ['Cóctel', 'Mezcal y botanas al atardecer.'], en: ['Cocktail hour', 'Mezcal and bites at sunset.'], img: 2, w: 32 },
+    { t: '8:00 PM', es: ['Cena', 'Mesa larga bajo las estrellas.'], en: ['Dinner', 'A long table under the stars.'], img: 3, w: 29 },
+    { t: '10:00 PM', es: ['Fiesta', 'A bailar hasta tarde.'], en: ['Party', 'Dance with us until late.'], img: 4, w: 24 }
+  ];
+  var cairn = $('cairn'), placed = 0, stones = [], tags = [];
+  function buildCairn() {
+    cairn.innerHTML = ''; stones = []; tags = []; var bottom = 0, rots = [-2, 3, -4, 5];
+    STEPS.forEach(function (s, i) {
+      var st = document.createElement('div'); st.className = 'stone' + (i < placed ? ' in' : ''); st.style.width = s.w + '%'; st.style.setProperty('--r', rots[i] + 'deg');
+      st.innerHTML = '<img src="img/piedra-' + s.img + '.webp" alt="">'; cairn.appendChild(st); stones.push(st);
+      var tg = document.createElement('div'), L = s[lang]; tg.className = 'tag ' + (i % 2 ? 'l' : 'r') + (i < placed ? ' in' : '');
+      tg.innerHTML = '<time>' + s.t + '</time><h3 class="carve"></h3><p></p>'; tg.querySelector('h3').textContent = L[0]; tg.querySelector('p').textContent = L[1]; cairn.appendChild(tg); tags.push(tg);
+    });
+    layoutCairn();
+  }
+  function layoutCairn() {
+    var W = cairn.clientWidth, y = cairn.clientHeight;
+    stones.forEach(function (st, i) {
+      var img = st.querySelector('img'), h = img.naturalHeight ? img.naturalHeight / img.naturalWidth * (W * STEPS[i].w / 100) : W * STEPS[i].w / 100 * .45;
+      y -= h * .86; st.style.top = y + 'px';
+      var tg = tags[i]; tg.style.top = (y + h * .2) + 'px';
+      if (i % 2) { tg.style.left = '0'; tg.style.right = 'auto'; } else { tg.style.right = '0'; tg.style.left = 'auto'; }
+    });
+  }
+  buildCairn(); addEventListener('resize', layoutCairn);
+  cairn.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', layoutCairn); });
+  addEventListener('scroll', function () {
+    var r = cairn.getBoundingClientRect(), p = (innerHeight * .92 - r.top) / (r.height * .9), want = Math.max(0, Math.min(STEPS.length, Math.floor(p * STEPS.length + .4)));
+    while (placed < want) { var i = placed++; stones[i].classList.add('in'); tags[i].classList.add('in'); setTimeout(function () { knock(); buzz(8); }, 520); }
+  }, { passive: true });
+
+  // ---------- countdown + calendar ----------
+  var T = new Date(CONFIG.date).getTime();
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  (function tick() { var s = Math.max(0, Math.floor((T - Date.now()) / 1000)); $('cd-d').textContent = pad(Math.floor(s / 86400)); $('cd-h').textContent = pad(Math.floor(s % 86400 / 3600)); $('cd-m').textContent = pad(Math.floor(s % 3600 / 60)); $('cd-s').textContent = pad(s % 60); setTimeout(tick, 1000); })();
+  function gcal(d) { return new Date(d).toISOString().replace(/[-:]|\.\d{3}/g, ''); }
+  $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Boda ' + CONFIG.bride + ' & ' + CONFIG.groom) + '&dates=' + gcal(CONFIG.date) + '/' + gcal(CONFIG.end) + '&location=' + encodeURIComponent(CONFIG.place);
+
+  // ---------- RSVP: your stone joins theirs, then WhatsApp ----------
+  var going = 'si';
+  document.querySelectorAll('#yn button').forEach(function (b) { b.addEventListener('click', function () { going = b.dataset.v; document.querySelectorAll('#yn button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $('rp').disabled = going === 'no'; }); });
+  if (q.get('para')) $('rn').value = q.get('para').slice(0, 60);
+  $('rsvp').addEventListener('submit', function () {
+    var name = $('rn').value.trim(); if (!name) { $('rn').focus(); return; }
+    var f = $('rsvp'); f.classList.remove('sent'); void f.offsetWidth; f.classList.add('sent'); audio();
+    setTimeout(function () { knock(); buzz(25); }, 420);
+    var msg = going === 'si' ? (lang === 'en' ? 'Hi! I confirm for Mariana & Tomás\'s wedding: ' + name + ', ' + $('rp').value + ' people.' : '¡Hola! Confirmo para la boda de Mariana y Tomás: ' + name + ', ' + $('rp').value + ' personas.')
+      : (lang === 'en' ? 'Hi! ' + name + ' here. Sadly I can\'t make it to Mariana & Tomás\'s wedding.' : '¡Hola! Soy ' + name + '. Lamentablemente no podré ir a la boda de Mariana y Tomás.');
+    if ($('rm').value.trim()) msg += '\n' + $('rm').value.trim();
+    setTimeout(function () { window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); }, 1500);
+  });
+  if (q.get('lang') === 'en') setLang('en');
+})();
+</script>
+
+<div id="ilu-nav" hidden>
+<style>
+#ilu-back,#ilu-cta{position:fixed;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;border-radius:999px;text-decoration:none;font:500 13px/1 Jost,"Avenir Next",system-ui,sans-serif;letter-spacing:.03em;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .5s ease,transform .5s ease;-webkit-font-smoothing:antialiased}
+#ilu-back{top:calc(12px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));padding:0 15px 0 11px;background:rgba(255,252,246,.88);color:#3A2A26;box-shadow:0 8px 20px -10px rgba(40,25,20,.5),inset 0 0 0 1px rgba(182,138,78,.45)}
+#ilu-back svg{width:16px;height:16px}
+#ilu-cta{left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:0 22px;min-height:46px;font-weight:600;font-size:14px;color:#3A2210;background:linear-gradient(180deg,#F7E4B4 0%,#EBC988 34%,#D6A963 70%,#C4914D 100%);box-shadow:inset 0 0 0 1px rgba(170,120,55,.3),0 12px 26px -12px rgba(110,70,30,.65),0 0 22px rgba(236,204,140,.5);white-space:nowrap}
+#ilu-cta.off{opacity:0;transform:translate(-50%,24px);pointer-events:none}
+html.ilu-guest #ilu-back,html.ilu-guest #ilu-cta,html.ilu-guest #ilu-freeze{display:none!important}
+@media (prefers-reduced-motion: reduce){#ilu-back,#ilu-cta{transition:none}}
+</style>
+<a id="ilu-back" href="/nuevo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Volver</span></a>
+<a id="ilu-cta" class="off" href="/nuevo/crear/">Quiero una así ✨</a>
+</div>
+<script>
+(function(){
+  if (window.top !== window) return; /* inside the preview on the collection page: it has its own buttons */
+  var q = new URLSearchParams(location.search), c = q.get('c') || 'bodas', d = q.get('d') || 'piedra-agata';
+  if (q.has('invitado')) { document.documentElement.classList.add('ilu-guest'); return; } /* ?invitado=1: exactly what a client's guest receives, no demo buttons */
+  var lg = 'es'; try { lg = (q.get('lang') || localStorage.getItem('ilu-lang') || 'es').slice(0, 2); } catch (e) {} var en = lg === 'en', fr = lg === 'fr';
+  var nav = document.getElementById('ilu-nav'), back = document.getElementById('ilu-back'), cta = document.getElementById('ilu-cta');
+  back.href = '/nuevo/coleccion/' + c + '/#disenos'; cta.href = '/nuevo/?evento=' + c + '&diseno=' + encodeURIComponent('Piedra y Ágata') + '#imagina';
+  back.querySelector('span').textContent = fr ? 'Retour' : en ? 'Back' : 'Volver'; cta.textContent = fr ? 'J’en veux une comme ça ✨' : en ? 'I want one like this ✨' : 'Quiero una así ✨';
+  if ('0' === '1') { back.href = '/empresas/#demos'; cta.href = '/empresas/#propuesta'; }
+  back.addEventListener('click', function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} });
+  nav.hidden = false;
+  var last = scrollY, shown = false;
+  if ('1' === '1') shown = true; /* these demos have their own "scroll" hint at the bottom: the button waits for the guest to scroll */
+  else setTimeout(function () { shown = true; cta.classList.remove('off'); }, 3500);
+  addEventListener('scroll', function () { if (!shown) return; var y = scrollY; if (y > last + 8) cta.classList.add('off'); else if (y < last - 8 || innerHeight + y >= document.documentElement.scrollHeight - 40) cta.classList.remove('off'); last = y; }, { passive: true });
+})();
+</script>
+
+<div id="ilu-freeze">
+<style>
+#ilu-pause{position:fixed;z-index:2147483001;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;padding:0;color:#3A2A26;background:rgba(255,252,246,.82);box-shadow:inset 0 0 0 1px rgba(182,138,78,.45),0 8px 18px -8px rgba(40,25,20,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}
+#ilu-pause svg{width:15px;height:15px}
+#ilu-pause .pl{display:none} html.ilu-frozen #ilu-pause .pa{display:none} html.ilu-frozen #ilu-pause .pl{display:block}
+html.ilu-frozen *,html.ilu-frozen *::before,html.ilu-frozen *::after{animation-play-state:paused!important}
+</style>
+<button id="ilu-pause" type="button" aria-pressed="false" aria-label="Pausar animación"><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+<script>
+/* pause button: freezes every animation so a guest (or the designer) can stop at any moment */
+(function(){
+  var raf=window.requestAnimationFrame.bind(window), q=[], frozen=false, paused=[];
+  window.requestAnimationFrame=function(cb){ if(frozen){ q.push(cb); return 0; } return raf(cb); };
+  var b=document.getElementById('ilu-pause'), en=false; try{ en=localStorage.getItem('ilu-lang')==='en'||localStorage.getItem('ilusion-lang')==='en'; }catch(e){}
+  function label(){ b.setAttribute('aria-label', frozen ? (en?'Resume animation':'Continuar animación') : (en?'Pause animation':'Pausar animación')); b.setAttribute('aria-pressed', String(frozen)); }
+  b.addEventListener('click', function(e){
+    e.stopPropagation(); frozen=!frozen; document.documentElement.classList.toggle('ilu-frozen', frozen);
+    if(frozen){ paused=(document.getAnimations?document.getAnimations():[]).filter(function(a){ return a.playState==='running'; }); paused.forEach(function(a){ try{a.pause();}catch(x){} }); }
+    else { paused.forEach(function(a){ try{a.play();}catch(x){} }); paused=[]; var cbs=q; q=[]; cbs.forEach(function(cb){ raf(cb); }); }
+    label();
+  });
+  label();
+})();
+</script>
+</div>
+
+</body>
+</html>
