@@ -23,7 +23,7 @@
 /* Bautizo · Eliette Alejandra. Real photographed objects (ivory relief envelope, blush wax seal with a gold cross,
    sculpted roses, porcelain Virgin, pearl rosary, porcelain chapel, rose gazebo, holy water, pink ticket machine).
    Moments: break the seal → the flap swings open, the card slides out and fills the screen · the rosary sways
-   · touch the holy water and it ripples · confirm and your pass prints with your table. Silent by design. */
+   · touch the holy water and it ripples · confirm and your keepsake pass prints (no tables at this event). Silent by design. */
 :root {
   --ivory: #FBF6EE; --paper: #F6EDE3; --blush: #EBC3C6; --rose: #C98390; --rose-d: #9C5565; --gold: #C4A062; --gold-d: #957338;
   --ink: #5B4046; --soft: #8A6F74;
@@ -137,7 +137,7 @@ html.revealed .scroll-cue { opacity: .85; }
 .font canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; -webkit-mask: radial-gradient(circle, #000 0 38.5%, transparent 40.5%); mask: radial-gradient(circle, #000 0 38.5%, transparent 40.5%); touch-action: none; }
 .water .note { font: 500 italic 19px/1.45 var(--f-head); color: var(--soft); max-width: 300px; margin: 18px auto 0; }
 
-/* 6 · RSVP + the pass prints with the guest's table */
+/* 6 · RSVP + a keepsake pass prints (no tables at this event) */
 .rsvp form { max-width: 340px; margin: 22px auto 0; padding: 24px 20px; text-align: left; background: rgba(255, 253, 249, .86); border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(196, 160, 98, .5), 0 22px 30px -22px rgba(90, 50, 40, .5); }
 .rsvp label { display: block; font: 600 10px var(--f-caps); letter-spacing: .24em; color: var(--gold-d); margin: 14px 0 6px; }
 .rsvp label:first-child { margin-top: 0; }
@@ -158,9 +158,11 @@ html.revealed .scroll-cue { opacity: .85; }
 .ticket .tn { font: 400 clamp(20px, 5.6vw, 28px)/1.05 var(--f-script); color: var(--rose-d); margin: 8px 0 6px; }
 .ticket .who { font: 600 clamp(9px, 2.5vw, 11px)/1.35 var(--f-caps); letter-spacing: .06em; color: var(--ink); }
 .ticket .seats { font: 500 italic clamp(11px, 3.1vw, 14px) var(--f-head); color: var(--soft); margin-top: 3px; }
-.ticket .table { margin-top: 9px; display: grid; place-items: center; width: clamp(46px, 13vw, 60px); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--rose); outline: 1px solid rgba(196, 160, 98, .6); outline-offset: 3px; }
-.ticket .table span { font: 600 clamp(6px, 1.6vw, 7.5px)/1 var(--f-caps); letter-spacing: .3em; margin-right: -.3em; color: var(--gold-d); margin-top: 8px; }
-.ticket .table em { font: 500 normal clamp(20px, 5.8vw, 27px)/1 var(--f-head); color: var(--rose-d); margin-top: -10px; }
+.ticket .keep { margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ticket .keep i { width: 13px; height: 13px; background: linear-gradient(135deg, #F1D9A6, #B8904D 55%, #E8CC92); transform: rotate(45deg); border-radius: 2px 0 2px 0; position: relative; filter: drop-shadow(0 1px 1px rgba(110, 80, 40, .35)); }
+.ticket .keep i::before, .ticket .keep i::after { content: ''; position: absolute; width: 13px; height: 13px; border-radius: 50%; background: inherit; }
+.ticket .keep i::before { left: -6.5px; top: 0; } .ticket .keep i::after { left: 0; top: -6.5px; }
+.ticket .keep span { font: 500 italic clamp(10px, 2.8vw, 13px)/1.3 var(--f-head); color: var(--rose-d); }
 .ticket .when { margin-top: 8px; font: 600 clamp(6px, 1.6vw, 7.5px)/1.6 var(--f-caps); letter-spacing: .14em; color: var(--soft); }
 .stub { position: absolute; left: 20%; right: 20%; bottom: 7%; height: 9%; display: grid; place-items: center; }
 .stub span { font: 600 clamp(8px, 2.2vw, 10px) var(--f-caps); letter-spacing: .3em; color: var(--rose-d); }
@@ -260,7 +262,7 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
             <div class="tn">Eliette Alejandra</div>
             <div class="who" id="pWho">Familia Pérez</div>
             <div class="seats" id="pSeats">2 lugares</div>
-            <div class="table"><span>MESA</span><em id="pTable">4</em></div>
+            <div class="keep"><i></i><span>Gracias por acompañarme</span></div>
             <div class="when">SÁB · 26 DIC · 2026 · 12 PM</div>
           </div>
           <div class="stub"><span id="pNo">Nº 0101</span></div>
@@ -278,7 +280,7 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
 
 <script>
 (function () {
-  var CONFIG = { date: '2026-12-26T12:00:00-06:00', end: '2026-12-26T19:00:00-06:00', place: 'Parroquia San Juan Bosco, Colonia La Albarrada', table: '4', whatsapp: '16048391163' };
+  var CONFIG = { date: '2026-12-26T12:00:00-06:00', end: '2026-12-26T19:00:00-06:00', place: 'Parroquia San Juan Bosco, Colonia La Albarrada', whatsapp: '16048391163' };
   var root = document.documentElement, $ = function (id) { return document.getElementById(id); }, q = new URLSearchParams(location.search);
   if (q.get('para')) $('guest').textContent = q.get('para').slice(0, 60);
   function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
@@ -394,7 +396,7 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
   function gcal(d) { return new Date(d).toISOString().replace(/[-:]|\.\d{3}/g, ''); }
   $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Bautizo de Eliette Alejandra') + '&dates=' + gcal(CONFIG.date) + '/' + gcal(CONFIG.end) + '&location=' + encodeURIComponent(CONFIG.place);
 
-  // ---------- RSVP: the pass prints with the guest's table, then WhatsApp ----------
+  // ---------- RSVP: a keepsake pass prints, then WhatsApp ----------
   var going = 'si';
   document.querySelectorAll('#yn button').forEach(function (b) { b.addEventListener('click', function () { going = b.dataset.v; document.querySelectorAll('#yn button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $('rp').disabled = going === 'no'; }); });
   if (q.get('para')) $('rn').value = q.get('para').slice(0, 60);
@@ -403,7 +405,6 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
     var seats = +$('rp').value;
     if (going === 'si') {
       $('pWho').textContent = name; $('pSeats').textContent = seats + (seats === 1 ? ' lugar' : ' lugares');
-      $('pTable').textContent = (q.get('mesa') || CONFIG.table).slice(0, 4);
       $('pNo').textContent = 'Nº ' + String(100 + Math.floor(Math.random() * 900)).padStart(4, '0');
       $('printer').classList.add('on'); printPass();
       setTimeout(function () { $('printer').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 400);
