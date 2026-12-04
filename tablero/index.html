@@ -97,7 +97,14 @@ details.fi { margin-top: 12px; } details.fi summary { cursor: pointer; color: va
   function stageName(v) { for (var i = 0; i < D.stages.length; i++) if (D.stages[i][0] === v) return D.stages[i][1]; return v; }
   function load() {
     if (!KEY) { $('board').innerHTML = '<p class="empty">Abre el tablero con tu link privado.</p>'; return; }
-    api('board').then(function (r) { D = r.data; render(); if (cur) { var o = find(cur.pedido); if (o) open(o); } }).catch(function (e) { $('board').innerHTML = '<p class="empty">No se pudo cargar: ' + esc(e.message) + '</p>'; });
+    api('board').then(function (r) { D = r.data; render(); if (cur) { var o = find(cur.pedido); if (o) open(o); } deepLink(); }).catch(function (e) { $('board').innerHTML = '<p class="empty">No se pudo cargar: ' + esc(e.message) + '</p>'; });
+  }
+  // links from Oficina Ilusión: /tablero/#socios opens the socios panel, /tablero/#p=IL-0014 opens that order (once)
+  var linked = false;
+  function deepLink() {
+    if (linked) return; linked = true;
+    var h = location.hash, m = /[#&]p=([\w-]+)/.exec(h);
+    if (/socios/.test(h)) socios(); else if (m && find(m[1])) open(find(m[1]));
   }
   function find(id) { for (var i = 0; i < D.orders.length; i++) if (D.orders[i].pedido === id) return D.orders[i]; return null; }
   function render() {

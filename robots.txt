@@ -9,3 +9,4 @@ Disallow: /fotos/
 Disallow: /entrega/
 Disallow: /mi-evento/
 Disallow: /marco/
+Disallow: /oficina/

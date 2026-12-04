@@ -1,0 +1,14 @@
+{
+  "name": "Oficina Ilusión",
+  "short_name": "Oficina",
+  "description": "Pedidos, socios, contenido y herramientas de Ilusión Invites en un solo lugar.",
+  "start_url": "/oficina/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6EDE4",
+  "theme_color": "#4B1535",
+  "icons": [
+    { "src": "/oficina/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/oficina/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
