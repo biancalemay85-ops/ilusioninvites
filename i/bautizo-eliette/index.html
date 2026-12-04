@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Mi Bautizo · Eliette Alejandra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Bautizo de Eliette Alejandra · Sábado 26 de diciembre de 2026 · Abre tu invitación.">
+<meta property="og:title" content="Mi Bautizo · Eliette Alejandra 🤍">
+<meta property="og:description" content="Sábado 26 de diciembre de 2026 · Toca el sello para abrir tu invitación.">
+<meta property="og:image" content="https://ilusioninvites.com/i/bautizo-eliette/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ilusioninvites.com/i/bautizo-eliette/">
+<meta name="theme-color" content="#F6EDE6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap">
+<link rel="preload" as="image" href="img/sobre.webp">
+<link rel="preload" as="image" href="img/tarjeta.webp">
+<link rel="preload" as="image" href="img/sello.webp">
+<style>
+/* Bautizo · Eliette Alejandra. Real photographed objects (ivory relief envelope, blush wax seal with a gold cross,
+   sculpted roses, porcelain Virgin, pearl rosary, porcelain chapel, rose gazebo, holy water, pink ticket machine).
+   Moments: break the seal → the flap swings open, the card slides out and fills the screen · the rosary sways
+   · touch the holy water and it ripples · confirm and your pass prints with your table. Silent by design. */
+:root {
+  --ivory: #FBF6EE; --paper: #F6EDE3; --blush: #EBC3C6; --rose: #C98390; --rose-d: #9C5565; --gold: #C4A062; --gold-d: #957338;
+  --ink: #5B4046; --soft: #8A6F74;
+  --f-script: 'Pinyon Script', cursive; --f-head: 'Cormorant Garamond', Georgia, serif; --f-caps: 'Cinzel', serif; --f-body: 'Jost', system-ui, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { font-family: var(--f-body); color: var(--ink); background: radial-gradient(120% 60% at 20% 0%, #FFFDF9 0%, rgba(255,253,249,0) 60%) fixed, linear-gradient(180deg, #FAF4EC, #F3E7DE) fixed; overflow-x: hidden; }
+html.locked, html.locked body { overflow: hidden; height: 100%; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+
+/* ================= THE ENVELOPE ================= */
+.intro { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: radial-gradient(90% 70% at 50% 45%, #F9F1E9, #EBDCD0); touch-action: manipulation; }
+.intro.gone { display: none; }
+.env { position: absolute; left: 50%; top: 50%; width: var(--sw, 100vw); height: var(--sh, 177.8vw); transform: translate(-50%, -50%); transition: transform 1.1s cubic-bezier(.45, .05, .2, 1), opacity .8s ease; perspective: 1400px; }
+.open .env { transform: translate(-50%, -38%) scale(.74); }
+.out .env { transform: translate(-50%, 18%) scale(.74); opacity: 0; transition: transform 1.2s cubic-bezier(.5, 0, .7, .4), opacity .9s ease .3s; }
+.env .inside { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 4.5%, 50% 27.2%, 0 4.5%); background: linear-gradient(180deg, #E4D5C3, #EFE4D6 70%); box-shadow: inset 0 18px 30px rgba(90, 60, 50, .25); }
+.env .card { position: absolute; left: 8%; top: 9%; width: 84%; aspect-ratio: 9 / 16; background: url(img/tarjeta.webp) center / cover; box-shadow: 0 6px 18px rgba(80, 50, 45, .25); transition: transform 1.25s cubic-bezier(.3, .1, .2, 1); }
+.slide .env .card { transform: translateY(-64%); }
+.env .body { position: absolute; inset: 0; background: url(img/sobre.webp) center / 100% 100%; clip-path: polygon(0 4.5%, 50% 27.2%, 100% 4.5%, 100% 100%, 0 100%); filter: drop-shadow(0 -2px 3px rgba(80, 50, 40, .25)); }
+.env .flap { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 0; transition: transform 1.15s cubic-bezier(.5, .02, .25, 1); z-index: 4; }
+.open .env .flap { transform: rotateX(-172deg); }
+.flap .f, .flap .b { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 4.5%, 50% 27.2%, 0 4.5%); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flap .f { background: url(img/sobre.webp) center / 100% 100%; }
+.flap .b { background: linear-gradient(0deg, #F3EADD, #E8DCCB); transform: rotateX(180deg); }
+/* soft moving light across the relief */
+.env .glint { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(circle at var(--lx, 30%) var(--ly, 30%), rgba(255, 252, 245, .32), transparent 34%); mix-blend-mode: soft-light; transition: opacity .5s; }
+.open .env .glint { opacity: 0; }
+.seal { position: absolute; left: 50%; top: 27.2%; width: min(34vw, 190px); aspect-ratio: 700 / 706; transform: translate(-50%, -50%); z-index: 9; border: 0; padding: 0; background: none; cursor: pointer; transition: transform .16s ease, opacity .6s ease; }
+.seal img { width: 100%; height: 100%; filter: drop-shadow(0 7px 8px rgba(90, 45, 50, .35)) drop-shadow(0 1px 1px rgba(80, 40, 45, .4)); }
+.seal::before { content: ''; position: absolute; inset: -12%; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .95); animation: ring 2.4s ease-out infinite; }
+@keyframes ring { 0% { transform: scale(.82); opacity: .9; } 100% { transform: scale(1.25); opacity: 0; } }
+.seal.press { transform: translate(-50%, -50%) scale(.93); }
+.open .seal { opacity: 0; transform: translate(-50%, -120%) scale(.9); pointer-events: none; transition: transform .9s cubic-bezier(.5, .02, .25, 1), opacity .5s ease .1s; }
+.open .seal::before { display: none; }
+.to { position: absolute; left: 0; right: 0; top: 49%; z-index: 3; text-align: center; pointer-events: none; transition: opacity .5s; }
+.to small { display: block; font: 600 10px/1 var(--f-caps); letter-spacing: .38em; color: rgba(150, 115, 56, .9); margin-bottom: 8px; }
+.to b { font: 400 clamp(30px, 8.6vw, 46px)/1.1 var(--f-script); color: var(--rose-d); text-shadow: 0 1px 0 rgba(255, 255, 255, .9), 0 -1px 0 rgba(120, 60, 70, .2); }
+.open .to { opacity: 0; }
+.hint { position: absolute; left: 0; right: 0; z-index: 8; text-align: center; font: 600 11px/1 var(--f-caps); letter-spacing: .34em; color: var(--rose-d); text-shadow: 0 0 8px rgba(255, 255, 255, .95); pointer-events: none; transition: opacity .4s; }
+.open .hint { opacity: 0; }
+/* the card that leaves the envelope and becomes the page */
+.fly { position: fixed; z-index: 60; background: url(img/tarjeta.webp) center / cover; pointer-events: none; transition: left 1s cubic-bezier(.5, .02, .2, 1), top 1s cubic-bezier(.5, .02, .2, 1), width 1s cubic-bezier(.5, .02, .2, 1), height 1s cubic-bezier(.5, .02, .2, 1), opacity .5s ease; box-shadow: 0 10px 30px rgba(80, 50, 45, .3); }
+
+#glitter { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 70; pointer-events: none; }
+
+/* ================= INSIDE ================= */
+main { opacity: 0; }
+html.shown main { opacity: 1; }
+section { position: relative; padding: 70px 22px; text-align: center; }
+.kicker { font: 600 11px var(--f-caps); letter-spacing: .42em; margin-right: -.42em; color: var(--gold-d); }
+h2 { font: 400 clamp(40px, 11vw, 54px)/1.05 var(--f-script); color: var(--rose-d); margin: 6px 0 0; }
+.orn { width: 120px; height: 14px; margin: 14px auto 0; background: radial-gradient(circle, var(--gold) 0 2.4px, transparent 3px) 50% 50% / 14px 14px no-repeat, linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent) 50% 50% / 100% 1px no-repeat; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1.2s cubic-bezier(.3, 1.2, .5, 1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* 1 · the card */
+.hero { padding: 0; height: 100svh; min-height: 600px; background: #F6EEE4 url(img/tarjeta.webp) center / cover no-repeat; overflow: hidden; }
+.card-in { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); width: min(64vw, 290px); text-align: center; }
+.card-in > * { opacity: 0; transform: translateY(14px); transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.3, 1.2, .5, 1); }
+html.revealed .card-in > * { opacity: 1; transform: none; }
+html.revealed .card-in > :nth-child(2) { transition-delay: .25s; } html.revealed .card-in > :nth-child(3) { transition-delay: .45s; } html.revealed .card-in > :nth-child(4) { transition-delay: .65s; } html.revealed .card-in > :nth-child(5) { transition-delay: .85s; }
+.card-in small { display: block; font: 600 12px var(--f-caps); letter-spacing: .5em; margin-right: -.5em; color: var(--gold-d); }
+/* rose-gold name, lightly raised off the paper */
+.name { font: 400 clamp(48px, 13.4vw, 66px)/.95 var(--f-script); margin: 14px 0 6px; background: linear-gradient(180deg, #C77A89 0%, #9C5062 40%, #7A3A4B 56%, #B86E7E 74%, #D99AA6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .95)) drop-shadow(0 2px 3px rgba(110, 50, 60, .35)); padding: 0 .12em; }
+.name span { display: block; }
+.card-in .date { font: 600 10.5px/1.8 var(--f-caps); letter-spacing: .16em; white-space: nowrap; color: var(--ink); margin: 10px 0 0; }
+.card-in .bar { width: 60px; height: 9px; margin: 12px auto 0; background: radial-gradient(circle, #FFFFFF 0 2px, #E8D6C2 2.6px, transparent 3.4px) 0 50% / 9px 9px repeat-x; filter: drop-shadow(0 1px 1px rgba(120, 80, 60, .35)); }
+.scroll-cue { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); font: 600 9px var(--f-caps); letter-spacing: .4em; color: var(--rose-d); opacity: 0; transition: opacity 1s 1.6s; }
+html.revealed .scroll-cue { opacity: .85; }
+.scroll-cue::after { content: ''; display: block; width: 1px; height: 26px; margin: 8px auto 0; background: linear-gradient(var(--rose), transparent); animation: cue 1.8s ease-in-out infinite; }
+@keyframes cue { 0%, 100% { transform: scaleY(.4); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } }
+
+/* 2 · under her mantle: the porcelain Virgin in a gilded arch, the rosary swaying beside */
+.bless { padding-top: 60px; }
+.arch { position: relative; width: min(74vw, 330px); margin: 22px auto 0; aspect-ratio: 3 / 4; border-radius: 999px 999px 18px 18px; padding: 9px; background: linear-gradient(135deg, #F4E2B8, #B8904D 30%, #F7E8C4 50%, #A47D3E 72%, #EBD3A0); box-shadow: 0 2px 2px rgba(110, 80, 40, .3), 0 30px 40px -24px rgba(90, 50, 40, .55); }
+.arch::before { content: ''; position: absolute; inset: 4px; border-radius: inherit; border: 1px solid rgba(255, 248, 230, .7); pointer-events: none; z-index: 2; }
+.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 999px 999px 12px 12px; }
+.arch .halo { position: absolute; inset: 9px; border-radius: 999px 999px 12px 12px; background: radial-gradient(60% 40% at 50% 22%, rgba(255, 240, 200, .45), transparent 70%); mix-blend-mode: screen; animation: glow 5s ease-in-out infinite; pointer-events: none; }
+@keyframes glow { 50% { opacity: .35; } }
+.rosary { position: absolute; top: -6px; right: max(4px, calc(50% - 230px)); width: min(19vw, 92px); transform-origin: 50% 0; z-index: 3; filter: drop-shadow(0 10px 8px rgba(90, 50, 40, .3)); pointer-events: none; }
+.verse { font: 500 italic clamp(20px, 5.6vw, 24px)/1.45 var(--f-head); color: var(--ink); max-width: 330px; margin: 26px auto 0; }
+
+/* 3 · countdown */
+.count { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+.count div { width: 72px; padding: 14px 0 12px; background: linear-gradient(180deg, #FFFDF8, #F6ECDF); border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(196, 160, 98, .7), inset 0 0 0 4px #FFFDF8, inset 0 0 0 5px rgba(196, 160, 98, .35), 0 12px 18px -12px rgba(100, 60, 50, .5); }
+.count b { display: block; font: 500 32px/1 var(--f-head); color: var(--rose-d); }
+.count span { display: block; margin-top: 6px; font: 600 8px var(--f-caps); letter-spacing: .22em; color: var(--soft); }
+.btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 13px 24px; border-radius: 30px; border: 0; cursor: pointer; text-decoration: none; font: 600 11px var(--f-caps); letter-spacing: .2em; color: #fff; background: linear-gradient(180deg, #D79AA5, #B46A7A); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -2px 4px rgba(120, 50, 60, .3), 0 10px 18px -10px rgba(140, 60, 75, .7); }
+.btn.line { color: var(--rose-d); background: linear-gradient(180deg, #FFFDF8, #F5EAE0); box-shadow: inset 0 0 0 1px rgba(196, 160, 98, .8), 0 10px 18px -12px rgba(100, 60, 50, .5); }
+
+/* 4 · where: the porcelain chapel and the rose gazebo rise above their cards */
+.places { display: grid; gap: 130px; margin-top: 150px; }
+.place { position: relative; max-width: 360px; margin: 0 auto; width: 100%; padding: 92px 22px 26px; background: linear-gradient(180deg, #FFFDF9, #F8EFE6); border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(196, 160, 98, .55), inset 0 0 0 6px #FFFDF9, inset 0 0 0 7px rgba(196, 160, 98, .3), 0 26px 34px -24px rgba(90, 50, 40, .55); }
+.place .obj { position: absolute; left: 50%; top: 0; width: 150px; transform: translate(-50%, -62%) translateY(var(--rise, 30px)); opacity: var(--op, 0); transition: transform 1.3s cubic-bezier(.3, 1.3, .5, 1), opacity .9s ease; filter: drop-shadow(0 16px 12px rgba(90, 50, 40, .3)); }
+.place.in .obj { --rise: 0px; --op: 1; }
+.place h3 { font: 400 40px/1 var(--f-script); color: var(--rose-d); margin: 0; }
+.place .what { font: 600 10px var(--f-caps); letter-spacing: .32em; margin-right: -.32em; color: var(--gold-d); margin-top: 8px; }
+.place p { font: 500 19px/1.4 var(--f-head); margin: 12px 0 0; color: var(--ink); }
+.place .time { display: inline-block; margin-top: 12px; padding: 6px 16px; border-radius: 20px; font: 600 12px var(--f-caps); letter-spacing: .2em; color: var(--rose-d); box-shadow: inset 0 0 0 1px rgba(201, 131, 144, .5); }
+.place .btn { margin-top: 18px; }
+
+/* 5 · holy water: touch it and it ripples */
+.water { padding-bottom: 80px; }
+.font { position: relative; width: min(84vw, 380px); aspect-ratio: 1; margin: 24px auto 0; border-radius: 50%; box-shadow: 0 30px 40px -26px rgba(80, 60, 60, .6); }
+.font .base { position: absolute; inset: 0; border-radius: 50%; background: url(img/agua.webp) center / cover; }
+.font canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; -webkit-mask: radial-gradient(circle, #000 0 38.5%, transparent 40.5%); mask: radial-gradient(circle, #000 0 38.5%, transparent 40.5%); touch-action: none; }
+.water .note { font: 500 italic 19px/1.45 var(--f-head); color: var(--soft); max-width: 300px; margin: 18px auto 0; }
+
+/* 6 · RSVP + the pass prints with the guest's table */
+.rsvp form { max-width: 340px; margin: 22px auto 0; padding: 24px 20px; text-align: left; background: rgba(255, 253, 249, .86); border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(196, 160, 98, .5), 0 22px 30px -22px rgba(90, 50, 40, .5); }
+.rsvp label { display: block; font: 600 10px var(--f-caps); letter-spacing: .24em; color: var(--gold-d); margin: 14px 0 6px; }
+.rsvp label:first-child { margin-top: 0; }
+.rsvp input, .rsvp select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 0; font: 400 16px var(--f-body); color: var(--ink); background: #FFFDF9; box-shadow: inset 0 0 0 1px rgba(196, 160, 98, .55); }
+.yn { display: flex; gap: 8px; }
+.yn button { flex: 1; padding: 11px 0; border-radius: 10px; border: 0; cursor: pointer; font: 600 11px var(--f-caps); letter-spacing: .14em; color: var(--rose-d); background: #FFFDF9; box-shadow: inset 0 0 0 1px rgba(196, 160, 98, .55); }
+.yn button[aria-pressed="true"] { color: #fff; background: linear-gradient(180deg, #D79AA5, #B46A7A); box-shadow: none; }
+.rsvp form .btn { width: 100%; justify-content: center; }
+.printer { position: relative; width: min(70vw, 300px); margin: 0 auto; display: none; }
+.printer.on { display: block; margin-top: 34px; }
+.printer .machine { position: relative; z-index: 2; width: 100%; filter: drop-shadow(0 18px 16px rgba(90, 50, 40, .3)); }
+.feed { position: absolute; z-index: 3; left: 19.5%; width: 61%; top: 67.6%; height: 0; overflow: hidden; }
+/* a soft shadow line where the paper leaves the slot */
+.feed::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; z-index: 2; background: linear-gradient(rgba(60, 30, 30, .35), transparent); }
+.ticket { position: relative; width: 100%; aspect-ratio: 600 / 1566; background: url(img/boleto.webp) center / 100% 100%; transform: translateY(-100%); filter: drop-shadow(0 8px 8px rgba(90, 50, 40, .25)); }
+.t-in { position: absolute; left: 15%; right: 15%; top: 8%; bottom: 27%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.ticket small { font: 600 clamp(6px, 1.7vw, 8px)/1.5 var(--f-caps); letter-spacing: .22em; color: var(--gold-d); }
+.ticket .tn { font: 400 clamp(20px, 5.6vw, 28px)/1.05 var(--f-script); color: var(--rose-d); margin: 8px 0 6px; }
+.ticket .who { font: 600 clamp(9px, 2.5vw, 11px)/1.35 var(--f-caps); letter-spacing: .06em; color: var(--ink); }
+.ticket .seats { font: 500 italic clamp(11px, 3.1vw, 14px) var(--f-head); color: var(--soft); margin-top: 3px; }
+.ticket .table { margin-top: 9px; display: grid; place-items: center; width: clamp(46px, 13vw, 60px); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--rose); outline: 1px solid rgba(196, 160, 98, .6); outline-offset: 3px; }
+.ticket .table span { font: 600 clamp(6px, 1.6vw, 7.5px)/1 var(--f-caps); letter-spacing: .3em; margin-right: -.3em; color: var(--gold-d); margin-top: 8px; }
+.ticket .table em { font: 500 normal clamp(20px, 5.8vw, 27px)/1 var(--f-head); color: var(--rose-d); margin-top: -10px; }
+.ticket .when { margin-top: 8px; font: 600 clamp(6px, 1.6vw, 7.5px)/1.6 var(--f-caps); letter-spacing: .14em; color: var(--soft); }
+.stub { position: absolute; left: 20%; right: 20%; bottom: 7%; height: 9%; display: grid; place-items: center; }
+.stub span { font: 600 clamp(8px, 2.2vw, 10px) var(--f-caps); letter-spacing: .3em; color: var(--rose-d); }
+
+footer { padding: 60px 22px calc(60px + env(safe-area-inset-bottom)); text-align: center; }
+footer img { width: 84px; margin: 0 auto 12px; filter: drop-shadow(0 6px 8px rgba(90, 45, 50, .3)); }
+footer .fn { font: 400 40px var(--f-script); color: var(--rose-d); }
+footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 0 0; }
+@media (prefers-reduced-motion: reduce) { .env, .flap, .card, .reveal, .card-in > *, .place .obj { transition-duration: .01s !important; } .seal::before { animation: none; } }
+</style>
+<script>document.documentElement.classList.add('locked'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+
+<section class="intro" id="intro" aria-label="Invitación sellada">
+  <div class="env" id="env">
+    <div class="inside"></div>
+    <div class="card" id="card"></div>
+    <div class="body"></div>
+    <div class="flap" id="flap"><div class="f"></div><div class="b"></div></div>
+    <div class="glint"></div>
+    <div class="to"><small>PARA</small><b id="guest">Familia Pérez</b></div>
+    <button class="seal glit" id="seal" aria-label="Abrir la invitación"><img src="img/sello.webp" alt=""></button>
+  </div>
+  <div class="hint" id="hint">TOCA EL SELLO</div>
+</section>
+<canvas id="glitter" aria-hidden="true"></canvas>
+
+<main id="main">
+  <section class="hero" id="hero">
+    <div class="card-in">
+      <small>MI BAUTIZO</small>
+      <div class="name"><span>Eliette</span><span>Alejandra</span></div>
+      <div class="date">SÁBADO · 26 DE DICIEMBRE · 2026</div>
+      <div class="bar"></div>
+    </div>
+    <div class="scroll-cue">DESLIZA</div>
+  </section>
+
+  <section class="bless">
+    <img class="rosary" id="rosary" src="img/rosario.webp" alt="">
+    <div class="kicker reveal">BAJO SU MANTO</div>
+    <h2 class="reveal">Bendición</h2>
+    <div class="arch reveal"><img src="img/virgen.webp" alt="La Virgen María con una bebé en brazos" loading="lazy"><div class="halo"></div></div>
+    <p class="verse reveal">“Un angelito llega al altar para recibir la bendición de Dios. Acompáñame a celebrar este hermoso día.”</p>
+    <div class="orn"></div>
+  </section>
+
+  <section class="when">
+    <div class="kicker reveal">FALTAN</div>
+    <h2 class="reveal">Mi gran día</h2>
+    <div class="count reveal"><div><b id="cd-d">00</b><span>DÍAS</span></div><div><b id="cd-h">00</b><span>HORAS</span></div><div><b id="cd-m">00</b><span>MIN</span></div><div><b id="cd-s">00</b><span>SEG</span></div></div>
+    <a class="btn line glit reveal" id="cal" target="_blank" rel="noopener">Guardar en mi calendario</a>
+
+    <div class="places">
+      <div class="place reveal">
+        <img class="obj" src="img/capilla.webp" alt="">
+        <h3>Misa</h3>
+        <div class="what">CEREMONIA RELIGIOSA</div>
+        <p>Parroquia San Juan Bosco<br>Colonia La Albarrada</p>
+        <div class="time">12:00 PM</div><br>
+        <a class="btn glit" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Parroquia%20San%20Juan%20Bosco%20Colonia%20La%20Albarrada">Cómo llegar</a>
+      </div>
+      <div class="place reveal">
+        <img class="obj" src="img/kiosco.webp" alt="">
+        <h3>Recepción</h3>
+        <div class="what">CELEBRAMOS EN</div>
+        <p>Terraza Medina<br>Avenida Oyamel 872<br>Colonia Prados del Sur</p>
+        <a class="btn glit" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Terraza%20Medina%20Avenida%20Oyamel%20872%20Colonia%20Prados%20del%20Sur">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="water" id="water">
+    <div class="kicker reveal">AGUA BENDITA</div>
+    <h2 class="reveal">Una bendición</h2>
+    <div class="font reveal glit" id="font"><div class="base"></div><canvas id="ripple"></canvas></div>
+    <p class="note reveal">Toca el agua y deja tu bendición para Eliette.</p>
+  </section>
+
+  <section class="rsvp" id="rsvpSec">
+    <div class="kicker reveal">CONFIRMA</div>
+    <h2 class="reveal">Tu asistencia</h2>
+    <form id="rsvp" class="reveal" onsubmit="return false">
+      <label for="rn">Tu nombre</label>
+      <input id="rn" autocomplete="name" placeholder="Nombre y apellido">
+      <label>¿Nos acompañas?</label>
+      <div class="yn" id="yn"><button type="button" data-v="si" aria-pressed="true">Sí, ahí estaré</button><button type="button" data-v="no" aria-pressed="false">No podré</button></div>
+      <label for="rp">Personas</label>
+      <select id="rp"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
+      <button class="btn glit" type="submit">Imprimir mi pase</button>
+    </form>
+    <div class="printer" id="printer">
+      <img class="machine" src="img/maquina.webp" alt="">
+      <div class="feed" id="feed">
+        <div class="ticket" id="ticket">
+          <div class="t-in">
+            <small>PASE · MI BAUTIZO</small>
+            <div class="tn">Eliette Alejandra</div>
+            <div class="who" id="pWho">Familia Pérez</div>
+            <div class="seats" id="pSeats">2 lugares</div>
+            <div class="table"><span>MESA</span><em id="pTable">4</em></div>
+            <div class="when">SÁB · 26 DIC · 2026 · 12 PM</div>
+          </div>
+          <div class="stub"><span id="pNo">Nº 0101</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <img src="img/sello.webp" alt="">
+    <div class="fn">Eliette Alejandra</div>
+    <p>Te espero con mucho cariño.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var CONFIG = { date: '2026-12-26T12:00:00-06:00', end: '2026-12-26T19:00:00-06:00', place: 'Parroquia San Juan Bosco, Colonia La Albarrada', table: '4', whatsapp: '16048391163' };
+  var root = document.documentElement, $ = function (id) { return document.getElementById(id); }, q = new URLSearchParams(location.search);
+  if (q.get('para')) $('guest').textContent = q.get('para').slice(0, 60);
+  function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+
+  // ---------- glitter: twinkles on what you can touch, a burst when you do, a soft shower when the card appears ----------
+  var gc = $('glitter'), gx = gc.getContext('2d'), GW = 0, GH = 0, GD = 1, P = [], cascadeUntil = 0;
+  function gsize() { GD = Math.min(2, devicePixelRatio || 1); GW = innerWidth; GH = innerHeight; gc.width = GW * GD; gc.height = GH * GD; }
+  gsize(); addEventListener('resize', gsize);
+  var COLS = ['255,255,255', '255,240,242', '246,226,196', '238,200,206'];
+  function star(x, y, o) { var p = { x: x, y: y, vx: 0, vy: 0, g: 0, life: 0, max: .7 + Math.random() * .5, s: 3 + Math.random() * 4, kind: 'star', c: COLS[Math.floor(Math.random() * COLS.length)], rot: Math.random() * 6, vr: 0, sway: 0 }; for (var k in o) p[k] = o[k]; if (P.length < 450) P.push(p); }
+  function burst(x, y, n) { for (var i = 0; i < (n || 20); i++) { var a = Math.random() * 6.283, sp = 60 + Math.random() * 200; star(x, y, { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 60, g: 260, max: .8 + Math.random() * .6, s: 2 + Math.random() * 4.5, kind: Math.random() < .5 ? 'star' : 'flake', vr: (Math.random() - .5) * 12 }); } }
+  function flake(x, y) { star(x, y, { vx: (Math.random() - .5) * 30, vy: 60 + Math.random() * 110, g: 16, max: 4 + Math.random() * 3, s: 2 + Math.random() * 3, kind: Math.random() < .7 ? 'flake' : 'star', vr: (Math.random() - .5) * 8, sway: 1 + Math.random() * 6 }); }
+  document.addEventListener('pointerdown', function (e) { var t = e.target.closest && e.target.closest('.glit, button, .btn'); if (t) burst(e.clientX, e.clientY, 14); }, true);
+  var lastT = performance.now(), acc = 0;
+  (function glitter(now) {
+    requestAnimationFrame(glitter); var dt = Math.min(.05, (now - lastT) / 1000); lastT = now; acc += dt;
+    if (acc > .18) { acc = 0; document.querySelectorAll('.glit').forEach(function (el) { var r = el.getBoundingClientRect(); if (r.width < 4 || r.bottom < 0 || r.top > GH || Math.random() > .3 || el.closest('.intro.gone')) return; var cs = getComputedStyle(el); if (+cs.opacity < .2 || cs.visibility === 'hidden') return; var edge = Math.random() < .6; star(r.left + Math.random() * r.width, edge ? (Math.random() < .5 ? r.top : r.bottom) + (Math.random() - .5) * 8 : r.top + Math.random() * r.height, { s: 2.5 + Math.random() * 4 }); }); }
+    if (now < cascadeUntil) for (var c = 0; c < 6; c++) flake(Math.random() * GW, -10 - Math.random() * 40);
+    gx.setTransform(GD, 0, 0, GD, 0, 0); gx.clearRect(0, 0, GW, GH);
+    for (var j = P.length - 1; j >= 0; j--) {
+      var p = P[j]; p.life += dt; if (p.life > p.max || p.y > GH + 20) { P.splice(j, 1); continue; }
+      p.vy += p.g * dt; p.x += (p.vx + (p.sway ? Math.sin(now / 400 + p.sway) * 20 : 0)) * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      var k = p.life / p.max, al = p.kind === 'star' ? Math.sin(k * Math.PI) : Math.min(1, (1 - k) * 3) * (.55 + .45 * Math.abs(Math.cos(p.rot * 1.7)));
+      gx.save(); gx.translate(p.x, p.y); gx.rotate(p.rot);
+      if (p.kind === 'star') { var s = p.s * (.6 + .6 * Math.sin(k * Math.PI)); gx.fillStyle = 'rgba(' + p.c + ',' + (al * .35).toFixed(3) + ')'; gx.beginPath(); gx.arc(0, 0, s * .9, 0, 6.283); gx.fill(); gx.fillStyle = 'rgba(' + p.c + ',' + al.toFixed(3) + ')'; gx.beginPath(); gx.moveTo(0, -s * 1.6); gx.quadraticCurveTo(0, 0, s * 1.6, 0); gx.quadraticCurveTo(0, 0, 0, s * 1.6); gx.quadraticCurveTo(0, 0, -s * 1.6, 0); gx.quadraticCurveTo(0, 0, 0, -s * 1.6); gx.fill(); }
+      else { gx.scale(Math.cos(p.rot * 1.7) || .05, 1); gx.fillStyle = 'rgba(' + p.c + ',' + al.toFixed(3) + ')'; gx.shadowColor = 'rgba(210,150,160,.9)'; gx.shadowBlur = 3; gx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .7); }
+      gx.restore();
+    }
+  })(lastT);
+
+  // ---------- the envelope: fit it to the screen; a soft light drifts over the relief ----------
+  var intro = $('intro'), env = $('env'), IMG_R = 16 / 9, opened = false;
+  function fit() {
+    var vw = innerWidth, vh = innerHeight, w = vw, h = vw * IMG_R; if (h < vh) { h = vh; w = vh / IMG_R; }
+    env.style.setProperty('--sw', w + 'px'); env.style.setProperty('--sh', h + 'px');
+    var sealY = vh / 2 - h / 2 + h * .272, sealR = Math.min(vw * .17, 95);
+    $('hint').style.top = (sealY + sealR + 22) + 'px';
+  }
+  fit(); addEventListener('resize', fit);
+  var lx = 30, ly = 30, tx = 30, ty = 30, auto = true, t0 = performance.now();
+  intro.addEventListener('pointermove', function (e) { var r = env.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100; auto = false; clearTimeout(fit.t); fit.t = setTimeout(function () { auto = true; }, 2500); });
+  (function light(now) { if (opened) return; if (auto) { var k = (now - t0) / 1000; tx = 50 + Math.sin(k * .35) * 30; ty = 40 + Math.sin(k * .23 + 1) * 25; } lx += (tx - lx) * .06; ly += (ty - ly) * .06; env.style.setProperty('--lx', lx.toFixed(1) + '%'); env.style.setProperty('--ly', ly.toFixed(1) + '%'); requestAnimationFrame(light); })(t0);
+
+  // break the seal → the flap swings open → the card slides out → it comes forward and becomes the page
+  function open() {
+    if (opened) return; opened = true; buzz(14);
+    $('seal').classList.add('press');
+    setTimeout(function () { intro.classList.add('open'); root.classList.add('shown'); scrollTo(0, 0); }, 150);
+    setTimeout(function () { intro.classList.add('slide'); }, 1250);
+    setTimeout(function () {
+      var r = $('card').getBoundingClientRect(), f = document.createElement('div'); f.className = 'fly';
+      f.style.left = r.left + 'px'; f.style.top = r.top + 'px'; f.style.width = r.width + 'px'; f.style.height = r.height + 'px';
+      document.body.appendChild(f); $('card').style.visibility = 'hidden'; intro.classList.add('out'); buzz(8);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { f.style.left = '0px'; f.style.top = '0px'; f.style.width = innerWidth + 'px'; f.style.height = innerHeight + 'px'; }); });
+      setTimeout(function () { intro.classList.add('gone'); root.classList.remove('locked'); root.classList.add('revealed'); cascadeUntil = performance.now() + 2400; burst(innerWidth / 2, innerHeight * .4, 30); f.style.opacity = '0'; setTimeout(function () { f.remove(); }, 600); }, 1050);
+    }, 2650);
+  }
+  $('seal').addEventListener('click', open);
+  if (q.get('vista') === 'sobre') $('hint').style.display = 'none';
+  if (q.get('vista') === 'dentro') { opened = true; intro.classList.add('gone'); root.classList.remove('locked'); root.classList.add('shown', 'revealed'); }
+
+  // ---------- the rosary sways: with the scroll, with the phone's tilt, and a little on its own ----------
+  var ros = $('rosary'), swing = 0, sv = 0, lastY = scrollY, tilt = 0;
+  addEventListener('deviceorientation', function (e) { if (e.gamma != null) tilt = Math.max(-25, Math.min(25, e.gamma)) * .35; });
+  (function sway(now) {
+    requestAnimationFrame(sway);
+    var dy = scrollY - lastY; lastY = scrollY; sv += -dy * .02 + (tilt - swing) * .01; sv -= swing * .012; sv *= .975; swing += sv;
+    ros.style.transform = 'rotate(' + (swing + Math.sin(now / 1400) * 1.4).toFixed(2) + 'deg)';
+  })(0);
+
+  // ---------- holy water (WebGL): it stays calm, and rings spread where you touch ----------
+  (function () {
+    var cv = $('ripple'), host = $('font'), g = cv.getContext('webgl', { premultipliedAlpha: false, antialias: false }); if (!g) return;
+    function sh(t, s) { var o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); return o; }
+    var p = g.createProgram();
+    g.attachShader(p, sh(g.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Position=vec4(a,0,1);}'));
+    g.attachShader(p, sh(g.FRAGMENT_SHADER, 'precision highp float;varying vec2 v;uniform sampler2D tx;uniform float t;uniform vec4 rp[10];' +
+      'float hgt(vec2 q){float h=.06*sin(q.x*9.+t*.6)*sin(q.y*7.-t*.5)+.04*sin((q.x+q.y)*13.+t*.9);' +
+      'for(int i=0;i<10;i++){vec4 r=rp[i];float age=t-r.z;if(r.w<.05||age<0.||age>5.)continue;float L=length(q-r.xy);float f=age*.22;h+=r.w*.85*sin((L-f)*50.)*exp(-abs(L-f)*14.)*exp(-age*.7)*smoothstep(0.,.03,f-L+.05);}return h;}' +
+      'void main(){vec2 e=vec2(1./700.,0.);float h=hgt(v),hx=hgt(v+e.xy)-hgt(v-e.xy),hy=hgt(v+e.yx)-hgt(v-e.yx);vec3 n=normalize(vec3(-hx*9.,-hy*9.,1.));' +
+      'vec3 c=texture2D(tx,v+n.xy*.035).rgb;vec3 L=normalize(vec3(-.4,-.5,.8));float sp=pow(max(dot(reflect(-L,n),vec3(0,0,1)),0.),60.);' +
+      'c=c*(.94+.1*dot(n,L))+sp*.55;gl_FragColor=vec4(c,1.);}'));
+    g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return; g.useProgram(p);
+    var b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
+    var loc = g.getAttribLocation(p, 'a'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
+    var uT = g.getUniformLocation(p, 't'), uR = g.getUniformLocation(p, 'rp'), rp = new Float32Array(40), ri = 0, t0 = performance.now(), ready = false, vis = false, last = 0;
+    var im = new Image(); im.onload = function () { var tx = g.createTexture(); g.bindTexture(g.TEXTURE_2D, tx); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); ready = true; }; im.src = 'img/agua.webp';
+    function ripple(e, w) { var r = cv.getBoundingClientRect(); rp.set([(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, (performance.now() - t0) / 1000, w], (ri++ % 10) * 4); }
+    host.addEventListener('pointerdown', function (e) { ripple(e, 1); buzz(6); });
+    host.addEventListener('pointermove', function (e) { var now = performance.now(); if (now - last < 120 || !(e.buttons || e.pointerType === 'mouse')) return; last = now; ripple(e, .55); });
+    try { new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(cv); } catch (x) { vis = true; }
+    // a single drop falls now and then, so the water is never still
+    setInterval(function () { if (!vis) return; var r = cv.getBoundingClientRect(), a = Math.random() * 6.283, d = Math.random() * .25; ripple({ clientX: r.left + r.width * (.5 + Math.cos(a) * d), clientY: r.top + r.height * (.5 + Math.sin(a) * d) }, .35); }, 3800);
+    (function loop(now) {
+      requestAnimationFrame(loop); if (!ready || !vis) return;
+      var dpr = Math.min(1.5, devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr); if (!w) return;
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      g.viewport(0, 0, w, h); g.uniform1f(uT, (now - t0) / 1000); g.uniform4fv(uR, rp); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+    })(t0);
+  })();
+
+  // ---------- reveals ----------
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .2 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // ---------- countdown + calendar ----------
+  var T = new Date(CONFIG.date).getTime();
+  function pad(x) { return (x < 10 ? '0' : '') + x; }
+  (function tick() { var s = Math.max(0, Math.floor((T - Date.now()) / 1000)); $('cd-d').textContent = pad(Math.floor(s / 86400)); $('cd-h').textContent = pad(Math.floor(s % 86400 / 3600)); $('cd-m').textContent = pad(Math.floor(s % 3600 / 60)); $('cd-s').textContent = pad(s % 60); setTimeout(tick, 1000); })();
+  function gcal(d) { return new Date(d).toISOString().replace(/[-:]|\.\d{3}/g, ''); }
+  $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Bautizo de Eliette Alejandra') + '&dates=' + gcal(CONFIG.date) + '/' + gcal(CONFIG.end) + '&location=' + encodeURIComponent(CONFIG.place);
+
+  // ---------- RSVP: the pass prints with the guest's table, then WhatsApp ----------
+  var going = 'si';
+  document.querySelectorAll('#yn button').forEach(function (b) { b.addEventListener('click', function () { going = b.dataset.v; document.querySelectorAll('#yn button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $('rp').disabled = going === 'no'; }); });
+  if (q.get('para')) $('rn').value = q.get('para').slice(0, 60);
+  $('rsvp').addEventListener('submit', function () {
+    var name = $('rn').value.trim(); if (!name) { $('rn').focus(); return; }
+    var seats = +$('rp').value;
+    if (going === 'si') {
+      $('pWho').textContent = name; $('pSeats').textContent = seats + (seats === 1 ? ' lugar' : ' lugares');
+      $('pTable').textContent = (q.get('mesa') || CONFIG.table).slice(0, 4);
+      $('pNo').textContent = 'Nº ' + String(100 + Math.floor(Math.random() * 900)).padStart(4, '0');
+      $('printer').classList.add('on'); printPass();
+      setTimeout(function () { $('printer').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 400);
+    }
+    var msg = going === 'si' ? '¡Hola! Confirmo para el bautizo de Eliette Alejandra: ' + name + ', ' + seats + (seats === 1 ? ' persona.' : ' personas.') : '¡Hola! Soy ' + name + '. Lamentablemente no podré ir al bautizo de Eliette Alejandra.';
+    setTimeout(function () { window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); }, going === 'si' ? 3600 : 400);
+  });
+  function printPass() {
+    var feed = $('feed'), t = $('ticket'), pr = $('printer'), H = t.offsetHeight, k = 0, N = 22, mh = pr.querySelector('.machine').offsetHeight;
+    pr.style.marginBottom = Math.max(0, H - mh * .324 + 24) + 'px'; feed.style.height = '0px'; t.style.transform = 'translateY(-100%)';
+    (function step() { k++; var f = Math.min(1, k / N); feed.style.height = (H * f) + 'px'; t.style.transform = 'translateY(' + (-(1 - f) * 100) + '%)'; if (k % 3 === 0) buzz(3);
+      if (k < N) setTimeout(step, k % 4 === 0 ? 210 : 120); else { var r = pr.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .75, 30); } })();
+  }
+})();
+</script>
+</html>
