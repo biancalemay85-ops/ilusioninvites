@@ -182,7 +182,7 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
     <div class="body"></div>
     <div class="flap" id="flap"><div class="f"></div><div class="b"></div></div>
     <div class="glint"></div>
-    <div class="to"><small>PARA</small><b id="guest">Familia Pérez</b></div>
+    <div class="to" id="to" hidden><small>PARA</small><b id="guest"></b></div>
     <button class="seal glit" id="seal" aria-label="Abrir la invitación"><img src="img/sello.webp" alt=""></button>
   </div>
   <div class="hint" id="hint">TOCA EL SELLO</div>
@@ -260,7 +260,7 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
           <div class="t-in">
             <small>PASE · MI BAUTIZO</small>
             <div class="tn">Eliette Alejandra</div>
-            <div class="who" id="pWho">Familia Pérez</div>
+            <div class="who" id="pWho"></div>
             <div class="seats" id="pSeats">2 lugares</div>
             <div class="keep"><i></i><span>Gracias por acompañarme</span></div>
             <div class="when">SÁB · 26 DIC · 2026 · 12 PM</div>
@@ -282,7 +282,7 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
 (function () {
   var CONFIG = { date: '2026-12-26T12:00:00-06:00', end: '2026-12-26T19:00:00-06:00', place: 'Parroquia San Juan Bosco, Colonia La Albarrada', whatsapp: '16048391163' };
   var root = document.documentElement, $ = function (id) { return document.getElementById(id); }, q = new URLSearchParams(location.search);
-  if (q.get('para')) $('guest').textContent = q.get('para').slice(0, 60);
+  if (q.get('para')) { $('guest').textContent = q.get('para').slice(0, 60); $('to').hidden = false; }
   function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
 
   // ---------- glitter: twinkles on what you can touch, a burst when you do, a soft shower when the card appears ----------
