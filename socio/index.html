@@ -94,6 +94,9 @@
     <h2>Un link para cada diseño</h2>
     <div class="card">
       <select id="page" aria-label="Página">
+        <option value="/galeria/">Galería: todas las invitaciones (para TikTok)</option>
+        <option value="/galeria/?c=bodas">Galería: solo bodas</option>
+        <option value="/galeria/?c=xv">Galería: solo XV años</option>
         <option value="/">Página principal</option>
         <option value="/nuevo/coleccion/bodas/">Invitaciones de boda</option>
         <option value="/nuevo/coleccion/xv-anos/">XV años</option>
@@ -144,7 +147,7 @@
     });
   }
   var EST = { pagada: 'Pagada', ganada: 'Ganada · por pagarte', proceso: 'En proceso', nuevo: 'Pedido nuevo' };
-  function linkFor(path) { return 'https://ilusioninvites.com' + path + '?ref=' + D.codigo; }
+  function linkFor(path) { return 'https://ilusioninvites.com' + path + (path.indexOf('?') < 0 ? '?' : '&') + 'ref=' + D.codigo; }
   function render() {
     var first = String(D.nombre || '').split(' ')[0];
     $('hola').textContent = 'Hola, ' + first;
