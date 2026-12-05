@@ -302,6 +302,7 @@ for src, out, title, desc in PAGES:
 import subprocess, sys
 subprocess.run([sys.executable, os.path.join(HERE, 'experiencias.py')], check=True)
 subprocess.run([sys.executable, os.path.join(HERE, 'colecciones.py')], check=True)
+subprocess.run([sys.executable, os.path.join(HERE, 'galeria.py')], check=True)  # /galeria/: every design on one page
 
 # ilusioninvites.com -> the new site (/nuevo/). Keeps a nice link preview for the bare domain.
 ROOT = f"""<!doctype html>
