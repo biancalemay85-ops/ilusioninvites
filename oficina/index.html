@@ -186,7 +186,7 @@
   }
 
   // ---- today
-  var D = null, SO = [];
+  var D = null, SO = [], VI = [];
   var STAGE_C = { consulta: '#C98390', pedido: '#E0B862', anticipo: '#B68A4E', diseno: '#7E5BA6', revision: '#5A86B5', entregada: '#4E9A6B', evento: '#2F6F4F', cerrada: '#B9AFA6' };
   function isTest(o) { return /prueba|borrar/i.test([o.contacto, o.quien_celebra].join(' ')) || (o.contacto === 'Cliente' && !o.precio); }
   function day(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
@@ -231,6 +231,7 @@
       '</div><div>' +
         '<div class="card"><h2>Dinero <small>pedidos confirmados</small></h2>' + (Object.keys(cur).length ? Object.keys(cur).map(function (c) { var m = cur[c]; return '<div class="money"><div><b>' + money(m.v) + '</b><span>Vendido · ' + c + '</span></div><div><b>' + money(m.c) + '</b><span>Cobrado</span></div><div><b>' + money(m.f) + '</b><span>Por cobrar</span></div></div>'; }).join('') : '<p class="muted">Todavía no hay pedidos confirmados.</p>') + '</div>' +
         '<div class="card"><h2>Próximos eventos</h2>' + (upcoming.length ? '<ul class="rows">' + upcoming.map(function (x) { return '<li><span class="d">' + short(x.d) + '</span><span class="x">' + esc(name(x.o)) + '<br><small>' + esc(x.o.evento || '') + ' · ' + esc(x.o.pedido) + '</small></span></li>'; }).join('') + '</ul>' : '<p class="muted">Sin eventos con fecha todavía.</p>') + '</div>' +
+        visitsCard() +
         '<div class="card"><h2>Socios <small>' + SO.length + '</small></h2>' + (SO.length ? '<ul class="rows">' + SO.map(function (a) { var g = 0, p = 0; for (var c in a.totales) { g += a.totales[c].ganada; p += a.totales[c].porPagar; } return '<li><span class="x">' + esc(a.n) + '<br><small>' + a.visitas + ' visitas · ' + a.pedidos + ' pedidos · ganado ' + money(g) + (p ? ' · <b>por pagar ' + money(p) + '</b>' : '') + '</small></span></li>'; }).join('') + '</ul>' : '<p class="muted">Agrega a tus socios en la pestaña Socios.</p>') + '</div>' +
       '</div></div>';
     function k(l, v, hot, go) { return '<button class="kpi' + (hot ? ' hot' : '') + '" data-go="' + go + '"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></button>'; }
@@ -245,8 +246,27 @@
     $('upd').textContent = 'Actualizado ' + now.toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
     document.title = (urgent ? '(' + urgent + ') ' : '') + 'Oficina Ilusión';
   }
+  // ---- visits from the links she shares (?de=…): anonymous counts from ruta.js; her own tools are left out
+  var PRIV = /^(oficina|tablero|socio|lista|entrega|mi-evento|marco|pago|ficha|fotos)(\/|$)/;
+  var NET = { ig: 'Instagram', fb: 'Facebook', wa: 'WhatsApp', tt: 'TikTok' }, KIND = { comentario: 'comentario', historia: 'historia', bio: 'link en la bio', dm: 'mensaje', post: 'publicación', grupo: 'grupo', estado: 'estado', chat: 'chat', mensaje: 'Messenger' };
+  function fuenteName(f) { var m = /^(ig|fb|wa|tt)-(.+)$/.exec(f); if (m) return NET[m[1]] + ' · ' + (KIND[m[2]] || m[2].replace(/-/g, ' ')); if (/^socio-/.test(f)) return 'Socio · ' + f.slice(6); return { directo: 'Directo (sin etiqueta)', instagram: 'Instagram', facebook: 'Facebook', google: 'Google', whatsapp: 'WhatsApp', tiktok: 'TikTok', buscador: 'Buscador', personal: 'Tu cuenta personal', amigas: 'Amigas / familia' }[f] || f.replace(/-/g, ' '); }
+  function pageName(p) { var m; if (!p || p === 'nuevo' || p === 'inicio') return 'Página principal'; if ((m = /^nuevo\/coleccion\/(.+)/.exec(p))) return 'Colección ' + ({ 'xv-anos': 'XV años', 'baby-shower': 'Baby shower', 'ano-nuevo': 'Año nuevo', cumpleanos: 'Cumpleaños' }[m[1]] || m[1].replace(/-/g, ' ')); if ((m = /^nuevo\/experiencia\/(.+)/.exec(p))) return 'Experiencia ' + m[1].replace(/-/g, ' '); if ((m = /^demos\/([^/]+)/.exec(p))) return 'Demo ' + ({ 'xv-caja-musica': 'XV Ana Paula', 'baby-revelacion': '¿Niña o niño?', 'boda-olivo': 'Relieve de Olivo', 'boda-piedra': 'Piedra y Ágata' }[m[1]] || m[1].replace(/-/g, ' ')); if (/^plan-de-boda/.test(p)) return 'Guía de boda'; if (/^wedding-plan/.test(p)) return 'Wedding guide'; if (/^i\//.test(p)) return 'Invitación de clienta'; return p; }
+  function ago(iso) { var m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 1 ? 'ahora' : m < 60 ? 'hace ' + m + ' min' : m < 1440 ? 'hace ' + Math.round(m / 60) + ' h' : 'hace ' + Math.round(m / 1440) + ' d'; }
+  function visitsCard() {
+    var rows = VI.filter(function (r) { return !PRIV.test(r[2] || ''); }), now = Date.now(), d7 = now - 7 * 864e5, t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    var arr = rows.filter(function (r) { return !r[4]; }), wk = arr.filter(function (r) { return new Date(r[0]) >= d7; });
+    var today = arr.filter(function (r) { return new Date(r[0]) >= t0; }).length, uniq = {}; wk.forEach(function (r) { uniq[r[3]] = 1; });
+    var wa = rows.filter(function (r) { return r[4] === 'clic-whatsapp' && new Date(r[0]) >= d7; }).length;
+    var by = {}; wk.forEach(function (r) { var k = r[1] || 'directo'; by[k] = (by[k] || 0) + 1; });
+    var top = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }).slice(0, 6), mx = top.length ? by[top[0]] : 1;
+    var last = arr.slice(-8).reverse();
+    return '<div class="card"><h2>Visitas de tus links <small>sin contarte a ti</small></h2>' +
+      '<div class="money"><div><b>' + today + '</b><span>Hoy</span></div><div><b>' + wk.length + '</b><span>7 días · ' + Object.keys(uniq).length + ' personas</span></div><div><b>' + wa + '</b><span>Tocaron WhatsApp</span></div></div>' +
+      (top.length ? '<p class="muted" style="margin:14px 0 6px">De dónde llegan (7 días)</p>' + top.map(function (k) { return '<div style="display:flex;align-items:center;gap:10px;margin:5px 0;font-size:13.5px"><span style="width:44%;flex:none">' + esc(fuenteName(k)) + '</span><i style="height:8px;border-radius:9px;background:var(--btn-gold);width:' + Math.max(6, by[k] / mx * 100) * .45 + '%"></i><b>' + by[k] + '</b></div>'; }).join('') : '<p class="muted">Todavía no hay visitas. Comparte tus links con etiqueta y aquí aparecen.</p>') +
+      (last.length ? '<p class="muted" style="margin:14px 0 4px">Últimas visitas</p><ul class="rows">' + last.map(function (r) { return '<li><span class="d" style="width:78px">' + esc(ago(r[0])) + '</span><span class="x">' + esc(fuenteName(r[1])) + '<br><small>' + esc(pageName(r[2])) + '</small></span></li>'; }).join('') + '</ul>' : '') + '</div>';
+  }
   function load() {
-    Promise.all([api('board'), api('socios').catch(function () { return { data: [] }; })]).then(function (r) { D = r[0].data; SO = r[1].data || []; render(); })
+    Promise.all([api('board'), api('socios').catch(function () { return { data: [] }; }), api('visitas').catch(function () { return { data: [] }; })]).then(function (r) { D = r[0].data; SO = r[1].data || []; VI = r[2].data || []; render(); })
       .catch(function (e) { $('hoy').innerHTML = '<div class="lock"><h1>No se pudo cargar</h1><p>' + esc(e.message) + '</p><button class="btn" onclick="location.reload()">Intentar otra vez</button></div>'; });
   }
   load(); setInterval(function () { if (!document.hidden) load(); }, 120000);

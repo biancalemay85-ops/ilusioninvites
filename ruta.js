@@ -20,7 +20,7 @@
     (d.head || d.documentElement).appendChild(s);
   }
   function tag(k, v) { try { if (v) w.clarity('set', k, String(v).slice(0, 60)); } catch (e) {} }
-  function ev(name) { try { w.clarity('event', name); } catch (e) {} }
+  function ev(name) { try { w.clarity('event', name); } catch (e) {} try { if (typeof hit === 'function' && counted && (counted[name] || /^envio-formulario/.test(name))) hit({ accion: name }); } catch (e) {} }
   function store(kind, key, val) { try { if (val === undefined) return w[kind].getItem(key); w[kind].setItem(key, val); } catch (e) { return null; } }
 
   // ---- where did this visit come from?
@@ -71,6 +71,16 @@
   tag('visita_num', visits > 5 ? '6+' : visits);
   tag('idioma', (store('localStorage', 'ilu-lang') || d.documentElement.lang || '').slice(0, 2));
   if (q.get('utm_campaign')) tag('campana', q.get('utm_campaign'));
+
+  // ---- our own visit counter (works without Clarity, shows in Oficina → Hoy): one row when a visit starts and one per key action.
+  //      Anonymous (a random id kept in this browser). Never counts her own devices (?yo=1) or local previews.
+  var VAPI = 'https://script.google.com/macros/s/AKfycbwLSkVg670lTXk73S5B_zP-ay8Kpwj7xFRDBXJPta3QF27T_Jy1zRBG3t_n2oZhiuc/exec';
+  var vid = store('localStorage', 'ilu-vid'); if (!vid) { vid = Math.random().toString(36).slice(2, 10); store('localStorage', 'ilu-vid', vid); }
+  var mine = store('localStorage', 'ilu-yo') === '1' || !/(^|\.)ilusioninvites\.com$/.test(location.hostname);
+  var srcLabel = (typeof rf === 'string' && rf) ? 'socio-' + rf : src;
+  function hit(extra) { if (mine) return; var b = { visita: 1, de: srcLabel, pagina: page, v: vid }; for (var k in extra) b[k] = extra[k]; try { fetch(VAPI, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, body: JSON.stringify(b) }).catch(function () {}); } catch (e) {} }
+  if (!internal) hit({});
+  var counted = { 'clic-whatsapp': 1, 'clic-crear': 1, 'clic-pago': 1, 'abre-demo': 1, 'envio-formulario': 1 };
 
   // drop our ?de= tag from the address bar, so a visitor who re-shares the page doesn't carry our tag
   if (q.has('de') && history.replaceState) {
