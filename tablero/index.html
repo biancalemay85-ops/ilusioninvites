@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Tablero · Ilusión Invites</title>
+<link rel="stylesheet" href="/marca.css">
 <link rel="icon" href="/img/ilusion-logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #F6EDE4; --paper: #FBF5EC; --ink: #3A2A26; --ink2: #6E5B54; --ink3: #9A877F; --gold: #B68A4E; --line: rgba(182,138,78,.3); --plum: #4B1535; }
+  :root { --bg: #FBF6EF; --paper: #FFFDF9; --ink: #3A2A26; --ink2: #6E5B54; --ink3: #9A877F; --gold: #B68A4E; --line: rgba(182,138,78,.3); --plum: #8C6534; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.45 Jost, system-ui, sans-serif; }
   header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: rgba(246,237,228,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
@@ -16,7 +17,7 @@
   header .sp { flex: 1; }
   input, select, textarea, button { font: inherit; color: inherit; }
   #q { width: min(260px, 40vw); padding: 8px 14px; border-radius: 99px; border: 0; box-shadow: inset 0 0 0 1px var(--line); background: #fff; }
-  .btn { border: 0; cursor: pointer; padding: 9px 18px; border-radius: 99px; font-weight: 500; color: #3A2210; background: linear-gradient(180deg, #F7E4B4, #D6A963); }
+  .btn { border: 0; cursor: pointer; padding: 9px 18px; border-radius: 99px; font-weight: 500; color: #fff; background: var(--btn-gold); text-shadow: 0 1px 1px rgba(90,60,20,.3); }
   .btn.ghost { background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); }
   .board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 1fr); gap: 12px; padding: 16px 18px 40px; overflow-x: auto; min-height: calc(100vh - 64px); align-items: start; }
   .col { background: rgba(255,255,255,.45); border-radius: 18px; padding: 10px; box-shadow: inset 0 0 0 1px var(--line); }
@@ -55,12 +56,12 @@
   .f .mail input { width: 18px; height: 18px; flex: none; padding: 0; box-shadow: none; accent-color: var(--gold); }
   .save { position: sticky; bottom: 0; padding: 14px 20px; background: var(--paper); border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: center; }
   .save .msg { flex: 1; font-size: 13px; color: var(--ink2); }
-  #toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 30px); opacity: 0; transition: .3s; background: var(--plum); color: #F6EDE4; padding: 10px 18px; border-radius: 99px; z-index: 20; font-size: 14px; }
+  #toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 30px); opacity: 0; transition: .3s; background: var(--btn-gold); color: #F6EDE4; padding: 10px 18px; border-radius: 99px; z-index: 20; font-size: 14px; }
   #toast.on { opacity: 1; transform: translate(-50%, 0); }
   @media (max-width: 640px) { header { flex-wrap: wrap; } #q { order: 3; width: 100%; } .board { grid-auto-columns: 84vw; scroll-snap-type: x mandatory; } .col { scroll-snap-align: start; } dl { grid-template-columns: 100px 1fr; } }
 details.fi { margin-top: 12px; } details.fi summary { cursor: pointer; color: var(--gold); font-size: 14px; }
   details.fi pre { white-space: pre-wrap; font: 400 13.5px/1.5 Jost, sans-serif; background: #fff; border-radius: 10px; padding: 12px; box-shadow: inset 0 0 0 1px var(--line); max-height: 60vh; overflow: auto; }
-  .card .tag.fi { background: #EFE3F0; color: #5A2442; }
+  .card .tag.fi { background: #F6E3DF; color: #8A4B3A; }
 .so { padding: 14px; margin-bottom: 10px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
   .so-h { display: flex; align-items: baseline; gap: 8px; } .so-h b { font: 500 22px 'Cormorant Garamond', serif; flex: 1; } .so-h small { color: var(--ink3); }
   .so-n { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; text-align: center; }
@@ -73,7 +74,7 @@ details.fi { margin-top: 12px; } details.fi summary { cursor: pointer; color: va
 .refnote { margin: 0; font-size: 14px; color: #6F5A4E; background: #FBF3E4; border-radius: 8px; padding: 8px 10px; }
 </style>
 </head>
-<body>
+<body class="marca">
 <header><h1>Tablero <em>Ilusión</em></h1><span class="sp"></span><input id="q" type="search" placeholder="Buscar nombre, pedido, evento…"><button class="btn ghost" id="socios">★ Socios</button><button class="btn ghost" id="reload">Actualizar</button></header>
 <main class="board" id="board"><p class="empty">Cargando pedidos…</p></main>
 <div class="veil" id="veil"></div>

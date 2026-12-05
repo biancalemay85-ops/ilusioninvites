@@ -5,50 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Oficina Ilusión</title>
+<link rel="stylesheet" href="/marca.css">
 <link rel="manifest" href="/oficina/manifest.webmanifest">
 <link rel="icon" href="/oficina/icono-192.png">
 <link rel="apple-touch-icon" href="/oficina/apple-touch-icon.png">
-<meta name="theme-color" content="#4B1535">
+<meta name="theme-color" content="#FBF6EF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Oficina">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@400;500;600&family=Cinzel:wght@500&display=swap" rel="stylesheet">
 <style>
   /* Oficina Ilusión: the owner's home for the business (desktop app + phone home screen).
      Today = live numbers from the order system (same private key as /tablero/, kept in this browser).
      Pedidos and Socios open the board inside; Contenido and Herramientas are one-tap doors to every tool. */
-  :root { --bg: #F6EDE4; --paper: #FBF5EC; --ink: #3A2A26; --ink2: #6E5B54; --ink3: #8E7B73; --gold: #A87D43; --gold2: #D6A963; --line: rgba(182,138,78,.3); --plum: #4B1535; --plum2: #2E0B20;
+  :root { --bg: #FBF6EF; --paper: #FFFDF9; --ink: #3A2A26; --ink2: #6E5B54; --ink3: #8E7B73; --gold: #A87D43; --gold2: #D6A963; --line: rgba(182,138,78,.3); --plum: #8C6534; --plum2: #6E5B54;
     --red: #8A2B3A; --red-bg: #F8E3E6; --ok: #1E6B3A; --ok-bg: #E3F4E8; --warn: #7A5A00; --warn-bg: #FFF1C9; --side: 232px; }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 Jost, system-ui, sans-serif; display: flex; }
   button, input { font: inherit; color: inherit; }
   /* sidebar */
-  nav { width: var(--side); flex: none; height: 100vh; position: sticky; top: 0; display: flex; flex-direction: column; padding: 22px 14px; color: #EAD8C6;
-    background: radial-gradient(140% 70% at 0% 0%, #6B2450 0%, var(--plum) 40%, var(--plum2) 100%); }
+  nav { width: var(--side); flex: none; height: 100vh; position: sticky; top: 0; display: flex; flex-direction: column; padding: 22px 14px; color: var(--ink2);
+    background: linear-gradient(rgba(251,246,239,.55), rgba(251,246,239,.75)), #F3ECE2 url("/nuevo/img/marmol.webp?v=2") left top / cover; border-right: 1px solid rgba(182,138,78,.35); }
   .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 22px; }
-  .brand img { width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
-  .brand b { display: block; font: 400 30px/1 'Pinyon Script', cursive; color: #FBF1E2; }
-  .brand small { font-size: 10.5px; letter-spacing: .3em; color: #D9B97E; text-transform: uppercase; }
-  .tab { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; cursor: pointer; padding: 11px 12px; border-radius: 12px; text-align: left; color: #EAD8C6; font-size: 15px; }
-  .tab:hover { background: rgba(255,255,255,.07); }
-  .tab[aria-current="true"] { background: linear-gradient(180deg, #F7E4B4, var(--gold2)); color: #3A2210; font-weight: 500; }
+  .brand img { width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(120,80,30,.3)); }
+  .brand b { display: block; font: 400 32px/1 'Great Vibes', cursive; background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand small { font-size: 10.5px; letter-spacing: .3em; color: var(--gold); text-transform: uppercase; font-family: Cinzel, serif; }
+  .tab { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; cursor: pointer; padding: 11px 12px; border-radius: 12px; text-align: left; color: var(--ink2); font-size: 15px; }
+  .tab:hover { background: rgba(255,255,255,.6); }
+  .tab[aria-current="true"] { background: var(--btn-gold); color: #fff; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255,245,220,.7), 0 8px 18px -10px rgba(150,105,50,.6); text-shadow: 0 1px 1px rgba(90,60,20,.3); }
   .tab svg { width: 20px; height: 20px; flex: none; }
-  .tab .n { margin-left: auto; min-width: 22px; padding: 0 7px; border-radius: 99px; background: #E9B44C; color: #3A2210; font-size: 12px; font-weight: 600; text-align: center; }
-  .tab[aria-current="true"] .n { background: var(--plum); color: #F6EDE4; }
+  .tab .n { margin-left: auto; min-width: 22px; padding: 0 7px; border-radius: 99px; background: #A0414B; color: #fff; font-size: 12px; font-weight: 600; text-align: center; }
+  .tab[aria-current="true"] .n { background: #fff; color: var(--gold-d); }
   nav .sp { flex: 1; }
-  nav .who { padding: 10px 12px; font-size: 12px; color: #BFA79A; }
+  nav .who { padding: 10px 12px; font-size: 12px; color: var(--ink3); }
   /* content */
   .view { flex: 1; min-width: 0; height: 100vh; overflow-y: auto; display: none; }
   .view.on { display: block; }
   .view.frame { overflow: hidden; } .view.frame iframe { width: 100%; height: 100%; border: 0; display: block; }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 30px 32px 60px; }
   .top { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
-  .top h1 { margin: 0; font: 500 40px/1.05 'Cormorant Garamond', serif; } .top h1 em { color: var(--gold); font-style: italic; }
+  .top h1 { margin: 0; font: 500 40px/1.05 'Cormorant Garamond', serif; } .top h1 em { font-style: italic; background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .top p { margin: 4px 0 0; color: var(--ink2); }
   .top .sp { flex: 1; }
   .ctl { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink2); }
   .ctl label { display: flex; gap: 6px; align-items: center; cursor: pointer; } .ctl input { accent-color: var(--plum); }
-  .btn { border: 0; cursor: pointer; padding: 9px 16px; border-radius: 99px; font-weight: 500; font-size: 14px; color: #3A2210; background: linear-gradient(180deg, #F7E4B4, var(--gold2)); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+  .btn { border: 0; cursor: pointer; padding: 9px 16px; border-radius: 99px; font-weight: 500; font-size: 14px; color: #fff; background: var(--btn-gold); text-shadow: 0 1px 1px rgba(90,60,20,.3); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
   .btn.ghost { background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); }
   .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 22px; }
   .kpi { background: var(--paper); border-radius: 18px; padding: 16px; box-shadow: inset 0 0 0 1px var(--line), 0 12px 24px -20px rgba(60,30,20,.5); cursor: pointer; border: 0; text-align: left; }
@@ -63,7 +64,7 @@
   .todo li > button { width: 100%; display: flex; align-items: center; gap: 12px; border: 0; cursor: pointer; text-align: left; padding: 11px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
   .todo li > button:hover { box-shadow: inset 0 0 0 1px var(--gold2); }
   .dot { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 16px; background: var(--warn-bg); }
-  .dot.r { background: var(--red-bg); } .dot.g { background: var(--ok-bg); } .dot.p { background: #EFE3F0; }
+  .dot.r { background: var(--red-bg); } .dot.g { background: var(--ok-bg); } .dot.p { background: #F3E6D2; }
   .todo .t { flex: 1; min-width: 0; } .todo .t b { display: block; font-weight: 500; } .todo .t small { color: var(--ink3); font-size: 12.5px; }
   .todo .go { color: var(--gold); font-size: 13px; white-space: nowrap; }
   .money { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -80,7 +81,7 @@
   .doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
   .door { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; }
   .door:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--gold2), 0 16px 26px -20px rgba(60,30,20,.6); }
-  .door .ic { width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: linear-gradient(160deg, #6B2450, var(--plum2)); }
+  .door .ic { width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: #FFFDF9; box-shadow: inset 0 0 0 1.5px rgba(182,138,78,.55), 0 6px 14px -8px rgba(150,105,50,.5); }
   .door b { display: block; font: 600 20px/1.15 'Cormorant Garamond', serif; } .door small { display: block; color: var(--ink2); font-size: 13px; margin-top: 3px; }
   .door em { display: inline-block; margin-top: 6px; font-style: normal; font-size: 11.5px; color: var(--warn); background: var(--warn-bg); border-radius: 99px; padding: 1px 8px; }
   h3.sec { margin: 26px 0 12px; font: 500 12px Jost; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
@@ -88,7 +89,7 @@
   @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(3, 1fr); } .grid { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
     body { flex-direction: column-reverse; }
-    nav { width: 100%; height: auto; position: sticky; bottom: 0; top: auto; flex-direction: row; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); z-index: 5; }
+    nav { width: 100%; height: auto; position: sticky; bottom: 0; top: auto; flex-direction: row; border-right: 0; border-top: 1px solid rgba(182,138,78,.35); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); z-index: 5; }
     .brand, nav .sp, nav .who { display: none; }
     .tab { flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 11px; justify-content: center; position: relative; }
     .tab .n { position: absolute; top: 0; right: 14%; margin: 0; min-width: 18px; font-size: 10.5px; }
@@ -98,7 +99,7 @@
   }
 </style>
 </head>
-<body>
+<body class="marca">
 <nav>
   <div class="brand"><img src="/nuevo/img/sello-ilusion-oro.webp" alt=""><div><b>Ilusión</b><small>Oficina</small></div></div>
   <button class="tab" data-v="hoy" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Hoy<span class="n" id="n-hoy" hidden></span></button>

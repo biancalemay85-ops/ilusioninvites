@@ -5,28 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Mi panel de socio · Ilusión Invites</title>
+<link rel="stylesheet" href="/marca.css">
 <link rel="icon" href="/img/ilusion-logo.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@400;500;600&family=Cinzel:wght@500&display=swap" rel="stylesheet">
 <style>
   /* A socio's private panel (affiliate program). Opens with ?c=<code>&k=<key>; ?demo=1 shows sample numbers. Data comes from the order system. */
-  :root { --bg: #F6EDE4; --paper: #FBF5EC; --ink: #3A2A26; --ink2: #6E5B54; --ink3: #8E7B73; --gold: #A87D43; --line: rgba(182,138,78,.32); --plum: #4B1535; --plum2: #2E0B20;
-    --ok: #1E6B3A; --ok-bg: #E3F4E8; --wait: #7A5A2E; --wait-bg: #F3E6D2; --new: #5A2442; --new-bg: #EFE3F0; }
+  :root { --bg: #FBF6EF; --paper: #FFFDF9; --ink: #3A2A26; --ink2: #6E5B54; --ink3: #8E7B73; --gold: #A87D43; --line: rgba(182,138,78,.32); --plum: #8C6534; --plum2: #6E5B54;
+    --ok: #1E6B3A; --ok-bg: #E3F4E8; --wait: #7A5A2E; --wait-bg: #F3E6D2; --new: #8A4B3A; --new-bg: #F6E3DF; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 Jost, system-ui, sans-serif; }
   main { max-width: 640px; margin: 0 auto; padding: 0 16px 60px; }
   .hero { margin: 0 -16px 22px; padding: calc(30px + env(safe-area-inset-top, 0px)) 20px 34px; text-align: center; color: #F6EDE4;
-    background: radial-gradient(120% 90% at 50% 0%, #6B2450 0%, var(--plum) 45%, var(--plum2) 100%); border-radius: 0 0 28px 28px; position: relative; overflow: hidden; }
-  .hero::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(100deg, rgba(255,255,255,.035) 0 2px, transparent 2px 9px); pointer-events: none; }
-  .hero img { width: 74px; height: 74px; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
-  .eyebrow { margin: 8px 0 0; font-size: 11.5px; letter-spacing: .32em; color: #E2C48C; text-transform: uppercase; }
-  h1 { margin: 2px 0 4px; font: 400 clamp(42px, 12vw, 60px)/1.1 'Pinyon Script', cursive; color: #FBF1E2; }
-  .hero p { margin: 0 auto; max-width: 420px; color: #E9D8CC; font-size: 14.5px; }
-  .hero .pct { display: inline-block; margin-top: 14px; padding: 7px 16px; border-radius: 99px; background: linear-gradient(180deg, #F7E4B4, #D6A963); color: #3A2210; font-weight: 600; font-size: 14px; position: relative; z-index: 1; }
+    background: linear-gradient(rgba(251,246,239,.35), rgba(251,246,239,.6)), #F3ECE2 url("/nuevo/img/marmol.webp?v=2") center / cover; border-bottom: 1px solid rgba(182,138,78,.35); border-radius: 0 0 28px 28px; color: var(--ink); position: relative; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; left: 50%; bottom: 14px; width: 220px; height: 22px; transform: translateX(-50%); background: url('/nuevo/img/divisor.webp') center / contain no-repeat; opacity: .9; pointer-events: none; }
+  .hero img { width: 74px; height: 74px; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(120,80,30,.3)); }
+  .eyebrow { margin: 8px 0 0; font-size: 11.5px; letter-spacing: .32em; color: var(--gold); text-transform: uppercase; font-family: Cinzel, serif; }
+  h1 { margin: 2px 0 4px; font: 400 clamp(42px, 12vw, 60px)/1.1 'Great Vibes', cursive; }
+  .hero p { margin: 0 auto; max-width: 420px; color: var(--ink2); font-size: 14.5px; }
+  .hero { padding-bottom: 48px; }
+  .hero .pct { display: inline-block; margin-top: 14px; padding: 7px 16px; border-radius: 99px; background: var(--btn-gold); color: #fff; text-shadow: 0 1px 1px rgba(90,60,20,.3); font-weight: 600; font-size: 14px; position: relative; z-index: 1; }
   h2 { margin: 30px 0 10px; font: 500 12px Jost; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
   .card { background: var(--paper); border-radius: 20px; padding: 18px; box-shadow: inset 0 0 0 1px var(--line), 0 14px 28px -22px rgba(60,30,20,.55); }
   .link { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font: 500 15px Jost; color: var(--plum); word-break: break-all; }
   .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-  .btn { border: 0; cursor: pointer; padding: 11px 18px; border-radius: 99px; font: 500 14px Jost; color: #3A2210; background: linear-gradient(180deg, #F7E4B4, #D6A963); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .btn { border: 0; cursor: pointer; padding: 11px 18px; border-radius: 99px; font: 500 14px Jost; color: #fff; background: var(--btn-gold); text-shadow: 0 1px 1px rgba(90,60,20,.3); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
   .btn.ghost { background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); }
   .qr { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
   .qr canvas { width: 120px; height: 120px; border-radius: 12px; background: #FFFDF8; box-shadow: inset 0 0 0 1px var(--line); }
@@ -50,23 +52,23 @@
   .pill.pagada { background: var(--ok-bg); color: var(--ok); } .pill.ganada { background: #FFF1C9; color: #7A5A00; } .pill.proceso { background: var(--wait-bg); color: var(--wait); } .pill.nuevo { background: var(--new-bg); color: var(--new); }
   .steps { counter-reset: s; display: grid; gap: 12px; }
   .steps div { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
-  .steps div::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--plum); color: #F1D9A8; font: 600 17px 'Cormorant Garamond', serif; }
+  .steps div::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--btn-gold); color: #fff; font: 600 17px 'Cormorant Garamond', serif; }
   .steps p { margin: 5px 0 0; color: var(--ink2); } .steps b { color: var(--ink); }
   .cap { background: #fff; border-radius: 14px; padding: 14px; box-shadow: inset 0 0 0 1px var(--line); white-space: pre-line; color: var(--ink2); font-size: 14.5px; }
   .cap + .btns { margin-bottom: 14px; }
   .empty, .err { text-align: center; color: var(--ink3); padding: 26px 10px; }
   .demo { margin: 0 0 14px; text-align: center; font-size: 13px; color: var(--wait); background: var(--wait-bg); border-radius: 12px; padding: 8px 12px; }
   .foot { margin-top: 34px; text-align: center; font-size: 11px; letter-spacing: .26em; color: var(--ink3); text-transform: uppercase; }
-  #toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); opacity: 0; transition: .3s; background: var(--plum); color: #F6EDE4; padding: 10px 18px; border-radius: 99px; z-index: 20; font-size: 14px; pointer-events: none; }
+  #toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); opacity: 0; transition: .3s; background: var(--btn-gold); color: #F6EDE4; padding: 10px 18px; border-radius: 99px; z-index: 20; font-size: 14px; pointer-events: none; }
   #toast.on { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
-<body>
+<body class="marca">
 <main>
   <header class="hero">
     <img src="/nuevo/img/sello-ilusion-oro.webp" alt="Ilusión Invites">
     <p class="eyebrow">Programa de socios</p>
-    <h1 id="hola">Hola</h1>
+    <h1 class="script" id="hola">Hola</h1>
     <p id="intro">Cargando tu panel…</p>
     <span class="pct" id="pct" hidden></span>
   </header>
@@ -173,7 +175,7 @@
     if (!window.qrcode) return;
     var qr = qrcode(0, 'M'); qr.addData(url); qr.make();
     var n = qr.getModuleCount(), cv = $('qr'), x = cv.getContext('2d'), pad = 36, s = (cv.width - pad * 2) / n;
-    x.fillStyle = '#FFFDF8'; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#4B1535';
+    x.fillStyle = '#FFFDF8'; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#3A2A26';
     for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) x.fillRect(Math.floor(pad + c * s), Math.floor(pad + r * s), Math.ceil(s), Math.ceil(s));
   }
   $('copy').onclick = function () { copy(D.link, 'Link copiado ✓'); };

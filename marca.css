@@ -1,0 +1,12 @@
+/* Ilusión Invites · brand look shared by every owner, client and guest tool page.
+   Same as the website (ilusioninvites.com): ivory + white marble with gold veins, gold foil, ink text,
+   Cormorant Garamond headlines, Great Vibes script, Cinzel spaced caps, Jost body. No plum, no velvet. */
+:root {
+  --ivory: #FBF6EF; --cream: #F4EBDF; --champagne: #E9D9C3; --gold: #B68A4E; --gold-l: #E9CF95; --gold-d: #8C6534;
+  --ink: #3A2A26; --ink2: #6E5B54; --ink3: #9A877F;
+  --foil: linear-gradient(100deg, #9C7038 0%, #E9CF95 24%, #C29452 46%, #F3DFA9 64%, #B68A4E 82%, #E2C489 100%);
+  --btn-gold: linear-gradient(180deg, #E9CF95, #C29452 60%, #A8783E);
+}
+body.marca { background: linear-gradient(rgba(251,246,239,.5), rgba(251,246,239,.5)), #F3ECE2 url("/nuevo/img/marmol.webp?v=2") center top / cover fixed; }
+@media (max-width: 760px) { body.marca { background-image: linear-gradient(rgba(251,246,239,.5), rgba(251,246,239,.5)), url("/nuevo/img/marmol-m.webp?v=2"); background-attachment: scroll; } }
+.foil, body.marca h1.script { background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
