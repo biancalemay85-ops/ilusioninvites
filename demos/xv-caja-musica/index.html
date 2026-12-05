@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Invitación de XV años de ejemplo: sobre lila en relieve, cortinas de satén con moño, perlas y plata.">
+<meta name="description" content="Invitación de XV años de ejemplo: sobre lila en relieve con rosas, perlas y mariposas que se abre a su arco de lirios.">
 <meta property="og:title" content="Mis XV · Ana Paula 💜">
-<meta property="og:description" content="Sábado 6 de marzo de 2027 · Hacienda Los Lirios, Puebla. Rompe el sello de mariposa y jala el listón para abrir las cortinas de tu invitación.">
+<meta property="og:description" content="Sábado 6 de marzo de 2027 · Hacienda Los Lirios, Puebla. Rompe el sello de mariposa y abre tu invitación.">
 <meta property="og:image" content="https://ilusioninvites.com/demos/xv-caja-musica/img/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -55,6 +55,8 @@ button { font: inherit; color: inherit; }
 /* ================= COVER: the screen IS the envelope ================= */
 .intro { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: transparent; perspective: 1600px; touch-action: none; }
 .intro.gone { visibility: hidden; }
+/* v8: no curtains and no bow — the flaps fold back straight onto the card (user, 2026-12-04: one tap, keep the main entrance) */
+.nocurtain .satin, .nocurtain .ribbon, .nocurtain .tailspark, .nocurtain .hint.b { display: none !important; }
 /* two lavender satin curtains over the card, waiting under the flaps; they ripple like water and later glide apart (drawn in WebGL) */
 .satin { position: absolute; inset: 0; }
 .satin canvas { display: block; width: 100%; height: 100%; background: #5E4386 url(img/cortina-terciopelo.webp) center / cover; }
@@ -279,7 +281,7 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
 
 <script>document.documentElement.classList.add('locked'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
 
-<section class="intro" id="intro" aria-label="Invitación sellada">
+<section class="intro nocurtain" id="intro" aria-label="Invitación sellada">
   <div class="satin" aria-hidden="true"><canvas id="satin"></canvas></div>
   <div class="scene" id="scene">
     <div class="flap b"></div><div class="flap t"></div><div class="flap l"></div><div class="flap r"></div>
@@ -575,8 +577,16 @@ footer .name { font: 400 56px/1 var(--f-script); color: var(--plum); }
     audio(); buzz(14); snap(); play();
     $('seal').classList.add('press');
     setTimeout(function () { intro.classList.add('lift'); }, 140);
-    setTimeout(function () { scrollTo(0, 0); root.classList.add('shown'); rustle(); intro.classList.add('open'); if (satinFx) satinFx.ripple(.5, .48, 1.2); idleT0 = performance.now(); }, 430);
+    setTimeout(function () { scrollTo(0, 0); root.classList.add('shown'); rustle(); intro.classList.add('open'); if (satinFx && !NOCURTAIN) satinFx.ripple(.5, .48, 1.2); idleT0 = performance.now(); }, 430);
+    if (NOCURTAIN) {
+      // the flaps fold back onto the card itself: the name rises, glitter falls, the page is yours
+      untied = true; if (satinFx) satinFx.stop();
+      setTimeout(function () { root.classList.add('revealed'); cascadeUntil = performance.now() + 2600; heroFall = true; burst(innerWidth / 2, innerHeight * .45, 40); chime(); }, 1150);
+      setTimeout(function () { root.classList.remove('locked'); intro.style.pointerEvents = 'none'; }, 1700);
+      setTimeout(function () { intro.classList.add('gone'); }, 2300);
+    }
   }
+  var NOCURTAIN = intro.classList.contains('nocurtain');
   $('seal').addEventListener('click', open);
 
   // ---------- the bow: a real photographed satin bow (with its pearls) holds both curtains. It is cut into three
@@ -831,7 +841,7 @@ html.ilu-guest #ilu-back,html.ilu-guest #ilu-cta,html.ilu-guest #ilu-freeze{disp
   if (q.has('invitado')) { document.documentElement.classList.add('ilu-guest'); return; } /* ?invitado=1: exactly what a client's guest receives, no demo buttons */
   var lg = 'es'; try { lg = (q.get('lang') || localStorage.getItem('ilu-lang') || 'es').slice(0, 2); } catch (e) {} var en = lg === 'en', fr = lg === 'fr';
   var nav = document.getElementById('ilu-nav'), back = document.getElementById('ilu-back'), cta = document.getElementById('ilu-cta');
-  back.href = '/nuevo/coleccion/' + c + '/#disenos'; cta.href = '/nuevo/?evento=' + c + '&diseno=' + encodeURIComponent('Caja de Música') + '#imagina';
+  back.href = '/nuevo/coleccion/' + c + '/#disenos'; cta.href = '/nuevo/?evento=' + c + '&diseno=' + encodeURIComponent('Mariposa Lila') + '#imagina';
   back.querySelector('span').textContent = fr ? 'Retour' : en ? 'Back' : 'Volver'; cta.textContent = fr ? 'J’en veux une comme ça ✨' : en ? 'I want one like this ✨' : 'Quiero una así ✨';
   if ('0' === '1') { back.href = '/empresas/#demos'; cta.href = '/empresas/#propuesta'; }
   back.addEventListener('click', function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} });
