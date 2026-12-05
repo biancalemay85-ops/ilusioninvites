@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Invitación de revelación de género de ejemplo: sello rosa y azul que se parte, un globo de perla que saca la tarjeta, humo rosa y azul, apuestas en vivo y rifa de pañales.">
+<meta property="og:title" content="¿Niña o niño? · Daniela & Andrés 💗💙">
+<meta property="og:description" content="Sábado 13 de marzo de 2027 · Zapopan. Rompe el sello y descubre tu invitación: humo rosa y azul, apuestas en vivo y rifa de pañales.">
+<meta property="og:image" content="https://ilusioninvites.com/demos/baby-revelacion/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="¿Niña o niño? · Daniela & Andrés 💗💙">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://ilusioninvites.com/demos/baby-revelacion/">
+<link rel="canonical" href="https://ilusioninvites.com/demos/baby-revelacion/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F7F1EC">
+<link rel="icon" href="img/sello.webp">
+<link rel="apple-touch-icon" href="img/sello.webp">
+<style>body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+<script src="/ruta.js"></script>
+</head>
+<body>
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>¿Niña o niño? · Daniela & Andrés</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Revelación de género de Daniela & Andrés · Sábado 13 de marzo de 2027 · Abre tu invitación.">
+<meta name="theme-color" content="#F7F1EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap">
+<link rel="preload" as="image" href="img/sobre.webp">
+<link rel="preload" as="image" href="img/tarjeta.webp">
+<link rel="preload" as="image" href="img/sello-izq.webp">
+<link rel="preload" as="image" href="img/sello-der.webp">
+<link rel="preload" as="image" href="img/globo.webp">
+<style>
+/* Revelación de género · Daniela & Andrés (demo). Real photographed objects: embossed ivory envelope with pink and blue
+   watercolor edges, a wax seal half pink / half blue with a gold "?", a pearl balloon, satin baby shoes, a ribboned gift box,
+   a raffle ticket and a balloon pergola.
+   Moments: break the seal (it cracks in two) → the flap opens → the pearl balloon inflates and lifts the card out
+   · release pink and blue smoke with your finger (real fluid simulation) · guess niña or niño and watch the live tally
+   · confirm and your diaper-raffle ticket pops out of the gift box. Silent by design. */
+:root {
+  --ivory: #FBF6EF; --paper: #F5EDE6; --pink: #E7B4C0; --pink-d: #B9687F; --blue: #A9C6DF; --blue-d: #5E87AC; --gold: #C29452; --gold-d: #8C6534;
+  --ink: #4A3D42; --soft: #857479;
+  --f-script: 'Great Vibes', cursive; --f-head: 'Cormorant Garamond', Georgia, serif; --f-caps: 'Cinzel', serif; --f-body: 'Jost', system-ui, sans-serif;
+  --duo: linear-gradient(90deg, #C26E88 0%, #B4809F 44%, #8A9FC6 58%, #5F8DBA 100%);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { font-family: var(--f-body); color: var(--ink); background: radial-gradient(120% 60% at 15% 0%, rgba(246, 214, 222, .55), transparent 60%) fixed, radial-gradient(110% 60% at 90% 100%, rgba(208, 225, 240, .6), transparent 60%) fixed, linear-gradient(180deg, #FBF6F1, #F4EEEA) fixed; overflow-x: hidden; }
+html.locked, html.locked body { overflow: hidden; height: 100%; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+
+/* ================= THE ENVELOPE ================= */
+.intro { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: radial-gradient(70% 55% at 30% 30%, #F8E6EA, transparent 70%), radial-gradient(70% 55% at 75% 75%, #E3EDF6, transparent 70%), #F6F0EC; touch-action: manipulation; }
+.intro.gone { display: none; }
+.env { position: absolute; left: 50%; top: 50%; width: var(--sw, 100vw); height: var(--sh, 177.8vw); transform: translate(-50%, -50%); transition: transform 1.2s cubic-bezier(.45, .05, .2, 1), opacity .8s ease; perspective: 1500px; }
+.open .env { transform: translate(-50%, -26%) scale(.62); }
+.out .env { transform: translate(-50%, 34%) scale(.62); opacity: 0; transition: transform 1.2s cubic-bezier(.5, 0, .7, .4), opacity .9s ease .25s; }
+.env .inside { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 50.1% 40.6%); background: linear-gradient(180deg, #DCCFC4, #EDE3D9 75%); box-shadow: inset 0 22px 34px rgba(80, 55, 50, .3); }
+/* the card + the balloon tied to it travel together */
+.pack { position: absolute; left: 9%; top: 13%; width: 82%; transition: transform 1.7s cubic-bezier(.35, .05, .25, 1); }
+.rise .pack { transform: translateY(-60%); }
+.pack .card { width: 100%; aspect-ratio: 9 / 16; background: url(img/tarjeta.webp) center / cover; box-shadow: 0 8px 22px rgba(80, 50, 55, .25); border-radius: 2px; }
+.pack .globo { position: absolute; left: 50%; bottom: 99%; width: 58%; transform: translateX(-50%) scale(.15); transform-origin: 50% 100%; opacity: 0; transition: transform 1.5s cubic-bezier(.3, 1.35, .45, 1), opacity .4s ease; filter: drop-shadow(0 14px 16px rgba(90, 70, 80, .25)); }
+.rise .pack .globo { transform: translateX(-50%) scale(1); opacity: 1; }
+.env .body { position: absolute; inset: 0; background: url(img/sobre.webp) center / 100% 100%; clip-path: polygon(0 0, 50.1% 40.6%, 100% 0, 100% 100%, 0 100%); filter: drop-shadow(0 -2px 3px rgba(80, 50, 40, .22)); }
+.env .flap { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 0; transition: transform 1.15s cubic-bezier(.5, .02, .25, 1); z-index: 4; }
+.open .env .flap { transform: rotateX(-174deg); z-index: -1; transition: transform 1.15s cubic-bezier(.5, .02, .25, 1), z-index 0s linear .5s; }
+/* once it has swung past upright the flap lies behind the balloon and the card */
+.flap .f, .flap .b { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 50.1% 40.6%); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flap .f { background: url(img/sobre.webp) center / 100% 100%; }
+/* the liner: blush to powder blue tissue */
+.flap .b { background: radial-gradient(30% 18% at 30% 8%, rgba(255, 255, 255, .55), transparent), linear-gradient(90deg, #EFC9D2, #F8EEEC 50%, #CADCEC); transform: rotateX(180deg); }
+.env .glint { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(circle at var(--lx, 30%) var(--ly, 30%), rgba(255, 252, 245, .34), transparent 34%); mix-blend-mode: soft-light; transition: opacity .5s; }
+.open .env .glint { opacity: 0; }
+.seal { position: absolute; left: 50%; top: 40.6%; width: min(31vw, 176px); aspect-ratio: 720 / 696; transform: translate(-50%, -50%); z-index: 9; border: 0; padding: 0; background: none; cursor: pointer; transition: transform .16s ease; }
+.seal img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 7px 8px rgba(80, 50, 60, .35)) drop-shadow(0 1px 1px rgba(70, 40, 50, .4)); transition: transform 1s cubic-bezier(.25, .6, .35, 1), opacity .5s ease .5s; }
+.seal::before { content: ''; position: absolute; inset: -12%; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .95); animation: ring 2.4s ease-out infinite; }
+@keyframes ring { 0% { transform: scale(.82); opacity: .9; } 100% { transform: scale(1.25); opacity: 0; } }
+.seal.press { transform: translate(-50%, -50%) scale(.93); }
+/* it cracks down the seam: the pink half falls left, the blue half falls right */
+.crack .seal { pointer-events: none; transform: translate(-50%, -50%); }
+.crack .seal::before { display: none; }
+.crack .seal .l { transform: translate(-46%, 34%) rotate(-32deg); opacity: 0; }
+.crack .seal .r { transform: translate(46%, 30%) rotate(28deg); opacity: 0; }
+.to { position: absolute; left: 0; right: 0; top: 56%; z-index: 3; text-align: center; pointer-events: none; transition: opacity .5s; }
+.to small { display: block; font: 600 10px/1 var(--f-caps); letter-spacing: .38em; color: var(--gold-d); margin-bottom: 8px; }
+.to b { font: 400 clamp(32px, 9vw, 48px)/1.1 var(--f-script); color: var(--ink); text-shadow: 0 1px 0 rgba(255, 255, 255, .9); }
+.open .to { opacity: 0; }
+.hint { position: absolute; left: 0; right: 0; z-index: 8; text-align: center; font: 600 11px/1 var(--f-caps); letter-spacing: .34em; color: var(--ink); text-shadow: 0 0 8px rgba(255, 255, 255, .95); pointer-events: none; transition: opacity .4s; }
+.hint span { background: var(--duo); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.crack .hint { opacity: 0; }
+/* the card that leaves the envelope and becomes the page, and the balloon that floats away */
+.fly { position: fixed; z-index: 60; background: url(img/tarjeta.webp) center / cover; pointer-events: none; transition: left 1s cubic-bezier(.5, .02, .2, 1), top 1s cubic-bezier(.5, .02, .2, 1), width 1s cubic-bezier(.5, .02, .2, 1), height 1s cubic-bezier(.5, .02, .2, 1), opacity .5s ease; box-shadow: 0 10px 30px rgba(80, 50, 55, .3); }
+.flyb { position: fixed; z-index: 61; pointer-events: none; transition: top 2.4s cubic-bezier(.55, 0, .75, .6), transform 2.4s ease-in-out; filter: drop-shadow(0 14px 16px rgba(90, 70, 80, .25)); }
+
+#glitter { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 70; pointer-events: none; }
+
+/* ================= INSIDE ================= */
+main { opacity: 0; }
+@media (min-aspect-ratio: 7/10) { main { max-width: 480px; margin: 0 auto; background: linear-gradient(180deg, #FBF6F1, #F4EEEA); box-shadow: 0 0 60px rgba(110, 80, 90, .18); } .hero { height: min(100svh, 853px); } }
+html.shown main { opacity: 1; }
+section { position: relative; padding: 70px 22px; text-align: center; }
+.kicker { font: 600 11px var(--f-caps); letter-spacing: .42em; margin-right: -.42em; color: var(--gold-d); }
+h2 { font: 400 clamp(42px, 11.5vw, 56px)/1.05 var(--f-script); margin: 6px 0 0; background: var(--duo); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .15em; }
+.lead { font: 500 italic clamp(19px, 5.2vw, 22px)/1.45 var(--f-head); color: var(--ink); max-width: 330px; margin: 14px auto 0; }
+.orn { width: 120px; height: 14px; margin: 18px auto 0; background: radial-gradient(circle, var(--gold) 0 2.4px, transparent 3px) 50% 50% / 14px 14px no-repeat, linear-gradient(90deg, transparent, var(--pink) 25%, var(--gold) 50%, var(--blue) 75%, transparent) 50% 50% / 100% 1px no-repeat; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1.2s cubic-bezier(.3, 1.2, .5, 1); }
+.reveal.in { opacity: 1; transform: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; padding: 13px 24px; border-radius: 30px; border: 0; cursor: pointer; text-decoration: none; font: 600 11px var(--f-caps); letter-spacing: .2em; color: #fff; background: linear-gradient(180deg, #E9CF95, #C29452 60%, #A8783E); box-shadow: inset 0 1px 0 rgba(255, 245, 220, .7), 0 10px 18px -10px rgba(150, 105, 50, .7); text-shadow: 0 1px 1px rgba(90, 60, 20, .3); }
+.btn.line { color: var(--ink); text-shadow: none; background: linear-gradient(180deg, #FFFDF9, #F6EEE8); box-shadow: inset 0 0 0 1px rgba(194, 148, 82, .7), 0 10px 18px -12px rgba(100, 60, 60, .5); }
+
+/* 1 · the card */
+.hero { padding: 0; height: 100svh; min-height: 600px; background: #F7F1EC url(img/tarjeta.webp) center / cover no-repeat; overflow: hidden; }
+.card-in { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(70vw, 310px); text-align: center; }
+.card-in > * { opacity: 0; transform: translateY(14px); transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.3, 1.2, .5, 1); }
+html.revealed .card-in > * { opacity: 1; transform: none; }
+html.revealed .card-in > :nth-child(2) { transition-delay: .25s; } html.revealed .card-in > :nth-child(3) { transition-delay: .45s; } html.revealed .card-in > :nth-child(4) { transition-delay: .65s; } html.revealed .card-in > :nth-child(5) { transition-delay: .85s; } html.revealed .card-in > :nth-child(6) { transition-delay: 1.05s; }
+.card-in small { display: block; font: 600 11px var(--f-caps); letter-spacing: .44em; margin-right: -.44em; color: var(--gold-d); }
+.big { white-space: nowrap; font: 400 clamp(44px, 12.4vw, 60px)/1.1 var(--f-script); margin: 16px 0 4px; background: var(--duo); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .95)) drop-shadow(0 2px 3px rgba(90, 60, 80, .25)); padding: 0 .15em; }
+.big .q { display: inline-block; animation: wob 3.2s ease-in-out infinite; background: linear-gradient(90deg, #8FA3C6, #5F8DBA); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+@keyframes wob { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg) translateY(-3px); } }
+.card-in .who { font: 500 italic clamp(20px, 5.6vw, 25px)/1.3 var(--f-head); color: var(--ink); }
+.card-in .who b { font: 400 clamp(30px, 8.6vw, 40px)/1.1 var(--f-script); font-style: normal; color: var(--ink); display: block; margin-top: 4px; }
+.card-in .date { font: 600 10.5px/1.8 var(--f-caps); letter-spacing: .16em; white-space: nowrap; color: var(--ink); margin: 14px 0 0; }
+.card-in .bar { width: 64px; height: 9px; margin: 12px auto 0; background: radial-gradient(circle, #FFFFFF 0 2px, #E6D7C9 2.6px, transparent 3.4px) 0 50% / 9px 9px repeat-x; filter: drop-shadow(0 1px 1px rgba(120, 80, 60, .35)); }
+.scroll-cue { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); font: 600 9px var(--f-caps); letter-spacing: .4em; color: var(--ink); opacity: 0; transition: opacity 1s 1.6s; }
+html.revealed .scroll-cue { opacity: .8; }
+.scroll-cue::after { content: ''; display: block; width: 1px; height: 26px; margin: 8px auto 0; background: linear-gradient(var(--pink), var(--blue), transparent); animation: cue 1.8s ease-in-out infinite; }
+@keyframes cue { 0%, 100% { transform: scaleY(.4); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } }
+
+/* 2 · release the smoke */
+.smoke { position: relative; width: min(88vw, 400px); aspect-ratio: 4 / 5; margin: 24px auto 0; border-radius: 28px; overflow: hidden; background: radial-gradient(80% 60% at 50% 40%, #FFFDFA, #F3ECE6); box-shadow: inset 0 0 0 1px rgba(194, 148, 82, .45), inset 0 0 0 7px #FFFDFA, inset 0 0 0 8px rgba(194, 148, 82, .25), 0 30px 40px -28px rgba(90, 60, 80, .55); touch-action: none; }
+.smoke canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.smoke::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(194, 148, 82, .45), inset 0 0 0 7px rgba(255, 253, 250, .9), inset 0 0 0 8px rgba(194, 148, 82, .25), inset 0 0 40px rgba(120, 90, 100, .08); }
+.smoke .cta { position: absolute; z-index: 2; left: 0; right: 0; bottom: 22px; font: 600 10px var(--f-caps); letter-spacing: .32em; color: var(--soft); pointer-events: none; transition: opacity .6s; }
+.smoke.used .cta { opacity: 0; }
+.smoke .ask { position: absolute; z-index: 2; left: 0; right: 0; top: 34%; font: 400 clamp(70px, 20vw, 96px) var(--f-script); color: rgba(74, 61, 66, .1); pointer-events: none; transition: opacity 1s; }
+.smoke.used .ask { opacity: 0; }
+
+/* 3 · guess: niña o niño */
+.vote { display: flex; justify-content: center; gap: 14px; margin-top: 26px; }
+.shoe { position: relative; flex: 1; max-width: 170px; border: 0; cursor: pointer; padding: 18px 10px 14px; border-radius: 22px; background: linear-gradient(180deg, #FFFDFA, #F6EFEA); box-shadow: inset 0 0 0 1px rgba(194, 148, 82, .45), 0 18px 24px -18px rgba(90, 60, 80, .55); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1), box-shadow .4s, opacity .4s; }
+.shoe img { width: 100%; height: clamp(96px, 28vw, 130px); object-fit: contain; filter: drop-shadow(0 10px 8px rgba(90, 60, 70, .22)); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.shoe span { display: block; margin-top: 8px; font: 400 34px/1 var(--f-script); }
+.shoe.nina span { color: var(--pink-d); } .shoe.nino span { color: var(--blue-d); }
+.shoe:active { transform: scale(.96); }
+.vote.done .shoe { opacity: .55; }
+.vote.done .shoe.on { opacity: 1; transform: translateY(-6px); }
+.shoe.nina.on { box-shadow: inset 0 0 0 2px var(--pink), 0 0 0 6px rgba(231, 180, 192, .25), 0 22px 28px -18px rgba(185, 104, 127, .6); }
+.shoe.nino.on { box-shadow: inset 0 0 0 2px var(--blue), 0 0 0 6px rgba(169, 198, 223, .3), 0 22px 28px -18px rgba(94, 135, 172, .6); }
+.shoe.on img { animation: hop .7s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes hop { 30% { transform: translateY(-14px) rotate(-6deg); } 60% { transform: translateY(0) rotate(4deg); } }
+.tally { max-width: 340px; margin: 22px auto 0; opacity: 0; transform: translateY(10px); transition: opacity .8s, transform .8s; }
+.tally.on { opacity: 1; transform: none; }
+.tbar { position: relative; display: flex; height: 18px; border-radius: 99px; overflow: hidden; background: #EFE7E2; box-shadow: inset 0 1px 2px rgba(80, 50, 60, .15); }
+.tbar i { display: block; height: 100%; transition: width 1.2s cubic-bezier(.3, 1, .4, 1); }
+.tbar .p { background: linear-gradient(180deg, #F2C9D3, #DE9FB0); } .tbar .b { background: linear-gradient(180deg, #CFE0EF, #95B6D6); }
+.tnums { display: flex; justify-content: space-between; margin-top: 8px; font: 600 10px var(--f-caps); letter-spacing: .18em; }
+.tnums .p { color: var(--pink-d); } .tnums .b { color: var(--blue-d); }
+.mine { margin: 12px 0 0; font: 500 italic 18px var(--f-head); color: var(--soft); }
+
+/* 4 · when + where */
+.count { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+.count div { width: 72px; padding: 14px 0 12px; background: linear-gradient(180deg, #FFFDF9, #F6EEE8); border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(194, 148, 82, .6), inset 0 0 0 4px #FFFDF9, inset 0 0 0 5px rgba(194, 148, 82, .3), 0 12px 18px -12px rgba(100, 60, 60, .5); }
+.count div:nth-child(odd) b { color: var(--pink-d); } .count div:nth-child(even) b { color: var(--blue-d); }
+.count b { display: block; font: 500 32px/1 var(--f-head); }
+.count span { display: block; margin-top: 6px; font: 600 8px var(--f-caps); letter-spacing: .22em; color: var(--soft); }
+.place { position: relative; max-width: 360px; margin: 160px auto 0; width: 100%; padding: 112px 22px 26px; background: linear-gradient(180deg, #FFFDF9, #F8F0EA); border-radius: 18px; box-shadow: inset 0 0 0 1px rgba(194, 148, 82, .5), inset 0 0 0 6px #FFFDF9, inset 0 0 0 7px rgba(194, 148, 82, .28), 0 26px 34px -24px rgba(90, 50, 60, .55); }
+.place .obj { position: absolute; left: 50%; top: 0; width: 240px; transform: translate(-50%, -70%) translateY(var(--rise, 30px)); opacity: var(--op, 0); transition: transform 1.3s cubic-bezier(.3, 1.3, .5, 1), opacity .9s ease; filter: drop-shadow(0 16px 12px rgba(90, 50, 60, .25)); }
+.place.in .obj { --rise: 0px; --op: 1; }
+.place h3 { font: 400 42px/1 var(--f-script); color: var(--ink); margin: 0; }
+.place .what { font: 600 10px var(--f-caps); letter-spacing: .32em; margin-right: -.32em; color: var(--gold-d); margin-top: 8px; }
+.place p { font: 500 19px/1.4 var(--f-head); margin: 12px 0 0; color: var(--ink); }
+.place .time { display: inline-block; margin-top: 12px; padding: 6px 16px; border-radius: 20px; font: 600 12px var(--f-caps); letter-spacing: .2em; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(194, 148, 82, .55); }
+.dress { max-width: 340px; margin: 34px auto 0; display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; }
+.dress i { display: block; height: 54px; border-radius: 50%; width: 54px; margin: 0 auto; box-shadow: inset 0 -6px 10px rgba(0, 0, 0, .08), inset 0 4px 8px rgba(255, 255, 255, .7), 0 8px 12px -8px rgba(80, 50, 60, .5); }
+.dress .dp { background: radial-gradient(circle at 35% 30%, #FBE3E8, #E3A9B8); } .dress .db { background: radial-gradient(circle at 35% 30%, #E4EFF8, #A2C1DD); }
+.dress p { margin: 0; font: 500 italic 17px/1.35 var(--f-head); color: var(--ink); }
+.dress small { display: block; grid-column: 1 / -1; font: 600 10px var(--f-caps); letter-spacing: .3em; color: var(--gold-d); margin-bottom: 4px; }
+
+/* 5 · RSVP + the diaper raffle ticket pops out of the gift box */
+.rsvp form { max-width: 340px; margin: 22px auto 0; padding: 24px 20px; text-align: left; background: rgba(255, 253, 249, .88); border-radius: 18px; box-shadow: inset 0 0 0 1px rgba(194, 148, 82, .45), 0 22px 30px -22px rgba(90, 50, 60, .5); }
+.rsvp label { display: block; font: 600 10px var(--f-caps); letter-spacing: .24em; color: var(--gold-d); margin: 14px 0 6px; }
+.rsvp label:first-child { margin-top: 0; }
+.rsvp input, .rsvp select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 0; font: 400 16px var(--f-body); color: var(--ink); background: #FFFDF9; box-shadow: inset 0 0 0 1px rgba(194, 148, 82, .5); }
+.yn { display: flex; gap: 8px; }
+.yn button { flex: 1; padding: 11px 0; border-radius: 10px; border: 0; cursor: pointer; font: 600 11px var(--f-caps); letter-spacing: .14em; color: var(--ink); background: #FFFDF9; box-shadow: inset 0 0 0 1px rgba(194, 148, 82, .5); }
+.yn button[aria-pressed="true"] { color: #fff; background: linear-gradient(180deg, #E9CF95, #C29452 60%, #A8783E); box-shadow: none; text-shadow: 0 1px 1px rgba(90, 60, 20, .3); }
+.rsvp form .btn { width: 100%; }
+.rsvp form .btn.wa { margin-top: 12px; text-shadow: none; background: linear-gradient(180deg, #E9F7EC, #C9EBD3); color: #1E5E36; box-shadow: inset 0 0 0 1px rgba(30, 107, 58, .3); }
+.rsvp form .btn.wa[hidden] { display: none; }
+.rifa { max-width: 330px; margin: 16px auto 0; font: 500 italic 18px/1.4 var(--f-head); color: var(--soft); }
+.gift { position: relative; width: min(66vw, 280px); margin: 0 auto; display: none; }
+.gift.on { display: block; margin-top: 150px; }
+.gift .box { position: relative; z-index: 2; width: 100%; filter: drop-shadow(0 18px 16px rgba(90, 50, 60, .28)); }
+/* the ticket waits inside the box, behind its front wall, then pops up */
+.gift .slot { position: absolute; z-index: 1; left: -18%; right: -18%; top: -46%; height: 76%; overflow: hidden; pointer-events: none; }
+.ticket { position: absolute; left: 0; right: 0; bottom: -100%; aspect-ratio: 900 / 400; background: url(img/boleto.webp) center / 100% 100%; transform: rotate(-4deg); filter: drop-shadow(0 8px 10px rgba(90, 50, 60, .25)); transition: bottom 1.1s cubic-bezier(.3, 1.45, .45, 1), transform 1.1s cubic-bezier(.3, 1.45, .45, 1); }
+.gift.pop .ticket { bottom: 26%; transform: rotate(-4deg); }
+.t-in { position: absolute; left: 10%; right: 26%; top: 14%; bottom: 14%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.ticket small { font: 600 clamp(6px, 1.7vw, 8px)/1.4 var(--f-caps); letter-spacing: .22em; color: var(--gold-d); }
+.ticket .tw { font: 400 clamp(17px, 4.8vw, 23px)/1.05 var(--f-script); color: var(--ink); margin: 4px 0 2px; }
+.ticket .team { font: 600 clamp(7px, 1.9vw, 9px) var(--f-caps); letter-spacing: .14em; }
+.ticket .team.p { color: var(--pink-d); } .ticket .team.b { color: var(--blue-d); }
+.ticket .no { position: absolute; right: 4%; top: 0; bottom: 0; width: 15%; display: grid; place-items: center; }
+.ticket .no span { transform: rotate(-90deg); font: 600 clamp(8px, 2.3vw, 11px) var(--f-caps); letter-spacing: .22em; color: var(--ink); white-space: nowrap; }
+.sent { margin: 14px 0 0; text-align: center; font: italic 500 19px var(--f-head); color: var(--gold-d); }
+
+footer { padding: 60px 22px calc(60px + env(safe-area-inset-bottom)); text-align: center; }
+footer img { width: 90px; margin: 0 auto 12px; filter: drop-shadow(0 6px 8px rgba(80, 50, 60, .3)); }
+footer .fn { font: 400 40px var(--f-script); color: var(--ink); }
+footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 0 0; }
+@media (prefers-reduced-motion: reduce) { .env, .flap, .pack, .globo, .reveal, .card-in > *, .place .obj, .seal img { transition-duration: .01s !important; } .seal::before, .big .q { animation: none; } }
+</style>
+<script>document.documentElement.classList.add('locked'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+
+<section class="intro" id="intro" aria-label="Invitación sellada">
+  <div class="env" id="env">
+    <div class="inside"></div>
+    <div class="pack" id="pack"><img class="globo" id="globo" src="img/globo.webp" alt=""><div class="card" id="card"></div></div>
+    <div class="body"></div>
+    <div class="flap"><div class="f"></div><div class="b"></div></div>
+    <div class="glint"></div>
+    <div class="to" id="to" hidden><small>PARA</small><b id="guest"></b></div>
+    <button class="seal" id="seal" aria-label="Abrir la invitación"><img class="l" src="img/sello-izq.webp" alt=""><img class="r" src="img/sello-der.webp" alt=""></button>
+  </div>
+  <div class="hint" id="hint"><span>TOCA EL SELLO</span></div>
+</section>
+<canvas id="glitter" aria-hidden="true"></canvas>
+
+<main id="main">
+  <section class="hero" id="hero">
+    <div class="card-in">
+      <small>REVELACIÓN DE GÉNERO</small>
+      <div class="big">¿Niña o niño<span class="q">?</span></div>
+      <div class="who">Ven a descubrirlo con<b>Daniela &amp; Andrés</b></div>
+      <div class="date">SÁBADO · 13 DE MARZO · 2027</div>
+      <div class="bar"></div>
+    </div>
+    <div class="scroll-cue">DESLIZA</div>
+  </section>
+
+  <section class="smoke-sec">
+    <div class="kicker reveal">LA GRAN SORPRESA</div>
+    <h2 class="reveal">¿Rosa o azul?</h2>
+    <p class="lead reveal">Muy pronto el humo dirá la respuesta. Mientras tanto, suelta el tuyo.</p>
+    <div class="smoke reveal" id="smoke"><div class="ask">?</div><canvas id="fluid"></canvas><div class="cta">DESLIZA TU DEDO</div></div>
+    <div class="orn"></div>
+  </section>
+
+  <section class="guess">
+    <div class="kicker reveal">TU APUESTA</div>
+    <h2 class="reveal">¿Tú qué crees?</h2>
+    <div class="vote reveal" id="vote">
+      <button class="shoe nina" data-v="nina" aria-label="Creo que es niña"><img src="img/zapato-rosa.webp" alt=""><span>Niña</span></button>
+      <button class="shoe nino" data-v="nino" aria-label="Creo que es niño"><img src="img/zapato-azul.webp" alt=""><span>Niño</span></button>
+    </div>
+    <div class="tally" id="tally">
+      <div class="tbar"><i class="p" id="tp" style="width:50%"></i><i class="b" id="tb" style="width:50%"></i></div>
+      <div class="tnums"><span class="p" id="np">EQUIPO NIÑA · 50%</span><span class="b" id="nb">50% · EQUIPO NIÑO</span></div>
+      <p class="mine" id="mine"></p>
+    </div>
+  </section>
+
+  <section class="when">
+    <div class="kicker reveal">FALTAN</div>
+    <h2 class="reveal">El gran día</h2>
+    <div class="count reveal"><div><b id="cd-d">00</b><span>DÍAS</span></div><div><b id="cd-h">00</b><span>HORAS</span></div><div><b id="cd-m">00</b><span>MIN</span></div><div><b id="cd-s">00</b><span>SEG</span></div></div>
+    <a class="btn line reveal" id="cal" target="_blank" rel="noopener">Guardar en mi calendario</a>
+
+    <div class="place reveal">
+      <img class="obj" src="img/pergola.webp" alt="">
+      <h3>La revelación</h3>
+      <div class="what">TE ESPERAMOS EN</div>
+      <p>Jardín Casa Alba<br>Avenida de las Rosas 214<br>Zapopan, Jalisco</p>
+      <div class="time">4:00 PM</div><br>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Zapopan%20Jalisco">Cómo llegar</a>
+    </div>
+
+    <div class="dress reveal">
+      <small>CÓDIGO DE VESTIMENTA</small>
+      <i class="dp"></i><p>Vístete del color<br>de tu apuesta</p><i class="db"></i>
+    </div>
+  </section>
+
+  <section class="rsvp" id="rsvpSec">
+    <div class="kicker reveal">CONFIRMA</div>
+    <h2 class="reveal">Tu boleto</h2>
+    <p class="rifa reveal">Trae un paquete de pañales y participa en la rifa de regalos sorpresa. Al confirmar, recibes tu número.</p>
+    <form id="rsvp" class="reveal" onsubmit="return false">
+      <label for="rn">Tu nombre</label>
+      <input id="rn" autocomplete="name" placeholder="Nombre y apellido">
+      <label>¿Nos acompañas?</label>
+      <div class="yn" id="yn"><button type="button" data-v="si" aria-pressed="true">Sí, ahí estaré</button><button type="button" data-v="no" aria-pressed="false">No podré</button></div>
+      <label for="rp">Personas</label>
+      <select id="rp"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
+      <button class="btn" type="submit">Recibir mi boleto</button>
+      <p class="sent" id="sent" hidden></p>
+      <a class="btn wa" id="waBtn" target="_blank" rel="noopener" hidden>Avisar por WhatsApp</a>
+    </form>
+    <div class="gift" id="gift">
+      <div class="slot"><div class="ticket" id="ticket">
+        <div class="t-in"><small>RIFA DE PAÑALES</small><div class="tw" id="tWho">Invitado</div><div class="team" id="tTeam"></div></div>
+        <div class="no"><span id="tNo">Nº 0000</span></div>
+      </div></div>
+      <img class="box" src="img/caja.webp" alt="">
+    </div>
+  </section>
+
+  <footer>
+    <img src="img/sello.webp" alt="">
+    <div class="fn">Daniela &amp; Andrés</div>
+    <p>Con todo nuestro amor, te esperamos.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var CONFIG = { date: '2027-03-13T16:00:00-06:00', end: '2027-03-13T21:00:00-06:00', place: 'Jardín Casa Alba, Zapopan, Jalisco', whatsapp: '16048391163' };
+  var EVENTO = 'demo-revelacion', API = 'https://script.google.com/macros/s/AKfycbwLSkVg670lTXk73S5B_zP-ay8Kpwj7xFRDBXJPta3QF27T_Jy1zRBG3t_n2oZhiuc/exec';
+  var root = document.documentElement, $ = function (id) { return document.getElementById(id); }, q = new URLSearchParams(location.search);
+  if (q.get('para')) { $('guest').textContent = q.get('para').slice(0, 60); $('to').hidden = false; }
+  function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+
+  // ---------- glitter in pink, blue and gold: twinkles on what you can touch, bursts, a shower when the card appears ----------
+  var gc = $('glitter'), gx = gc.getContext('2d'), GW = 0, GH = 0, GD = 1, P = [], cascadeUntil = 0;
+  function gsize() { GD = Math.min(2, devicePixelRatio || 1); GW = innerWidth; GH = innerHeight; gc.width = GW * GD; gc.height = GH * GD; }
+  gsize(); addEventListener('resize', gsize);
+  var COLS = ['255,255,255', '244,196,208', '196,218,238', '238,214,170'];
+  function star(x, y, o) { var p = { x: x, y: y, vx: 0, vy: 0, g: 0, life: 0, max: .7 + Math.random() * .5, s: 3 + Math.random() * 4, kind: 'star', c: COLS[Math.floor(Math.random() * COLS.length)], rot: Math.random() * 6, vr: 0, sway: 0 }; for (var k in o) p[k] = o[k]; if (P.length < 500) P.push(p); }
+  function burst(x, y, n, cols) { for (var i = 0; i < (n || 20); i++) { var a = Math.random() * 6.283, sp = 60 + Math.random() * 220; star(x, y, { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 60, g: 260, max: .8 + Math.random() * .6, s: 2 + Math.random() * 4.5, kind: Math.random() < .5 ? 'star' : 'flake', vr: (Math.random() - .5) * 12, c: cols ? cols[i % cols.length] : COLS[Math.floor(Math.random() * COLS.length)] }); } }
+  function flake(x, y) { star(x, y, { vx: (Math.random() - .5) * 30, vy: 60 + Math.random() * 110, g: 16, max: 4 + Math.random() * 3, s: 2 + Math.random() * 3.5, kind: Math.random() < .75 ? 'flake' : 'star', vr: (Math.random() - .5) * 8, sway: 1 + Math.random() * 6 }); }
+  document.addEventListener('pointerdown', function (e) { var t = e.target.closest && e.target.closest('button, .btn'); if (t && !t.closest('#intro')) burst(e.clientX, e.clientY, 14); }, true);
+  var lastT = performance.now();
+  (function glitter(now) {
+    requestAnimationFrame(glitter); var dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+    if (now < cascadeUntil) for (var c = 0; c < 6; c++) flake(Math.random() * GW, -10 - Math.random() * 40);
+    gx.setTransform(GD, 0, 0, GD, 0, 0); gx.clearRect(0, 0, GW, GH);
+    for (var j = P.length - 1; j >= 0; j--) {
+      var p = P[j]; p.life += dt; if (p.life > p.max || p.y > GH + 20) { P.splice(j, 1); continue; }
+      p.vy += p.g * dt; p.x += (p.vx + (p.sway ? Math.sin(now / 400 + p.sway) * 20 : 0)) * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      var k = p.life / p.max, al = p.kind === 'star' ? Math.sin(k * Math.PI) : Math.min(1, (1 - k) * 3) * (.55 + .45 * Math.abs(Math.cos(p.rot * 1.7)));
+      gx.save(); gx.translate(p.x, p.y); gx.rotate(p.rot);
+      if (p.kind === 'star') { var s = p.s * (.6 + .6 * Math.sin(k * Math.PI)); gx.fillStyle = 'rgba(' + p.c + ',' + (al * .35).toFixed(3) + ')'; gx.beginPath(); gx.arc(0, 0, s * .9, 0, 6.283); gx.fill(); gx.fillStyle = 'rgba(' + p.c + ',' + al.toFixed(3) + ')'; gx.beginPath(); gx.moveTo(0, -s * 1.6); gx.quadraticCurveTo(0, 0, s * 1.6, 0); gx.quadraticCurveTo(0, 0, 0, s * 1.6); gx.quadraticCurveTo(0, 0, -s * 1.6, 0); gx.quadraticCurveTo(0, 0, 0, -s * 1.6); gx.fill(); }
+      else { gx.scale(Math.cos(p.rot * 1.7) || .05, 1); gx.fillStyle = 'rgba(' + p.c + ',' + al.toFixed(3) + ')'; gx.shadowColor = 'rgba(190,160,200,.8)'; gx.shadowBlur = 3; gx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .7); }
+      gx.restore();
+    }
+  })(lastT);
+
+  // ---------- the envelope: fit it to the screen; a soft light drifts over the embossing ----------
+  var intro = $('intro'), env = $('env'), IMG_R = 16 / 9, SEAL_Y = .406, opened = false;
+  function fit() {
+    var vw = innerWidth, vh = innerHeight, w = vw, h = vw * IMG_R; if (h < vh) { h = vh; w = vh / IMG_R; }
+    if (vh / 2 - h / 2 + h * SEAL_Y < vh * .2 || vw / vh > .68) { h = Math.min(vh * .96, vw * IMG_R); w = h / IMG_R; }
+    env.style.setProperty('--sw', w + 'px'); env.style.setProperty('--sh', h + 'px');
+    var sealY = vh / 2 - h / 2 + h * SEAL_Y, sealR = Math.min(vw * .155, 88);
+    $('hint').style.top = (sealY + sealR + 22) + 'px';
+  }
+  fit(); addEventListener('resize', fit);
+  var lx = 30, ly = 30, tx = 30, ty = 30, auto = true, t0 = performance.now();
+  intro.addEventListener('pointermove', function (e) { var r = env.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100; auto = false; clearTimeout(fit.t); fit.t = setTimeout(function () { auto = true; }, 2500); });
+  (function light(now) { if (opened) return; if (auto) { var k = (now - t0) / 1000; tx = 50 + Math.sin(k * .35) * 30; ty = 40 + Math.sin(k * .23 + 1) * 25; } lx += (tx - lx) * .06; ly += (ty - ly) * .06; env.style.setProperty('--lx', lx.toFixed(1) + '%'); env.style.setProperty('--ly', ly.toFixed(1) + '%'); requestAnimationFrame(light); })(t0);
+
+  // the seal cracks in two → the flap opens → the pearl balloon inflates and lifts the card out → the card becomes the page
+  function open() {
+    if (opened) return; opened = true; buzz(16);
+    var sr = $('seal').getBoundingClientRect();
+    $('seal').classList.add('press');
+    setTimeout(function () { intro.classList.add('crack'); burst(sr.left + sr.width * .3, sr.top + sr.height / 2, 18, ['244,196,208', '255,255,255', '238,214,170']); burst(sr.left + sr.width * .7, sr.top + sr.height / 2, 18, ['196,218,238', '255,255,255', '238,214,170']); }, 120);
+    setTimeout(function () { intro.classList.add('open'); root.classList.add('shown'); scrollTo(0, 0); }, 650);
+    setTimeout(function () { intro.classList.add('rise'); buzz(8); }, 1750);
+    setTimeout(function () {
+      var r = $('card').getBoundingClientRect(), br = $('globo').getBoundingClientRect(), f = document.createElement('div'), b = document.createElement('img');
+      f.className = 'fly'; f.style.left = r.left + 'px'; f.style.top = r.top + 'px'; f.style.width = r.width + 'px'; f.style.height = r.height + 'px';
+      b.className = 'flyb'; b.src = 'img/globo.webp'; b.alt = ''; b.style.left = br.left + 'px'; b.style.top = br.top + 'px'; b.style.width = br.width + 'px';
+      document.body.appendChild(f); document.body.appendChild(b); $('pack').style.visibility = 'hidden'; intro.classList.add('out');
+      var hr = $('hero').getBoundingClientRect();
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        f.style.left = hr.left + 'px'; f.style.top = '0px'; f.style.width = hr.width + 'px'; f.style.height = Math.min(hr.height, innerHeight) + 'px';
+        b.style.top = (-br.height * 1.6) + 'px'; b.style.transform = 'translateX(' + (innerWidth * .12) + 'px) rotate(8deg)';
+      }); });
+      setTimeout(function () { intro.classList.add('gone'); root.classList.remove('locked'); root.classList.add('revealed'); cascadeUntil = performance.now() + 2600; burst(innerWidth / 2, innerHeight * .42, 34); f.style.opacity = '0'; setTimeout(function () { f.remove(); }, 600); }, 1050);
+      setTimeout(function () { b.remove(); }, 2600);
+    }, 3700);
+  }
+  $('seal').addEventListener('click', open);
+  if (q.get('vista') === 'sobre') $('hint').style.display = 'none';
+  if (q.get('vista') === 'dentro') { opened = true; intro.classList.add('gone'); root.classList.remove('locked'); root.classList.add('shown', 'revealed'); }
+
+  // ---------- pink and blue smoke: a real fluid simulation (WebGL). Drag to release it; left side pink, right side blue ----------
+  (function () {
+    var box = $('smoke'), cv = $('fluid'), gl = cv.getContext('webgl', { alpha: false, depth: false, stencil: false, antialias: false, preserveDrawingBuffer: false });
+    if (!gl) return;
+    var hf = gl.getExtension('OES_texture_half_float'), hfl = gl.getExtension('OES_texture_half_float_linear'), fl = gl.getExtension('OES_texture_float'), fll = gl.getExtension('OES_texture_float_linear');
+    var TYPE = null, LIN = false;
+    function okType(t) { var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 4, 4, 0, gl.RGBA, t, null); var fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tx, 0); var ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; gl.deleteTexture(tx); gl.deleteFramebuffer(fb); return ok; }
+    if (hf && okType(hf.HALF_FLOAT_OES)) { TYPE = hf.HALF_FLOAT_OES; LIN = !!hfl; } else if (fl && okType(gl.FLOAT)) { TYPE = gl.FLOAT; LIN = !!fll; } else return;
+    var FILT = LIN ? gl.LINEAR : gl.NEAREST;
+    var VS = 'precision highp float;attribute vec2 aP;varying vec2 vUv,vL,vR,vT,vB;uniform vec2 ts;void main(){vUv=aP*.5+.5;vL=vUv-vec2(ts.x,0.);vR=vUv+vec2(ts.x,0.);vT=vUv+vec2(0.,ts.y);vB=vUv-vec2(0.,ts.y);gl_Position=vec4(aP,0.,1.);}';
+    var H = 'precision highp float;varying vec2 vUv,vL,vR,vT,vB;';
+    var FS = {
+      clear: H + 'uniform sampler2D uT;uniform float val;void main(){gl_FragColor=val*texture2D(uT,vUv);}',
+      show: H + 'uniform sampler2D uT;uniform vec3 bg;void main(){vec3 c=texture2D(uT,vUv).rgb;float m=max(c.r,max(c.g,c.b));float a=smoothstep(0.,1.,clamp(m*1.1,0.,1.));vec3 col=c/max(m,.0001);col=mix(col,vec3(1.),.08)*.96;vec3 o=mix(bg,col,a*.93);float v=distance(vUv,vec2(.5,.45));o*=1.-v*v*.08;gl_FragColor=vec4(o,1.);}',
+      splat: H + 'uniform sampler2D uT;uniform float ar;uniform vec3 col;uniform vec2 pt;uniform float rad;void main(){vec2 p=vUv-pt;p.x*=ar;vec3 s=exp(-dot(p,p)/rad)*col;gl_FragColor=vec4(texture2D(uT,vUv).xyz+s,1.);}',
+      adv: H + 'uniform sampler2D uV,uS;uniform vec2 vts;uniform float dt,dis;void main(){vec2 c=vUv-dt*texture2D(uV,vUv).xy*vts;gl_FragColor=texture2D(uS,c)/(1.+dis*dt);}',
+      div: H + 'uniform sampler2D uV;void main(){float L=texture2D(uV,vL).x,R=texture2D(uV,vR).x,T=texture2D(uV,vT).y,B=texture2D(uV,vB).y;vec2 C=texture2D(uV,vUv).xy;if(vL.x<0.)L=-C.x;if(vR.x>1.)R=-C.x;if(vT.y>1.)T=-C.y;if(vB.y<0.)B=-C.y;gl_FragColor=vec4(.5*(R-L+T-B),0.,0.,1.);}',
+      curl: H + 'uniform sampler2D uV;void main(){float L=texture2D(uV,vL).y,R=texture2D(uV,vR).y,T=texture2D(uV,vT).x,B=texture2D(uV,vB).x;gl_FragColor=vec4(.5*(R-L-T+B),0.,0.,1.);}',
+      vort: H + 'uniform sampler2D uV,uC,uD;uniform float curl,dt,lift;void main(){float L=texture2D(uC,vL).x,R=texture2D(uC,vR).x,T=texture2D(uC,vT).x,B=texture2D(uC,vB).x,C=texture2D(uC,vUv).x;vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+.0001;f*=curl*C;f.y*=-1.;vec2 v=texture2D(uV,vUv).xy+f*dt;vec3 d=texture2D(uD,vUv).rgb;v.y+=max(d.r,max(d.g,d.b))*lift*dt;v=clamp(v,-1000.,1000.);gl_FragColor=vec4(v,0.,1.);}',
+      pres: H + 'uniform sampler2D uP,uDv;void main(){float L=texture2D(uP,vL).x,R=texture2D(uP,vR).x,T=texture2D(uP,vT).x,B=texture2D(uP,vB).x,d=texture2D(uDv,vUv).x;gl_FragColor=vec4((L+R+B+T-d)*.25,0.,0.,1.);}',
+      grad: H + 'uniform sampler2D uP,uV;void main(){float L=texture2D(uP,vL).x,R=texture2D(uP,vR).x,T=texture2D(uP,vT).x,B=texture2D(uP,vB).x;vec2 v=texture2D(uV,vUv).xy-vec2(R-L,T-B);gl_FragColor=vec4(v,0.,1.);}'
+    };
+    function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+    var vs = sh(gl.VERTEX_SHADER, VS), PR = {};
+    for (var k in FS) { var p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS[k])); gl.bindAttribLocation(p, 0, 'aP'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return; var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (var i = 0; i < n; i++) { var nm = gl.getActiveUniform(p, i).name; u[nm] = gl.getUniformLocation(p, nm); } PR[k] = { p: p, u: u }; }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(0);
+    function tgt(w, h) { gl.activeTexture(gl.TEXTURE0); var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, FILT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, FILT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, TYPE, null); var f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); return { t: t, f: f, w: w, h: h, use: function (i) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); return i; } }; }
+    function dbl(w, h) { var a = tgt(w, h), b = tgt(w, h); return { get r() { return a; }, get w() { return b; }, swap: function () { var x = a; a = b; b = x; } }; }
+    function blit(o) { if (o) { gl.bindFramebuffer(gl.FRAMEBUFFER, o.f); gl.viewport(0, 0, o.w, o.h); } else { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); } gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    var SIM = 128, DYE = 512, vel, dye, pres, divg, crl, simW, simH;
+    function setup() {
+      var dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(box.clientWidth * dpr); cv.height = Math.round(box.clientHeight * dpr);
+      var ar = cv.width / cv.height; simW = Math.round(SIM * Math.min(1, ar)); simH = Math.round(SIM / Math.max(1, ar)); if (ar < 1) { simW = Math.round(SIM * ar); simH = SIM; }
+      var dW = ar < 1 ? Math.round(DYE * ar) : DYE, dH = ar < 1 ? DYE : Math.round(DYE / ar);
+      vel = dbl(simW, simH); dye = dbl(dW, dH); pres = dbl(simW, simH); divg = tgt(simW, simH); crl = tgt(simW, simH);
+    }
+    setup();
+    function use(k) { gl.useProgram(PR[k].p); return PR[k].u; }
+    var PINK = [.96, .42, .58], BLUE = [.32, .58, .92];
+    function colorAt(x) { var t = Math.max(0, Math.min(1, (x - .38) / .24)); return [PINK[0] + (BLUE[0] - PINK[0]) * t, PINK[1] + (BLUE[1] - PINK[1]) * t, PINK[2] + (BLUE[2] - PINK[2]) * t]; }
+    function splat(x, y, dx, dy, c, r) {
+      var ar = cv.width / cv.height, u = use('splat');
+      gl.uniform2f(u.ts, 1 / simW, 1 / simH); gl.uniform1i(u.uT, vel.r.use(0)); gl.uniform1f(u.ar, ar); gl.uniform2f(u.pt, x, y); gl.uniform3f(u.col, dx, dy, 0); gl.uniform1f(u.rad, (r || .0028) * (ar > 1 ? ar : 1)); blit(vel.w); vel.swap();
+      gl.uniform1i(u.uT, dye.r.use(0)); gl.uniform3f(u.col, c[0], c[1], c[2]); blit(dye.w); dye.swap();
+    }
+    function step(dt) {
+      var u = use('curl'); gl.uniform2f(u.ts, 1 / simW, 1 / simH); gl.uniform1i(u.uV, vel.r.use(0)); blit(crl);
+      u = use('vort'); gl.uniform2f(u.ts, 1 / simW, 1 / simH); gl.uniform1i(u.uV, vel.r.use(0)); gl.uniform1i(u.uC, crl.use(1)); gl.uniform1i(u.uD, dye.r.use(2)); gl.uniform1f(u.curl, 22); gl.uniform1f(u.dt, dt); gl.uniform1f(u.lift, 26); blit(vel.w); vel.swap();
+      u = use('div'); gl.uniform2f(u.ts, 1 / simW, 1 / simH); gl.uniform1i(u.uV, vel.r.use(0)); blit(divg);
+      u = use('clear'); gl.uniform1i(u.uT, pres.r.use(0)); gl.uniform1f(u.val, .8); blit(pres.w); pres.swap();
+      u = use('pres'); gl.uniform2f(u.ts, 1 / simW, 1 / simH); gl.uniform1i(u.uDv, divg.use(0)); for (var i = 0; i < 20; i++) { gl.uniform1i(u.uP, pres.r.use(1)); blit(pres.w); pres.swap(); }
+      u = use('grad'); gl.uniform2f(u.ts, 1 / simW, 1 / simH); gl.uniform1i(u.uP, pres.r.use(0)); gl.uniform1i(u.uV, vel.r.use(1)); blit(vel.w); vel.swap();
+      u = use('adv'); gl.uniform2f(u.ts, 1 / simW, 1 / simH); gl.uniform2f(u.vts, 1 / simW, 1 / simH); gl.uniform1i(u.uV, vel.r.use(0)); gl.uniform1i(u.uS, vel.r.use(0)); gl.uniform1f(u.dt, dt); gl.uniform1f(u.dis, .25); blit(vel.w); vel.swap();
+      gl.uniform2f(u.ts, 1 / dye.r.w, 1 / dye.r.h); gl.uniform1i(u.uV, vel.r.use(0)); gl.uniform1i(u.uS, dye.r.use(1)); gl.uniform1f(u.dis, .42); blit(dye.w); dye.swap();
+    }
+    function render() { var u = use('show'); gl.uniform2f(u.ts, 1 / cv.width, 1 / cv.height); gl.uniform1i(u.uT, dye.r.use(0)); gl.uniform3f(u.bg, .992, .976, .958); blit(null); }
+    // touch: drag to release smoke
+    var ptr = null, lastUser = -1e9;
+    function pos(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: 1 - (e.clientY - r.top) / r.height }; }
+    box.addEventListener('pointerdown', function (e) { var p = pos(e); ptr = p; lastUser = performance.now(); box.classList.add('used'); splat(p.x, p.y, 0, 300, colorAt(p.x).map(function (v) { return v * .45; }), .0035); buzz(8); try { box.setPointerCapture(e.pointerId); } catch (x) {} });
+    box.addEventListener('pointermove', function (e) { if (!ptr) return; var p = pos(e), dx = p.x - ptr.x, dy = p.y - ptr.y; if (Math.abs(dx) + Math.abs(dy) < .006) return; splat(p.x, p.y, dx * 4000, dy * 4000, colorAt(p.x).map(function (v) { return v * .16; }), .0022); ptr = p; lastUser = performance.now(); });
+    addEventListener('pointerup', function () { ptr = null; }); addEventListener('pointercancel', function () { ptr = null; });
+    // two little smoke cannons puff from the bottom corners while nobody is touching
+    var nextPuff = 0, side = 0;
+    function puff(now) {
+      if (now - lastUser < 5000 || now < nextPuff) return; nextPuff = now + 1700 + Math.random() * 900; side = 1 - side;
+      var x = side ? .9 : .1, c = side ? BLUE : PINK;
+      for (var i = 0; i < 3; i++) splat(x + (Math.random() - .5) * .04, .04, (side ? -1 : 1) * (380 + Math.random() * 260), 1150 + Math.random() * 500, c.map(function (v) { return v * .8; }), .0042);
+    }
+    var vis = false; try { new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(box); } catch (x) { vis = true; }
+    addEventListener('resize', function () { clearTimeout(setup.t); setup.t = setTimeout(setup, 300); });
+    var last = performance.now();
+    (function loop(now) { requestAnimationFrame(loop); var dt = Math.min(.025, (now - last) / 1000); last = now; if (!vis) return; puff(now); step(dt); render(); })(last);
+  })();
+
+  // ---------- the guess: niña or niño, with a live tally of everyone's guesses ----------
+  var VKEY = 'rev-voto-' + EVENTO, myVote = ''; try { myVote = localStorage.getItem(VKEY) || ''; } catch (e) {}
+  function showTally(t) {
+    var p = +t.nina || 0, b = +t.nino || 0, tot = p + b, pp = tot ? Math.round(p / tot * 100) : 50;
+    $('tp').style.width = pp + '%'; $('tb').style.width = (100 - pp) + '%';
+    $('np').textContent = 'EQUIPO NIÑA · ' + pp + '%'; $('nb').textContent = (100 - pp) + '% · EQUIPO NIÑO';
+    $('mine').textContent = myVote ? 'Tu apuesta: ' + (myVote === 'nina' ? 'niña 💗' : 'niño 💙') + ' · ' + tot + (tot === 1 ? ' apuesta' : ' apuestas') + ' hasta ahora' : tot + (tot === 1 ? ' persona ya apostó' : ' personas ya apostaron');
+    $('tally').classList.add('on');
+  }
+  function markVote() { document.querySelectorAll('.shoe').forEach(function (s) { s.classList.toggle('on', s.dataset.v === myVote); }); $('vote').classList.toggle('done', !!myVote); }
+  markVote();
+  fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ votos: 1, evento: EVENTO }) }).then(function (r) { return r.json(); }).then(function (d) { if (d.ok && (myVote || (d.votos.nina + d.votos.nino) > 0)) showTally(d.votos); }).catch(function () {});
+  document.querySelectorAll('.shoe').forEach(function (s) {
+    s.addEventListener('click', function (e) {
+      var v = s.dataset.v, before = myVote; if (v === before) return;
+      myVote = v; try { localStorage.setItem(VKEY, v); } catch (x) {} markVote(); buzz(10);
+      var r = s.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .4, 26, v === 'nina' ? ['244,196,208', '255,255,255', '238,214,170'] : ['196,218,238', '255,255,255', '238,214,170']);
+      fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ voto: 1, evento: EVENTO, v: v, antes: before }) }).then(function (x) { return x.json(); }).then(function (d) { if (!d.ok) throw 0; showTally(d.votos); }).catch(function () { showTally({ nina: v === 'nina' ? 1 : 0, nino: v === 'nino' ? 1 : 0 }); });
+    });
+  });
+
+  // ---------- reveals ----------
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .2 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // ---------- countdown + calendar ----------
+  var T = new Date(CONFIG.date).getTime();
+  function pad(x) { return (x < 10 ? '0' : '') + x; }
+  (function tick() { var s = Math.max(0, Math.floor((T - Date.now()) / 1000)); $('cd-d').textContent = pad(Math.floor(s / 86400)); $('cd-h').textContent = pad(Math.floor(s % 86400 / 3600)); $('cd-m').textContent = pad(Math.floor(s % 3600 / 60)); $('cd-s').textContent = pad(s % 60); setTimeout(tick, 1000); })();
+  function gcal(d) { return new Date(d).toISOString().replace(/[-:]|\.\d{3}/g, ''); }
+  $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Revelación de género · Daniela & Andrés') + '&dates=' + gcal(CONFIG.date) + '/' + gcal(CONFIG.end) + '&location=' + encodeURIComponent(CONFIG.place);
+
+  // ---------- RSVP: the diaper-raffle ticket pops out of the gift box (this demo does not save answers) ----------
+  var going = 'si';
+  document.querySelectorAll('#yn button').forEach(function (b) { b.addEventListener('click', function () { going = b.dataset.v; document.querySelectorAll('#yn button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $('rp').disabled = going === 'no'; }); });
+  if (q.get('para')) $('rn').value = q.get('para').slice(0, 60);
+  $('rsvp').addEventListener('submit', function () {
+    var name = $('rn').value.trim(); if (!name) { $('rn').focus(); return; }
+    var seats = +$('rp').value, g = $('gift');
+    if (going === 'si') {
+      $('tWho').textContent = name.split(' ').slice(0, 2).join(' ');
+      var tm = $('tTeam'); tm.className = 'team' + (myVote ? (myVote === 'nina' ? ' p' : ' b') : ''); tm.textContent = myVote ? (myVote === 'nina' ? 'EQUIPO NIÑA' : 'EQUIPO NIÑO') : seats + (seats === 1 ? ' PERSONA' : ' PERSONAS');
+      $('tNo').textContent = 'Nº ' + String(100 + Math.floor(Math.random() * 900)).padStart(4, '0');
+      g.classList.remove('pop'); g.classList.add('on');
+      setTimeout(function () { g.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 200);
+      setTimeout(function () { g.classList.add('pop'); buzz(12); var r = g.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .1, 34); }, 1100);
+      showSent('¡Listo! Guarda tu boleto para la rifa.');
+    } else showSent('Gracias por avisarnos, ' + name.split(' ')[0] + '. Te vamos a extrañar.');
+    var msg = going === 'si' ? '¡Hola! Confirmo para la revelación de género de Daniela & Andrés: ' + name + ', ' + seats + (seats === 1 ? ' persona.' : ' personas.') + (myVote ? ' Mi apuesta: ' + (myVote === 'nina' ? 'niña 💗' : 'niño 💙') : '') : '¡Hola! Soy ' + name + '. Lamentablemente no podré ir a la revelación de género de Daniela & Andrés.';
+    var wa = $('waBtn'); wa.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg); wa.hidden = true;
+    setTimeout(function () { wa.hidden = false; }, going === 'si' ? 2400 : 300);
+  });
+  function showSent(t) { var e = $('sent'); e.textContent = t; e.hidden = false; }
+})();
+</script>
+</html>
+
+<div id="ilu-nav" hidden>
+<style>
+#ilu-back,#ilu-cta{position:fixed;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;border-radius:999px;text-decoration:none;font:500 13px/1 Jost,"Avenir Next",system-ui,sans-serif;letter-spacing:.03em;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .5s ease,transform .5s ease;-webkit-font-smoothing:antialiased}
+#ilu-back{top:calc(12px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));padding:0 15px 0 11px;background:rgba(255,252,246,.88);color:#3A2A26;box-shadow:0 8px 20px -10px rgba(40,25,20,.5),inset 0 0 0 1px rgba(182,138,78,.45)}
+#ilu-back svg{width:16px;height:16px}
+#ilu-cta{left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:0 22px;min-height:46px;font-weight:600;font-size:14px;color:#3A2210;background:linear-gradient(180deg,#F7E4B4 0%,#EBC988 34%,#D6A963 70%,#C4914D 100%);box-shadow:inset 0 0 0 1px rgba(170,120,55,.3),0 12px 26px -12px rgba(110,70,30,.65),0 0 22px rgba(236,204,140,.5);white-space:nowrap}
+#ilu-cta.off{opacity:0;transform:translate(-50%,24px);pointer-events:none}
+html.ilu-guest #ilu-back,html.ilu-guest #ilu-cta,html.ilu-guest #ilu-freeze{display:none!important}
+@media (prefers-reduced-motion: reduce){#ilu-back,#ilu-cta{transition:none}}
+</style>
+<a id="ilu-back" href="/nuevo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Volver</span></a>
+<a id="ilu-cta" class="off" href="/nuevo/crear/">Quiero una así ✨</a>
+</div>
+<script>
+(function(){
+  if (window.top !== window) return; /* inside the preview on the collection page: it has its own buttons */
+  var q = new URLSearchParams(location.search), c = q.get('c') || 'baby-shower', d = q.get('d') || 'nina-o-nino';
+  if (q.has('invitado')) { document.documentElement.classList.add('ilu-guest'); return; } /* ?invitado=1: exactly what a client's guest receives, no demo buttons */
+  var lg = 'es'; try { lg = (q.get('lang') || localStorage.getItem('ilu-lang') || 'es').slice(0, 2); } catch (e) {} var en = lg === 'en', fr = lg === 'fr';
+  var nav = document.getElementById('ilu-nav'), back = document.getElementById('ilu-back'), cta = document.getElementById('ilu-cta');
+  back.href = '/nuevo/coleccion/' + c + '/#disenos'; cta.href = '/nuevo/?evento=' + c + '&diseno=' + encodeURIComponent('¿Niña o Niño?') + '#imagina';
+  back.querySelector('span').textContent = fr ? 'Retour' : en ? 'Back' : 'Volver'; cta.textContent = fr ? 'J’en veux une comme ça ✨' : en ? 'I want one like this ✨' : 'Quiero una así ✨';
+  if ('0' === '1') { back.href = '/empresas/#demos'; cta.href = '/empresas/#propuesta'; }
+  back.addEventListener('click', function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} });
+  nav.hidden = false;
+  var last = scrollY, shown = false;
+  if ('1' === '1') shown = true; /* these demos have their own "scroll" hint at the bottom: the button waits for the guest to scroll */
+  else setTimeout(function () { shown = true; cta.classList.remove('off'); }, 3500);
+  addEventListener('scroll', function () { if (!shown) return; var y = scrollY; if (y > last + 8) cta.classList.add('off'); else if (y < last - 8 || innerHeight + y >= document.documentElement.scrollHeight - 40) cta.classList.remove('off'); last = y; }, { passive: true });
+})();
+</script>
+
+</body>
+</html>
