@@ -1196,10 +1196,6 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
               <label class="up-drop"><input type="file" id="im-fotos" accept="image/*" multiple><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.4"/><path d="M8.5 6l1.4-2h4.2l1.4 2"/></svg><b data-en="Upload photos to match your colors">Sube fotos para combinar tus colores</b><small data-en="Your dress, the flowers, the venue, a palette you love…">Tu vestido, las flores, el salón, una paleta que te encante…</small></label>
               <div class="up-th" id="im-th"></div>
             </div></fieldset>
-          <fieldset class="im-step" data-k="incluir"><legend tabindex="-1" data-en-html="What can't be <em>missing</em>?">¿Qué no puede <em>faltar</em>?</legend><p class="im-hint" data-en="Choose all you like. The envelope that opens is always included.">Elige todo lo que quieras. El sobre que se abre siempre va incluido.</p><div class="opts c2" data-opts="incluir"></div>
-            <button type="button" class="opt-all" id="im-all" aria-pressed="false"><i aria-hidden="true">✦</i> <span data-en="I want it all">Lo quiero todo</span></button>
-            <div class="fields im-idea"><label class="full"><span data-en="Anything else you'd like on your invitation?">¿Algo más que quieras en tu invitación?</span><textarea id="im-extra" name="extra" maxlength="400" rows="2" placeholder="Ej. nuestra historia, hospedaje para invitados, transmisión en vivo…" data-en-ph="E.g. our story, guest accommodation, a live stream…"></textarea></label></div>
-            <div class="im-pkq" id="im-pkq" aria-live="polite"></div></fieldset>
           <fieldset class="im-step" data-k="detalles"><legend tabindex="-1" data-en-html="The <em>details</em>">Los <em>detalles</em></legend><p class="im-hint" data-en="Whatever you know so far. Everything can change later.">Lo que ya sepas. Todo se puede cambiar después.</p>
             <div class="fields">
               <label class="full"><span data-en="Who is celebrating">Quién celebra</span><input id="im-nombres" name="nombres" autocomplete="off" maxlength="60" placeholder="Ana Sofía &amp; Emiliano" data-en-ph="Ana Sofía &amp; Emiliano"></label>
@@ -1224,6 +1220,7 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
               <label><span>WhatsApp</span><input id="im-whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="30" placeholder="+52 33 1234 5678" data-en-ph="+1 604 123 4567"></label>
               <input class="hp" name="web" id="im-web" tabindex="-1" autocomplete="off" aria-hidden="true">
             </div>
+            <div class="im-pkq" id="im-pkq" aria-live="polite"></div>
           </fieldset>
           <div class="im-nav">
             <button type="button" class="im-back" id="im-back" data-en="← Back">← Atrás</button>
@@ -1574,11 +1571,11 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
         { v: 'padrinos', es: ['Padrinos y familia'], en: ['Sponsors & family'] }
       ]
     };
-    var KEYS = ['paquete', 'evento', 'ambiente', 'color', 'incluir', 'detalles'];
+    var KEYS = ['paquete', 'evento', 'ambiente', 'color', 'detalles'];  /* "¿Qué no puede faltar?" removed 2026-12-08: the package already says what is included */
     var st = { step: 0, diseno: '', evento: '', ambiente: '', color: '', incluir: [], nombres: '', fecha: '', ciudad: '', sueno: '', idea: '', extra: '', codigos: [], contacto: '', correo: '', whatsapp: '', mensaje: '', texto: '', paquete: '', aviso: '', pq: {} };
     // unfinished answers are kept for 12 hours, then the form starts fresh
     try { var sv = JSON.parse(localStorage.getItem('ilu-imagina') || 'null'); if (sv && typeof sv === 'object' && Date.now() - (+sv.t || 0) < 432e5) { for (var k in st) if (k in sv) st[k] = sv[k]; } else localStorage.removeItem('ilu-imagina'); } catch (e) {}
-    if (!Array.isArray(st.incluir)) st.incluir = [];
+    st.incluir = []; st.extra = '';
     if (!Array.isArray(st.codigos)) st.codigos = [];
     if (!st.pq || typeof st.pq !== 'object' || Array.isArray(st.pq)) st.pq = {};
     var fotos = []; // {file, url, tipo: 'inv' = to use in the invitation, 'insp' = color inspiration}
@@ -1611,7 +1608,7 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
     var back = document.getElementById('im-back'), next = document.getElementById('im-next'), send = document.getElementById('im-send');
     var note = document.getElementById('im-note');
     var card = document.getElementById('im-card'), $ = function (id) { return document.getElementById(id); };
-    var NAMES = { es: ['Paquete', 'Celebración', 'Ambiente', 'Colores', 'Tu paquete', 'Datos'], en: ['Package', 'Celebration', 'Atmosphere', 'Colors', 'Your package', 'Details'] };
+    var NAMES = { es: ['Paquete', 'Celebración', 'Ambiente', 'Colores', 'Datos'], en: ['Package', 'Celebration', 'Atmosphere', 'Colors', 'Details'] };
 
     function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + '</svg>'; }
     function renderOpts() {
@@ -2003,8 +2000,8 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
     if (ENDPOINT) { send.removeAttribute('target'); send.setAttribute('data-en', 'Send my order'); send.textContent = L() === 'en' ? 'Send my order' : 'Enviar mi pedido'; }
     /* "I want it all" */
     var allB = $('im-all');
-    function paintAll() { allB.setAttribute('aria-pressed', String(st.incluir.length === Q.incluir.length)); }
-    allB.addEventListener('click', function () {
+    function paintAll() { if (!allB) return; allB.setAttribute('aria-pressed', String(st.incluir.length === Q.incluir.length)); }
+    if (allB) allB.addEventListener('click', function () {
       st.incluir = st.incluir.length === Q.incluir.length ? [] : Q.incluir.map(function (o) { return o.v; });
       save(); renderOpts(); renderCard(); renderNav(); paintAll();
     });
