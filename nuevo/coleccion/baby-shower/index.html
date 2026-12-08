@@ -709,7 +709,10 @@ footer { text-align: center; padding-block: 40px calc(env(safe-area-inset-bottom
   function setLang(l) { lang = l; try { localStorage.setItem('ilu-lang', l); } catch (e) {} render(); revealHero(true); }
   document.getElementById('es').addEventListener('click', function () { setLang('es'); });
   document.getElementById('en').addEventListener('click', function () { setLang('en'); });
-  try { if (localStorage.getItem('ilu-lang') === 'en') lang = 'en'; } catch (e) {}
+  function iluAuto() { /* first visit: a phone in Mexico opens in Spanish; elsewhere it follows the phone's languages */ var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {} if (/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel)$/.test(z)) return 'es'; var a = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es']; for (var i = 0; i < a.length; i++) if (/^es/i.test(a[i])) return 'es'; return 'en'; }
+  var sv = null; try { sv = localStorage.getItem('ilu-lang'); } catch (e) {}
+  var qlang = new URLSearchParams(location.search).get('lang');
+  lang = qlang === 'en' || qlang === 'es' ? qlang : sv === 'en' || sv === 'es' ? sv : iluAuto();
   render();
 
   /* other worlds: an endless, slow carousel. Pauses on hover, touch or keyboard focus; can still be swiped by hand */

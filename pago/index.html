@@ -313,7 +313,8 @@ h2 small { display: block; font: 400 14.5px var(--f-body); color: var(--ink2); m
     }).catch(function () { state(L().netT, L().netP, true); });
   }
   document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { lang = b.getAttribute('data-l'); if (O) render(); else load(); }); });
-  if (!lang) { try { if (localStorage.getItem('ilu-lang') === 'en') lang = 'en'; } catch (e) {} }
+  function iluAuto() { /* first visit: a phone in Mexico opens in Spanish; elsewhere it follows the phone's languages */ var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {} if (/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel)$/.test(z)) return 'es'; var a = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es']; for (var i = 0; i < a.length; i++) if (/^es/i.test(a[i])) return 'es'; return 'en'; }
+  if (!lang) { var sv = null; try { sv = localStorage.getItem('ilu-lang'); } catch (e) {} lang = sv === 'en' || sv === 'es' ? sv : iluAuto(); }
   load();
 })();
 </script>

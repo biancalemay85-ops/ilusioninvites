@@ -401,7 +401,8 @@ def page(slug, d):
   document.getElementById('en').addEventListener('click', function () {{ setLang('en'); }});
   var saved = null; try {{ saved = localStorage.getItem('ilu-lang'); }} catch (e) {{}}
   var q = new URLSearchParams(location.search).get('lang');
-  setLang(q === 'en' || (q !== 'es' && saved === 'en') ? 'en' : 'es');
+  function iluAuto() {{ /* first visit: a phone in Mexico opens in Spanish; elsewhere it follows the phone's languages */ var z = ''; try {{ z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }} catch (e) {{}} if (/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel)$/.test(z)) return 'es'; var a = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es']; for (var i = 0; i < a.length; i++) if (/^es/i.test(a[i])) return 'es'; return 'en'; }}
+  setLang(q === 'en' || q === 'es' ? q : saved === 'en' || saved === 'es' ? saved : iluAuto());
 }})();
 </script>'''
     title = d['eyebrow'][0].capitalize() + ' · Ilusión Invites'

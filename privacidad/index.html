@@ -71,7 +71,8 @@
 <script>
 (function(){
   var l; try{ l = localStorage.getItem('ilu-lang'); }catch(e){}
-  if (!l) l = (navigator.language||'es').slice(0,2) === 'en' ? 'en' : 'es';
+  function iluAuto() { /* first visit: a phone in Mexico opens in Spanish; elsewhere it follows the phone's languages */ var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {} if (/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel)$/.test(z)) return 'es'; var a = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es']; for (var i = 0; i < a.length; i++) if (/^es/i.test(a[i])) return 'es'; return 'en'; }
+  if (l !== 'en' && l !== 'es') l = iluAuto();
   function set(x){ document.body.className = x; document.querySelectorAll('[data-set]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.set === x); }); }
   document.querySelectorAll('[data-set]').forEach(function(b){ b.onclick = function(){ set(b.dataset.set); }; });
   set(l === 'en' ? 'en' : 'es');

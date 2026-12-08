@@ -110,7 +110,8 @@ body.loading .card{visibility:hidden}
   var $ = function (id) { return document.getElementById(id); };
   var q = new URLSearchParams(location.search), raw = (q.get('e') || '').split('.');
   var EV = raw[0], CODE = raw[1];
-  var lang = (navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es';
+  function iluAuto() { /* first visit: a phone in Mexico opens in Spanish; elsewhere it follows the phone's languages */ var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {} if (/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel)$/.test(z)) return 'es'; var a = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es']; for (var i = 0; i < a.length; i++) if (/^es/i.test(a[i])) return 'es'; return 'en'; }
+  var lang = iluAuto();
   try { lang = localStorage.getItem('ilu-fotos-lang') || lang; } catch (e) {}
   try { $('de').value = localStorage.getItem('ilu-fotos-de') || ''; } catch (e) {}
 

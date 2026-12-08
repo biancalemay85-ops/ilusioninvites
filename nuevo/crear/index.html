@@ -755,7 +755,9 @@ h1 em { font-style: italic; background: var(--foil); -webkit-background-clip: te
   TEXT.forEach(function (k) { if (f.elements[k]) f.elements[k].value = st[k] || ''; });
   [].slice.call(f.querySelectorAll('input[name="aviso"]')).forEach(function (r) { r.checked = r.value === (st.aviso || 'correo'); });
   var saved = null; try { saved = localStorage.getItem('ilu-lang'); } catch (e) {}
-  setLang(saved === 'en' ? 'en' : 'es');
+  function iluAuto() { /* first visit: a phone in Mexico opens in Spanish; elsewhere it follows the phone's languages */ var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {} if (/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel)$/.test(z)) return 'es'; var a = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es']; for (var i = 0; i < a.length; i++) if (/^es/i.test(a[i])) return 'es'; return 'en'; }
+  var qlang = new URLSearchParams(location.search).get('lang');
+  setLang(qlang === 'en' || qlang === 'es' ? qlang : saved === 'en' || saved === 'es' ? saved : iluAuto());
   save();
 })();
 </script>

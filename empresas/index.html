@@ -633,7 +633,8 @@ footer a { color: var(--ink2); letter-spacing: .02em; }
   var q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(), saved = null;
   try { saved = localStorage.getItem('ilu-lang'); } catch (e) {}
   var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
-  setLang(IDX.hasOwnProperty(q) ? q : IDX.hasOwnProperty(saved) ? saved : nav === 'fr' ? 'fr' : nav === 'es' ? 'es' : 'en', !!IDX[q] || q === 'es');
+  function iluAuto() { /* first visit: a phone in Mexico opens in Spanish; elsewhere it follows the phone's languages */ var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {} if (/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel)$/.test(z)) return 'es'; var a = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es']; for (var i = 0; i < a.length; i++) if (/^es/i.test(a[i])) return 'es'; return 'en'; }
+  setLang(IDX.hasOwnProperty(q) ? q : IDX.hasOwnProperty(saved) ? saved : iluAuto() === 'es' ? 'es' : nav === 'fr' ? 'fr' : 'en', !!IDX[q] || q === 'es');
 
   /* package buttons preselect the package in the form */
   document.querySelectorAll('[data-pk]').forEach(function (a) { a.addEventListener('click', function () { document.getElementById('f-pk').selectedIndex = +a.getAttribute('data-pk'); }); });

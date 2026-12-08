@@ -108,7 +108,8 @@ h1 em{font-style:italic;background:var(--foil);-webkit-background-clip:text;back
 <script>
 var ITEMS = __ITEMS__, CHIPS = __CHIPS__;
 var q = new URLSearchParams(location.search);
-var L = q.get('lang') === 'en' || (!q.get('lang') && localStorage.getItem('ilu-lang') === 'en') ? 'en' : 'es';
+function iluAuto() { /* first visit: a phone in Mexico opens in Spanish; elsewhere it follows the phone's languages */ var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {} if (/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel)$/.test(z)) return 'es'; var a = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es']; for (var i = 0; i < a.length; i++) if (/^es/i.test(a[i])) return 'es'; return 'en'; }
+var L = (function () { var x = q.get('lang'), s = null; try { s = localStorage.getItem('ilu-lang'); } catch (e) {} return x === 'en' || x === 'es' ? x : s === 'en' || s === 'es' ? s : iluAuto(); })();
 var cur = (q.get('c') || 'todas').toLowerCase(); if (cur !== 'todas' && !CHIPS.some(function (c) { return c.k === cur; })) cur = 'todas';
 var nm = document.getElementById('nm');
 try { nm.value = localStorage.getItem('ilu-galeria-nombre') || ''; } catch (e) {}
