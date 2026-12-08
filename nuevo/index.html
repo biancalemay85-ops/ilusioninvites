@@ -424,6 +424,14 @@ html, body { overflow-x: clip; }
 .im-idea { margin-top: 18px; } .im-idea textarea { min-height: 76px; }
 .fields input, .fields textarea, .fields select { font: 400 16px var(--f-body); color: var(--ink); letter-spacing: 0; padding: 12px 16px; border-radius: 14px; border: 0; background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1px rgba(182,138,78,.3); transition: box-shadow .3s; min-width: 0; width: 100%; }
 .fields textarea { resize: vertical; min-height: 92px; line-height: 1.5; }
+.lug-w { display: flex; flex-direction: column; gap: 10px; }
+.lug-h { margin: 0; font: 400 15px/1.5 var(--f-body); color: var(--ink2); }
+#lug-list { display: flex; flex-direction: column; gap: 10px; }
+.lug { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 8px; padding: 12px; border-radius: 18px; background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 1px rgba(182,138,78,.2); }
+.lug .lug-u { grid-column: 1 / -1; }
+.lug input { width: 100%; box-sizing: border-box; }
+.lug-add { align-self: flex-start; border: 0; cursor: pointer; background: none; padding: 6px 2px; font: 500 14.5px var(--f-body); color: var(--gold); }
+.lug-add:hover { text-decoration: underline; } .lug-add:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
 .sueno { display: flex; flex-direction: column; gap: 8px; }
 .s-l { font: 500 10.5px var(--f-caps); letter-spacing: .22em; color: var(--ink2); }
 .s-h { margin: 0; font: 400 15px/1.5 var(--f-body); color: var(--ink2); }
@@ -1203,16 +1211,14 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
                 <button type="button" class="dp-btn" id="dp-btn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="dp-lab dp-txt"><span id="dp-txt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg></button>
                 <div class="dp" id="dp" role="dialog" aria-modal="false" hidden></div></div>
               <label><span data-en="City">Ciudad</span><input id="im-ciudad" name="ciudad" autocomplete="address-level2" maxlength="50" placeholder="Guadalajara" data-en-ph="Vancouver"></label>
-              <div class="full sueno">
-                <label class="s-l" for="im-sueno" data-en="How do you imagine your invitation?">¿Cómo imaginas tu invitación?</label>
-                <p class="s-h" data-en="Tell us in your own words what you would love it to have, what matters most to you and what makes you excited. The more details you share, the better we can design it for you.">Cuéntanos con tus palabras lo que te encantaría que tuviera, lo que más te importa y lo que te hace ilusión. Entre más detalles nos compartas, mejor la diseñamos para ti.</p>
-                <div class="s-ideas" role="group" aria-label="Ideas para empezar" data-en-aria="Ideas to get started"><span class="s-ih" data-en="Not sure where to start? Tap an idea:">¿No sabes por dónde empezar? Toca una idea:</span><span id="s-chips"></span></div>
-                <textarea id="im-sueno" name="sueno" maxlength="1500" rows="6"></textarea>
-                <span class="s-n" id="s-n" aria-live="polite"></span>
+            <p class="im-xh full" data-en="WHAT GOES ON YOUR INVITATION">LO QUE VA EN TU INVITACIÓN</p>
+              <div class="full lug-w">
+                <p class="lug-h" data-en="Each place with its time. Paste the Google Maps link: it is faster and the address will be exactly right.">Cada lugar con su hora. Pega el link de Google Maps: es más rápido y la dirección queda exacta.</p>
+                <div id="lug-list"></div>
+                <button type="button" class="lug-add" id="lug-add" data-en="+ Add another place">+ Agregar otro lugar</button>
               </div>
-            <p class="im-xh full" data-en="WHO WRITES THE MESSAGE FOR YOUR GUESTS?">¿QUIÉN ESCRIBE EL MENSAJE PARA TUS INVITADOS?</p>
-              <div class="full"><div class="opts msg" data-opts="mensaje"></div><p class="msg-tip" id="im-msg-tip" hidden></p></div>
-              <label class="full" id="im-texto-w" hidden><span id="im-texto-l"></span><textarea id="im-texto" name="texto" maxlength="800"></textarea></label>
+              <label class="full"><span data-en="Information for your guests (optional)">Información para tus invitados (opcional)</span><textarea id="im-sueno" name="sueno" maxlength="1500" rows="3" placeholder="Ej. Código de vestimenta: formal. Mesa de regalos: Liverpool 51234. Padrinos: Roberto y Mariana." data-en-ph="E.g. Dress code: formal. Gift registry: Amazon. Godparents: Robert and Mary."></textarea></label>
+              <label class="full"><span data-en="A personal message (optional)">Un mensaje personal (opcional)</span><textarea id="im-texto" name="texto" maxlength="800" rows="3" placeholder="Si lo dejas vacío, nosotros lo escribimos y te lo mandamos para que lo apruebes." data-en-ph="Leave it empty and we will write it and send it to you to approve."></textarea></label>
             <p class="im-xh full" data-en="HOW DO WE REACH YOU?">¿CÓMO TE CONTACTAMOS?</p>
               <label class="full"><span data-en="Your name">Tu nombre</span><input id="im-contacto" name="contacto" autocomplete="name" maxlength="60" placeholder="Ana Sofía López" data-en-ph="Ana Sofía López"></label>
               <div class="full av"><span class="av-l" data-en="How would you like to get updates on your order?">¿Cómo prefieres que te avisemos de tu pedido?</span><div class="opts msg" data-opts="aviso"></div></div>
@@ -1572,10 +1578,13 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
       ]
     };
     var KEYS = ['paquete', 'evento', 'ambiente', 'color', 'detalles'];  /* "¿Qué no puede faltar?" removed 2026-12-08: the package already says what is included */
-    var st = { step: 0, diseno: '', evento: '', ambiente: '', color: '', incluir: [], nombres: '', fecha: '', ciudad: '', sueno: '', idea: '', extra: '', codigos: [], contacto: '', correo: '', whatsapp: '', mensaje: '', texto: '', paquete: '', aviso: '', pq: {} };
+    var st = { step: 0, diseno: '', evento: '', ambiente: '', color: '', incluir: [], nombres: '', fecha: '', ciudad: '', sueno: '', idea: '', extra: '', codigos: [], contacto: '', correo: '', whatsapp: '', mensaje: '', texto: '', paquete: '', aviso: '', pq: {}, lugares: [] };
     // unfinished answers are kept for 12 hours, then the form starts fresh
     try { var sv = JSON.parse(localStorage.getItem('ilu-imagina') || 'null'); if (sv && typeof sv === 'object' && Date.now() - (+sv.t || 0) < 432e5) { for (var k in st) if (k in sv) st[k] = sv[k]; } else localStorage.removeItem('ilu-imagina'); } catch (e) {}
     st.incluir = []; st.extra = '';
+    if (!Array.isArray(st.lugares)) st.lugares = [];
+    while (st.lugares.length < 2) st.lugares.push({ q: '', h: '', u: '' });
+    st.mensaje = (st.texto || '').trim() ? 'yo' : 'ustedes';
     if (!Array.isArray(st.codigos)) st.codigos = [];
     if (!st.pq || typeof st.pq !== 'object' || Array.isArray(st.pq)) st.pq = {};
     var fotos = []; // {file, url, tipo: 'inv' = to use in the invitation, 'insp' = color inspiration}
@@ -1629,7 +1638,7 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
       if (window.iluPaintPrices) iluPaintPrices();
       form.querySelectorAll('[data-en-ph]').forEach(function (el) { if (!el.dataset.esPh) el.dataset.esPh = el.placeholder; el.placeholder = l === 'en' ? el.dataset.enPh : el.dataset.esPh; });
     }
-    function filled(i) { var k = KEYS[i]; if (k === 'detalles') return !!(st.nombres || st.fecha || st.ciudad || st.sueno || st.mensaje || st.contacto); if (k === 'ambiente') return !!(st.ambiente || st.idea || nFotos('inv')); if (k === 'color') return !!(st.color || st.codigos.length || nFotos('insp')); if (k === 'incluir') return !!(st.incluir.length || st.extra); return !!st[k]; }
+    function filled(i) { var k = KEYS[i]; if (k === 'detalles') return !!(st.nombres || st.fecha || st.ciudad || st.sueno || st.texto || st.contacto || lugTxt('es')); if (k === 'ambiente') return !!(st.ambiente || st.idea || nFotos('inv')); if (k === 'color') return !!(st.color || st.codigos.length || nFotos('insp')); if (k === 'incluir') return !!(st.incluir.length || st.extra); return !!st[k]; }
     function renderNav() {
       var l = L(), n = NAMES[l];
       prog.innerHTML = KEYS.map(function (k, i) { return '<li class="' + (i === st.step ? 'now' : filled(i) ? 'done' : '') + '"><button type="button" data-step="' + i + '" aria-label="' + (l === 'en' ? 'Step ' : 'Paso ') + (i + 1) + ': ' + n[i] + '"' + (i === st.step ? ' aria-current="step"' : '') + '><i></i></button></li>'; }).join('');
@@ -1694,7 +1703,8 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
       if (st.nombres) out.push((en ? '• Celebrating: ' : '• Quién celebra: ') + st.nombres);
       if (st.fecha) out.push((en ? '• Date: ' : '• Fecha: ') + fmtDate(st.fecha));
       if (st.ciudad) out.push((en ? '• City: ' : '• Ciudad: ') + st.ciudad);
-      if (st.sueno) out.push((en ? '• How I imagine it: ' : '• Cómo la imagino: ') + st.sueno);
+      var lt = lugTxt(l); if (lt) out.push((en ? '• Places and times:\n' : '• Lugares y horarios:\n') + lt);
+      if (st.sueno) out.push((en ? '• Info for guests: ' : '• Información para invitados: ') + st.sueno);
       out.push(en ? 'Can you help me create it?' : '¿Me ayudan a crearla?');
       return out.join('\n');
     }
@@ -1715,26 +1725,10 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
       save(); renderCard(); renderNav();
       if (k === 'evento' && Date.now() - tapAt < 900) { clearTimeout(timer); var at = st.step; timer = setTimeout(function () { if (st.step === at) go(at + 1, true); }, 650); }
     });
-    form.addEventListener('input', function (e) { var t = e.target; if (/^(nombres|fecha|ciudad|sueno|idea|extra|contacto|correo|whatsapp|texto)$/.test(t.name)) { st[t.name] = t.value; save(); renderCard(); } });
+    form.addEventListener('input', function (e) { var t = e.target; if (/^(nombres|fecha|ciudad|sueno|idea|extra|contacto|correo|whatsapp|texto)$/.test(t.name)) { st[t.name] = t.value; if (t.name === 'texto') st.mensaje = t.value.trim() ? 'yo' : 'ustedes'; save(); renderCard(); } });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     next.addEventListener('click', function () { go(st.step + 1, true); });
     back.addEventListener('click', function () { go(st.step - 1, true); });
-    var MSG = {
-      yo: { es: ['Lo usamos tal como lo escribas.', 'Tu mensaje para tus invitados', 'Ej. Con la bendición de Dios y de nuestros padres, tenemos el honor de invitarte a celebrar con nosotros…'],
-            en: ["We'll use it just as you write it.", 'Your message for your guests', 'E.g. Together with our families, we would be honored to have you celebrate with us…'] },
-      ustedes: { es: ['Nosotros lo escribimos y te enviamos una propuesta para que la apruebes.', '¿Algo que te gustaría que dijera? (opcional)', 'Ej. cálido y breve, agradecer a nuestros papás, una frase que nos encanta…'],
-                 en: ["We'll write it and send you a draft to approve.", 'Anything you would like it to say? (optional)', 'E.g. warm and short, thank our parents, a quote we love…'] },
-      mezcla: { es: ['Con tus palabras armamos el mensaje y te lo enviamos para que lo apruebes.', 'Las palabras o ideas que quieres incluir', 'Ej. queremos decir que han sido parte de nuestra historia y que no sería lo mismo sin ellos…'],
-                en: ["We'll shape your words into the message and send it to you to approve.", 'The words or ideas you want to include', "E.g. we want to say they've been part of our story and it wouldn't be the same without them…"] }
-    };
-    function renderMsg() {
-      var m = MSG[st.mensaje], l = L(), tip = $('im-msg-tip'), w = $('im-texto-w');
-      tip.hidden = w.hidden = !m; if (!m) return;
-      tip.textContent = m[l][0]; $('im-texto-l').textContent = m[l][1]; $('im-texto').placeholder = m[l][2];
-    }
-    form.addEventListener('change', function (e) { if (e.target.name === 'im-mensaje') renderMsg(); });
-    $('es').addEventListener('click', function () { setTimeout(renderMsg); }); $('en').addEventListener('click', function () { setTimeout(renderMsg); });
-    renderMsg();
     /* questions that fit the chosen package. lvl: 0 Esencial · 1 Ilusión · 2 Gala · 3 Experiencia. Answers go in the order text. */
     var PKL = { esencial: 0, ilusion: 1, gala: 2, experiencia: 3 };
     var PQ = [
@@ -1782,40 +1776,24 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
       a.addEventListener('click', function () { st.paquete = a.getAttribute('data-pk'); if (st.step === 0) st.step = 1; save(); renderOpts(); renderPk(); renderPkq(); renderNav(); });
     });
     /* "How do you imagine your invitation?": an example that fits the event + ideas that start a sentence */
-    var SUENO = {
-      ideas: [
-        { es: 'Lo más importante es', en: 'What matters most is' },
-        { es: 'La historia detrás de esta celebración', en: 'The story behind this celebration', c: ':' },
-        { es: 'Sería perfecto si tuviera', en: 'It would be perfect if it had' },
-        { es: 'Un detalle muy especial', en: 'A very special detail', c: ':' },
-        { es: 'La fiesta será', en: 'The party will be' },
-        { es: 'Por favor, sin', en: 'Please, no' }
-      ],
-      ej: {
-        boda: { es: 'Ej. Nos conocimos en la universidad y queremos que se sienta nuestra historia. Nos encantan las flores blancas y el dorado: algo elegante pero cálido. Queremos incluir una foto de nuestro perro y la canción con la que vamos a bailar. La boda es en una hacienda, al atardecer.', en: 'E.g. We met in college and want our story to come through. We love white flowers and gold: elegant but warm. We would like to include a photo of our dog and the song for our first dance. The wedding is at a hacienda, at sunset.' },
-        xv: { es: 'Ej. Quiero que se sienta como un cuento: tonos rosa palo, mariposas y mucho brillo. Me gustaría una foto de mi sesión, un mensaje para mis papás y mis padrinos, y la canción de mi vals. La fiesta es de noche en un salón.', en: 'E.g. I want it to feel like a fairytale: blush tones, butterflies and lots of sparkle. I would love a photo from my shoot, a note for my parents and godparents, and my waltz song. The party is at night in a ballroom.' },
-        cumple: { es: 'Ej. Cumplo 40 y quiero algo divertido pero elegante, en negro y dorado. Me gustaría poner fotos de distintas épocas de mi vida y pedir que vengan vestidos de blanco.', en: 'E.g. I am turning 40 and want something fun but elegant, in black and gold. I would love photos from different times of my life and to ask guests to wear white.' },
-        baby: { es: 'Ej. Será niña y le llamaremos Emilia. Nos gustan los tonos suaves, los ositos y las nubes. Queremos incluir el ultrasonido y la mesa de regalos.', en: 'E.g. It is a girl and we will call her Emilia. We like soft tones, teddy bears and clouds. We want to include the ultrasound and the gift registry.' },
-        _: { es: 'Ej. Queremos algo elegante y cálido, con los colores de nuestra marca o de la temporada. Lo más importante es que se vea el lugar, la hora y cómo confirmar. Nos gustaría incluir una foto o un logo.', en: 'E.g. We want something elegant and warm, with our brand or seasonal colors. Most important is showing the place, the time and how to RSVP. We would like to include a photo or a logo.' }
-      }
-    };
-    var sueno = $('im-sueno');
-    function renderSueno() {
-      var l = L(), ej = SUENO.ej[st.evento] || SUENO.ej._;
-      sueno.placeholder = ej[l];
-      $('s-chips').innerHTML = SUENO.ideas.map(function (o, i) { var used = sueno.value.indexOf(o[l]) > -1; return '<button type="button" class="s-c' + (used ? ' used' : '') + '" data-si="' + i + '"' + (used ? ' aria-pressed="true"' : '') + '>' + e2(o[l]) + '…</button>'; }).join('');
-      var n = sueno.value.length; $('s-n').textContent = n > 1200 ? (1500 - n) + (l === 'en' ? ' characters left' : ' caracteres restantes') : '';
+    /* places: what, time and the Google Maps link (no typing addresses) */
+    var LUGPH = { es: [['Ceremonia / Misa', 'Iglesia, jardín…'], ['Recepción / Fiesta', 'Salón, jardín…']], en: [['Ceremony', 'Church, garden…'], ['Reception / Party', 'Venue, garden…']] };
+    function lugTxt(l) { return st.lugares.filter(function (r) { return r.q || r.h || r.u; }).map(function (r) { return '   ' + [r.q, r.h, r.u].filter(Boolean).join(' · '); }).join('\n'); }
+    function suenoTxt(l) { var en = l === 'en', lt = lugTxt(l); return [lt ? (en ? 'Places and times:\n' : 'Lugares y horarios:\n') + lt : '', st.sueno ? (en ? 'Info for guests: ' : 'Información para invitados: ') + st.sueno : ''].filter(Boolean).join('\n\n'); }
+    function renderLug() {
+      var l = L(), en = l === 'en';
+      $('lug-list').innerHTML = st.lugares.map(function (r, i) {
+        var ph = LUGPH[l][i] || (en ? ['Another place', ''] : ['Otro lugar', '']);
+        return '<div class="lug"><input data-lug="' + i + '" data-f="q" maxlength="60" value="' + e2(r.q) + '" placeholder="' + e2(ph[0]) + '" aria-label="' + (en ? 'What it is' : 'Qué es') + '">'
+          + '<input data-lug="' + i + '" data-f="h" maxlength="20" value="' + e2(r.h) + '" placeholder="' + (en ? 'Time' : 'Hora') + '" aria-label="' + (en ? 'Time' : 'Hora') + '">'
+          + '<input class="lug-u" data-lug="' + i + '" data-f="u" type="url" inputmode="url" maxlength="300" value="' + e2(r.u) + '" placeholder="' + (en ? 'Paste the Google Maps link here' : 'Pega aquí el link de Google Maps') + '" aria-label="' + (en ? 'Location link' : 'Link de ubicación') + '"></div>';
+      }).join('');
+      $('lug-add').hidden = st.lugares.length >= 5;
     }
-    $('s-chips').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-si]'); if (!b) return;
-      var o = SUENO.ideas[+b.getAttribute('data-si')], t = o[L()], v = sueno.value.replace(/\s+$/, '');
-      if (v.indexOf(t) === -1) { sueno.value = (v ? v + '\n' : '') + t + (o.c || '') + ' '; sueno.dispatchEvent(new Event('input', { bubbles: true })); }
-      sueno.focus(); sueno.setSelectionRange(sueno.value.length, sueno.value.length);
-    });
-    sueno.addEventListener('input', renderSueno);
-    form.addEventListener('change', function (e) { if (e.target.name === 'im-evento') renderSueno(); });
-    $('es').addEventListener('click', function () { setTimeout(renderSueno); }); $('en').addEventListener('click', function () { setTimeout(renderSueno); });
-    renderSueno();
+    $('lug-list').addEventListener('input', function (e) { var t = e.target, i = t.getAttribute('data-lug'); if (i == null) return; st.lugares[+i][t.getAttribute('data-f')] = t.value; save(); renderNav(); });
+    $('lug-add').addEventListener('click', function () { st.lugares.push({ q: '', h: '', u: '' }); save(); renderLug(); var ins = $('lug-list').querySelectorAll('.lug:last-child input'); if (ins[0]) ins[0].focus(); });
+    $('es').addEventListener('click', function () { setTimeout(renderLug); }); $('en').addEventListener('click', function () { setTimeout(renderLug); });
+    renderLug();
     /* date picker */
     (function () {
       var hid = $('im-fecha'), btn = $('dp-btn'), txt = $('dp-txt'), box = $('dp'), view = 'days', cur;
@@ -1951,7 +1929,7 @@ footer { padding-block: 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text
       var l = L(), ev = find(Q.evento, st.evento), mo = find(Q.ambiente, st.ambiente), co = find(Q.color, st.color);
       return { idioma: l, evento: ev ? ev[l][0] : '', ambiente: mo ? mo[l][0] : '', idea: (st.diseno ? (l === 'en' ? 'Design: ' : 'Diseño: ') + st.diseno + (st.idea ? '\n' : '') : '') + (st.idea || ''), color: co ? co[l][0] : '', codigos: st.codigos,
         incluir: st.incluir.map(function (v) { var o = find(Q.incluir, v); return o ? o[l][0] : v; }), extra: [st.extra].concat(pqText(l)).filter(Boolean).join('\n'), quien_celebra: st.nombres,
-        fecha_evento: st.fecha, ciudad: st.ciudad, sueno: st.sueno, mensaje: (find(Q.mensaje, st.mensaje) || { es: [''], en: [''] })[l][0], mensaje_texto: st.texto, paquete: (find(Q.paquete, st.paquete) || { es: [''], en: [''] })[l][0], aviso: (find(Q.aviso, st.aviso) || { es: [''], en: [''] })[l][0], contacto: st.contacto, correo: st.correo, whatsapp: st.whatsapp,
+        fecha_evento: st.fecha, ciudad: st.ciudad, sueno: suenoTxt(l), mensaje: (find(Q.mensaje, st.mensaje) || { es: [''], en: [''] })[l][0], mensaje_texto: st.texto, paquete: (find(Q.paquete, st.paquete) || { es: [''], en: [''] })[l][0], aviso: (find(Q.aviso, st.aviso) || { es: [''], en: [''] })[l][0], contacto: st.contacto, correo: st.correo, whatsapp: st.whatsapp,
         web: ($('im-web') || {}).value || '', ref: refCode(), fotos: list.filter(Boolean), moneda: (function () { var c = ''; try { c = localStorage.getItem('ilu-cur') || ''; } catch (x) {} return /^(MXN|CAD|USD)$/.test(c) ? c : (l === 'en' ? 'CAD' : 'MXN'); })() };
     }
     var err = $('im-err');
