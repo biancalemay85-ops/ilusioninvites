@@ -356,9 +356,8 @@ html.revealed .music.on { opacity: 1; pointer-events: auto; }
       <div class="place">
         <h3>Recepción</h3>
         <div class="what">SÁBADO 19 DE DICIEMBRE</div>
-        <p>Comida en el jardín<br>Calle Juárez #3, Santa Cruz<br>Municipio de Pihuamo, Jal.</p>
-        <div class="time">2:00 PM</div><br>
-        <a class="btn glit" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Calle%20Ju%C3%A1rez%203%2C%20Santa%20Cruz%2C%20Pihuamo%2C%20Jalisco">Cómo llegar</a>
+        <p>Comida en jardín<br>Juárez #3, Santa Cruz</p>
+        <div class="time">2:00 PM</div>
       </div>
     </div>
   </section>
@@ -370,8 +369,16 @@ html.revealed .music.on { opacity: 1; pointer-events: auto; }
       <div class="strand"><img src="img/rosario.webp" alt="" id="rosImg"></div>
       <div class="halo" id="halo"></div>
       <div class="ev l" data-i="0"><b>12:00</b><span>Santa Misa</span><em>Viernes 18 de diciembre</em></div>
-      <div class="ev r" data-i="1"><b>2:00</b><span>Recepción</span><em>Sábado 19 · comida en el jardín</em></div>
+      <div class="ev r" data-i="1"><b>2:00</b><span>Recepción</span><em>Sábado 19 · comida en jardín</em></div>
       <div class="ev l" data-i="2"><b>7:30</b><span>Pastel</span><em>Sábado 19 de diciembre</em></div>
+    </div>
+  </section>
+
+  <section class="details">
+    <div class="kicker reveal">PARA TOMAR EN CUENTA</div>
+    <h2 class="reveal">Detalles</h2>
+    <div class="notes">
+      <div class="note reveal"><small>REGALOS</small><h4>Lluvia de sobres</h4><p>Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, habrá una caja para sobres en la recepción.</p></div>
     </div>
   </section>
 
@@ -420,7 +427,7 @@ html.revealed .music.on { opacity: 1; pointer-events: auto; }
 (function () {
   // ---- measured on the photos (percent of each image) ----
   var ENV = { fy: 36.93, fx: 3.5 };     // flap point (y) and flap corners' inset (x) on sobre.webp, in %
-  var CONFIG = { date: '2026-12-18T12:00:00-06:00', end: '2026-12-18T13:30:00-06:00', place: 'Parroquia de Santo Santiago Apóstol, López Cotilla 43, Centro, Pihuamo, Jalisco', date2: '2026-12-19T14:00:00-06:00', end2: '2026-12-19T21:00:00-06:00', place2: 'Calle Juárez 3, Santa Cruz, Pihuamo, Jalisco', whatsapp: '', song: 'musica.mp3' };  // song: file in img/ (e.g. 'musica.mp3'); empty = silent, no button
+  var CONFIG = { date: '2026-12-18T12:00:00-06:00', end: '2026-12-18T13:30:00-06:00', place: 'Parroquia de Santo Santiago Apóstol, López Cotilla 43, Centro, Pihuamo, Jalisco', date2: '2026-12-19T14:00:00-06:00', end2: '2026-12-19T21:00:00-06:00', place2: 'Juárez #3, Santa Cruz · Comida en jardín', whatsapp: '', song: 'musica.mp3' };  // song: file in img/ (e.g. 'musica.mp3'); empty = silent, no button
   var API = 'https://script.google.com/macros/s/AKfycbwLSkVg670lTXk73S5B_zP-ay8Kpwj7xFRDBXJPta3QF27T_Jy1zRBG3t_n2oZhiuc/exec', EVENTOS = { misa: 'comunion-sebastian', fiesta: 'comunion-sebastian-recepcion' };
   var root = document.documentElement, $ = function (id) { return document.getElementById(id); }, q = new URLSearchParams(location.search);
   if (q.get('para')) { $('guest').textContent = q.get('para').slice(0, 60); $('to').hidden = false; }
