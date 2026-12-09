@@ -261,6 +261,7 @@ html.revealed .scroll-cue { opacity: .85; }
 
 footer { padding: 64px 22px calc(64px + env(safe-area-inset-bottom)); text-align: center; }
 footer img { width: 92px; margin: 0 auto 12px; filter: drop-shadow(0 6px 8px rgba(30, 50, 80, .3)); }
+footer .credit { display: block; margin-top: 18px; font: 400 10.5px var(--f-body); letter-spacing: .04em; color: var(--soft); opacity: .7; }
 footer .fn { display: inline-block; font: 400 46px/1.1 var(--f-script); padding: .08em .5em .14em; }
 footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 0 0; }
 /* music: starts with the seal tap, a gold button turns it on/off */
@@ -411,6 +412,7 @@ html.revealed .music.on { opacity: 1; pointer-events: auto; }
     <img src="img/sello.webp" alt="">
     <div class="fn foil">Sebastian</div>
     <p>Te espero con mucho cariño.</p>
+    <small class="credit">Música: Clair de lune (Debussy) · Laurens Goedhart, piano · CC BY 3.0</small>
   </footer>
 </main>
 
@@ -418,7 +420,7 @@ html.revealed .music.on { opacity: 1; pointer-events: auto; }
 (function () {
   // ---- measured on the photos (percent of each image) ----
   var ENV = { fy: 36.93, fx: 3.5 };     // flap point (y) and flap corners' inset (x) on sobre.webp, in %
-  var CONFIG = { date: '2026-12-18T12:00:00-06:00', end: '2026-12-18T13:30:00-06:00', place: 'Parroquia de Santo Santiago Apóstol, López Cotilla 43, Centro, Pihuamo, Jalisco', date2: '2026-12-19T14:00:00-06:00', end2: '2026-12-19T21:00:00-06:00', place2: 'Calle Juárez 3, Santa Cruz, Pihuamo, Jalisco', whatsapp: '', song: '' };  // song: file in img/ (e.g. 'musica.mp3'); empty = silent, no button
+  var CONFIG = { date: '2026-12-18T12:00:00-06:00', end: '2026-12-18T13:30:00-06:00', place: 'Parroquia de Santo Santiago Apóstol, López Cotilla 43, Centro, Pihuamo, Jalisco', date2: '2026-12-19T14:00:00-06:00', end2: '2026-12-19T21:00:00-06:00', place2: 'Calle Juárez 3, Santa Cruz, Pihuamo, Jalisco', whatsapp: '', song: 'musica.mp3' };  // song: file in img/ (e.g. 'musica.mp3'); empty = silent, no button
   var API = 'https://script.google.com/macros/s/AKfycbwLSkVg670lTXk73S5B_zP-ay8Kpwj7xFRDBXJPta3QF27T_Jy1zRBG3t_n2oZhiuc/exec', EVENTOS = { misa: 'comunion-sebastian', fiesta: 'comunion-sebastian-recepcion' };
   var root = document.documentElement, $ = function (id) { return document.getElementById(id); }, q = new URLSearchParams(location.search);
   if (q.get('para')) { $('guest').textContent = q.get('para').slice(0, 60); $('to').hidden = false; }
