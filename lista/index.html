@@ -38,6 +38,9 @@
   .pill { flex: none; padding: 4px 11px; border-radius: 99px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
   .pill.si { background: var(--si-bg); color: var(--si); } .pill.no { background: var(--no-bg); color: var(--no); } .pill.pen { background: var(--pen-bg); color: var(--pen); }
   .empty, .err { text-align: center; color: var(--ink3); padding: 30px 10px; }
+  .tot .big2 { text-align: center; background: linear-gradient(180deg, #FFF8EC, #F7E9D3); } .tot .big2 b { font-size: 46px; color: var(--plum); }
+  .pills { flex: none; display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
+  .pill i { font-style: normal; opacity: .75; margin-right: 4px; }
   .foot { margin-top: 30px; text-align: center; font-size: 11px; letter-spacing: .26em; color: var(--ink3); text-transform: uppercase; }
 </style>
 </head>
@@ -77,7 +80,9 @@
       return '<li><div class="who"><b>' + esc(r.n) + '</b><small>' + (r.l ? r.l + (r.l === 1 ? ' lugar' : ' lugares') : 'Invitado') + (r.fecha ? ' · respondió ' + esc(r.fecha) : '') + '</small></div><span class="pill ' + s + '">' + pill + '</span></li>';
     }).join('') : '<li class="empty">Nadie en esta lista todavía.</li>';
   }
+  var EVS = ev.split(','), KEYS = key.split(',');
   function load() {
+    if (EVS.length > 1) return multi();
     if (!ev || !key) { $('upd').textContent = 'Abre esta página con el link que te enviamos.'; return; }
     fetch(API, { method: 'POST', body: JSON.stringify({ lista: 1, evento: ev, k: key }), credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d.ok) throw new Error(d.error || 'Sin respuesta');
@@ -99,6 +104,43 @@
       render();
     }).catch(function (e) { $('upd').textContent = 'No se pudo cargar la lista (' + e.message + '). Revisa tu link.'; });
   }
+  /* one celebration on two days (e.g. Mass one day, reception the next): ?e=a,b&k=ka,kb shows each guest's answer for both */
+  var LABELS = [], multiRows = null;
+  function norm(n) { return String(n || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim(); }
+  function mst(r) { var a = r.p.filter(Boolean); return a.some(function (x) { return x.asiste === 'si'; }) ? 'si' : a.length ? 'no' : 'pen'; }
+  function multi() {
+    Promise.all(EVS.map(function (e, i) { return fetch(API, { method: 'POST', body: JSON.stringify({ lista: 1, evento: e, k: KEYS[i] || '' }), credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) throw new Error(d.error || 'Sin respuesta'); return d; }); })).then(function (ds) {
+      LABELS = ds.map(function (d, i) { return String(d.titulo || '').split(' · ')[0] || 'Día ' + (i + 1); });
+      var map = {}, order = [];
+      ds.forEach(function (d, i) { (d.extra || []).forEach(function (x) { var k = norm(x.n); if (!(k in map)) { map[k] = { n: x.n, p: [], fecha: '' }; order.push(k); } map[k].p[i] = x; if (String(x.fecha) > map[k].fecha) { map[k].fecha = String(x.fecha); map[k].n = x.n; } }); });
+      multiRows = order.map(function (k) { return map[k]; }).sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
+      var t = String(ds[0].titulo || '').split(' · ').slice(1).join(' · ') || 'Tus invitados';
+      $('t').textContent = t; document.title = 'Confirmados · ' + t;
+      var per = LABELS.map(function (_, i) { return multiRows.reduce(function (a, r) { return a + (r.p[i] && r.p[i].asiste === 'si' ? r.p[i].personas || 0 : 0); }, 0); });
+      var yes = function (r, i) { return r.p[i] && r.p[i].asiste === 'si'; };
+      var both = multiRows.filter(function (r) { return LABELS.every(function (_, i) { return yes(r, i); }); }).length;
+      var only = LABELS.map(function (_, i) { return multiRows.filter(function (r) { return yes(r, i) && LABELS.some(function (_, j) { return j !== i && !yes(r, j); }); }).length; });
+      $('tot').innerHTML = LABELS.map(function (l, i) { return '<div class="big2"><b>' + per[i] + '</b><span>personas · ' + esc(l) + '</span></div>'; }).join('')
+        + '<div><b>' + both + '</b><span>Vienen a ' + (LABELS.length === 2 ? 'los dos' : 'todo') + '</span></div>'
+        + '<div><b>' + multiRows.filter(function (r) { return mst(r) === 'no'; }).length + '</b><span>No asistirán</span></div>'
+        + LABELS.map(function (l, i) { return '<div><b>' + only[i] + '</b><span>Solo ' + esc(l) + '</span></div>'; }).join('');
+      document.querySelectorAll('.gp').forEach(function (e) { e.hidden = true; });
+      $('tot').hidden = false; $('bar').hidden = false;
+      $('upd').textContent = 'Se actualiza solo · ' + new Date().toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
+      render();
+    }).catch(function (e) { $('upd').textContent = 'No se pudo cargar la lista (' + e.message + '). Revisa tu link.'; });
+  }
+  var render1 = render;
+  render = function () {
+    if (!multiRows) return render1();
+    var shown = multiRows.filter(function (r) { return !filt || mst(r) === filt; });
+    $('list').innerHTML = shown.length ? shown.map(function (r) {
+      return '<li><div class="who"><b>' + esc(r.n) + '</b><small>' + (r.fecha ? 'respondió ' + esc(r.fecha) : '') + '</small></div><div class="pills">' + LABELS.map(function (l, i) {
+        var x = r.p[i], s = x ? (x.asiste === 'si' ? 'si' : 'no') : 'pen';
+        return '<span class="pill ' + s + '"><i>' + esc(l) + '</i>' + (s === 'si' ? 'Sí · ' + x.personas : s === 'no' ? 'No' : '—') + '</span>';
+      }).join('') + '</div></li>';
+    }).join('') : '<li class="empty">Nadie ha confirmado todavía.</li>';
+  };
   document.querySelectorAll('.chip').forEach(function (b) { b.addEventListener('click', function () { filt = b.dataset.f; document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); }); render(); }); });
   $('ref').addEventListener('click', load);
   load(); setInterval(function () { if (!document.hidden) load(); }, 60000);
