@@ -114,7 +114,7 @@ html.revealed .card-in > * { opacity: 1; transform: none; }
 html.revealed .card-in > :nth-child(2) { transition-delay: .25s; } html.revealed .card-in > :nth-child(3) { transition-delay: .45s; } html.revealed .card-in > :nth-child(4) { transition-delay: .65s; } html.revealed .card-in > :nth-child(5) { transition-delay: .85s; }
 .card-in small { display: block; font: 600 11.5px/1.9 var(--f-caps); letter-spacing: .42em; margin-right: -.42em; color: var(--gold-d); }
 /* gold-leaf name, pressed into the card */
-.name { display: inline-block; font: 400 clamp(64px, 18vw, 86px)/1 var(--f-script); margin: 12px 0 4px; padding: 0 .14em; background: var(--foil); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .95)) drop-shadow(0 2px 2px rgba(110, 80, 30, .35)); animation: sheen 7s ease-in-out infinite; }
+.name { display: inline-block; font: 400 clamp(64px, 18vw, 86px)/1 var(--f-script); margin: 6px -.3em -2px; padding: .1em .5em .16em; background: var(--foil); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .95)) drop-shadow(0 2px 2px rgba(110, 80, 30, .35)); animation: sheen 7s ease-in-out infinite; }
 @keyframes sheen { 0%, 100% { background-position: 0 0; } 50% { background-position: 100% 0; } }
 .card-in .date { font: 600 10.5px/1.8 var(--f-caps); letter-spacing: .16em; white-space: nowrap; color: var(--ink); margin: 8px 0 0; }
 .card-in .city { font: 500 italic 18px var(--f-head); color: var(--soft); margin-top: 2px; }
@@ -261,7 +261,7 @@ html.revealed .scroll-cue { opacity: .85; }
 
 footer { padding: 64px 22px calc(64px + env(safe-area-inset-bottom)); text-align: center; }
 footer img { width: 92px; margin: 0 auto 12px; filter: drop-shadow(0 6px 8px rgba(30, 50, 80, .3)); }
-footer .fn { font: 400 46px var(--f-script); }
+footer .fn { display: inline-block; font: 400 46px/1.1 var(--f-script); padding: .08em .5em .14em; }
 footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 0 0; }
 /* music: starts with the seal tap, a gold button turns it on/off */
 .music { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 60; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; color: #fff;
