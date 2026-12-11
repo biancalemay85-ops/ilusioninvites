@@ -193,7 +193,7 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 
 /* family: her parents and her madrina, written on a pearl card with a silver double rule */
 .famSec { padding-top: 10px; }
-.fam { position: relative; max-width: 340px; margin: 0 auto; padding: 38px 26px 40px; border-radius: 160px 160px 22px 22px; color: var(--navy);
+.fam { position: relative; max-width: 340px; margin: 30px auto 20px; padding: 64px 26px 46px; border-radius: 160px 160px 22px 22px; color: var(--navy);
   background: linear-gradient(170deg, rgba(255, 255, 255, .94), rgba(242, 245, 250, .9) 60%, rgba(228, 235, 244, .92));
   box-shadow: inset 0 0 0 1px #fff, inset 0 0 0 9px rgba(255, 255, 255, .5), inset 0 0 0 10px rgba(150, 166, 190, .55), inset 0 0 0 13px rgba(255, 255, 255, .4), inset 0 0 0 14px rgba(150, 166, 190, .35), 0 24px 44px rgba(20, 35, 60, .35); }
 .fam .kicker { color: #6F84A0; text-shadow: none; padding-top: 18px; }
@@ -201,6 +201,9 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 .fam .pn { margin: 0; font: 500 clamp(22px, 6.4vw, 26px)/1.25 var(--f-head); letter-spacing: .02em; color: #2F4766; }
 .fam .amp { display: block; font: 400 30px/1 var(--f-script); color: #7F93AD; margin: 2px 0; }
 .fam .md { margin-top: 8px; }
+.fam .ap { position: absolute; z-index: 2; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(28, 44, 72, .35)); }
+.fam .ap1 { width: 30%; left: -5%; top: -12%; rotate: 24deg; }
+.fam .ap2 { width: 23%; right: -3%; bottom: -11%; rotate: -150deg; }
 .gemRow { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 22px 0 4px; }
 .gemRow i { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, #A3B2C6); } .gemRow i + b + i { transform: scaleX(-1); }
 .gemRow b { width: 7px; height: 7px; rotate: 45deg; background: linear-gradient(135deg, #fff, #A9B8CB); box-shadow: 0 0 0 1px rgba(140, 158, 184, .6); }
@@ -440,6 +443,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
 
   <section class="famSec" id="famSec">
     <div class="fam reveal">
+      <img class="ap ap1" src="img/flores-vestido.webp" alt=""><img class="ap ap2" src="img/flores-vestido.webp" alt="">
       <div class="kicker">CON EL AMOR DE</div>
       <h2>Mis papás</h2>
       <p class="pn">Porfirio Juárez</p><span class="amp">&amp;</span><p class="pn">Alemania Rios</p>
@@ -554,7 +558,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
     map1: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('2da Iglesia Apostólica de la Fe en Cristo Jesús, Independencia 438, Niños Héroes, Colima'),
     map2: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Terraza Alicia, Villa de Álvarez, Colima'),
     evento: 'xv-azul', whatsapp: '', song: '',     // song: file in img/ (e.g. 'musica.mp3'); empty = silent, no button
-    fotos: ['retrato.webp', 'galeria-1.webp', 'galeria-2.webp', 'galeria-3.webp'],  // photo shoot goes here (any number)
+    fotos: ['retrato.webp'],  // photo shoot goes here (any number)
   };
   var API = 'https://script.google.com/macros/s/AKfycbwLSkVg670lTXk73S5B_zP-ay8Kpwj7xFRDBXJPta3QF27T_Jy1zRBG3t_n2oZhiuc/exec';
   var root = document.documentElement, $ = function (id) { return document.getElementById(id); }, q = new URLSearchParams(location.search);
@@ -719,6 +723,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
   function lay() { var N = CA.length; CA.forEach(function (b, i) { var o = ((i - cfi) % N + N) % N; if (o > N / 2) o -= N; var a = Math.abs(o); b.classList.toggle('c', o === 0); b.style.zIndex = 10 - a; b.style.opacity = a > 2 ? 0 : a === 2 ? .35 : 1; b.style.pointerEvents = a > 1 ? 'none' : ''; b.style.filter = a ? 'brightness(.65)' : ''; b.style.transform = 'translateX(' + (o * 52) + '%) translateZ(' + (-a * 160) + 'px) rotateY(' + (-o * 22) + 'deg) translateY(' + (a * 6) + '%)'; }); [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === cfi); }); }
   function go(i) { var n = (i + FOTOS.length) % FOTOS.length; if (n === cfi) return; cfi = n; lay(); buzz(5); var r = CA[cfi].getBoundingClientRect(); for (var s = 0; s < 3; s++) burst(r.left + Math.random() * r.width, r.top + Math.random() * r.height * .4, 6); }
   lay();
+  if (FOTOS.length < 2) { document.querySelector('.cfnav').style.display = 'none'; $('lbCount').style.display = 'none'; }
   $('cfPrev').addEventListener('click', function () { go(cfi - 1); }); $('cfNext').addEventListener('click', function () { go(cfi + 1); });
   var cx0 = null, cfMoved = false; cf.addEventListener('pointerdown', function (e) { cx0 = e.clientX; cfMoved = false; }); cf.addEventListener('pointerup', function (e) { if (cx0 != null && Math.abs(e.clientX - cx0) > 40) { cfMoved = true; go(cfi + (e.clientX < cx0 ? 1 : -1)); setTimeout(function () { cfMoved = false; }, 50); } cx0 = null; });
   $('lbClose').addEventListener('click', function (e) { e.stopPropagation(); lb.classList.remove('on'); });
