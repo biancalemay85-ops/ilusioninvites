@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/sello-ilusion-oro.webp">
+<title>Starlight Results Report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* Layout: a sample "morning after" report for Glow. Navy cover band, then one reading column of sections:
+   numbers at a glance → content → what guests said → sales leads → next year's list → the survey guests saw → why it matters.
+   Single light look by choice (a printed-style report); every color set explicitly. */
+:root{
+  --bg:#EEF1F6; --paper:#FFFFFF; --ink:#16213A; --ink2:#56607A; --muted:#8A93A8; --line:#E0E5EE;
+  --navy:#0B1A36; --navy2:#16305E; --bar:#1F3F7A; --barSoft:#C9D4EA; --gold:#A8783E; --goldL:#F3DDA8;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost','Helvetica Neue',Arial,sans-serif; --caps:Cinzel,Georgia,serif;
+  color-scheme:light;
+}
+body{background:var(--bg);color:var(--ink);font:400 15.5px/1.55 var(--sans)}
+.band{background:radial-gradient(ellipse at 85% -20%,#2A4B86,transparent 60%),linear-gradient(160deg,#0E2044,#081430);color:#EEF2FA}
+.in{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band .in{padding-block:28px 30px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ilu{display:flex;align-items:center;gap:10px}
+.ilu img{width:40px;height:40px}
+.ilu b{display:block;font:500 italic 22px/1 var(--serif);color:var(--goldL)}
+.ilu small{font:600 8.5px var(--caps);letter-spacing:.3em;color:#C9D6F2}
+.pill{padding:5px 12px;border-radius:99px;font:600 11px var(--sans);letter-spacing:.08em;color:var(--navy);background:var(--goldL)}
+.band .eyebrow{color:var(--goldL)}
+.band h1{font:500 clamp(34px,6.5vw,50px)/1.05 var(--serif);margin:4px 0 0;color:#fff;text-wrap:balance}
+.band h1 em{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;color:var(--goldL);font-size:1.15em}
+.band p{margin:0;color:#C9D6F2;max-width:64ch}
+main.in{padding-block:24px 56px;display:flex;flex-direction:column;gap:30px}
+section{display:flex;flex-direction:column;gap:12px}
+.eyebrow{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0}
+h2{font:600 clamp(26px,4.4vw,32px)/1.1 var(--serif);margin:0;text-wrap:balance}
+h2 em{font-style:italic;font-weight:500;color:var(--gold)}
+p{margin:0;color:var(--ink2);max-width:68ch}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+/* KPI tiles: the numbers are the point of this section */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi b{font:600 30px/1.05 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--ink2)}
+.kpi small{font-size:12px;color:var(--gold);font-weight:500}
+/* album */
+.album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.album img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.album .big{grid-column:span 2;grid-row:span 2}
+@media (max-width:560px){.album{grid-template-columns:repeat(3,minmax(0,1fr))}.album .big{grid-column:span 3;grid-row:span 1;aspect-ratio:16/9}}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.uses div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.uses b{display:block;font:600 17px/1.2 var(--serif);color:var(--ink)}
+.uses span{font-size:13.5px;color:var(--ink2)}
+/* bar charts: single series, one hue, value labels, hover tooltip */
+.chart{display:flex;flex-direction:column;gap:8px}
+.chart h3{font:600 16px var(--sans);margin:0;color:var(--ink)}
+.chart .sub{font-size:13px;color:var(--muted);margin-top:-4px}
+.row{display:grid;grid-template-columns:minmax(110px,32%) 1fr 48px;gap:10px;align-items:center;font-size:14px;position:relative}
+.row .lbl{color:var(--ink);min-width:0}
+.track{height:14px;border-radius:0 4px 4px 0;background:transparent;position:relative}
+.fill{height:100%;border-radius:0 4px 4px 0;background:var(--bar);min-width:2px}
+.row .v{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
+.row:hover .fill,.row:focus-within .fill{background:var(--navy2)}
+.tip{position:absolute;left:34%;top:-30px;padding:4px 9px;border-radius:8px;background:var(--navy);color:#fff;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:2}
+.row:hover .tip,.row:focus .tip{opacity:1}
+.row:focus{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.two{display:grid;gap:12px}
+@media (min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.hero-num{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hero-num b{font:600 46px/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.hero-num span{color:var(--ink2);font-size:14px}
+.quotes{display:grid;gap:10px}
+@media (min-width:760px){.quotes{grid-template-columns:repeat(3,1fr)}}
+.quotes blockquote{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;font:500 italic 17px/1.35 var(--serif);color:var(--ink)}
+.quotes cite{display:block;margin-top:8px;font:400 12.5px var(--sans);font-style:normal;color:var(--muted)}
+/* leads table */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:#F6F8FB}
+td.n{font-variant-numeric:tabular-nums;text-align:right}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:600;background:#E7EDF8;color:var(--navy2)}
+.tag.hot{background:#FBEBD2;color:#7A4E14}
+.money{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.money div{border-radius:14px;padding:14px;background:var(--navy);color:#C9D6F2}
+.money b{display:block;font:600 26px/1.1 var(--serif);color:#fff}
+.money span{font-size:13px}
+/* survey phone */
+.surv{display:grid;gap:18px;align-items:start}
+@media (min-width:760px){.surv{grid-template-columns:260px 1fr}}
+.phone{width:240px;max-width:100%;margin:0 auto;border-radius:30px;padding:7px;background:linear-gradient(145deg,#3a3d46,#121318 45%,#2b2d34)}
+.scr{border-radius:24px;overflow:hidden;background:#0B1A36;color:#EEF2FA;aspect-ratio:9/18.5;display:flex;flex-direction:column}
+.scr .ph{height:30%;background:url(img/marquee-on.webp) center 55%/cover;position:relative}
+.scr .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0B1A36)}
+.scr .bd{padding:10px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.scr .k{font:600 8px var(--caps);letter-spacing:.24em;color:var(--goldL)}
+.scr h4{margin:0;font:500 18px/1.15 var(--serif);color:#fff}
+.scr .q{font-size:11.5px;color:#C9D6F2}
+.stars{display:flex;gap:5px;color:var(--goldL);font-size:20px;letter-spacing:0}
+.opts{display:flex;flex-wrap:wrap;gap:5px}
+.opts span{padding:4px 9px;border-radius:99px;font-size:10.5px;box-shadow:inset 0 0 0 1px rgba(201,214,242,.35);color:#EEF2FA}
+.opts span.on{background:var(--goldL);color:var(--navy);box-shadow:none;font-weight:600}
+.prize{margin-top:auto;padding:9px 10px;border-radius:12px;background:rgba(243,221,168,.12);box-shadow:inset 0 0 0 1px rgba(243,221,168,.5);font-size:10.5px;color:var(--goldL);text-align:center}
+.prize b{display:block;font:600 13px var(--serif);color:#fff}
+ol.qs{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px;counter-reset:q}
+ol.qs li{counter-increment:q;display:grid;grid-template-columns:28px 1fr;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+ol.qs li::before{content:counter(q);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--goldL);font:600 11.5px var(--sans)}
+ol.qs b{display:block;font-weight:600;color:var(--ink);font-size:14.5px}
+ol.qs span{font-size:13px;color:var(--ink2)}
+ol.qs em{font-style:normal;color:var(--gold);font-weight:500}
+.reward{display:grid;gap:10px}
+@media (min-width:760px){.reward{grid-template-columns:repeat(3,1fr)}}
+.reward div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.reward b{display:block;font:600 17px/1.2 var(--serif)}
+.reward span{font-size:13px;color:var(--ink2)}
+.why{display:grid;gap:10px}
+@media (min-width:760px){.why{grid-template-columns:1fr 1fr}}
+.why>div{display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.why i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--goldL);font:600 13px var(--sans);font-style:normal}
+.why b{display:block;font:600 17px/1.2 var(--serif)}
+.why span{font-size:13.5px;color:var(--ink2)}
+.note{font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band"><div class="in">
+  <div class="top">
+    <div class="ilu"><img src="img/sello-ilusion-oro.webp" alt=""><div><b>Ilusión</b><small>INVITES</small></div></div>
+    <span class="pill">SAMPLE REPORT · EXAMPLE NUMBERS</span>
+  </div>
+  <p class="eyebrow">For Glow The Event Store · delivered January 8, 2027</p>
+  <h1><em>Starlight</em> 2026, the night in numbers</h1>
+  <p>This is what Glow would receive one week after the gala: how guests used their invitation, the content they created, what they thought, and who wants to book with Glow next. The numbers below are examples to show the format.</p>
+</div></header>
+
+<main class="in">
+
+<section>
+  <p class="eyebrow">At a glance</p>
+  <h2>From the invitation <em>to January 1</em></h2>
+  <div class="kpis">
+    <div class="kpi"><b>420</b><span>Invitations sent</span><small>every ticket holder</small></div>
+    <div class="kpi"><b>94%</b><span>Opened their invitation</span><small>395 guests</small></div>
+    <div class="kpi"><b>2 min 40 s</b><span>Average time on it</span><small>most opened it twice</small></div>
+    <div class="kpi"><b>31</b><span>Upgraded to Full Gala</span><small>from the invitation</small></div>
+    <div class="kpi"><b>58</b><span>New tickets from "bring friends"</span><small>shared links</small></div>
+    <div class="kpi"><b>1,248</b><span>Photos &amp; videos shared</span><small>by 212 guests</small></div>
+    <div class="kpi"><b>236</b><span>Survey answers</span><small>56% of guests</small></div>
+    <div class="kpi"><b>184</b><span>On the NYE 2027 early list</span><small>first buyers next year</small></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">1 · Content for Glow's marketing</p>
+  <h2>Hundreds of real photos, <em>taken by the guests</em></h2>
+  <p>Every guest who scanned the table QR added photos and videos to one album. Glow gets all of it, plus ready-to-post pieces, so next year's gala sells itself with real faces from this one.</p>
+  <div class="album">
+    <img class="big" src="img/m-selfie.jpg" alt="Guests in the Starlight photo frame">
+    <img src="img/marquee-on.webp" alt="2027 marquee lights">
+    <img src="img/hero.jpg" alt="Champagne toast">
+    <img src="img/salon.webp" alt="The gala room in blue light">
+    <img src="img/m-mesa.jpg" alt="Table card with QR">
+    <img src="img/m-pantalla.jpg" alt="The screen in the room">
+    <img src="img/m-letrero.jpg" alt="Welcome sign">
+    <img src="img/m-pieza.jpg" alt="VIP pass">
+    <img src="img/copo-1.webp" alt="Crystal snowflake décor" style="background:#0B1A36">
+  </div>
+  <div class="uses">
+    <div><b>3 recap reels</b><span>Made from guest videos, ready for Instagram, Facebook and TikTok on January 1.</span></div>
+    <div><b>40 best photos</b><span>Picked and colour-matched for the website, ads and the 2027 ticket page.</span></div>
+    <div><b>Sponsor proof</b><span>How many photos carried the frame, to show sponsors what their logo reached.</span></div>
+    <div><b>Permission included</b><span>Guests agree, when they upload, that Glow may share their photos.</span></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">2 · What guests said</p>
+  <h2>Honest feedback, <em>the day after</em></h2>
+  <div class="two">
+    <div class="card">
+      <div class="hero-num"><b>4.7</b><span>out of 5, average rating of the night (236 answers)</span></div>
+      <div class="chart" id="cRating" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="hero-num"><b>91%</b><span>would come back for NYE 2027</span></div>
+      <div class="chart" id="cBack" style="margin-top:10px"></div>
+    </div>
+    <div class="card"><div class="chart" id="cBest"></div></div>
+    <div class="card"><div class="chart" id="cFix"></div></div>
+  </div>
+  <div class="quotes">
+    <blockquote>"The room was unreal. Felt like walking into a snow globe."<cite>Full Gala guest</cite></blockquote>
+    <blockquote>"Loved getting my pass and the schedule ahead of time, no guessing."<cite>Party-only guest</cite></blockquote>
+    <blockquote>"Coat check line was long at midnight, everything else was perfect."<cite>Full Gala guest</cite></blockquote>
+  </div>
+  <p class="note">Example answers written for this sample.</p>
+</section>
+
+<section>
+  <p class="eyebrow">3 · New business for Glow</p>
+  <h2>Guests who are planning <em>their own event</em></h2>
+  <p>One question in the survey asks what guests are planning in 2027 and whether Glow may contact them. Each "yes" goes to Glow's sales team as a warm lead, with the date and size of the event.</p>
+  <div class="two">
+    <div class="card"><div class="chart" id="cPlan"></div></div>
+    <div class="money">
+      <div><b>97</b><span>guests said "Glow may contact me"</span></div>
+      <div><b>23</b><span>weddings in 2027, with their dates</span></div>
+      <div><b>18</b><span>company holiday parties to quote</span></div>
+      <div><b>11</b><span>want Glow Gardens for a group</span></div>
+    </div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Guest</th><th>Planning</th><th>When</th><th class="n">Guests</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Jordan L.</td><td><span class="tag hot">Wedding</span></td><td>Aug 2027</td><td class="n">160</td><td>"Want the same blue lighting"</td></tr>
+      <tr><td>Priya S.</td><td><span class="tag hot">Corporate holiday party</span></td><td>Dec 2027</td><td class="n">220</td><td>Works in HR at a Halifax firm</td></tr>
+      <tr><td>Marc B.</td><td><span class="tag">Milestone birthday</span></td><td>May 2027</td><td class="n">80</td><td>Tent and dance floor</td></tr>
+      <tr><td>Erin K.</td><td><span class="tag">Glow Gardens group</span></td><td>Nov 2027</td><td class="n">45</td><td>Team outing</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Example rows. Only guests who tick "Glow may contact me" appear here.</p>
+</section>
+
+<section>
+  <p class="eyebrow">4 · Where tickets came from</p>
+  <h2>Know what <em>actually sells</em></h2>
+  <div class="two">
+    <div class="card"><div class="chart" id="cHeard"></div></div>
+    <div class="card"><div class="chart" id="cWhen"></div></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">5 · What the guest sees</p>
+  <h2>A 30-second survey, <em>with a reward</em></h2>
+  <div class="surv">
+    <div class="phone"><div class="scr">
+      <div class="ph"></div>
+      <div class="bd">
+        <span class="k">STARLIGHT · THANK YOU</span>
+        <h4>Happy New Year, Alex. How was your night?</h4>
+        <div class="stars" aria-label="Five stars">★★★★★</div>
+        <span class="q">Your favourite moment</span>
+        <div class="opts"><span>The band</span><span class="on">The décor</span><span>Countdown</span><span>Dinner</span></div>
+        <span class="q">Planning an event in 2027?</span>
+        <div class="opts"><span class="on">Wedding</span><span>Work party</span><span>Birthday</span><span>No</span></div>
+        <div class="prize"><b>You're in the draw</b>for 2 tickets to NYE 2027</div>
+      </div>
+    </div></div>
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+      <p>It arrives on January 1 with the album and the reel, so guests open it while the night is still fresh. Eight short questions, mostly taps. These are the questions, and why each one matters to Glow:</p>
+      <ol class="qs">
+        <li><div><b>How was your night? (1–5 stars)</b><span>The headline number for Glow, sponsors and the Hall of Fame. <em>Proof of quality.</em></span></div></li>
+        <li><div><b>What was your favourite moment?</b><span>Band, décor, countdown, dinner, photo spots. <em>Tells Glow what to keep and promote.</em></span></div></li>
+        <li><div><b>What one thing would make it better?</b><span>Coat check, bar, parking, music. <em>Fixes problems before 2027.</em></span></div></li>
+        <li><div><b>Will you come back for NYE 2027?</b><span>Yes, maybe, no. <em>Yes joins the early list for first access to tickets.</em></span></div></li>
+        <li><div><b>How did you hear about the gala?</b><span>Instagram, Facebook, a friend, Glow Gardens, Showpass. <em>Shows where to spend on ads.</em></span></div></li>
+        <li><div><b>Are you planning an event in 2027?</b><span>Wedding, work party, birthday, Glow Gardens group, with month and guest count. <em>Sales leads for Glow.</em></span></div></li>
+        <li><div><b>May Glow contact you about it?</b><span>A clear yes or no. <em>Keeps every lead consented.</em></span></div></li>
+        <li><div><b>Anything you'd like to tell Glow?</b><span>Free text. <em>The quotes Glow can use, with permission.</em></span></div></li>
+      </ol>
+    </div>
+  </div>
+  <p class="eyebrow" style="margin-top:6px">The reward is Glow's choice</p>
+  <div class="reward">
+    <div><b>Draw for 2 tickets to NYE 2027</b><span>Costs Glow two seats and brings back the most answers.</span></div>
+    <div><b>Early-bird code for everyone</b><span>For example $15 off NYE 2027, only for those who answer.</span></div>
+    <div><b>Free Glow Gardens pass</b><span>A family pass for next season, which also brings them to Glow's other event.</span></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Why this matters</p>
+  <h2>What Glow gains <em>from one night</em></h2>
+  <div class="why">
+    <div><i>1</i><div><b>More tickets this year</b><span>Upgrades to Full Gala and "bring your friends" links sell seats Glow would not have sold.</span></div></div>
+    <div><i>2</i><div><b>A head start on 2027</b><span>184 people waiting for tickets before they're even announced.</span></div></div>
+    <div><i>3</i><div><b>New clients for the rental side</b><span>Weddings, work parties and birthdays from guests who already loved Glow's work.</span></div></div>
+    <div><i>4</i><div><b>Marketing that costs nothing</b><span>Real guest photos, reels and quotes, with permission to share.</span></div></div>
+    <div><i>5</i><div><b>Proof for sponsors</b><span>Ratings, reach and photo numbers to sell 2027 sponsorships at a higher price.</span></div></div>
+    <div><i>6</i><div><b>A smoother night</b><span>Guests knew the times, parking and dress code, and the door went faster with the QR pass.</span></div></div>
+  </div>
+  <p class="note">Sample report prepared by Ilusión Invites for Glow The Event Store. All numbers, names and answers are examples.</p>
+</section>
+</main>
+
+<script>
+// Single-series horizontal bars: one hue, value label at the end, hover/focus tooltip.
+function bars(id, title, sub, rows, unit) {
+  var max = Math.max.apply(null, rows.map(function (r) { return r[1]; }));
+  var el = document.getElementById(id);
+  el.innerHTML = '<h3>' + title + '</h3>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + rows.map(function (r) {
+    var w = Math.max(1, Math.round(r[1] / max * 100));
+    return '<div class="row" tabindex="0"><span class="lbl">' + r[0] + '</span><div class="track"><div class="fill" style="width:' + w + '%"></div></div><span class="v">' + r[1] + (unit || '') + '</span><span class="tip">' + r[0] + ': ' + r[1] + (unit || '') + (r[2] ? ' · ' + r[2] : '') + '</span></div>';
+  }).join('');
+}
+bars('cRating', 'Rating of the night', 'Number of answers', [['5 stars', 172], ['4 stars', 49], ['3 stars', 11], ['2 stars', 3], ['1 star', 1]]);
+bars('cBack', 'Coming back for NYE 2027?', 'Share of answers', [['Yes', 78, 'joined the early list'], ['Maybe', 13], ['No', 9]], '%');
+bars('cBest', 'Favourite moment', 'Guests could pick two', [['The décor', 141], ['Shameless, live', 118], ['Midnight countdown', 97], ['Photo spots', 64], ['Dinner stations', 52]]);
+bars('cFix', 'One thing to improve', 'Number of mentions', [['Coat check at midnight', 46], ['Bar wait', 38], ['Finding the entrance', 21], ['Music volume', 12], ['Nothing', 88]]);
+bars('cPlan', 'Planning an event in 2027?', 'Guests who answered yes, by type', [['Birthday or milestone', 34], ['Wedding', 23], ['Work holiday party', 18], ['Glow Gardens group', 11], ['Fundraiser or gala', 6]]);
+bars('cHeard', 'How guests heard about the gala', 'Share of answers', [['Instagram', 34], ['A friend', 27], ['Facebook', 18], ['Glow Gardens', 12], ['Showpass', 9]], '%');
+bars('cWhen', 'When the invitation was opened', 'Share of first opens', [['Same day as the email', 61], ['Within 3 days', 22], ['The reminder (Dec 30)', 11], ['On the day', 6]], '%');
+</script>
