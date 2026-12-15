@@ -299,6 +299,32 @@ html.locked .addtix{display:none}
 .quote span{display:block;margin-top:12px;font:600 9.5px var(--caps);letter-spacing:.26em;color:var(--ink2)}
 
 /* 08 · photo frame */
+.fprev{position:relative;display:block;width:78%;margin:4px auto 0;padding:0;border:0;background:none;cursor:pointer;transform:rotate(-2deg);transition:transform .5s var(--ease)}
+.fprev:hover{transform:rotate(0)}
+.fprev canvas{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 30px 50px -22px rgba(0,0,0,.95)}
+.fprev .camico{position:absolute;right:-10px;top:-10px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#2A1A07;background:linear-gradient(180deg,#F6E0B0,#C29554);box-shadow:0 8px 20px -6px rgba(0,0,0,.8)}
+.fprev .camico svg{width:24px;height:24px}
+#photocam{position:fixed;inset:0;z-index:100;background:#03050c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(14px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
+#photocam .stage{position:relative;width:min(100%,calc((100vh - 150px) * .8));width:min(100%,calc((100svh - 150px) * .8));aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#0A1430}
+#photocam video,#photocam #shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#photocam video.mirror{transform:scaleX(-1)}
+#photocam #overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#photocam .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#photocam .flash.go{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+#photocam .camerr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px;text-align:center;background:rgba(5,8,20,.85)}
+#photocam .camerr b{font:500 22px var(--serif);color:#fff}
+#photocam .camerr span{font-size:13.5px;color:var(--ink2)}
+.cbar{display:flex;align-items:center;justify-content:center;gap:34px;width:100%;max-width:420px}
+#afterBar{gap:12px}
+#afterBar .btn{flex:1}
+.cround{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.1);cursor:pointer}
+.cround svg{width:22px;height:22px}
+#shutter{width:76px;height:76px;border-radius:50%;border:3px solid #E3C48C;background:none;padding:5px;cursor:pointer}
+#shutter i{display:block;width:100%;height:100%;border-radius:50%;background:linear-gradient(180deg,#F6E0B0,#C29554);transition:transform .15s}
+#shutter:active i{transform:scale(.88)}
+html.camopen,html.camopen body{overflow:hidden}
+html.camopen .addtix,html.camopen .sample{display:none}
 .frame{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center}
 .frame img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:3px;box-shadow:0 0 0 5px #F8F4EC,0 0 0 6px rgba(169,126,62,.6),0 20px 30px -14px rgba(0,0,0,.8);transform:rotate(-3deg)}
 .frame b{display:block;font:500 22px/1.15 var(--serif);color:#fff}
@@ -478,16 +504,13 @@ html.locked .sample{display:none}
     <div class="quote"><q><b>$5 from every ticket</b> and every coat check donation supports the Nova Scotia Sport Hall of Fame.</q><span>YOUR HOST · BRUCE RAINNIE, CBC SPORTS</span></div>
   </section>
 
-  <section class="sec reveal">
-    <div class="num">IX · ON THE NIGHT</div>
-    <div class="frame">
-      <img src="img/m-selfie.jpg" alt="Two guests in a selfie with the gold Starlight photo frame">
-      <div>
-        <b>Your Starlight photo frame</b>
-        <p>Take your photos with the gala's gold frame, right from this invitation, and keep them. Share your favourite with Glow to enter the draw for 2 tickets to NYE 2027.</p>
-        <span class="soon">OPENS DEC 31 · 6:30 PM</span>
-      </div>
-    </div>
+  <section class="sec reveal" id="photoSec">
+    <div class="num">IX · YOUR PHOTO FRAME</div>
+    <h2>Your night, <em>framed</em></h2>
+    <p class="lead">Take your photos with the gala's gold frame and keep them. Try it right now.</p>
+    <button class="fprev" id="tryCam" type="button" aria-label="Open the camera with the Starlight frame"><canvas id="framePrev" width="1080" height="1350"></canvas><span class="camico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></span></button>
+    <button class="btn" id="tryCam2" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Try it now</button>
+    <p class="small">On December 31, share your favourite with Glow to enter the draw for 2 tickets to NYE 2027.</p>
   </section>
 
   <footer>
@@ -498,6 +521,25 @@ html.locked .sample{display:none}
   </footer>
 </main>
 <a class="addtix tix" id="addtix" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z"/><path d="M12 9v6M9 12h6"/></svg><span id="addtixTxt">Add a ticket</span></a>
+<div id="photocam" hidden role="dialog" aria-modal="true" aria-label="Starlight photo frame">
+  <div class="stage" id="stage">
+    <video id="vid" playsinline muted autoplay></video>
+    <img id="shot" alt="Your Starlight photo" hidden>
+    <canvas id="overlay" width="1080" height="1350"></canvas>
+    <div class="flash" id="flash"></div>
+    <div class="camerr" id="camErr" hidden><b>The camera didn't open</b><span>Your browser may have blocked it. You can choose a photo instead.</span><button class="btn" id="pickPhoto" type="button">Choose a photo</button></div>
+  </div>
+  <div class="cbar" id="liveBar">
+    <button class="cround" id="camClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button id="shutter" type="button" aria-label="Take the photo"><i></i></button>
+    <button class="cround" id="flipCam" type="button" aria-label="Switch camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2M14.5 9.5V11H13M9.5 16.5V15H11"/></svg></button>
+  </div>
+  <div class="cbar" id="afterBar" hidden>
+    <button class="btn line" id="retake" type="button">Retake</button>
+    <button class="btn" id="saveShot" type="button">Save photo</button>
+  </div>
+  <input type="file" accept="image/*" id="camFile" hidden>
+</div>
 <div class="sample">Sample for Glow · details from the public ticket page</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -710,6 +752,72 @@ html.locked .sample{display:none}
     var watch = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
       addtix.classList.toggle('away', Object.keys(seen).some(function (k) { return seen[k]; })); });
     ['join', 'bring', 'tonight', 'upsell'].forEach(function (id) { var el = $(id); if (el && !el.hidden) watch.observe(el); }); }
+
+  // ---- IX · the Starlight photo frame: works right now, in the invitation ----
+  // Sponsors: put each sponsor's logo file here (white or gold logos on transparent look best). Empty = sample slots.
+  var SPONSORS = [];
+  var FW = 1080, FH = 1350, sponsorImgs = [];
+  SPONSORS.forEach(function (u) { var im = new Image(); im.src = u; sponsorImgs.push(im); });
+  function spaced(c, text, x, y, sp) { var w = 0, i; for (i = 0; i < text.length; i++) w += c.measureText(text[i]).width + (i < text.length - 1 ? sp : 0);
+    var cx0 = x - w / 2; c.textAlign = 'left'; for (i = 0; i < text.length; i++) { c.fillText(text[i], cx0, y); cx0 += c.measureText(text[i]).width + sp; } c.textAlign = 'center'; }
+  function star(c, x, y, r) { c.beginPath(); for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r * .28 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); c.fill(); }
+  function goldGrad(c, x0, y0, x1, y1) { var g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#FBEBC6'); g.addColorStop(.45, '#E3C48C'); g.addColorStop(.7, '#B8894A'); g.addColorStop(1, '#F1D9A6'); return g; }
+  function drawFrame(c) {
+    var W = FW, H = FH; c.save();
+    var top = c.createLinearGradient(0, 0, 0, 190); top.addColorStop(0, 'rgba(4,7,18,.7)'); top.addColorStop(1, 'rgba(4,7,18,0)'); c.fillStyle = top; c.fillRect(0, 0, W, 190);
+    var bot = c.createLinearGradient(0, H - 470, 0, H); bot.addColorStop(0, 'rgba(4,7,18,0)'); bot.addColorStop(.45, 'rgba(4,7,18,.72)'); bot.addColorStop(1, 'rgba(4,7,18,.94)'); c.fillStyle = bot; c.fillRect(0, H - 470, W, 470);
+    c.lineWidth = 30; c.strokeStyle = goldGrad(c, 0, 0, W, H); c.strokeRect(15, 15, W - 30, H - 30);
+    c.lineWidth = 2.5; c.strokeStyle = 'rgba(243,221,174,.85)'; c.strokeRect(46, 46, W - 92, H - 92);
+    c.fillStyle = '#FBEBC6'; [[46, 46], [W - 46, 46], [46, H - 46], [W - 46, H - 46]].forEach(function (p) { star(c, p[0], p[1], 22); });
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#F3D9A6'; c.font = '600 25px Cinzel, Georgia, serif'; spaced(c, 'GLOW THE EVENT STORE', W / 2, 112, 9);
+    c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 18; c.fillStyle = goldGrad(c, 0, H - 400, 0, H - 250); c.font = '400 168px "Pinyon Script", cursive'; c.fillText('Starlight', W / 2, H - 262);
+    c.shadowBlur = 8; c.fillStyle = '#FFFFFF'; c.font = '500 27px Cinzel, Georgia, serif'; spaced(c, "NEW YEAR'S EVE GALA · 2026 → 2027", W / 2, H - 205, 7);
+    c.shadowBlur = 0; c.strokeStyle = 'rgba(227,196,140,.55)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(150, H - 170); c.lineTo(W - 150, H - 170); c.stroke();
+    c.fillStyle = 'rgba(243,221,174,.85)'; c.font = '600 17px Cinzel, Georgia, serif'; spaced(c, 'WITH THANKS TO OUR SPONSORS', W / 2, H - 136, 6);
+    var n = Math.max(3, sponsorImgs.length), bw = 200, bh = 58, gap = 26, x0 = W / 2 - (n * bw + (n - 1) * gap) / 2, y0 = H - 116;
+    for (var i = 0; i < n; i++) { var x = x0 + i * (bw + gap), im = sponsorImgs[i];
+      if (im && im.complete && im.naturalWidth) { var k = Math.min(bw / im.naturalWidth, bh / im.naturalHeight); c.drawImage(im, x + (bw - im.naturalWidth * k) / 2, y0 + (bh - im.naturalHeight * k) / 2, im.naturalWidth * k, im.naturalHeight * k); }
+      else { c.strokeStyle = 'rgba(243,221,174,.5)'; c.setLineDash([6, 6]); c.lineWidth = 1.5; c.strokeRect(x, y0, bw, bh); c.setLineDash([]); c.fillStyle = 'rgba(243,221,174,.75)'; c.font = '600 15px Cinzel, Georgia, serif'; spaced(c, 'SPONSOR LOGO', x + bw / 2, y0 + 36, 4); } }
+    c.restore(); }
+  function cover(c, src, sw, sh, mirror) { var k = Math.max(FW / sw, FH / sh), w = sw * k, h = sh * k; c.save(); if (mirror) { c.translate(FW, 0); c.scale(-1, 1); } c.drawImage(src, (FW - w) / 2, (FH - h) / 2, w, h); c.restore(); }
+  var fontsReady = (D.fonts && D.fonts.load) ? Promise.all([D.fonts.load('168px "Pinyon Script"'), D.fonts.load('600 25px Cinzel'), D.fonts.load('500 27px Cinzel')]).catch(function () {}) : Promise.resolve();
+  var prev = $('framePrev'), selfie = new Image(); selfie.src = 'img/m-selfie.jpg';
+  function drawPrev() { var c = prev.getContext('2d'); c.clearRect(0, 0, FW, FH); if (selfie.naturalWidth) cover(c, selfie, selfie.naturalWidth, selfie.naturalHeight, false); drawFrame(c); }
+  Promise.all([fontsReady, ready(selfie)]).then(drawPrev);
+  sponsorImgs.forEach(function (im) { im.onload = drawPrev; });
+
+  var camEl = $('photocam'), vid = $('vid'), shot = $('shot'), stream = null, facing = 'user', lastBlob = null, lastUrl = null;
+  function stopCam() { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+  function startCam() {
+    stopCam(); $('camErr').hidden = true;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('camErr').hidden = false; return; }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1440 }, height: { ideal: 1800 } }, audio: false }).then(function (st) {
+      stream = st; vid.srcObject = st; vid.classList.toggle('mirror', facing === 'user'); vid.play().catch(function () {});
+    }).catch(function () { $('camErr').hidden = false; });
+  }
+  function live() { shot.hidden = true; vid.hidden = false; $('liveBar').hidden = false; $('afterBar').hidden = true; }
+  function openCam() { fontsReady.then(function () { var o = $('overlay').getContext('2d'); o.clearRect(0, 0, FW, FH); drawFrame(o); });
+    camEl.hidden = false; H.classList.add('camopen'); live(); startCam(); }
+  function closeCam() { stopCam(); camEl.hidden = true; H.classList.remove('camopen'); }
+  function finish2(cv) { cv.toBlob(function (b) { lastBlob = b; if (lastUrl) URL.revokeObjectURL(lastUrl); lastUrl = URL.createObjectURL(b); shot.src = lastUrl;
+    shot.hidden = false; vid.hidden = true; $('liveBar').hidden = true; $('afterBar').hidden = false; stopCam(); }, 'image/jpeg', .92); }
+  function compose(src, sw, sh, mirror) { var cv = D.createElement('canvas'); cv.width = FW; cv.height = FH; var c = cv.getContext('2d');
+    cover(c, src, sw, sh, mirror); drawFrame(c); finish2(cv); }
+  $('tryCam').addEventListener('click', openCam); $('tryCam2').addEventListener('click', openCam);
+  $('camClose').addEventListener('click', closeCam);
+  $('flipCam').addEventListener('click', function () { facing = facing === 'user' ? 'environment' : 'user'; startCam(); });
+  $('shutter').addEventListener('click', function () { if (!stream || !vid.videoWidth) return;
+    var f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+    compose(vid, vid.videoWidth, vid.videoHeight, facing === 'user'); });
+  $('retake').addEventListener('click', function () { live(); startCam(); });
+  $('pickPhoto').addEventListener('click', function () { $('camFile').click(); });
+  $('camFile').addEventListener('change', function () { var f = this.files && this.files[0]; if (!f) return; var im = new Image();
+    im.onload = function () { $('camErr').hidden = true; compose(im, im.naturalWidth, im.naturalHeight, false); }; im.src = URL.createObjectURL(f); this.value = ''; });
+  $('saveShot').addEventListener('click', function () { if (!lastBlob) return;
+    var file = new File([lastBlob], 'starlight-photo.jpg', { type: 'image/jpeg' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: 'Starlight NYE Gala' }).catch(function () {}); return; }
+    var a = D.createElement('a'); a.href = lastUrl; a.download = 'starlight-photo.jpg'; D.body.appendChild(a); a.click(); a.remove(); });
+  D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !camEl.hidden) closeCam(); });
 
   // ---- enter again ----
   $('again').addEventListener('click', function () {
