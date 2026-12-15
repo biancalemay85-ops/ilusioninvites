@@ -165,6 +165,28 @@ h2 em{font-style:italic;color:var(--gold)}
 .friends p{margin:0;font-size:14px;color:var(--ink2)}
 .friends .eb{font:600 10px var(--caps);letter-spacing:.24em;color:var(--gold)}
 #copied{font-size:12.5px;color:var(--gold);min-height:1em}
+.friends .fine{font-size:12px;color:var(--ink2);opacity:.85}
+.friends .who{display:flex;justify-content:center;margin:2px 0}
+.friends .who i{width:34px;height:34px;margin:0 -5px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--sans);font-style:normal;color:#2E1C08;background:linear-gradient(180deg,#F7DDA4,#C4914D);box-shadow:0 0 0 2px #12224A}
+.friends .who i.add{background:#12224A;color:var(--gold);box-shadow:0 0 0 2px #12224A,inset 0 0 0 1.5px var(--gold)}
+/* ticket choice (friend view) */
+.tix2{display:grid;gap:10px}
+.tk{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border-radius:16px;padding:14px 16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.tk.best{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.tk small{grid-column:1/-1;font:600 9.5px var(--caps);letter-spacing:.2em;color:var(--gold)}
+.tk b{font:600 22px/1.1 var(--serif);color:#fff}
+.tk em{font-style:normal;font:600 11px var(--sans);letter-spacing:.08em;color:var(--ice);white-space:nowrap}
+.tk span{grid-column:1/-1;font-size:13.5px;line-height:1.4;color:var(--ink2)}
+/* tonight bar + floating ticket button */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));background:linear-gradient(90deg,#1F3B78,#0F1E44);box-shadow:0 1px 0 rgba(230,195,131,.45),0 10px 24px -12px rgba(0,0,0,.7)}
+.topbar div{font-size:12.5px;line-height:1.3;color:var(--ink)}
+.topbar b{display:block;font:600 10px var(--caps);letter-spacing:.22em;color:var(--gold)}
+.topbar .btn{padding:9px 14px;font-size:11.5px;white-space:nowrap}
+.addtix{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom,0px) + 50px);z-index:41;display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;text-decoration:none;
+  font:600 12px var(--sans);letter-spacing:.06em;color:#2E1C08;background:linear-gradient(180deg,#F7DDA4,#E2B26E 55%,#C4914D);box-shadow:0 12px 28px -8px rgba(0,0,0,.75),0 0 0 1px rgba(255,236,190,.5);transition:opacity .4s,transform .4s}
+.addtix svg{width:16px;height:16px}
+.addtix.away{opacity:0;transform:translateY(10px);pointer-events:none}
+html.locked .addtix{display:none}
 footer{text-align:center;padding:24px 18px 10px;display:flex;flex-direction:column;gap:10px;align-items:center}
 footer .glow{font:600 11px var(--caps);letter-spacing:.3em;color:#fff}
 footer small{font-size:12px;color:var(--ink2);max-width:34ch}
@@ -211,6 +233,10 @@ html.locked .sample{display:none}
 
 <!-- ============ INSIDE ============ -->
 <main id="inside">
+  <div class="topbar" id="tonight" hidden>
+    <div><b>TONIGHT ✦ STARLIGHT</b><span id="tonightTxt">Last tickets · Party-only doors 9 pm</span></div>
+    <a class="btn tix" target="_blank" rel="noopener">Get tickets</a>
+  </div>
   <section class="hero">
     <canvas id="stars"></canvas>
     <span class="pres">GLOW THE EVENT STORE PRESENTS</span>
@@ -225,7 +251,18 @@ html.locked .sample{display:none}
     <span class="scrollcue">Scroll for your night ↓</span>
   </section>
 
-  <section class="sheet">
+  <section class="sheet" id="join" hidden>
+    <p class="eyebrow">JOIN <span class="gfrom">ALEX</span></p>
+    <h2>Pick your ticket, <em>in one tap</em></h2>
+    <div class="tix2">
+      <div class="tk best"><small>FULL GALA EXPERIENCE</small><b>The whole night</b><em>FROM 6:30 PM</em><span>Champagne reception, dinner by Scanway, Shameless live, the DJ and the midnight countdown.</span></div>
+      <div class="tk"><small>PARTY-ONLY</small><b>The party</b><em>FROM 9:00 PM</em><span>Shameless live, the DJ, party favours and the countdown to 2027.</span></div>
+    </div>
+    <a class="btn tix" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z"/><path d="M12 9v6M9 12h6"/></svg>Get my ticket</a>
+    <p class="small" id="joinNote">Secure checkout on Showpass, in about a minute. $5 from every ticket supports the Nova Scotia Sport Hall of Fame.</p>
+  </section>
+
+  <section class="sheet" id="passSec">
     <p class="eyebrow">YOUR PASS</p>
     <h2>Show this <em>at the door</em></h2>
     <div class="pass">
@@ -242,6 +279,21 @@ html.locked .sample{display:none}
       <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=7101+Chebucto+Rd+Halifax+NS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Directions</a>
     </div>
     <p class="small">We'll send you a reminder on December 30 and on the day.</p>
+  </section>
+
+  <section class="sheet" id="bring">
+    <div class="friends">
+      <span class="eb" id="bringEb">TICKETS STILL AVAILABLE</span>
+      <div class="who" aria-hidden="true"><i class="ginit">A</i><i class="add">+1</i></div>
+      <b id="bringTitle">Who's coming with you?</b>
+      <p id="bringTxt">Midnight is better together. Get their ticket in one tap, or send them your invitation so they can join you.</p>
+      <div class="btns" style="width:100%">
+        <a class="btn tix" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z"/><path d="M12 9v6M9 12h6"/></svg>Get a ticket</a>
+        <button class="btn line" id="share" type="button">Invite a friend</button>
+      </div>
+      <span class="fine">No searching: it opens the Starlight checkout directly.</span>
+      <span id="copied" aria-live="polite"></span>
+    </div>
   </section>
 
   <section class="sheet">
@@ -264,7 +316,7 @@ html.locked .sample{display:none}
     </div>
     <div class="panel upsell" id="upsell" hidden>
       <p class="sub">Your Party-only ticket starts at 9:00 pm. Dinner and the champagne reception come with the Full Gala Experience.</p>
-      <a class="btn" href="https://www.showpass.com/glownye26/" target="_blank" rel="noopener">Upgrade to the Full Gala</a>
+      <a class="btn tix" target="_blank" rel="noopener">Upgrade to the Full Gala</a>
     </div>
   </section>
 
@@ -314,19 +366,6 @@ html.locked .sample{display:none}
     </div>
   </section>
 
-  <section class="sheet">
-    <div class="friends">
-      <span class="eb">TICKETS STILL AVAILABLE</span>
-      <b>Bring your favourite people</b>
-      <p>Midnight is better together. Send them the link before the gala sells out.</p>
-      <div class="btns" style="width:100%">
-        <a class="btn" href="https://www.showpass.com/glownye26/" target="_blank" rel="noopener">Get tickets</a>
-        <button class="btn line" id="share" type="button">Copy the link</button>
-      </div>
-      <span id="copied" aria-live="polite"></span>
-    </div>
-  </section>
-
   <footer>
     <span class="glow">GLOW · THE EVENT STORE</span>
     <small>Starlight Holiday New Year's Eve Gala, in support of the Nova Scotia Sport Hall of Fame.</small>
@@ -334,6 +373,7 @@ html.locked .sample{display:none}
     <span class="ilu"><img src="img/sello-ilusion-oro.webp" alt="">Invitation by Ilusión Invites</span>
   </footer>
 </main>
+<a class="addtix tix" id="addtix" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z"/><path d="M12 9v6M9 12h6"/></svg><span id="addtixTxt">Add a ticket</span></a>
 <div class="sample">Sample for Glow · details from the public ticket page</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -343,6 +383,36 @@ html.locked .sample{display:none}
   var q = new URLSearchParams(location.search);
   var name = (q.get('i') || q.get('para') || 'Alex Morgan').replace(/[<>]/g, '').slice(0, 50);
   var party = (q.get('t') || '').toLowerCase() === 'party' || location.hash === '#party';
+  // A friend opening a guest's shared link: ?de=Name. Day-of preview: ?dia=1 (it also switches on by itself on Dec 31, Halifax time).
+  var from = (q.get('de') || '').replace(/[<>]/g, '').slice(0, 40).trim();
+  var halifaxDay = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
+  var today = q.get('dia') === '1' || location.hash === '#hoy' || halifaxDay === '2026-12-31';
+  // ONE ticket link for every button. For the real event, put Glow's Showpass tracking link here so Glow sees the tickets the invitations sold.
+  var TICKETS = 'https://www.showpass.com/glownye26/';
+  document.querySelectorAll('.tix').forEach(function (a) { a.href = TICKETS; });
+  var first = name.split(' ')[0];
+  document.querySelectorAll('.ginit').forEach(function (e) { e.textContent = first.charAt(0).toUpperCase(); });
+  if (from) {
+    var fFirst = from.split(' ')[0];
+    party = false; name = from;
+    document.querySelector('#intro .for').textContent = 'an invitation to Starlight from';
+    document.querySelector('#intro .msg').textContent = fFirst + ' is going and wants you there. Switch on the lights.';
+    document.querySelector('#intro .after .nm').textContent = 'Join ' + fFirst;
+    document.querySelector('.hero .hi').innerHTML = '<b>Ring in 2027 with <em>' + fFirst.replace(/[&]/g, '') + '</em></b><span>Tickets are still available. Pick yours below, in one tap.</span>';
+    document.querySelectorAll('.gfrom').forEach(function (e) { e.textContent = fFirst.toUpperCase(); });
+    document.getElementById('join').hidden = false;
+    document.getElementById('passSec').hidden = true;
+    document.getElementById('bring').hidden = true;
+    document.getElementById('addtixTxt').textContent = 'Get my ticket';
+  }
+  if (today) {
+    document.getElementById('tonight').hidden = false;
+    document.getElementById('bringEb').textContent = 'TONIGHT · LAST TICKETS';
+    document.getElementById('bringTitle').textContent = 'Someone joining you last minute?';
+    document.getElementById('bringTxt').textContent = 'Get their ticket right now, in one tap. Party-only doors open at 9:00 pm, so there is still time.';
+    document.getElementById('joinNote').textContent = 'Tonight! Full Gala doors at 6:30 pm, Party-only at 9:00 pm. Secure checkout on Showpass, in about a minute.';
+    if (!from) document.querySelector('.hero .hi span').textContent = 'Tonight is the night. Everything for your night is right here.';
+  }
   var TYPE = party ? 'PARTY-ONLY TICKET' : 'FULL GALA EXPERIENCE';
   document.querySelectorAll('.gname').forEach(function (e) { e.textContent = name; });
   document.querySelectorAll('.gfirst').forEach(function (e) { e.textContent = name.split(' ')[0]; });
@@ -361,7 +431,7 @@ html.locked .sample{display:none}
   ];
   document.getElementById('tl').innerHTML = T.map(function (t, i) {
     var mine = party ? t[4] === 'all' : true;
-    var you = (party && t[0] === '9:00') || (!party && i === 0);
+    var you = !from && ((party && t[0] === '9:00') || (!party && i === 0));
     return '<li class="' + (mine ? '' : 'dim') + (you ? ' you' : '') + '"><div class="t">' + t[0] + '<small>' + t[1] + '</small></div><div class="c"><b>' + t[2] + '</b><span>' + t[3] + '</span>' +
       (you ? '<br><span class="pill">Your doors open</span>' : '') + (!mine ? '<br><span class="pill">Full Gala tickets</span>' : '') + '</div></li>';
   }).join('');
@@ -381,6 +451,7 @@ html.locked .sample{display:none}
 
   // ---- countdown to doors (AST, UTC-4) ----
   var target = new Date(party ? '2026-12-31T21:00:00-04:00' : '2026-12-31T18:30:00-04:00').getTime();
+  if (today && halifaxDay !== '2026-12-31') target = Date.now() + (party ? 7.2 : 4.7) * 3600e3; // preview of the day: hours, not days
   function pad(x) { return (x < 10 ? '0' : '') + x; }
   function tick() { var d = Math.max(0, target - Date.now()), S = Math.floor(d / 1000);
     document.getElementById('cd').textContent = Math.floor(S / 86400); document.getElementById('ch').textContent = pad(Math.floor(S % 86400 / 3600));
@@ -471,12 +542,24 @@ html.locked .sample{display:none}
     sheets.forEach(function (s) { s.classList.remove('in'); });
   });
 
-  // ---- share / copy the ticket link ----
+  // ---- invite a friend: they get this invitation in "join me" mode, with the one-tap ticket button ----
   document.getElementById('share').addEventListener('click', function () {
-    var u = 'https://www.showpass.com/glownye26/', out = document.getElementById('copied');
-    try { navigator.clipboard.writeText(u).then(function () { out.textContent = 'Link copied. Paste it in a message to your friends.'; }, function () { out.textContent = u; }); }
+    var u = location.origin + location.pathname + '?de=' + encodeURIComponent(first), out = document.getElementById('copied');
+    var txt = first + ' is going to the Starlight NYE Gala and wants you there ✨';
+    if (location.protocol === 'file:' || !/^https?:/.test(location.protocol)) u = 'https://ilusioninvites.com/i/glow-starlight/?de=' + encodeURIComponent(first);
+    if (navigator.share) { navigator.share({ title: 'Starlight NYE Gala', text: txt, url: u }).catch(function () {}); return; }
+    try { navigator.clipboard.writeText(txt + ' ' + u).then(function () { out.textContent = 'Invitation link copied. Paste it in a message to your friends.'; }, function () { out.textContent = u; }); }
     catch (e) { out.textContent = u; }
   });
+
+  // ---- floating ticket button: steps aside while a ticket card is on screen ----
+  var addtix = document.getElementById('addtix');
+  if ('IntersectionObserver' in window) {
+    var seen = {};
+    var watch = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+      addtix.classList.toggle('away', Object.keys(seen).some(function (k) { return seen[k]; })); });
+    ['join', 'bring', 'tonight'].forEach(function (id) { var el = document.getElementById(id); if (el && !el.hidden) watch.observe(el); });
+  }
 })();
 </script>
 </body></html>
