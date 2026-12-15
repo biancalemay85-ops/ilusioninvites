@@ -14,6 +14,8 @@ PAGES = [
     ('../demos/cumple-elena/index.html', 'demos/cumple-elena', 'Los 60 de Elena · Ilusión Invites', 'Invitación de cumpleaños de ejemplo: Cena en la Toscana, terracota y olivo.'),
     ('../demos/baby-nube/index.html', 'demos/baby-nube', 'Baby shower · Mateo · Ilusión Invites', 'Invitación de baby shower de ejemplo: Nube de Algodón, una caja de regalo azul cielo.'),
     ('../demos/comunion-joaquin/index.html', 'demos/comunion-joaquin', 'Mi Primera Comunión · Joaquín · Ilusión Invites', 'Invitación de Primera Comunión de ejemplo: sobre en relieve con cáliz y trigo, sello azul, vitral con luz, rosario y la vela que se enciende al confirmar.'),
+    ('../demos/comunion-mateo/index.html', 'demos/comunion-mateo', 'Mi Primera Comunión · Mateo · Ilusión Invites', 'Invitación de Primera Comunión de ejemplo: sobre con sello del cáliz, su foto en un arco dorado, vitral con luz, programa del día y una vela que se enciende al confirmar.'),
+    ('../demos/bautizo-rosas/index.html', 'demos/bautizo-rosas', 'Mi Bautizo · Ana Sofía · Ilusión Invites', 'Invitación de bautizo de ejemplo: sobre en relieve con sello rosa, la Virgen con el niño, rosario, capilla y agua bendita que se toca, y un pase de recuerdo que se imprime al confirmar.'),
     ('../demos/baby-revelacion/index.html', 'demos/baby-revelacion', '¿Niña o niño? · Revelación de género · Ilusión Invites', 'Invitación de revelación de género de ejemplo: sello rosa y azul que se parte, un globo de perla que saca la tarjeta, humo rosa y azul, apuestas en vivo y rifa de pañales.'),
     ('../demos/baby-mariposas/index.html', 'demos/baby-mariposas', 'Baby shower · Valeria · Ilusión Invites', 'Invitación de baby shower de ejemplo: Jardín de Mariposas, rubor y salvia.'),
     ('../demos/baby-luna/index.html', 'demos/baby-luna', 'Baby shower · Paola y Luis · Ilusión Invites', 'Invitación de baby shower de ejemplo: Bajo la Luna, azul noche y oro.'),
@@ -214,6 +216,8 @@ DEMO_INFO = {'demos/boda-jardin-blanco': ('bodas', 'jardin-blanco'), 'demos/boda
 # pages with their own link preview (shown when the link is shared on WhatsApp, iMessage, Instagram...)
 OG = {
     'demos/comunion-joaquin': ('Mi Primera Comunión · Joaquín 🕊️', 'Sábado 15 de mayo de 2027 · Querétaro. Toca el sello para abrir tu invitación.', 'img/compartir.jpg', 'img/sello.webp', '#F3EEE6'),
+    'demos/comunion-mateo': ('Mi Primera Comunión · Mateo 🕊️', 'Sábado 17 de abril de 2027 · Guadalajara. Toca el sello para abrir tu invitación.', 'img/compartir.jpg', 'img/sello.webp', '#F3EEE6'),
+    'demos/bautizo-rosas': ('Mi Bautizo · Ana Sofía 🤍', 'Sábado 20 de febrero de 2027 · Toca el sello para abrir tu invitación.', 'img/compartir.jpg', 'img/sello.webp', '#F6ECE8'),
     'demos/cumple-whisky': ('Andrés cumple 40 🥃', 'Viernes 3 de septiembre de 2027 · San Pedro Garza García. Toca el vaso para servir.', 'img/compartir.jpg', 'img/vaso-lleno.webp', '#1E130C'),
     'demos/cumple-golf': ('Roberto cumple 50 ⛳', 'Sábado 15 de mayo de 2027 · Querétaro. Toca la pelota para tirar.', 'img/compartir.jpg', 'img/bola.webp', '#F4F6F0'),
     'demos/cumple-abanico': ('Los 30 de Sofía 🌸', 'Sábado 12 de junio de 2027 · Roma Norte, CDMX. Toca el abanico para abrirlo.', 'img/compartir.jpg', 'img/abanico-abierto.webp', '#F4E2DE'),
