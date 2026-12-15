@@ -22,12 +22,12 @@
      ?i=Name&t=full|party · ?de=Name(&a=Friend) friend view · ?dia=1 day-of preview (automatic on Dec 31, Halifax).
      Event facts from the public Showpass page (glownye26) and Scanway's menu PDF, read 2026-12-01. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap">
 <style>
 :root{
   --night:#070D1F; --night2:#0E1A38; --ink:#F1F3F9; --ink2:#B4BED6; --ice:#A9C4EE;
   --gold:#E3C48C; --gold2:#C9A266; --goldD:#8F6532; --paper:#F8F4EC; --paperInk:#1B2442; --line:rgba(227,196,140,.28); --glass:rgba(9,16,36,.62);
-  --script:'Pinyon Script',cursive; --caps:Cinzel,Georgia,serif; --serif:'Cormorant Garamond',Georgia,serif; --sans:Jost,'Helvetica Neue',Arial,sans-serif;
+  --script:'Great Vibes',cursive; --caps:Cinzel,Georgia,serif; --serif:'Cormorant Garamond',Georgia,serif; --sans:Jost,'Helvetica Neue',Arial,sans-serif;
   --ease:cubic-bezier(.22,.7,.12,1);
   color-scheme:dark;
 }
@@ -813,7 +813,7 @@ html.locked .sample{display:none}
     c.textAlign = 'center'; c.textBaseline = 'alphabetic';
     c.fillStyle = gold; star(c, W / 2, 238, 15); c.strokeStyle = 'rgba(243,221,174,.75)'; c.fillStyle = 'rgba(243,221,174,.85)'; c.lineWidth = 1.4; rule(c, W / 2, 238, 190, 32);
     c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 10; c.fillStyle = '#F3D9A6'; c.font = '600 25px Cinzel, Georgia, serif'; spaced(c, 'GLOW · THE EVENT STORE', W / 2, 294, 11);
-    c.shadowBlur = 20; c.fillStyle = goldGrad(c, 0, H - 770, 0, H - 610); c.font = '400 184px "Pinyon Script", cursive'; c.fillText('Starlight', W / 2, H - 640);
+    c.shadowBlur = 20; c.fillStyle = goldGrad(c, 0, H - 770, 0, H - 610); c.font = '400 176px "Great Vibes", cursive'; c.fillText('Starlight', W / 2, H - 640);
     c.shadowBlur = 8; c.fillStyle = '#FFFFFF'; c.font = '500 30px Cinzel, Georgia, serif'; spaced(c, "NEW YEAR'S EVE GALA", W / 2, H - 518, 13);
     c.shadowBlur = 0; c.strokeStyle = 'rgba(227,196,140,.7)'; c.fillStyle = 'rgba(243,221,174,.85)'; c.lineWidth = 1.3; rule(c, W / 2, H - 482, 210, 22); c.fillStyle = gold; star(c, W / 2, H - 482, 10);
     c.fillStyle = 'rgba(246,228,190,.96)'; c.font = 'italic 400 36px "Cormorant Garamond", Georgia, serif'; c.fillText('December 31, 2026 · Halifax', W / 2, H - 432);
@@ -825,7 +825,7 @@ html.locked .sample{display:none}
       else { c.fillStyle = 'rgba(243,221,174,.5)'; c.font = 'italic 400 27px "Cormorant Garamond", Georgia, serif'; c.fillText('Sponsor logo', x + bw / 2, y0 + 41); } }
     c.restore(); }
   function cover(c, src, sw, sh, mirror) { var k = Math.max(FW / sw, FH / sh), w = sw * k, h = sh * k; c.save(); if (mirror) { c.translate(FW, 0); c.scale(-1, 1); } c.drawImage(src, (FW - w) / 2, (FH - h) / 2, w, h); c.restore(); }
-  var fontsReady = (D.fonts && D.fonts.load) ? Promise.all([D.fonts.load('168px "Pinyon Script"'), D.fonts.load('600 25px Cinzel'), D.fonts.load('500 27px Cinzel'), D.fonts.load('italic 400 34px "Cormorant Garamond"')]).catch(function () {}) : Promise.resolve();
+  var fontsReady = (D.fonts && D.fonts.load) ? Promise.all([D.fonts.load('176px "Great Vibes"'), D.fonts.load('600 25px Cinzel'), D.fonts.load('500 27px Cinzel'), D.fonts.load('italic 400 34px "Cormorant Garamond"')]).catch(function () {}) : Promise.resolve();
   var prev = $('framePrev'), selfie = new Image(); selfie.src = 'img/m-selfie.jpg';
   function drawPrev() { var c = prev.getContext('2d'); c.clearRect(0, 0, FW, FH); if (selfie.naturalWidth) cover(c, selfie, selfie.naturalWidth, selfie.naturalHeight, false); drawFrame(c); }
   Promise.all([fontsReady, ready(selfie)]).then(drawPrev);
