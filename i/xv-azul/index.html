@@ -152,10 +152,10 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 .scroll.on { margin-bottom: 0; }
 .rod { position: relative; z-index: 3; }
 .rod img { width: 100%; height: auto; filter: drop-shadow(0 10px 12px rgba(5, 10, 25, .5)); }
-.rod.top { margin-bottom: -10px; z-index: 4; }
+.rod.top { margin-bottom: -10px; z-index: 4; } .rod.top img { filter: drop-shadow(0 6px 8px rgba(5, 10, 25, .28)); }
 .rod.bot { margin-top: -10px; }
 .sheet { position: relative; z-index: 2; height: 0; overflow: hidden; transition: height 2s cubic-bezier(.6, 0, .2, 1); }
-.sheet .pg { position: relative; padding: 40px calc(8.8% + 24px) 38px; background: url(img/papel.webp) 0 0 / 100% 100%; filter: drop-shadow(0 12px 16px rgba(5, 10, 25, .4)); }
+.sheet .pg { position: relative; padding: 40px calc(8.8% + 24px) 38px; background: linear-gradient(180deg, rgba(200, 189, 168, .85) 0, rgba(217, 209, 194, .97) 2%, rgba(217, 209, 194, .97) 11%, rgba(217, 209, 194, 0) 18%, rgba(217, 209, 194, 0) 90%, rgba(217, 209, 194, .9) 96%, rgba(206, 194, 172, .9) 100%) 0 0 / calc(100% - 17.6%) 100% no-repeat, url(img/papel.webp) 0 0 / 100% 100%; background-position: 50% 0, 0 0; filter: drop-shadow(0 12px 16px rgba(5, 10, 25, .4)); }
 .sheet .pg::before { content: ''; position: absolute; top: 18px; bottom: 18px; left: calc(8.8% + 10px); right: calc(8.8% + 10px); border: 1px solid rgba(150, 165, 185, .55); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .35), inset 0 0 0 4px rgba(150, 165, 185, .3); pointer-events: none; }
 .sheet .gem { display: block; width: 46px; height: 12px; margin: 0 auto; background: radial-gradient(circle at 50% 50%, #9FB0C6 0 2px, transparent 2.6px), linear-gradient(90deg, transparent, #9FB0C6 30%, #C9D3E0 50%, #9FB0C6 70%, transparent) center / 100% 1px no-repeat; }
 .sheet .ln { opacity: 0; filter: blur(5px); transform: translateY(8px); letter-spacing: .06em; transition: opacity 1.2s ease, filter 1.4s ease, transform 1.4s cubic-bezier(.2, .8, .2, 1), letter-spacing 1.6s ease; }
@@ -201,6 +201,7 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 .songCard { position: relative; width: min(100%, 440px); margin: 22px auto 0; padding: 8px; border-radius: 3px; background: linear-gradient(160deg, #FFFFFF, #EEF2F7 45%, #FFFFFF 62%, #E4EAF2); box-shadow: 0 0 0 1px rgba(160, 176, 196, .55), 0 26px 50px rgba(20, 35, 60, .35); }
 .songCard::after { content: ''; position: absolute; inset: 4px; border: 1px solid rgba(160, 176, 198, .55); border-radius: 2px; pointer-events: none; }
 .yt { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #DDE5EE; } .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.galBtn { margin-top: 26px; }
 .cfhint { margin: 16px 0 0; font: 600 9.5px/1.6 var(--f-caps); letter-spacing: .3em; margin-right: -.3em; color: rgba(236, 242, 250, .82); text-shadow: 0 1px 8px rgba(20, 35, 60, .5); }
 .cfnav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
 .cfnav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .1); color: #fff; font-size: 20px; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -498,7 +499,8 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
     <h2 class="reveal">Mis quince</h2>
     <div class="cf reveal" id="cf"></div>
     <div class="cfnav reveal"><button type="button" id="cfPrev" aria-label="Anterior">‹</button><div class="dots" id="dots"></div><button type="button" id="cfNext" aria-label="Siguiente">›</button></div>
-    <p class="cfhint reveal" id="cfHint">TOCA UNA FOTO PARA VERLA</p>
+    <button type="button" class="btn reveal galBtn" id="galBtn">Ver mi galería</button>
+    <p class="cfhint reveal" id="cfHint"></p>
   </section>
 
   <section id="cancionSec">
@@ -776,16 +778,18 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
   function closeLb() { lb.classList.remove('on'); document.documentElement.style.overflow = ''; }
   FOTOS.forEach(function (f, i) { var t = document.createElement('button'); t.type = 'button'; t.setAttribute('aria-label', 'Foto ' + (i + 1)); t.innerHTML = '<img src="img/' + f + '" alt="" loading="lazy" style="object-position:' + ((CONFIG.foco || [])[i] || '50%') + ' 15%">'; t.addEventListener('click', function (e) { e.stopPropagation(); show(i); }); $('lbThumbs').appendChild(t); });
   $('lbName').textContent = CONFIG.name;
-  FOTOS.forEach(function (f, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'ca'; b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.innerHTML = '<div class="in"><img src="img/' + f + '" alt=""' + (i < 2 ? '' : ' loading="lazy"') + ' style="object-position:' + ((CONFIG.foco || [])[i] || '50%') + ' 12%"></div>'; b.addEventListener('click', function () { if (cfMoved) return; if (i === cfi) openLb(i); else go(i); }); cf.appendChild(b); CA.push(b); dots.appendChild(document.createElement('i')); });
+  FOTOS.slice(0, 1).forEach(function (f, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'ca'; b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.innerHTML = '<div class="in"><img src="img/' + f + '" alt=""' + (i < 2 ? '' : ' loading="lazy"') + ' style="object-position:' + ((CONFIG.foco || [])[i] || '50%') + ' 12%"></div>'; b.addEventListener('click', function () { if (cfMoved) return; if (i === cfi) openLb(i); else go(i); }); cf.appendChild(b); CA.push(b); dots.appendChild(document.createElement('i')); });
   function lay() { var N = CA.length; CA.forEach(function (b, i) { var o = ((i - cfi) % N + N) % N; if (o > N / 2) o -= N; var a = Math.abs(o); b.classList.toggle('c', o === 0); b.style.zIndex = 10 - a; b.style.opacity = a > 2 ? 0 : a === 2 ? .35 : 1; b.style.pointerEvents = a > 1 ? 'none' : ''; b.style.filter = a ? 'brightness(.65)' : ''; b.style.transform = 'translateX(' + (o * 52) + '%) translateZ(' + (-a * 160) + 'px) rotateY(' + (-o * 22) + 'deg) translateY(' + (a * 6) + '%)'; }); [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === cfi); }); }
   function go(i) { var n = (i + FOTOS.length) % FOTOS.length; if (n === cfi) return; cfi = n; lay(); buzz(5); var r = CA[cfi].getBoundingClientRect(); for (var s = 0; s < 3; s++) burst(r.left + Math.random() * r.width, r.top + Math.random() * r.height * .4, 6); }
   lay();
-  if (FOTOS.length < 2) { document.querySelector('.cfnav').style.display = 'none'; $('lbCount').style.display = 'none'; $('cfHint').textContent = 'TOCA LA FOTO PARA VERLA COMPLETA'; $('lbPrev').hidden = $('lbNext').hidden = true; $('lbThumbs').hidden = true; }
+  document.querySelector('.cfnav').style.display = 'none'; $('cfHint').textContent = FOTOS.length > 1 ? FOTOS.length + ' FOTOS DE MI SESIÓN' : '';
+  $('galBtn').addEventListener('click', function () { openLb(0); });
+  if (FOTOS.length < 2) { $('lbCount').style.display = 'none'; $('galBtn').textContent = 'Ver mi foto'; $('lbPrev').hidden = $('lbNext').hidden = true; $('lbThumbs').hidden = true; }
   $('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); show(cur0 - 1, -1); }); $('lbNext').addEventListener('click', function (e) { e.stopPropagation(); show(cur0 + 1, 1); });
   // the photos glide on their own while the gallery is on screen; any touch pauses it for a while
   var cfVis = false, cfHold = 0; new IntersectionObserver(function (es) { cfVis = es[0].isIntersecting; if (cfVis) cfHold = Math.max(cfHold, Date.now() + 3500); }, { threshold: .5 }).observe(cf);
   ['pointerdown', 'click'].forEach(function (ev) { $('galSec').addEventListener(ev, function () { cfHold = Date.now() + 12000; }); });
-  if (FOTOS.length > 1) setInterval(function () { if (cfVis && !lb.classList.contains('on') && Date.now() > cfHold && !document.hidden) { cfi = (cfi + 1) % FOTOS.length; lay(); } }, 4200);
+  if (CA.length > 1) setInterval(function () { if (cfVis && !lb.classList.contains('on') && Date.now() > cfHold && !document.hidden) { cfi = (cfi + 1) % FOTOS.length; lay(); } }, 4200);
   $('cfPrev').addEventListener('click', function () { go(cfi - 1); }); $('cfNext').addEventListener('click', function () { go(cfi + 1); });
   var cx0 = null, cfMoved = false; cf.addEventListener('pointerdown', function (e) { cx0 = e.clientX; cfMoved = false; }); cf.addEventListener('pointerup', function (e) { if (cx0 != null && Math.abs(e.clientX - cx0) > 40) { cfMoved = true; go(cfi + (e.clientX < cx0 ? 1 : -1)); setTimeout(function () { cfMoved = false; }, 50); } cx0 = null; });
   $('lbClose').addEventListener('click', function (e) { e.stopPropagation(); closeLb(); });
