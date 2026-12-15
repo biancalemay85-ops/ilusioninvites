@@ -6,6 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Mis XV Años · viernes 15 de enero de 2027 · Villa de Álvarez, Colima. Toca el sello para abrir tu invitación.">
 <meta name="theme-color" content="#5A7697">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mis XV Años · Naomi Paulette">
+<meta property="og:description" content="Viernes 15 de enero de 2027 · Villa de Álvarez, Colima. Toca el sello para abrir tu invitación.">
+<meta property="og:image" content="https://ilusioninvites.com/i/xv-azul/img/preview-naomi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/sello-corona.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -155,7 +162,15 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 .scroll.on .ln { opacity: 1; filter: none; transform: none; letter-spacing: 0; }
 .sheet small { font: 600 10px/1 var(--f-caps); letter-spacing: .34em; color: var(--blue-d); }
 .sheet p { font: italic 500 clamp(19px, 5.2vw, 22px)/1.55 var(--f-head); color: var(--ink); margin: 16px 0 0; }
-.sheet .from { font: 400 42px/1.1 var(--f-script); color: var(--blue-d); margin-top: 16px; }
+.sheet .from { font: 400 42px/1.1 var(--f-script); color: var(--blue-d); margin-top: 10px; }
+/* the parents' words: her name, their quote under a silver quotation mark, then the formal invitation with their names in silver capitals */
+.sheet .to { font: 400 clamp(40px, 11vw, 48px)/1.1 var(--f-script); color: var(--blue-d); margin-bottom: 10px; }
+.sheet p.q { font-size: clamp(19px, 5.3vw, 22px); line-height: 1.5; color: #34465E; }
+.sheet p.q.o { margin-top: 8px; } .sheet p.q.o::before { content: '\201C'; display: block; height: 30px; margin-bottom: 4px; font: 500 70px/1 var(--f-head); color: #A3B3C8; text-shadow: 0 1px 0 #fff; }
+.sheet p.q.o + p.q::after { content: '\201D'; color: #A3B3C8; margin-left: 2px; }
+.sheet p.inv { font: 400 clamp(16px, 4.5vw, 18px)/1.6 var(--f-head); font-style: normal; color: #3C4E66; margin-top: 18px; }
+.sheet p.names { margin: 14px 0 0; font: 600 clamp(11.5px, 3.3vw, 13px)/1.7 var(--f-caps); font-style: normal; letter-spacing: .16em; color: var(--blue-d); }
+.sheet p.names span { display: block; margin: 2px 0; font: italic 500 18px/1.3 var(--f-head); letter-spacing: 0; color: #8A9AB0; }
 .bowAt { position: relative; height: 0; z-index: 6; }
 .bow { position: absolute; left: 50%; top: -32px; width: clamp(92px, 27vw, 112px); margin-left: calc(clamp(92px, 27vw, 112px) / -2); transform-origin: 50% 14%; pointer-events: none; }
 .bow img { width: 100%; filter: drop-shadow(0 8px 10px rgba(5, 10, 25, .45)); animation: sway 4s ease-in-out infinite; transform-origin: 50% 14%; }
@@ -181,6 +196,7 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 .cf.framed .ca .in { position: absolute; left: var(--wl); top: var(--wt); width: var(--ww); height: var(--wh); border-radius: 0; -webkit-mask: url(img/marco-ventana.png) 0 0 / 100% 100%; mask: url(img/marco-ventana.png) 0 0 / 100% 100%; }
 .cf.framed .ca::after { content: ''; position: absolute; inset: 0; background: url(img/marco-galeria.webp) center / 100% 100% no-repeat; pointer-events: none; filter: drop-shadow(0 18px 22px rgba(30, 45, 70, .45)); }
 .cf.framed .ca img { object-position: 50% 12%; }
+.cfhint { margin: 16px 0 0; font: 600 9.5px/1.6 var(--f-caps); letter-spacing: .3em; margin-right: -.3em; color: rgba(236, 242, 250, .82); text-shadow: 0 1px 8px rgba(20, 35, 60, .5); }
 .cfnav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
 .cfnav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .1); color: #fff; font-size: 20px; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .dots { display: flex; gap: 8px; } .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .35); transition: background .4s, transform .4s; } .dots i.on { background: #fff; transform: scale(1.3); box-shadow: 0 0 8px #fff; }
@@ -189,6 +205,7 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 .lightbox img { max-height: 78svh; max-width: 100%; border-radius: 160px 160px 14px 14px; box-shadow: 0 0 0 2px #DDE4EC, 0 30px 60px rgba(0, 0, 0, .5); transform: scale(.88); transition: transform .6s cubic-bezier(.3, 1.3, .5, 1), opacity .25s; }
 .lightbox.on img { transform: none; } .lightbox img.swap { opacity: 0; }
 .lbx { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .8); background: rgba(255, 255, 255, .12); color: #fff; font-size: 24px; cursor: pointer; }
+.lba { position: absolute; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .1); color: #fff; font-size: 22px; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); } .lba.p { left: 10px; } .lba.n { right: 10px; }
 .lbc { position: absolute; left: 0; right: 0; bottom: calc(22px + env(safe-area-inset-bottom)); text-align: center; font: 600 10px/1 var(--f-caps); letter-spacing: .3em; color: #fff; }
 
 /* family: her parents and her madrina written on the pearl satin inside a real crystal arch dressed with her dress flowers and blue chiffon */
@@ -365,7 +382,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
 </section>
 
 <canvas id="glitter" aria-hidden="true"></canvas>
-<div class="lightbox" id="lightbox" role="dialog" aria-label="Galería"><img id="lbImg" alt="Foto de la quinceañera"><div class="lbc" id="lbCount"></div><button type="button" class="lbx" id="lbClose" aria-label="Cerrar">×</button></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Galería"><img id="lbImg" alt="Foto de la quinceañera"><div class="lbc" id="lbCount"></div><button type="button" class="lbx" id="lbClose" aria-label="Cerrar">×</button><button type="button" class="lba p" id="lbPrev" aria-label="Anterior">‹</button><button type="button" class="lba n" id="lbNext" aria-label="Siguiente">›</button></div>
 
 <main id="main">
   <div class="atmo" aria-hidden="true"><div class="room" id="room"></div><div class="tint"></div><div class="beam b1"></div><div class="beam b2"></div><canvas id="bokeh"></canvas></div>
@@ -421,16 +438,20 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
 
   <section id="cartaSec">
     <div class="kicker reveal">CON LA BENDICIÓN DE DIOS</div>
-    <h2 class="reveal">Una carta para ti</h2>
+    <h2 class="reveal">Palabras de sus papás</h2>
     <div class="scroll reveal" id="scroll" role="button" tabindex="0" aria-label="Desata el listón y abre la carta">
       <div class="rod top"><img src="img/rollo-top.webp" alt=""></div>
       <div class="sheet" id="sheet">
         <div class="pg" id="pg">
+          <div class="to ln" id="toName">Naomi Paulette</div>
           <i class="gem ln"></i>
-          <p class="ln">Hoy cierro con gratitud mi niñez y abro con ilusión un nuevo capítulo de mi vida.</p>
-          <p class="ln">Me encantaría que estuvieras a mi lado en esta noche tan especial para celebrar juntos.</p>
+          <p class="ln q o">Quince años atrás no sabíamos todo lo que significaba ser padres; tú nos enseñaste a amar sin medida.</p>
+          <p class="ln q">Hoy celebramos tu vida y tu alegría con las personas que más apreciamos.</p>
+          <i class="gem ln" style="margin-top:22px"></i>
+          <p class="ln inv">Ante tal momento tan importante en la vida de nuestra hija,</p>
+          <p class="ln names">Porfirio Juárez García<span>y</span>Alemania Rios Santos</p>
+          <p class="ln inv">tenemos el honor de invitarles a la celebración de XV años de nuestra amada hija</p>
           <div class="from ln" id="from">Nombre</div>
-          <i class="gem ln" style="margin-top:14px"></i>
         </div>
       </div>
       <div class="bowAt"><div class="bow" id="bow"><img src="img/mono.webp" alt=""></div></div>
@@ -457,6 +478,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
     <h2 class="reveal">Mis quince</h2>
     <div class="cf reveal" id="cf"></div>
     <div class="cfnav reveal"><button type="button" id="cfPrev" aria-label="Anterior">‹</button><div class="dots" id="dots"></div><button type="button" id="cfNext" aria-label="Siguiente">›</button></div>
+    <p class="cfhint reveal" id="cfHint">TOCA UNA FOTO PARA VERLA</p>
   </section>
 
   <section class="ringSec" id="fecha">
@@ -557,14 +579,15 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
     map1: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('2da Iglesia Apostólica de la Fe en Cristo Jesús, Independencia 438, Niños Héroes, Colima'),
     map2: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Terraza Alicia, Villa de Álvarez, Colima'),
     evento: 'xv-azul', whatsapp: '', song: '',     // song: file in img/ (e.g. 'musica.mp3'); empty = silent, no button
-    fotos: ['retrato.webp'],  // photo shoot goes here (any number)
+    fotos: ['sesion-1.webp', 'sesion-2.webp', 'sesion-3.webp', 'sesion-4.webp'],  // photo shoot (first = main photo)
+    foco: ['50%', '45%', '50%', '47%'],  // where to centre each photo inside the frame (left-right)
   };
   var API = 'https://script.google.com/macros/s/AKfycbwLSkVg670lTXk73S5B_zP-ay8Kpwj7xFRDBXJPta3QF27T_Jy1zRBG3t_n2oZhiuc/exec';
   var root = document.documentElement, $ = function (id) { return document.getElementById(id); }, q = new URLSearchParams(location.search);
   // a test run (the preview on this computer, or ?prueba) never writes to the real guest list
   var TEST = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || q.has('prueba');
   function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
-  ['fname', 'from'].forEach(function (id) { $(id).textContent = CONFIG.name; });
+  ['fname', 'from', 'toName'].forEach(function (id) { $(id).textContent = CONFIG.name; });
   $('crysName').textContent = CONFIG.name; document.querySelector('.scene .nm').setAttribute('aria-label', 'Mis XV Años · ' + CONFIG.name);
   if (CONFIG.name.length > 7) $('crysName').setAttribute('font-size', Math.max(66, 104 - (CONFIG.name.length - 7) * 9));
   if (q.get('para')) $('guest').textContent = 'Para ' + q.get('para').slice(0, 60);
@@ -710,7 +733,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
   var scroll = $('scroll'), sheet = $('sheet');
   function unroll() { if (scroll.classList.contains('on')) return; buzz(12); var r = $('bow').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .15, 26);
     scroll.classList.add('on');
-    [].forEach.call(sheet.querySelectorAll('.ln'), function (l, i) { l.style.transitionDelay = (1.6 + i * .55) + 's'; });
+    [].forEach.call(sheet.querySelectorAll('.ln'), function (l, i) { l.style.transitionDelay = (1.6 + i * .45) + 's'; });
     setTimeout(function () { sheet.style.height = $('pg').offsetHeight + 'px'; }, 550);
     setTimeout(function () { sheet.style.height = 'auto'; var s = sheet.getBoundingClientRect(); if (s.bottom > innerHeight) scrollBy({ top: Math.min(s.bottom - innerHeight + 90, s.top - 80), behavior: 'smooth' }); }, 2600); }
   scroll.addEventListener('click', unroll); scroll.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); unroll(); } });
@@ -718,11 +741,16 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
   // ---------- her photos in arches: swipe, the center one is large; tap it to see it full ----------
   var FOTOS = CONFIG.fotos, cf = $('cf'), dots = $('dots'), cfi = 0, CA = [], lb = $('lightbox'), lbImg = $('lbImg'), cur0 = 0, swiped = false;
   function show(i) { cur0 = (i + FOTOS.length) % FOTOS.length; lbImg.classList.add('swap'); setTimeout(function () { lbImg.src = 'img/' + FOTOS[cur0]; lbImg.classList.remove('swap'); }, lb.classList.contains('on') ? 200 : 0); $('lbCount').textContent = (cur0 + 1) + ' DE ' + FOTOS.length; }
-  FOTOS.forEach(function (f, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'ca'; b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.innerHTML = '<div class="in"><img src="img/' + f + '" alt=""></div>'; b.addEventListener('click', function () { if (cfMoved) return; if (i === cfi) { show(i); lb.classList.add('on'); buzz(6); } else go(i); }); cf.appendChild(b); CA.push(b); dots.appendChild(document.createElement('i')); });
+  FOTOS.forEach(function (f, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'ca'; b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.innerHTML = '<div class="in"><img src="img/' + f + '" alt=""' + (i < 2 ? '' : ' loading="lazy"') + ' style="object-position:' + ((CONFIG.foco || [])[i] || '50%') + ' 12%"></div>'; b.addEventListener('click', function () { if (cfMoved) return; if (i === cfi) { show(i); lb.classList.add('on'); buzz(6); } else go(i); }); cf.appendChild(b); CA.push(b); dots.appendChild(document.createElement('i')); });
   function lay() { var N = CA.length; CA.forEach(function (b, i) { var o = ((i - cfi) % N + N) % N; if (o > N / 2) o -= N; var a = Math.abs(o); b.classList.toggle('c', o === 0); b.style.zIndex = 10 - a; b.style.opacity = a > 2 ? 0 : a === 2 ? .35 : 1; b.style.pointerEvents = a > 1 ? 'none' : ''; b.style.filter = a ? 'brightness(.65)' : ''; b.style.transform = 'translateX(' + (o * 52) + '%) translateZ(' + (-a * 160) + 'px) rotateY(' + (-o * 22) + 'deg) translateY(' + (a * 6) + '%)'; }); [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === cfi); }); }
   function go(i) { var n = (i + FOTOS.length) % FOTOS.length; if (n === cfi) return; cfi = n; lay(); buzz(5); var r = CA[cfi].getBoundingClientRect(); for (var s = 0; s < 3; s++) burst(r.left + Math.random() * r.width, r.top + Math.random() * r.height * .4, 6); }
   lay();
-  if (FOTOS.length < 2) { document.querySelector('.cfnav').style.display = 'none'; $('lbCount').style.display = 'none'; }
+  if (FOTOS.length < 2) { document.querySelector('.cfnav').style.display = 'none'; $('lbCount').style.display = 'none'; $('cfHint').textContent = 'TOCA LA FOTO PARA VERLA COMPLETA'; $('lbPrev').hidden = $('lbNext').hidden = true; }
+  $('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); show(cur0 - 1); }); $('lbNext').addEventListener('click', function (e) { e.stopPropagation(); show(cur0 + 1); });
+  // the photos glide on their own while the gallery is on screen; any touch pauses it for a while
+  var cfVis = false, cfHold = 0; new IntersectionObserver(function (es) { cfVis = es[0].isIntersecting; if (cfVis) cfHold = Math.max(cfHold, Date.now() + 3500); }, { threshold: .5 }).observe(cf);
+  ['pointerdown', 'click'].forEach(function (ev) { $('galSec').addEventListener(ev, function () { cfHold = Date.now() + 12000; }); });
+  if (FOTOS.length > 1) setInterval(function () { if (cfVis && !lb.classList.contains('on') && Date.now() > cfHold && !document.hidden) { cfi = (cfi + 1) % FOTOS.length; lay(); } }, 4200);
   $('cfPrev').addEventListener('click', function () { go(cfi - 1); }); $('cfNext').addEventListener('click', function () { go(cfi + 1); });
   var cx0 = null, cfMoved = false; cf.addEventListener('pointerdown', function (e) { cx0 = e.clientX; cfMoved = false; }); cf.addEventListener('pointerup', function (e) { if (cx0 != null && Math.abs(e.clientX - cx0) > 40) { cfMoved = true; go(cfi + (e.clientX < cx0 ? 1 : -1)); setTimeout(function () { cfMoved = false; }, 50); } cx0 = null; });
   $('lbClose').addEventListener('click', function (e) { e.stopPropagation(); lb.classList.remove('on'); });
@@ -748,7 +776,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
       var w = 24 + Math.random() * 16; im.style.cssText = '--x:' + ((k % 2 ? 86 : -2) + Math.random() * 9).toFixed(1) + '%;--w:' + w.toFixed(0) + 'px;--d:' + (9 + Math.random() * 6).toFixed(1) + 's;--dl:' + (-Math.random() * 14).toFixed(1) + 's;--r0:' + (-25 + Math.random() * 50).toFixed(0) + 'deg;--r1:' + (-25 + Math.random() * 50).toFixed(0) + 'deg;opacity:' + (.3 + w / 110).toFixed(2);
       rain.appendChild(im); }
     new IntersectionObserver(function (es) { sec.classList.toggle('on', es[0].isIntersecting); }).observe(sec); })();
-  var bfImg = new Image(); bfImg.onload = function () { butterflies($('fecha'), 2, 50); butterflies($('galSec'), 2, 38); butterflies($('rsvpSec'), 2, 40); butterflies($('cartaSec'), 1, 36); }; bfImg.src = 'img/mariposa.webp';
+  var bfImg = new Image(); bfImg.onload = function () { butterflies($('fecha'), 2, 50); butterflies($('galSec'), 2, 38); butterflies($('rsvpSec'), 2, 40); }; bfImg.src = 'img/mariposa.webp';
   // the silver mirror frame for her photos (when img/marco-galeria.webp exists)
   var mfImg = new Image(); mfImg.onload = function () { $('cf').classList.add('framed'); }; mfImg.src = 'img/marco-galeria.webp';
 
