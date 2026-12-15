@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en" class="locked"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starlight · New Year's Eve Gala</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Glow The Event Store · Thursday, December 31, 2026 · Halifax. Your invitation to the Starlight New Year's Eve Gala.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Glow The Event Store">
+<meta property="og:title" content="You're invited · Starlight New Year's Eve Gala">
+<meta property="og:description" content="December 31, 2026 · Halifax. Open your invitation: the doors are waiting.">
+<meta property="og:image" content="https://ilusioninvites.com/i/glow-starlight/c/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Grand ivory and gold ballroom doors with white orchids, warm light glowing through">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1F">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<link rel="preload" as="image" href="img/puertas.webp">
+<!-- PRIVATE sample for Glow The Event Store (uses their name; never link from the public site).
+     Version C: one tap opens the ballroom doors and walks the guest into the gala, no second tap.
+     ?i=Name&t=full|party · ?de=Name(&a=Friend) friend view · ?dia=1 day-of preview (automatic on Dec 31, Halifax).
+     Event facts from the public Showpass page (glownye26) and Scanway's menu PDF, read 2026-12-01. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --night:#070D1F; --night2:#0E1A38; --ink:#F1F3F9; --ink2:#B4BED6; --ice:#A9C4EE;
+  --gold:#E3C48C; --gold2:#C9A266; --goldD:#8F6532; --paper:#F8F4EC; --paperInk:#1B2442; --line:rgba(227,196,140,.28); --glass:rgba(9,16,36,.62);
+  --script:'Pinyon Script',cursive; --caps:Cinzel,Georgia,serif; --serif:'Cormorant Garamond',Georgia,serif; --sans:Jost,'Helvetica Neue',Arial,sans-serif;
+  --ease:cubic-bezier(.22,.7,.12,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+html.locked,html.locked body{overflow:hidden;height:100%}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+a{color:var(--gold)}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ================= THE BALLROOM (behind everything) ================= */
+#room{position:fixed;inset:0;z-index:0;overflow:hidden;background:#05080f}
+#room .cam{position:absolute;inset:-2%;will-change:transform}
+#hall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 5.5s cubic-bezier(.3,.1,.15,1)}
+html.opening #hall{transform:scale(1.16)}
+#room .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,15,.55) 0%,rgba(5,8,15,0) 24%,rgba(5,8,15,.38) 44%,rgba(7,13,31,.78) 70%,rgba(7,13,31,.96) 100%)}
+#room .dim{position:absolute;inset:0;background:var(--night);opacity:0}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* ================= THE DOORS (one tap) ================= */
+#doors{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;perspective:1600px;background:transparent;-webkit-tap-highlight-color:transparent}
+#doors .push{position:absolute;inset:0;transform-origin:50% 54%;transition:transform 2.1s cubic-bezier(.55,0,.25,1)}
+#doors .leaf{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 2.3s cubic-bezier(.55,0,.2,1)}
+#doors .leaf img{position:absolute;top:0;height:100%;width:200%;max-width:none;object-fit:cover}
+#doors .l{left:0;transform-origin:0 50%}
+#doors .l img{left:0}
+#doors .r{right:0;transform-origin:100% 50%}
+#doors .r img{right:0}
+#doors .behind{position:absolute;left:50%;top:0;bottom:0;width:30%;transform:translateX(-50%);background:radial-gradient(ellipse 40% 60% at 50% 55%,#FFF4DC 0%,#F5D7A0 30%,rgba(214,168,98,.0) 75%);opacity:0;transition:opacity 1.2s ease}
+#doors .seam{position:absolute;left:50%;top:14%;bottom:16%;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,rgba(255,236,196,.95) 20%,#fff 50%,rgba(255,236,196,.95) 80%,transparent);
+  box-shadow:0 0 18px 4px rgba(255,214,150,.55),0 0 60px 14px rgba(255,200,120,.25);animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55;box-shadow:0 0 10px 2px rgba(255,214,150,.4),0 0 40px 8px rgba(255,200,120,.15)}}
+#doors .bloom{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 54%,#FFF8EA 0%,#FCE6BC 35%,rgba(250,226,180,.0) 80%);opacity:0;pointer-events:none}
+#doors .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,14,.9) 0%,rgba(4,6,14,.7) 18%,rgba(4,6,14,.25) 34%,rgba(6,7,12,0) 46%,rgba(6,7,12,0) 72%,rgba(6,7,12,.72) 100%);transition:opacity .9s}
+#doors .words{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 6.5vh);text-align:center;padding:0 24px;pointer-events:none;transition:opacity .8s,transform 1.2s var(--ease),filter .8s}
+#doors .k{font:600 10.5px var(--caps);letter-spacing:.38em;color:var(--gold)}
+#doors .req{margin-top:12px;font:italic 400 18px/1.3 var(--serif);color:#E4E7F0}
+#doors .nm{margin-top:2px;font:400 clamp(46px,13.5vw,66px)/1.15 var(--script);color:#F4DDAE;text-shadow:0 2px 18px rgba(0,0,0,.6),0 0 30px rgba(240,200,130,.3)}
+#doors .ev{margin-top:4px;font:500 11px/1.7 var(--caps);letter-spacing:.3em;color:#fff;opacity:.92}
+#doors .tap{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 5.5vh);display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;transition:opacity .6s}
+#doors .ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,221,174,.75);background:rgba(8,10,18,.35);backdrop-filter:blur(3px);position:relative}
+#doors .ring::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(243,221,174,.6);animation:ripple 2.6s ease-out infinite}
+@keyframes ripple{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+#doors .ring svg{width:22px;height:22px;color:#F4DDAE}
+#doors .tap span{font:500 11px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#EFE6D4;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+/* opening */
+html.opening #doors{cursor:default}
+html.opening #doors .words{opacity:0;transform:translateY(-18px);filter:blur(6px)}
+html.opening #doors .tap{opacity:0}
+html.opening #doors .seam{animation:none;opacity:0;width:14px;transition:width .5s,opacity .7s .25s}
+html.opening #doors .push{transform:scale(1.32)}
+html.opening #doors .l{transform:translateX(-46%) rotateY(68deg)}
+html.opening #doors .r{transform:translateX(46%) rotateY(-68deg)}
+html.opening #doors .behind{opacity:1}
+html.opening #doors .shade{opacity:0}
+#doors.gone{opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+
+/* ================= INSIDE ================= */
+main{position:relative;z-index:2;max-width:480px;margin:0 auto;padding-bottom:30px;background:linear-gradient(180deg,transparent 0,transparent 70vh,var(--night) 120vh)}
+html.locked main{visibility:hidden}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.sec{padding:46px max(20px,env(safe-area-inset-right)) 34px max(20px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:16px}
+.num{display:flex;align-items:center;justify-content:center;gap:12px;font:500 11px var(--caps);letter-spacing:.34em;color:var(--gold)}
+.num::before,.num::after{content:"";height:1px;width:38px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.num::after{transform:scaleX(-1)}
+h2{font:400 36px/1.05 var(--serif);text-align:center;margin:0;color:var(--ink);letter-spacing:-.005em}
+h2 em{font:400 1.12em/1 var(--script);color:var(--gold);letter-spacing:0}
+.lead{color:var(--ink2);text-align:center;margin:0 auto;font:400 italic 18px/1.45 var(--serif);max-width:32ch}
+.small{font-size:12.5px;color:var(--ink2);text-align:center;margin:0;letter-spacing:.02em}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 14px;border-radius:999px;font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;text-align:center;border:0;cursor:pointer;
+  color:#2A1A07;background:linear-gradient(180deg,#F6E0B0,#E0BA7C 55%,#C29554);box-shadow:0 10px 26px -12px rgba(227,196,140,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.line{background:rgba(9,16,36,.4);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(227,196,140,.55)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.wide{grid-column:1/-1}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:6px;padding:40px 22px calc(env(safe-area-inset-bottom,0px) + 28px)}
+.hero>*{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity 1.4s var(--ease),transform 1.4s var(--ease),filter 1.4s var(--ease)}
+html.inside .hero>*{opacity:1;transform:none;filter:none}
+html.inside .hero>*:nth-child(1){transition-delay:.5s} html.inside .hero>*:nth-child(2){transition-delay:.85s} html.inside .hero>*:nth-child(3){transition-delay:1.15s}
+html.inside .hero>*:nth-child(4){transition-delay:1.4s} html.inside .hero>*:nth-child(5){transition-delay:1.65s} html.inside .hero>*:nth-child(6){transition-delay:1.9s} html.inside .hero>*:nth-child(7){transition-delay:2.3s}
+.hero .wel{font:600 10.5px var(--caps);letter-spacing:.36em;color:#F3D9A6;margin-bottom:26px;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.8)}
+.hero h1{margin:0;font:400 clamp(84px,26vw,124px)/1 var(--script);color:#F6E3BA;text-shadow:0 4px 30px rgba(0,0,0,.55),0 0 40px rgba(240,200,130,.28);padding:0 .1em}
+.hero .what{font:500 12px/1.8 var(--caps);letter-spacing:.3em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.hero .when{font:italic 400 20px/1.3 var(--serif);color:#E1E6F2}
+.count{display:flex;align-items:flex-end;justify-content:center;gap:0;margin-top:14px}
+.count div{min-width:66px;padding:0 8px;position:relative}
+.count div+div::before{content:"";position:absolute;left:0;top:8px;bottom:6px;width:1px;background:var(--line)}
+.count b{display:block;font:300 34px/1 var(--serif);color:#fff;font-variant-numeric:tabular-nums}
+.count small{font:600 8.5px var(--caps);letter-spacing:.24em;color:var(--gold)}
+.hero .hi{margin-top:16px;font:400 14px/1.5 var(--sans);color:var(--ink2);max-width:30ch}
+.hero .hi b{color:#fff;font-weight:500}
+.cue{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:8px;font:500 10px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.cue i{display:block;width:1px;height:38px;background:linear-gradient(180deg,var(--gold),transparent);transform-origin:top;animation:drop 2.4s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* tonight bar + floating ticket */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));background:rgba(7,13,31,.88);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(227,196,140,.45)}
+.topbar div{font-size:12.5px;line-height:1.3;color:var(--ink)}
+.topbar b{display:block;font:600 10px var(--caps);letter-spacing:.24em;color:var(--gold)}
+.topbar .btn{padding:9px 14px;font-size:10.5px;white-space:nowrap}
+.addtix{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom,0px) + 50px);z-index:41;display:inline-flex;align-items:center;gap:7px;padding:12px 17px;border-radius:999px;text-decoration:none;
+  font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#2A1A07;background:linear-gradient(180deg,#F6E0B0,#E0BA7C 55%,#C29554);box-shadow:0 12px 28px -8px rgba(0,0,0,.75),0 0 0 1px rgba(255,236,190,.5);transition:opacity .4s,transform .4s}
+.addtix svg{width:16px;height:16px}
+.addtix.away,.addtix.early{opacity:0;transform:translateY(10px);pointer-events:none}
+html.locked .addtix{display:none}
+
+/* 01 · the pass (tap to turn over) */
+.flip{perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flip .in{position:relative;height:228px;transform-style:preserve-3d;transition:transform 1s var(--ease)}
+.flip.turned .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;color:var(--paperInk);
+  background:var(--paper) url(img/papel.webp) center/cover;box-shadow:0 30px 50px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.4) inset}
+.face::before{content:"";position:absolute;inset:9px;border:1px solid rgba(169,126,62,.55);border-radius:3px;pointer-events:none}
+.face::after{content:"";position:absolute;inset:13px;border:.5px solid rgba(169,126,62,.35);border-radius:2px;pointer-events:none}
+.front{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 26px;gap:2px}
+.front small{font:600 8.5px var(--caps);letter-spacing:.34em;color:var(--goldD)}
+.front .s{font:400 50px/1 var(--script);color:#8A6230;margin:2px 0 4px}
+.front .nm{font:500 25px/1.1 var(--serif)}
+.front .ty{font:600 9.5px var(--caps);letter-spacing:.22em;color:#5A6482;margin-top:4px}
+.front .row{display:flex;gap:22px;margin-top:12px;font:500 9px var(--caps);letter-spacing:.18em;color:#6A7390}
+.front .row b{display:block;font:600 17px var(--serif);letter-spacing:0;color:var(--paperInk)}
+.back{transform:rotateY(180deg);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:18px;padding:24px 26px}
+.back .qr{width:132px;height:132px;padding:8px;background:#fff;border-radius:4px}
+.back .qr svg{width:100%;height:100%;display:block}
+.back b{display:block;font:500 22px/1.15 var(--serif)}
+.back span{font-size:12.5px;line-height:1.45;color:#4F5876}
+.back em{display:block;margin-top:8px;font:600 9px var(--caps);font-style:normal;letter-spacing:.22em;color:var(--goldD)}
+.turnhint{display:flex;align-items:center;justify-content:center;gap:8px;font:500 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.turnhint svg{width:15px;height:15px}
+
+/* 02 · save a seat (the place card) */
+.seat{position:relative;border-radius:4px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(0,0,0,.9);aspect-ratio:4/5}
+.seat img{width:100%;height:100%;object-fit:cover}
+.seat .write{position:absolute;left:var(--cx,49.6%);top:var(--cy,50%);width:var(--cw,27%);transform:translate(-50%,-50%) rotate(var(--cr,-3.5deg));text-align:center;pointer-events:none}
+.seat .write small{display:block;font:600 7.5px var(--caps);letter-spacing:.3em;color:#9A7440;opacity:.9}
+.seat .write b{display:block;font:400 var(--cf,30px)/1.1 var(--script);color:#2A2C45;white-space:nowrap;overflow:hidden;text-overflow:clip;clip-path:inset(0 0 0 0)}
+.seat .write b.ink{animation:ink 1.1s steps(18,end)}
+@keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.seat .write b.ph{color:rgba(42,44,69,.38)}
+.field{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 2px}
+.field svg{width:18px;height:18px;color:var(--gold);flex:none}
+.field input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font:400 20px var(--serif);padding:6px 0}
+.field input::placeholder{color:rgba(180,190,214,.55);font-style:italic}
+#copied{font-size:12.5px;color:var(--gold);min-height:1em;text-align:center}
+
+/* friend view: ticket choices */
+.choices{display:grid;gap:10px}
+.choice{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:16px 16px;border-radius:4px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;text-align:left;color:inherit;border:0;width:100%}
+.choice i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--gold);grid-row:1/3}
+.choice.on{box-shadow:inset 0 0 0 1.5px var(--gold);background:rgba(227,196,140,.1)}
+.choice.on i{background:radial-gradient(circle,var(--gold) 0 4.5px,transparent 5.5px)}
+.choice b{font:500 21px/1.1 var(--serif);color:#fff}
+.choice em{font:600 9.5px var(--caps);font-style:normal;letter-spacing:.18em;color:var(--gold);white-space:nowrap}
+.choice span{grid-column:2/4;font-size:13px;line-height:1.4;color:var(--ink2)}
+
+/* 03 · the night (lights up as you scroll) */
+.night{position:relative;list-style:none;margin:6px 0 0;padding:0 0 0 34px}
+.night::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:1px;background:rgba(227,196,140,.18)}
+.night .fill{position:absolute;left:10px;top:6px;width:1px;height:calc(var(--p,0) * (100% - 12px));background:linear-gradient(180deg,var(--gold),#FFF1D2);box-shadow:0 0 10px rgba(255,220,160,.8)}
+.night li{position:relative;padding:0 0 26px;opacity:.38;transition:opacity .8s}
+.night li::before{content:"";position:absolute;left:-28px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--night);box-shadow:inset 0 0 0 1px rgba(227,196,140,.5);transition:all .8s}
+.night li.lit{opacity:1}
+.night li.lit::before{background:#FFF1D2;box-shadow:0 0 0 3px rgba(227,196,140,.25),0 0 16px 3px rgba(255,214,150,.75)}
+.night .t{font:600 10px var(--caps);letter-spacing:.24em;color:var(--gold)}
+.night b{display:block;font:500 22px/1.2 var(--serif);color:#fff}
+.night span{font-size:13.5px;color:var(--ink2)}
+.night .pill{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;font:600 8.5px var(--caps);letter-spacing:.18em;background:rgba(227,196,140,.14);color:var(--gold)}
+.night li.off{opacity:.25}
+.night li.off.lit{opacity:.5}
+.midnight{position:relative;margin:10px 0 4px;border-radius:4px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 26px 50px -24px rgba(0,0,0,.9)}
+.midnight img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 6s var(--ease)}
+.midnight.go img{transform:scale(1)}
+.midnight canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.midnight .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(180deg,transparent,rgba(5,8,15,.88));text-align:center}
+.midnight .cap small{font:600 10px var(--caps);letter-spacing:.3em;color:var(--gold)}
+.midnight .cap b{display:block;font:400 44px/1.05 var(--script);color:#F6E3BA}
+
+/* 04 · dinner: a menu you swipe */
+.menu{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * max(20px,env(safe-area-inset-left)));padding:4px max(20px,env(safe-area-inset-left)) 10px;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.course{flex:0 0 76%;scroll-snap-align:center;position:relative;min-height:250px;padding:30px 22px 24px;border-radius:4px;text-align:center;color:var(--paperInk);
+  background:var(--paper) url(img/papel.webp) center/cover;box-shadow:0 22px 40px -22px rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;gap:8px}
+.course::before{content:"";position:absolute;inset:8px;border:1px solid rgba(169,126,62,.45);border-radius:2px;pointer-events:none}
+.course small{font:600 9px var(--caps);letter-spacing:.3em;color:var(--goldD)}
+.course b{font:400 34px/1.05 var(--script);color:#7C5527}
+.course span{font:italic 400 17px/1.45 var(--serif);color:#2E3756}
+.course .orn{width:46px;height:1px;background:linear-gradient(90deg,transparent,#B48A4E,transparent);margin:2px 0}
+.dots{display:flex;justify-content:center;gap:7px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(227,196,140,.28);transition:all .4s}
+.dots i.on{background:var(--gold);width:18px;border-radius:3px}
+.upsell{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;padding:20px;border-radius:4px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+.upsell p{margin:0;color:var(--ink2);font-size:14px}
+
+/* 05 · getting there: a little map */
+.map{position:relative;border-radius:4px;overflow:hidden;background:radial-gradient(ellipse at 60% 40%,#14234A,#0A1430 70%);box-shadow:inset 0 0 0 1px var(--line);aspect-ratio:16/10}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .route{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 2.6s var(--ease)}
+.map.go .route{stroke-dashoffset:0}
+.map .pin{opacity:0;transform:translateY(-10px);transition:all .8s var(--ease) 2.2s}
+.map.go .pin{opacity:1;transform:none}
+.map .lbl{position:absolute;left:14px;top:12px;right:14px;font:500 13px/1.4 var(--sans);color:var(--ink2)}
+.map .lbl b{display:block;font:500 20px/1.15 var(--serif);color:#fff}
+
+/* 06 · good to know: tap each to open */
+.know{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.know details{border-bottom:1px solid var(--line)}
+.know summary{list-style:none;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:12px;padding:15px 2px;cursor:pointer}
+.know summary::-webkit-details-marker{display:none}
+.know summary svg{width:22px;height:22px;color:var(--gold)}
+.know summary b{font:500 19px var(--serif);color:#fff}
+.know summary i{font-style:normal;color:var(--gold);transition:transform .4s;font-size:18px;line-height:1}
+.know details[open] summary i{transform:rotate(45deg)}
+.know details p{margin:0 0 14px 40px;font-size:13.5px;color:var(--ink2)}
+
+/* 07 · the cause: a quote */
+.quote{text-align:center;padding:8px 6px}
+.quote q{display:block;font:italic 400 25px/1.35 var(--serif);color:#fff;quotes:none}
+.quote q b{font-style:normal;font-weight:500;color:var(--gold)}
+.quote span{display:block;margin-top:12px;font:600 9.5px var(--caps);letter-spacing:.26em;color:var(--ink2)}
+
+/* 08 · photo frame */
+.frame{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center}
+.frame img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:3px;box-shadow:0 0 0 5px #F8F4EC,0 0 0 6px rgba(169,126,62,.6),0 20px 30px -14px rgba(0,0,0,.8);transform:rotate(-3deg)}
+.frame b{display:block;font:500 22px/1.15 var(--serif);color:#fff}
+.frame p{margin:4px 0 10px;font-size:13.5px;color:var(--ink2)}
+.soon{display:inline-block;padding:6px 12px;border-radius:99px;font:600 9px var(--caps);letter-spacing:.18em;color:var(--gold);box-shadow:inset 0 0 0 1px var(--line)}
+
+footer{text-align:center;padding:30px 18px 10px;display:flex;flex-direction:column;gap:10px;align-items:center}
+footer .glow{font:600 11px var(--caps);letter-spacing:.34em;color:#fff}
+footer small{font-size:12px;color:var(--ink2);max-width:34ch}
+footer .ilu{display:flex;align-items:center;gap:8px;margin-top:6px;font:500 10.5px var(--sans);letter-spacing:.14em;color:var(--ink2)}
+footer .ilu img{width:24px;height:24px}
+.again{background:none;border:0;color:var(--gold);font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.sample{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;padding:6px 12px;border-radius:99px;background:rgba(6,10,22,.85);box-shadow:inset 0 0 0 1px var(--line);font:500 11px var(--sans);color:var(--ink2);white-space:nowrap}
+html.locked .sample{display:none}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style></head>
+<body>
+
+<!-- ============ THE BALLROOM ============ -->
+<div id="room" aria-hidden="true">
+  <div class="cam" id="cam"><img id="hall" src="img/salon-gala.webp" alt=""></div>
+  <canvas id="dust"></canvas>
+  <div class="veil"></div>
+  <div class="dim" id="dim"></div>
+</div>
+
+<!-- ============ THE DOORS: one tap ============ -->
+<div id="doors" role="button" tabindex="0" aria-label="Open your invitation">
+  <div class="push">
+    <div class="leaf l"><img src="img/puertas.webp" alt=""></div>
+    <div class="leaf r"><img src="img/puertas.webp" alt=""></div>
+    <div class="seam"></div>
+  </div>
+  <div class="shade"></div>
+  <div class="bloom" id="bloom"></div>
+  <div class="words">
+    <div class="k">GLOW THE EVENT STORE</div>
+    <div class="req" id="req">requests the pleasure of your company</div>
+    <div class="nm gname">Alex Morgan</div>
+    <div class="ev">STARLIGHT · NEW YEAR'S EVE GALA</div>
+  </div>
+  <div class="tap"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 6.3L20 12l-6.3 1.7L12 21l-1.7-7.3L4 12l6.3-2.7z"/></svg></div><span>Tap the doors to enter</span></div>
+</div>
+
+<!-- ============ INSIDE ============ -->
+<main id="inside">
+  <div class="topbar" id="tonight" hidden>
+    <div><b>TONIGHT ✦ STARLIGHT</b><span id="tonightTxt">Last tickets · Party-only doors 9 pm</span></div>
+    <a class="btn tix" target="_blank" rel="noopener">Get tickets</a>
+  </div>
+
+  <section class="hero" id="hero">
+    <span class="wel" id="wel">WELCOME, <span class="gfirstU">ALEX</span></span>
+    <h1>Starlight</h1>
+    <span class="what">THE HOLIDAY NEW YEAR'S EVE GALA</span>
+    <span class="when">Thursday, December 31 · Halifax</span>
+    <div class="count" id="count" aria-label="Countdown to the doors">
+      <div><b id="cd">--</b><small>DAYS</small></div><div><b id="ch">--</b><small>HOURS</small></div><div><b id="cm">--</b><small>MIN</small></div><div><b id="cs">--</b><small>SEC</small></div>
+    </div>
+    <p class="hi" id="hi"><b>Your seat is confirmed.</b> Everything for your evening is waiting below.</p>
+    <div class="cue"><span>Your evening</span><i></i></div>
+  </section>
+
+  <!-- friend view -->
+  <section class="sec reveal" id="join" hidden>
+    <div class="num">YOUR SEAT</div>
+    <h2><span class="gfrom">Alex</span> saved you <em>a seat</em></h2>
+    <div class="seat" id="seatJ"><img src="img/tarjeta.webp" alt="A gold-edged place card on a gala table"><div class="write"><small>RESERVED FOR</small><b class="gyou">You</b></div></div>
+    <div class="choices" role="radiogroup" aria-label="Choose your ticket">
+      <button class="choice on" type="button" role="radio" aria-checked="true"><i></i><b>The whole night</b><em>FROM 6:30 PM</em><span>Champagne reception, dinner by Scanway, Shameless live, the DJ and the midnight countdown.</span></button>
+      <button class="choice" type="button" role="radio" aria-checked="false"><i></i><b>The party</b><em>FROM 9:00 PM</em><span>Shameless live, the DJ, party favours and the countdown to 2027.</span></button>
+    </div>
+    <a class="btn tix" target="_blank" rel="noopener">Take my seat</a>
+    <p class="small" id="joinNote">Secure checkout on Showpass, in about a minute. $5 from every ticket supports the Nova Scotia Sport Hall of Fame.</p>
+  </section>
+
+  <section class="sec reveal" id="passSec">
+    <div class="num">I · YOUR PASS</div>
+    <h2>Show this <em>at the door</em></h2>
+    <div class="flip" id="flip" role="button" tabindex="0" aria-label="Turn your pass over to see the check-in code">
+      <div class="in">
+        <div class="face front">
+          <small>GLOW THE EVENT STORE</small>
+          <div class="s">Starlight</div>
+          <div class="nm gname">Alex Morgan</div>
+          <div class="ty gtype">FULL GALA EXPERIENCE</div>
+          <div class="row"><div>DOORS<b id="doorsT">6:30 pm</b></div><div>GUESTS<b>2</b></div><div>TICKET<b>GLW-0412</b></div></div>
+        </div>
+        <div class="face back">
+          <div class="qr" id="qr" aria-label="Check-in QR code"></div>
+          <div><b>Fast check-in</b><span>Show this code at the door with your photo ID.</span><em>GLW-0412 · <span class="gtype">FULL GALA</span></em></div>
+        </div>
+      </div>
+    </div>
+    <div class="turnhint" id="turnhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>Tap to turn it over</div>
+    <div class="btns">
+      <a class="btn" id="cal" target="_blank" rel="noopener">Add to calendar</a>
+      <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=7101+Chebucto+Rd+Halifax+NS" target="_blank" rel="noopener">Directions</a>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="bring">
+    <div class="num" id="bringNum">II · SAVE A SEAT</div>
+    <h2 id="bringTitle">Who will sit <em>beside you?</em></h2>
+    <p class="lead" id="bringTxt">Midnight is better together. Write their name and their seat is waiting.</p>
+    <div class="seat" id="seat"><img src="img/tarjeta.webp" alt="A gold-edged place card on a gala table"><div class="write"><small>RESERVED FOR</small><b id="pcName" class="ph">Your guest</b></div></div>
+    <label class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4ZM14 7l3 3"/></svg><input id="friend" type="text" maxlength="24" autocomplete="off" placeholder="Their first name" aria-label="Your guest's first name"></label>
+    <div class="btns">
+      <button class="btn" id="share" type="button">Send their invitation</button>
+      <a class="btn line tix" target="_blank" rel="noopener">Get their ticket</a>
+    </div>
+    <p class="small">The ticket button opens the Starlight checkout directly.</p>
+    <span id="copied" aria-live="polite"></span>
+  </section>
+
+  <section class="sec reveal" id="nightSec">
+    <div class="num">III · YOUR EVENING</div>
+    <h2>From champagne <em>to midnight</em></h2>
+    <ol class="night" id="night"><span class="fill" id="fill"></span></ol>
+  </section>
+
+  <section class="sec reveal" id="dinner">
+    <div class="num">IV · DINNER BY SCANWAY</div>
+    <h2>A buffet of <em>global flavours</em></h2>
+    <div id="menuWrap">
+      <div class="menu" id="menu">
+        <div class="course"><small>TO BEGIN</small><b>Welcome reception</b><i class="orn"></i><span>Smoked salmon, bruschetta, charcuterie and cheese, and a glass of champagne</span></div>
+        <div class="course"><small>FRESH</small><b>Salad bowl bar</b><i class="orn"></i><span>Greens, quinoa, couscous, roasted vegetables, chickpeas and seeds</span></div>
+        <div class="course"><small>FROM THE GRILL</small><b>Kebab bazaar</b><i class="orn"></i><span>Chicken tikka and paneer skewers, biryani rice, samosas, chickpea ragout</span></div>
+        <div class="course"><small>CARVED TO ORDER</small><b>Prime rib</b><i class="orn"></i><span>Slow-roasted, with au jus and horseradish, and a loaded mashed potato bar</span></div>
+        <div class="course"><small>PASTA</small><b>Penne station</b><i class="orn"></i><span>Tomato-basil pesto and grilled vegetables</span></div>
+        <div class="course"><small>SWEET ENDING</small><b>Desserts</b><i class="orn"></i><span>Sticky toffee pudding, cheesecake bites, chocolate strawberries, pavlova and trifles</span></div>
+      </div>
+      <div class="dots" id="dots"></div>
+      <p class="small" style="margin-top:8px">Swipe the menu</p>
+    </div>
+    <div class="upsell" id="upsell" hidden>
+      <p>Your Party-only ticket starts at 9:00 pm. Dinner and the champagne reception come with the Full Gala Experience.</p>
+      <a class="btn tix" target="_blank" rel="noopener">Upgrade to the Full Gala</a>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <div class="num">V · GETTING THERE</div>
+    <h2>Pop-Up <em>@ The Annex</em></h2>
+    <div class="map" id="map">
+      <svg viewBox="0 0 320 200" fill="none" aria-hidden="true">
+        <g stroke="rgba(169,196,238,.14)" stroke-width="1"><path d="M0 40h320M0 96h320M0 150h320M60 0v200M150 0v200M246 0v200"/><path d="M0 200 320 60" stroke-width="5" stroke="rgba(169,196,238,.08)"/></g>
+        <rect x="170" y="104" width="62" height="36" rx="3" fill="rgba(227,196,140,.1)" stroke="rgba(227,196,140,.4)"/>
+        <path class="route" d="M20 186 C70 170 70 120 150 120 S 196 122 201 116" stroke="#E3C48C" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="420"/>
+        <g class="pin"><circle cx="201" cy="104" r="11" fill="#E3C48C"/><circle cx="201" cy="104" r="4" fill="#0A1430"/><path d="M201 115v6" stroke="#E3C48C" stroke-width="2"/></g>
+      </svg>
+      <div class="lbl"><b>7101 Chebucto Road, Suite 2A</b>Halifax Shopping Centre Annex, behind Walmart, beside Planet Fitness. Free parking.</div>
+    </div>
+    <div class="btns">
+      <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=7101+Chebucto+Rd+Halifax+NS" target="_blank" rel="noopener">Google Maps</a>
+      <a class="btn line" href="https://maps.apple.com/?q=7101+Chebucto+Rd,+Halifax,+NS" target="_blank" rel="noopener">Apple Maps</a>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <div class="num">VI · GOOD TO KNOW</div>
+    <h2>Before <em>you go</em></h2>
+    <div class="know">
+      <details><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8.5" cy="12" r="2"/><path d="M13 10.5h5M13 13.5h3"/></svg><b>19+ event</b><i>+</i></summary><p>Please bring your photo ID: it is checked at the door.</p></details>
+      <details><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0L8 3ZM12 13v7M8.5 20h7"/></svg><b>Cash bar</b><i>+</i></summary><p>Drinks are available for purchase all night. Your champagne at the reception is included with the Full Gala.</p></details>
+      <details><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6a2 2 0 1 1 2 2c-1 0-2 .8-2 2v1M3 19l9-7 9 7H3Z"/></svg><b>Coat check</b><i>+</i></summary><p>A suggested $10 donation, which goes to the Nova Scotia Sport Hall of Fame.</p></details>
+      <details><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 7V5h10v2M7 18v2M17 18v2"/></svg><b>Free parking</b><i>+</i></summary><p>Right outside the Annex.</p></details>
+      <details><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg><b>No outside food or drinks</b><i>+</i></summary><p>Everything you need is inside.</p></details>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <div class="num">VII · FOR A CAUSE</div>
+    <div class="quote"><q><b>$5 from every ticket</b> and every coat check donation supports the Nova Scotia Sport Hall of Fame.</q><span>YOUR HOST · BRUCE RAINNIE, CBC SPORTS</span></div>
+  </section>
+
+  <section class="sec reveal">
+    <div class="num">VIII · ON THE NIGHT</div>
+    <div class="frame">
+      <img src="img/m-selfie.jpg" alt="Two guests in a selfie with the gold Starlight photo frame">
+      <div>
+        <b>Your Starlight photo frame</b>
+        <p>Take your photos with the gala's gold frame, right from this invitation, and keep them. Share your favourite with Glow to enter the draw for 2 tickets to NYE 2027.</p>
+        <span class="soon">OPENS DEC 31 · 6:30 PM</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="glow">GLOW · THE EVENT STORE</span>
+    <small>Starlight Holiday New Year's Eve Gala, in support of the Nova Scotia Sport Hall of Fame.</small>
+    <button class="again" id="again" type="button">Enter again</button>
+    <span class="ilu"><img src="img/sello-ilusion-oro.webp" alt="">Invitation by Ilusión Invites</span>
+  </footer>
+</main>
+<a class="addtix tix" id="addtix" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z"/><path d="M12 9v6M9 12h6"/></svg><span id="addtixTxt">Add a ticket</span></a>
+<div class="sample">Sample for Glow · details from the public ticket page</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function () {
+  var D = document, H = D.documentElement;
+  function $(id) { return D.getElementById(id); }
+  function clean(s, n) { return (s || '').replace(/[<>&"]/g, '').slice(0, n).trim(); }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- who is opening it ----
+  var q = new URLSearchParams(location.search);
+  var name = clean(q.get('i') || q.get('para'), 50) || 'Alex Morgan';
+  var party = (q.get('t') || '').toLowerCase() === 'party' || location.hash === '#party';
+  var from = clean(q.get('de'), 40);              // a friend opening a guest's shared link
+  var you = clean(q.get('a'), 24);                // the friend's own first name, if the guest wrote it
+  var halifaxDay = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
+  var today = q.get('dia') === '1' || location.hash === '#hoy' || halifaxDay === '2026-12-31';
+  // ONE ticket link for every button: for the real event, Glow's Showpass tracking link goes here.
+  var TICKETS = 'https://www.showpass.com/glownye26/';
+  D.querySelectorAll('.tix').forEach(function (a) { a.href = TICKETS; });
+  var first = name.split(' ')[0];
+
+  if (from) {
+    var fFirst = from.split(' ')[0];
+    party = false; name = you || 'you'; first = you || '';
+    $('req').textContent = fFirst + ' has saved a seat for';
+    $('wel').textContent = you ? 'WELCOME, ' + you.toUpperCase() : 'YOU\'RE INVITED';
+    $('hi').innerHTML = '<b>' + fFirst + ' is going.</b> Tickets are still available: take your seat below, in one tap.';
+    D.querySelectorAll('.gfrom').forEach(function (e) { e.textContent = fFirst; });
+    D.querySelectorAll('.gyou').forEach(function (e) { e.textContent = you || 'You'; });
+    $('join').hidden = false; $('passSec').hidden = true; $('bring').hidden = true;
+    $('addtixTxt').textContent = 'Take my seat';
+    D.querySelectorAll('.num').forEach(function (n) { n.textContent = n.textContent.replace(/^[IVX]+ · /, ''); });
+  }
+  if (today) {
+    $('tonight').hidden = false;
+    $('bringNum').textContent = 'TONIGHT · LAST SEATS';
+    $('bringTitle').innerHTML = 'Someone joining <em>last minute?</em>';
+    $('bringTxt').textContent = 'Get their ticket right now, in one tap. Party-only doors open at 9:00 pm, so there is still time.';
+    $('joinNote').textContent = 'Tonight! Full Gala doors at 6:30 pm, Party-only at 9:00 pm. Secure checkout on Showpass, in about a minute.';
+    if (!from) $('hi').innerHTML = '<b>Tonight is the night.</b> Everything for your evening is waiting below.';
+  }
+  var TYPE = party ? 'PARTY-ONLY TICKET' : 'FULL GALA EXPERIENCE';
+  D.querySelectorAll('.gname').forEach(function (e) { e.textContent = name; });
+  D.querySelectorAll('.gfirstU').forEach(function (e) { e.textContent = first.toUpperCase(); });
+  D.querySelectorAll('.gtype').forEach(function (e) { e.textContent = e.closest('em') ? (party ? 'PARTY-ONLY' : 'FULL GALA') : TYPE; });
+  $('doorsT').textContent = party ? '9:00 pm' : '6:30 pm';
+  if (party) { $('menuWrap').hidden = true; $('upsell').hidden = false; D.querySelector('#dinner h2').innerHTML = 'Dinner, <em>an upgrade</em>'; }
+
+  // ---- the evening ----
+  var T = [
+    ['6:30 PM', 'Welcome reception', 'Doors open. Champagne, appetizers and time to explore the décor.', 'full'],
+    ['7:30 PM', 'Dinner is served', 'Scanway\'s stations of global flavours.', 'full'],
+    ['9:00 PM', 'The party begins', 'Party-only guests arrive and the party favours come out.', 'all'],
+    ['9:30 PM', 'Shameless takes the stage', 'Live music on the LED dance floor.', 'all'],
+    ['12:00 AM', 'Midnight', '', 'all'],
+    ['12:30 AM', 'The DJ until 1:00 am', 'Keep dancing into the new year.', 'all']
+  ];
+  $('night').insertAdjacentHTML('beforeend', T.map(function (t, i) {
+    var mine = party ? t[3] === 'all' : true, door = !from && ((party && i === 2) || (!party && i === 0));
+    if (t[1] === 'Midnight') return '<li><div class="t">' + t[0] + '</div><div class="midnight" id="midnight"><img src="img/medianoche.webp" alt="A champagne tower glowing at midnight, with silver confetti"><canvas id="confetti"></canvas><div class="cap"><small>THE COUNTDOWN TO 2027</small><b>Midnight</b></div></div></li>';
+    return '<li class="' + (mine ? '' : 'off') + '"><div class="t">' + t[0] + '</div><b>' + t[1] + '</b><span>' + t[2] + '</span>' +
+      (door ? '<br><span class="pill">YOUR DOORS OPEN</span>' : '') + (!mine ? '<br><span class="pill">WITH THE FULL GALA</span>' : '') + '</li>';
+  }).join(''));
+
+  // ---- calendar (6:30 pm AST = 22:30 UTC) ----
+  var start = party ? '20270101T010000Z' : '20261231T223000Z';
+  $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Starlight Holiday NYE Gala') +
+    '&dates=' + start + '/20270101T050000Z&location=' + encodeURIComponent('Pop-Up @ The Annex, 7101 Chebucto Rd, Suite 2A, Halifax, NS') +
+    '&details=' + encodeURIComponent('Glow The Event Store · ' + TYPE.toLowerCase() + ' · 19+');
+
+  // ---- check-in QR (sample) ----
+  try { var qr = qrcode(0, 'M'); qr.addData('GLW-0412|' + name + '|' + TYPE); qr.make();
+    var n = qr.getModuleCount(), s = '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges"><path fill="#1B2442" d="';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) s += 'M' + c + ' ' + r + 'h1v1h-1z';
+    $('qr').innerHTML = s + '"/></svg>'; } catch (e) {}
+
+  // ---- countdown to the doors (AST, UTC-4) ----
+  var target = new Date(party ? '2026-12-31T21:00:00-04:00' : '2026-12-31T18:30:00-04:00').getTime();
+  if (today && halifaxDay !== '2026-12-31') target = Date.now() + (party ? 7.2 : 4.7) * 3600e3;
+  function pad(x) { return (x < 10 ? '0' : '') + x; }
+  function tick() { var d = Math.max(0, target - Date.now()), S = Math.floor(d / 1000);
+    $('cd').textContent = Math.floor(S / 86400); $('ch').textContent = pad(Math.floor(S % 86400 / 3600)); $('cm').textContent = pad(Math.floor(S % 3600 / 60)); $('cs').textContent = pad(S % 60); }
+  tick(); setInterval(tick, 1000);
+
+  // ---- floating dust of light in the ballroom ----
+  (function () { var cv = $('dust'), x = cv.getContext('2d'), P = [], w, h, dpr = Math.min(2, devicePixelRatio || 1);
+    function size() { w = innerWidth; h = innerHeight; cv.width = w * dpr; cv.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener('resize', size);
+    for (var i = 0; i < 46; i++) P.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + .4, v: Math.random() * .00018 + .00005, p: Math.random() * 6.3, g: Math.random() < .55 });
+    function draw(t) { x.clearRect(0, 0, w, h);
+      if (H.classList.contains('inside') && scrollY < innerHeight * 1.6) P.forEach(function (s) {
+        s.y -= s.v; s.x += Math.sin(t / 3000 + s.p) * .00008; if (s.y < -.02) { s.y = 1.02; s.x = Math.random(); }
+        var a = (.25 + .5 * Math.abs(Math.sin(t / 1400 + s.p))) * Math.min(1, 1.3 - s.y * .4);
+        var g = x.createRadialGradient(s.x * w, s.y * h, 0, s.x * w, s.y * h, s.r * 4);
+        g.addColorStop(0, s.g ? 'rgba(255,226,170,' + a + ')' : 'rgba(235,242,255,' + a + ')'); g.addColorStop(1, 'rgba(255,226,170,0)');
+        x.fillStyle = g; x.beginPath(); x.arc(s.x * w, s.y * h, s.r * 4, 0, 6.29); x.fill(); });
+      if (!reduce) requestAnimationFrame(draw); }
+    requestAnimationFrame(draw); })();
+
+  // ---- THE DOORS: one tap, and you walk in ----
+  var doors = $('doors'), bloom = $('bloom'), hall = $('hall'), state = 0, timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function ready(img) { return img.decode ? img.decode().catch(function () {}) : Promise.resolve(); }
+  function anim(el, kf, o) { return el.animate ? el.animate(kf, o) : null; }
+  function enter() {
+    if (state) return; state = 1;
+    ready(hall).then(function () {
+      H.classList.add('opening');
+      if (reduce) { finish(); return; }
+      anim(bloom, [{ opacity: 0 }, { opacity: 0, offset: .35 }, { opacity: .55, offset: .62 }, { opacity: .45, offset: .72 }, { opacity: 0 }], { duration: 3000, easing: 'ease-in-out', fill: 'forwards' });
+      later(function () { H.classList.add('inside'); doors.classList.add('gone'); }, 1900);
+      later(finish, 3100);
+    });
+  }
+  function finish() { H.classList.add('inside'); doors.hidden = true; H.classList.remove('locked'); state = 2; onScroll();
+    D.querySelectorAll('.reveal').forEach(function (s) { io ? io.observe(s) : s.classList.add('in'); }); }
+  doors.addEventListener('click', enter);
+  doors.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); } });
+
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .08 }) : null;
+
+  // the ballroom drifts back and dims as the evening rises over it; the night lights up as you scroll
+  var lis = [], fill = $('fill'), nightEl = $('night'), ticking = false;
+  function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false;
+    var p = Math.min(1, scrollY / innerHeight);
+    $('cam').style.transform = 'translateY(' + (-p * 4) + 'vh) scale(' + (1 + p * .06) + ')';
+    $('dim').style.opacity = (p * .8).toFixed(3);
+    $('addtix').classList.toggle('early', p < .6);
+    var r = nightEl.getBoundingClientRect(), mid = innerHeight * .62;
+    fill.style.setProperty('--p', Math.max(0, Math.min(1, (mid - r.top) / r.height)).toFixed(3));
+    if (!lis.length) lis = [].slice.call(nightEl.querySelectorAll('li'));
+    lis.forEach(function (li) { li.classList.toggle('lit', li.getBoundingClientRect().top < mid); }); }); }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+
+  // ---- I · the pass turns over ----
+  var flip = $('flip');
+  function turn() { flip.classList.toggle('turned'); $('turnhint').lastChild.textContent = flip.classList.contains('turned') ? 'Tap to see the front' : 'Tap to turn it over'; }
+  flip.addEventListener('click', turn);
+  flip.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn(); } });
+
+  // ---- II · save a seat: their name is written on the place card ----
+  var inp = $('friend'), pc = $('pcName'), wt = null;
+  function fitName(el) { el.style.fontSize = ''; var box = el.parentNode.clientWidth; if (!box) return; var base = parseFloat(getComputedStyle(el).fontSize);
+    el.style.fontSize = Math.min(base, base * box / Math.max(1, el.scrollWidth)) + 'px'; }
+  function write() { var v = clean(inp.value, 24); pc.textContent = v || 'Your guest'; pc.classList.toggle('ph', !v);
+    fitName(pc); if (v && !reduce) { pc.classList.remove('ink'); void pc.offsetWidth; pc.classList.add('ink'); } }
+  inp.addEventListener('input', function () { clearTimeout(wt); wt = setTimeout(write, 550); });
+  inp.addEventListener('change', write);
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { inp.blur(); write(); } });
+  D.querySelectorAll('.seat .write b').forEach(fitName);
+  $('share').addEventListener('click', function () {
+    var f = clean(inp.value, 24), out = $('copied');
+    var base = /^https?:/.test(location.protocol) && location.hostname !== 'localhost' ? location.origin + location.pathname : 'https://ilusioninvites.com/i/glow-starlight/c/';
+    var u = base + '?de=' + encodeURIComponent(first) + (f ? '&a=' + encodeURIComponent(f) : '');
+    var txt = (f ? f + ', I' : 'I') + ' saved you a seat at the Starlight New Year\'s Eve Gala ✨';
+    if (navigator.share) { navigator.share({ title: 'Starlight NYE Gala', text: txt, url: u }).catch(function () {}); return; }
+    try { navigator.clipboard.writeText(txt + ' ' + u).then(function () { out.textContent = 'Invitation copied. Paste it in a message to ' + (f || 'your guest') + '.'; }, function () { out.textContent = u; }); }
+    catch (e) { out.textContent = u; }
+  });
+  // friend view: choose a ticket
+  D.querySelectorAll('.choice').forEach(function (c) { c.addEventListener('click', function () {
+    D.querySelectorAll('.choice').forEach(function (o) { o.classList.toggle('on', o === c); o.setAttribute('aria-checked', o === c); }); }); });
+
+  // ---- III · midnight: confetti the first time it comes into view ----
+  var mn = $('midnight');
+  function confetti() { var cv = $('confetti'), x = cv.getContext('2d'), w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, devicePixelRatio || 1), P = [], t0 = performance.now();
+    cv.width = w * dpr; cv.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (var i = 0; i < 90; i++) P.push({ x: Math.random() * w, y: -Math.random() * h * .6, vx: (Math.random() - .5) * .6, vy: .7 + Math.random() * 1.3, a: Math.random() * 6.3, va: (Math.random() - .5) * .2,
+      s: 3 + Math.random() * 4, c: ['#F6E3BA', '#E3C48C', '#FFFFFF', '#C9D6EE'][i % 4] });
+    (function step(now) { x.clearRect(0, 0, w, h); var live = false;
+      P.forEach(function (p) { p.x += p.vx + Math.sin((now + p.a * 500) / 400) * .3; p.y += p.vy; p.a += p.va; if (p.y < h + 10) live = true;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.scale(1, Math.abs(Math.cos(p.a * 1.7)) + .15); x.fillStyle = p.c; x.globalAlpha = .9; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); });
+      if (live && now - t0 < 9000) requestAnimationFrame(step); else x.clearRect(0, 0, w, h); })(t0); }
+  var map = $('map'), menu = $('menu'), dots = $('dots');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('go'); if (e.target === mn && !reduce) confetti(); o.unobserve(e.target); } }); }, { threshold: .45 })
+      .observe(mn);
+    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { map.classList.add('go'); o.unobserve(map); } }); }, { threshold: .5 }).observe(map);
+  } else { mn.classList.add('go'); map.classList.add('go'); }
+
+  // ---- IV · the menu you swipe ----
+  var courses = menu.querySelectorAll('.course');
+  dots.innerHTML = [].map.call(courses, function () { return '<i></i>'; }).join('');
+  function dot() { var c = menu.scrollLeft + menu.clientWidth / 2, best = 0, bd = 1e9;
+    courses.forEach(function (k, i) { var m = k.offsetLeft + k.offsetWidth / 2, d = Math.abs(m - c); if (d < bd) { bd = d; best = i; } });
+    dots.querySelectorAll('i').forEach(function (d, i) { d.classList.toggle('on', i === best); }); }
+  menu.addEventListener('scroll', dot, { passive: true }); dot();
+
+  // ---- floating ticket button steps aside while a ticket card is on screen ----
+  var addtix = $('addtix');
+  if ('IntersectionObserver' in window) { var seen = {};
+    var watch = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+      addtix.classList.toggle('away', Object.keys(seen).some(function (k) { return seen[k]; })); });
+    ['join', 'bring', 'tonight', 'upsell'].forEach(function (id) { var el = $(id); if (el && !el.hidden) watch.observe(el); }); }
+
+  // ---- enter again ----
+  $('again').addEventListener('click', function () {
+    timers.forEach(clearTimeout); timers = [];
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    H.classList.remove('inside', 'opening'); H.classList.add('locked');
+    doors.hidden = false; doors.classList.remove('gone'); bloom.getAnimations && bloom.getAnimations().forEach(function (a) { a.cancel(); });
+    D.querySelectorAll('.reveal').forEach(function (s) { s.classList.remove('in'); });
+    state = 0; onScroll();
+  });
+})();
+</script>
+</body></html>
