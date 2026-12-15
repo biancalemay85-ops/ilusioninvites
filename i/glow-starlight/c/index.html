@@ -299,13 +299,13 @@ html.locked .addtix{display:none}
 .quote span{display:block;margin-top:12px;font:600 9.5px var(--caps);letter-spacing:.26em;color:var(--ink2)}
 
 /* 08 · photo frame */
-.fprev{position:relative;display:block;width:78%;margin:4px auto 0;padding:0;border:0;background:none;cursor:pointer;transform:rotate(-2deg);transition:transform .5s var(--ease)}
+.fprev{position:relative;display:block;width:64%;margin:4px auto 0;padding:0;border:0;background:none;cursor:pointer;transform:rotate(-2deg);transition:transform .5s var(--ease)}
 .fprev:hover{transform:rotate(0)}
 .fprev canvas{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 30px 50px -22px rgba(0,0,0,.95)}
 .fprev .camico{position:absolute;right:-10px;top:-10px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#2A1A07;background:linear-gradient(180deg,#F6E0B0,#C29554);box-shadow:0 8px 20px -6px rgba(0,0,0,.8)}
 .fprev .camico svg{width:24px;height:24px}
-#photocam{position:fixed;inset:0;z-index:100;background:#03050c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(14px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
-#photocam .stage{position:relative;width:min(100%,calc((100vh - 150px) * .8));width:min(100%,calc((100svh - 150px) * .8));aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#0A1430}
+#photocam{position:fixed;inset:0;z-index:100;background:#03050c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(14px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
+#photocam .stage{position:relative;width:min(100%,calc((100vh - 130px) * .5625));width:min(100%,calc((100svh - 130px) * .5625));aspect-ratio:9/16;overflow:hidden;border-radius:4px;background:#0A1430}
 #photocam video,#photocam #shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #photocam video.mirror{transform:scaleX(-1)}
 #photocam #overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -390,14 +390,14 @@ html.locked .sample{display:none}
 
   <!-- friend view -->
   <section class="sec reveal" id="join" hidden>
-    <div class="num">YOUR SEAT</div>
-    <h2><span class="gfrom">Alex</span> saved you <em>a seat</em></h2>
+    <div class="num">YOUR INVITATION</div>
+    <h2><span class="gfrom">Alex</span> would love you <em>to join</em></h2>
     <div class="env sealed"><div class="paper"><div class="addr"><small>AN INVITATION FOR</small><b class="gyou">You</b><i>from <span class="gfrom">Alex</span> · Starlight · December 31</i></div><img class="wax" src="img/sello-estrella.webp" alt=""></div></div>
     <div class="choices" role="radiogroup" aria-label="Choose your ticket">
       <button class="choice on" type="button" role="radio" aria-checked="true"><i></i><b>The whole night</b><em>FROM 6:30 PM</em><span>Champagne reception, dinner by Scanway, Shameless live, the DJ and the midnight countdown.</span></button>
       <button class="choice" type="button" role="radio" aria-checked="false"><i></i><b>The party</b><em>FROM 9:00 PM</em><span>Shameless live, the DJ, party favours and the countdown to 2027.</span></button>
     </div>
-    <a class="btn tix" target="_blank" rel="noopener">Take my seat</a>
+    <a class="btn tix" target="_blank" rel="noopener">Get my ticket</a>
     <p class="small" id="joinNote">Secure checkout on Showpass, in about a minute. $5 from every ticket supports the Nova Scotia Sport Hall of Fame.</p>
   </section>
 
@@ -427,9 +427,9 @@ html.locked .sample{display:none}
   </section>
 
   <section class="sec reveal" id="bring">
-    <div class="num" id="bringNum">II · SEND AN INVITATION</div>
-    <h2 id="bringTitle">Who will sit <em>beside you?</em></h2>
-    <p class="lead" id="bringTxt">Midnight is better together. Write their name and we'll address their invitation.</p>
+    <div class="num" id="bringNum">II · BRING SOMEONE ALONG</div>
+    <h2 id="bringTitle">Anyone you'd like <em>to bring?</em></h2>
+    <p class="lead" id="bringTxt">If there's a friend you'd love to share the night with, send them an invitation. They'll have all the details, and can get a ticket if they'd like to come.</p>
     <label class="namebox"><span>THEIR FIRST NAME</span><input id="friend" type="text" maxlength="20" autocomplete="off" autocapitalize="words" placeholder="Write it here" aria-label="Your guest's first name"></label>
     <div class="env" id="env">
       <div class="paper" id="paper">
@@ -439,10 +439,10 @@ html.locked .sample{display:none}
       <div class="sent" id="sent" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 6.3L20 12l-6.3 1.7L12 21l-1.7-7.3L4 12l6.3-2.7z"/></svg><b id="sentT">On its way</b><span id="sentS">Their invitation opens with the same doors.</span><button type="button" id="another">Invite someone else</button></div>
     </div>
     <div class="btns">
-      <button class="btn" id="share" type="button">Seal &amp; send</button>
-      <a class="btn line tix" target="_blank" rel="noopener">Get their ticket</a>
+      <button class="btn" id="share" type="button">Send invitation</button>
+      <a class="btn line tix" target="_blank" rel="noopener">Get an extra ticket</a>
     </div>
-    <p class="small">Send it by WhatsApp, text or email. The ticket button opens the Starlight checkout directly.</p>
+    <p class="small">Send it by WhatsApp, text or email. Buying a ticket for someone yourself? "Get an extra ticket" opens the Starlight checkout.</p>
     <span id="copied" aria-live="polite"></span>
   </section>
 
@@ -508,7 +508,7 @@ html.locked .sample{display:none}
     <div class="num">IX · YOUR PHOTO FRAME</div>
     <h2>Your night, <em>framed</em></h2>
     <p class="lead">Take your photos with the gala's gold frame and keep them. Try it right now.</p>
-    <button class="fprev" id="tryCam" type="button" aria-label="Open the camera with the Starlight frame"><canvas id="framePrev" width="1080" height="1350"></canvas><span class="camico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></span></button>
+    <button class="fprev" id="tryCam" type="button" aria-label="Open the camera with the Starlight frame"><canvas id="framePrev" width="1080" height="1920"></canvas><span class="camico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></span></button>
     <button class="btn" id="tryCam2" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Try it now</button>
     <p class="small">On December 31, share your favourite with Glow to enter the draw for 2 tickets to NYE 2027.</p>
   </section>
@@ -525,7 +525,7 @@ html.locked .sample{display:none}
   <div class="stage" id="stage">
     <video id="vid" playsinline muted autoplay></video>
     <img id="shot" alt="Your Starlight photo" hidden>
-    <canvas id="overlay" width="1080" height="1350"></canvas>
+    <canvas id="overlay" width="1080" height="1920"></canvas>
     <div class="flash" id="flash"></div>
     <div class="camerr" id="camErr" hidden><b>The camera didn't open</b><span>Your browser may have blocked it. You can choose a photo instead.</span><button class="btn" id="pickPhoto" type="button">Choose a photo</button></div>
   </div>
@@ -566,20 +566,20 @@ html.locked .sample{display:none}
   if (from) {
     var fFirst = from.split(' ')[0];
     party = false; name = you || 'you'; first = you || '';
-    $('req').textContent = fFirst + ' has saved a seat for';
+    $('req').textContent = fFirst + ' invites';
     $('wel').textContent = you ? 'WELCOME, ' + you.toUpperCase() : 'YOU\'RE INVITED';
-    $('hi').innerHTML = '<b>' + fFirst + ' is going.</b> Tickets are still available: take your seat below, in one tap.';
+    $('hi').innerHTML = '<b>' + fFirst + ' is going.</b> If you\'d like to join, tickets are still available below.';
     D.querySelectorAll('.gfrom').forEach(function (e) { e.textContent = fFirst; });
     D.querySelectorAll('.gyou').forEach(function (e) { e.textContent = you || 'You'; });
     $('join').hidden = false; $('passSec').hidden = true; $('bring').hidden = true;
-    $('addtixTxt').textContent = 'Take my seat';
+    $('addtixTxt').textContent = 'Get my ticket';
     D.querySelectorAll('.num').forEach(function (n) { n.textContent = n.textContent.replace(/^[IVX]+ · /, ''); });
   }
   if (today) {
     $('tonight').hidden = false;
-    $('bringNum').textContent = 'TONIGHT · LAST SEATS';
+    $('bringNum').textContent = 'TONIGHT · LAST TICKETS';
     $('bringTitle').innerHTML = 'Someone joining <em>last minute?</em>';
-    $('bringTxt').textContent = 'Get their ticket right now, in one tap. Party-only doors open at 9:00 pm, so there is still time.';
+    $('bringTxt').textContent = 'Send them the invitation now. Party-only doors open at 9:00 pm, so there is still time to get a ticket.';
     $('joinNote').textContent = 'Tonight! Full Gala doors at 6:30 pm, Party-only at 9:00 pm. Secure checkout on Showpass, in about a minute.';
     if (!from) $('hi').innerHTML = '<b>Tonight is the night.</b> Everything for your evening is waiting below.';
   }
@@ -714,7 +714,7 @@ html.locked .sample{display:none}
     if (f) f = f.charAt(0).toUpperCase() + f.slice(1);
     var base = /^https?:/.test(location.protocol) && location.hostname !== 'localhost' ? location.origin + location.pathname : 'https://ilusioninvites.com/i/glow-starlight/c/';
     var u = base + '?de=' + encodeURIComponent(first) + (f ? '&a=' + encodeURIComponent(f) : '');
-    var txt = (f ? f + ', I' : 'I') + ' saved you a seat at the Starlight New Year\'s Eve Gala ✨';
+    var txt = (f ? 'Hi ' + f + '! I' : 'I') + '\'m going to the Starlight New Year\'s Eve Gala. Would you like to join me? Here are all the details ✨';
     // the share sheet must open inside the tap itself; the envelope animation plays alongside it
     if (navigator.share) navigator.share({ title: 'Starlight NYE Gala', text: txt, url: u }).catch(function () {});
     else { try { navigator.clipboard.writeText(txt + ' ' + u).then(function () { out.textContent = 'Invitation copied. Paste it in a message to ' + (f || 'your guest') + '.'; }, function () { out.textContent = u; }); } catch (e) { out.textContent = u; } }
@@ -756,28 +756,32 @@ html.locked .sample{display:none}
   // ---- IX · the Starlight photo frame: works right now, in the invitation ----
   // Sponsors: put each sponsor's logo file here (white or gold logos on transparent look best). Empty = sample slots.
   var SPONSORS = [];
-  var FW = 1080, FH = 1350, sponsorImgs = [];
+  var FW = 1080, FH = 1920, sponsorImgs = [];  // 9:16, the size of Instagram and Facebook Stories
   SPONSORS.forEach(function (u) { var im = new Image(); im.src = u; sponsorImgs.push(im); });
   function spaced(c, text, x, y, sp) { var w = 0, i; for (i = 0; i < text.length; i++) w += c.measureText(text[i]).width + (i < text.length - 1 ? sp : 0);
     var cx0 = x - w / 2; c.textAlign = 'left'; for (i = 0; i < text.length; i++) { c.fillText(text[i], cx0, y); cx0 += c.measureText(text[i]).width + sp; } c.textAlign = 'center'; }
   function star(c, x, y, r) { c.beginPath(); for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r * .28 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); c.fill(); }
   function goldGrad(c, x0, y0, x1, y1) { var g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#FBEBC6'); g.addColorStop(.45, '#E3C48C'); g.addColorStop(.7, '#B8894A'); g.addColorStop(1, '#F1D9A6'); return g; }
+  // Text stays out of the top ~250px and bottom ~290px that Instagram/Facebook Stories cover with their own buttons.
   function drawFrame(c) {
     var W = FW, H = FH; c.save();
-    var top = c.createLinearGradient(0, 0, 0, 190); top.addColorStop(0, 'rgba(4,7,18,.7)'); top.addColorStop(1, 'rgba(4,7,18,0)'); c.fillStyle = top; c.fillRect(0, 0, W, 190);
-    var bot = c.createLinearGradient(0, H - 470, 0, H); bot.addColorStop(0, 'rgba(4,7,18,0)'); bot.addColorStop(.45, 'rgba(4,7,18,.72)'); bot.addColorStop(1, 'rgba(4,7,18,.94)'); c.fillStyle = bot; c.fillRect(0, H - 470, W, 470);
+    var top = c.createLinearGradient(0, 0, 0, 420); top.addColorStop(0, 'rgba(4,7,18,.72)'); top.addColorStop(1, 'rgba(4,7,18,0)'); c.fillStyle = top; c.fillRect(0, 0, W, 420);
+    var bot = c.createLinearGradient(0, H - 820, 0, H); bot.addColorStop(0, 'rgba(4,7,18,0)'); bot.addColorStop(.4, 'rgba(4,7,18,.7)'); bot.addColorStop(1, 'rgba(4,7,18,.95)'); c.fillStyle = bot; c.fillRect(0, H - 820, W, 820);
     c.lineWidth = 30; c.strokeStyle = goldGrad(c, 0, 0, W, H); c.strokeRect(15, 15, W - 30, H - 30);
     c.lineWidth = 2.5; c.strokeStyle = 'rgba(243,221,174,.85)'; c.strokeRect(46, 46, W - 92, H - 92);
     c.fillStyle = '#FBEBC6'; [[46, 46], [W - 46, 46], [46, H - 46], [W - 46, H - 46]].forEach(function (p) { star(c, p[0], p[1], 22); });
-    c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#F3D9A6'; c.font = '600 25px Cinzel, Georgia, serif'; spaced(c, 'GLOW THE EVENT STORE', W / 2, 112, 9);
-    c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 18; c.fillStyle = goldGrad(c, 0, H - 400, 0, H - 250); c.font = '400 168px "Pinyon Script", cursive'; c.fillText('Starlight', W / 2, H - 262);
-    c.shadowBlur = 8; c.fillStyle = '#FFFFFF'; c.font = '500 27px Cinzel, Georgia, serif'; spaced(c, "NEW YEAR'S EVE GALA · 2026 → 2027", W / 2, H - 205, 7);
-    c.shadowBlur = 0; c.strokeStyle = 'rgba(227,196,140,.55)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(150, H - 170); c.lineTo(W - 150, H - 170); c.stroke();
-    c.fillStyle = 'rgba(243,221,174,.85)'; c.font = '600 17px Cinzel, Georgia, serif'; spaced(c, 'WITH THANKS TO OUR SPONSORS', W / 2, H - 136, 6);
-    var n = Math.max(3, sponsorImgs.length), bw = 200, bh = 58, gap = 26, x0 = W / 2 - (n * bw + (n - 1) * gap) / 2, y0 = H - 116;
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#F3D9A6'; c.font = '600 27px Cinzel, Georgia, serif'; spaced(c, 'GLOW THE EVENT STORE', W / 2, 262, 10);
+    c.fillStyle = '#FBEBC6'; star(c, W / 2, 302, 11);
+    c.strokeStyle = 'rgba(227,196,140,.6)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(W / 2 - 150, 302); c.lineTo(W / 2 - 24, 302); c.moveTo(W / 2 + 24, 302); c.lineTo(W / 2 + 150, 302); c.stroke();
+    c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 18; c.fillStyle = goldGrad(c, 0, H - 700, 0, H - 530); c.font = '400 196px "Pinyon Script", cursive'; c.fillText('Starlight', W / 2, H - 568);
+    c.shadowBlur = 8; c.fillStyle = '#FFFFFF'; c.font = '500 29px Cinzel, Georgia, serif'; spaced(c, "NEW YEAR'S EVE GALA · 2026 → 2027", W / 2, H - 478, 7);
+    c.fillStyle = 'rgba(243,221,174,.92)'; c.font = '500 22px Cinzel, Georgia, serif'; spaced(c, 'DECEMBER 31 · HALIFAX', W / 2, H - 436, 8);
+    c.shadowBlur = 0; c.strokeStyle = 'rgba(227,196,140,.55)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(150, H - 405); c.lineTo(W - 150, H - 405); c.stroke();
+    c.fillStyle = 'rgba(243,221,174,.85)'; c.font = '600 17px Cinzel, Georgia, serif'; spaced(c, 'WITH THANKS TO OUR SPONSORS', W / 2, H - 372, 6);
+    var n = Math.max(3, sponsorImgs.length), bw = 210, bh = 62, gap = 26, x0 = W / 2 - (n * bw + (n - 1) * gap) / 2, y0 = H - 352;
     for (var i = 0; i < n; i++) { var x = x0 + i * (bw + gap), im = sponsorImgs[i];
       if (im && im.complete && im.naturalWidth) { var k = Math.min(bw / im.naturalWidth, bh / im.naturalHeight); c.drawImage(im, x + (bw - im.naturalWidth * k) / 2, y0 + (bh - im.naturalHeight * k) / 2, im.naturalWidth * k, im.naturalHeight * k); }
-      else { c.strokeStyle = 'rgba(243,221,174,.5)'; c.setLineDash([6, 6]); c.lineWidth = 1.5; c.strokeRect(x, y0, bw, bh); c.setLineDash([]); c.fillStyle = 'rgba(243,221,174,.75)'; c.font = '600 15px Cinzel, Georgia, serif'; spaced(c, 'SPONSOR LOGO', x + bw / 2, y0 + 36, 4); } }
+      else { c.strokeStyle = 'rgba(243,221,174,.5)'; c.setLineDash([6, 6]); c.lineWidth = 1.5; c.strokeRect(x, y0, bw, bh); c.setLineDash([]); c.fillStyle = 'rgba(243,221,174,.75)'; c.font = '600 15px Cinzel, Georgia, serif'; spaced(c, 'SPONSOR LOGO', x + bw / 2, y0 + 38, 4); } }
     c.restore(); }
   function cover(c, src, sw, sh, mirror) { var k = Math.max(FW / sw, FH / sh), w = sw * k, h = sh * k; c.save(); if (mirror) { c.translate(FW, 0); c.scale(-1, 1); } c.drawImage(src, (FW - w) / 2, (FH - h) / 2, w, h); c.restore(); }
   var fontsReady = (D.fonts && D.fonts.load) ? Promise.all([D.fonts.load('168px "Pinyon Script"'), D.fonts.load('600 25px Cinzel'), D.fonts.load('500 27px Cinzel')]).catch(function () {}) : Promise.resolve();
@@ -791,7 +795,7 @@ html.locked .sample{display:none}
   function startCam() {
     stopCam(); $('camErr').hidden = true;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('camErr').hidden = false; return; }
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1440 }, height: { ideal: 1800 } }, audio: false }).then(function (st) {
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1080 }, height: { ideal: 1920 } }, audio: false }).then(function (st) {
       stream = st; vid.srcObject = st; vid.classList.toggle('mirror', facing === 'user'); vid.play().catch(function () {});
     }).catch(function () { $('camErr').hidden = false; });
   }
