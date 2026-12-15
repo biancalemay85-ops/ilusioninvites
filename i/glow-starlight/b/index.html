@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en" class="locked"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starlight Gala Invitation · B</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1530">
+<link rel="icon" href="img/sello-estrella.webp">
+<!-- PRIVATE sample for Glow The Event Store (uses their name; never link from the public site).
+     The ticket-holder invitation: each Showpass buyer gets a personal link by email.
+     Personal: ?i=Name&t=full|party.
+     Event facts from the public Showpass page (glownye26) and Scanway's menu PDF, read 2026-12-01. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --night:#0A1530; --night2:#12224A; --panel:rgba(17,31,66,.78); --ink:#EEF2FA; --ink2:#AEBBD8; --ice:#9FC1F5;
+  --gold:#E6C383; --gold2:#C99A5B; --goldD:#9E6D3A; --paper:#F7F3EA; --paperInk:#1A2647; --line:rgba(159,193,245,.22);
+  --script:'Great Vibes',cursive; --caps:Cinzel,Georgia,serif; --serif:'Cormorant Garamond',Georgia,serif; --sans:Jost,'Helvetica Neue',Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+html.locked,html.locked body{overflow:hidden;height:100%}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+a{color:var(--gold)}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- VERSION B: one continuous scene. The room stays behind the whole invitation:
+   the numbers bloom on one by one with a gold spark trail, then the page rises out of the room as you scroll. ---------- */
+#stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:#03060f}
+#stage .scroll{position:absolute;inset:0;transform-origin:50% 60%;will-change:transform}
+#stage .scene{position:absolute;left:50%;top:50%;width:max(100vw,56.25vh);height:max(177.78vw,100vh);transform:translate(-50%,-50%) scale(1.13);transform-origin:50% 60%;transition:transform 7s cubic-bezier(.16,.7,.2,1)}
+html.on #stage .scene{transform:translate(-50%,-50%) scale(1.02)}
+#stage .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+#stage .lit{opacity:0;transition:opacity 1.2s cubic-bezier(.3,0,.2,1)}
+#stage .lit.on{opacity:1}
+#stage .all.on{transition-duration:2.4s}
+#stage .d1{-webkit-mask-image:radial-gradient(ellipse 15% 11% at 12% 60%,#000 50%,transparent 100%),radial-gradient(ellipse 11% 14% at 12% 88%,rgba(0,0,0,.9) 15%,transparent 100%);mask-image:radial-gradient(ellipse 15% 11% at 12% 60%,#000 50%,transparent 100%),radial-gradient(ellipse 11% 14% at 12% 88%,rgba(0,0,0,.9) 15%,transparent 100%)}
+#stage .d2{-webkit-mask-image:radial-gradient(ellipse 14% 11% at 39% 60%,#000 50%,transparent 100%),radial-gradient(ellipse 11% 14% at 39% 88%,rgba(0,0,0,.9) 15%,transparent 100%);mask-image:radial-gradient(ellipse 14% 11% at 39% 60%,#000 50%,transparent 100%),radial-gradient(ellipse 11% 14% at 39% 88%,rgba(0,0,0,.9) 15%,transparent 100%)}
+#stage .d3{-webkit-mask-image:radial-gradient(ellipse 13% 11% at 63% 60%,#000 50%,transparent 100%),radial-gradient(ellipse 10% 14% at 63% 88%,rgba(0,0,0,.9) 15%,transparent 100%);mask-image:radial-gradient(ellipse 13% 11% at 63% 60%,#000 50%,transparent 100%),radial-gradient(ellipse 10% 14% at 63% 88%,rgba(0,0,0,.9) 15%,transparent 100%)}
+#stage .d4{-webkit-mask-image:radial-gradient(ellipse 12% 11% at 83% 60%,#000 50%,transparent 100%),radial-gradient(ellipse 10% 14% at 83% 88%,rgba(0,0,0,.9) 15%,transparent 100%);mask-image:radial-gradient(ellipse 12% 11% at 83% 60%,#000 50%,transparent 100%),radial-gradient(ellipse 10% 14% at 83% 88%,rgba(0,0,0,.9) 15%,transparent 100%)}
+#stage .up{-webkit-mask-image:radial-gradient(ellipse 80% 36% at 45% 20%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 80% 36% at 45% 20%,#000 45%,transparent 100%)}
+#sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#stage .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(3,6,15,.9) 0%,rgba(3,6,15,.4) 24%,rgba(3,6,15,0) 40%,rgba(3,6,15,0) 70%,rgba(3,6,15,.85) 100%)}
+#stage .dim{position:absolute;inset:0;z-index:3;background:#0A1530;opacity:0;pointer-events:none}
+.opening{position:relative;z-index:2;height:100vh;height:100svh;min-height:560px;text-align:center}
+.opening .copy{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 7vh);display:grid;padding:0 22px;pointer-events:none}
+.opening .copy>div{grid-area:1/1;transition:opacity 1.1s ease,transform 1.1s ease,filter 1.1s ease}
+.opening .k{font:600 10.5px var(--caps);letter-spacing:.34em;color:var(--ice)}
+.opening .for{margin-top:14px;font:500 italic 17px var(--serif);color:var(--ink2)}
+.opening .nm{font:400 clamp(46px,13vw,64px)/1.05 var(--script);color:var(--gold);text-shadow:0 0 24px rgba(230,195,131,.35)}
+.opening .msg{margin-top:8px;font:400 15px/1.5 var(--sans);color:var(--ink2)}
+.opening .after{opacity:0;transform:translateY(16px);filter:blur(8px);text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.opening .after .ev{margin-top:10px;font:600 11.5px/1.8 var(--caps);letter-spacing:.24em;color:#fff}
+.opening .after .when{margin-top:4px;font:500 italic 17px var(--serif);color:#D6DEEF}
+html.on .opening .before{opacity:0;transform:translateY(-14px);filter:blur(8px)}
+html.on .opening .after{opacity:1;transform:none;filter:none;transition-delay:2.3s}
+.opening .cta{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 6vh);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
+#go{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;white-space:nowrap;
+  font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(6,12,28,.6);box-shadow:inset 0 0 0 1.5px rgba(230,195,131,.7);backdrop-filter:blur(4px);transition:background .8s,color .8s,opacity .6s,transform .6s}
+#go svg{width:18px;height:18px}
+#go::after{content:"";position:absolute;inset:-4px;border-radius:999px;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(230,195,131,.45)}70%{box-shadow:0 0 0 16px rgba(230,195,131,0)}100%{box-shadow:0 0 0 0 rgba(230,195,131,0)}}
+#go.busy{opacity:0;transform:translateY(8px);pointer-events:none}
+html.on #go{color:#2E1C08;background:linear-gradient(180deg,#F7DDA4,#E2B26E 55%,#C4914D);box-shadow:0 10px 30px -8px rgba(230,195,131,.6)}
+.opening .snd{font:500 11px var(--sans);letter-spacing:.12em;color:var(--ink2);transition:opacity .5s}
+html.on .opening .snd{opacity:0}
+.flake{position:absolute;top:-12%;z-index:2;pointer-events:none;will-change:transform;animation:fall linear forwards}
+@keyframes fall{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(var(--dx),125vh,0) rotate(var(--rot))}}
+/* ---------- INSIDE ---------- */
+main{position:relative;z-index:2;max-width:480px;margin:0 auto;padding-bottom:40px;background:linear-gradient(180deg,transparent 0,transparent 55vh,var(--night) 105vh)}
+html.locked main{visibility:hidden}
+.sheet{padding:30px max(18px,env(safe-area-inset-right)) 30px max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
+.sheet.in{opacity:1;transform:none}
+html.locked .sheet{opacity:0}
+.eyebrow{font:600 10.5px var(--caps);letter-spacing:.28em;color:var(--gold);text-align:center;margin:0}
+h2{font:500 32px/1.08 var(--serif);text-align:center;margin:0;color:var(--ink)}
+h2 em{font-style:italic;color:var(--gold)}
+.sub{color:var(--ink2);text-align:center;margin:0;font-size:15px}
+.rule{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--gold2)}
+.rule::before,.rule::after{content:"";height:1px;width:64px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.rule::after{transform:scaleX(-1)}
+.rule svg{width:12px;height:12px}
+/* hero */
+.hero{position:relative;min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:60px 20px 40px;
+  background:none;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero>*:not(canvas){position:relative}
+.hero .pres{font:600 10.5px var(--caps);letter-spacing:.32em;color:var(--ice)}
+.hero h1{margin:4px 0 0;font:400 clamp(78px,24vw,112px)/.95 var(--script);color:var(--gold);text-shadow:0 0 30px rgba(230,195,131,.35)}
+.hero .what{font:600 13px/1.7 var(--caps);letter-spacing:.26em;color:#fff}
+.hero .tag{font:500 italic 21px var(--serif);color:var(--ink2)}
+.hero .date{margin-top:6px;font:600 12px var(--caps);letter-spacing:.24em;color:var(--gold)}
+.hero .hi{margin-top:18px;padding:12px 18px;border-radius:16px;background:rgba(10,21,48,.55);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px var(--line)}
+.hero .hi b{display:block;font:500 25px/1.15 var(--serif);color:#fff}
+.hero .hi b em{font-family:var(--script);font-style:normal;font-size:32px;color:var(--gold);font-weight:400}
+.hero .hi span{font-size:13.5px;color:var(--ink2)}
+.count{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.count div{width:64px;padding:8px 0 6px;border-radius:12px;background:rgba(10,21,48,.55);box-shadow:inset 0 0 0 1px var(--line)}
+.count b{display:block;font:500 26px/1 var(--serif);color:#fff;font-variant-numeric:tabular-nums}
+.count small{font:600 8.5px var(--caps);letter-spacing:.2em;color:var(--ice)}
+.scrollcue{margin-top:22px;font:500 11px var(--sans);letter-spacing:.2em;color:var(--ice);text-transform:uppercase;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+/* pass */
+.pass{position:relative;border-radius:18px;background:var(--paper) url(img/papel.webp) center/cover;color:var(--paperInk);display:grid;grid-template-columns:1fr auto;box-shadow:0 20px 40px -18px rgba(0,0,0,.6)}
+.pass .l{padding:18px 16px 16px 20px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pass .l small{font:600 8.5px var(--caps);letter-spacing:.26em;color:var(--goldD)}
+.pass .l .nm{font:600 24px/1.1 var(--serif)}
+.pass .l .ty{font:600 10px var(--caps);letter-spacing:.18em;color:#4E5B7C;margin-bottom:8px}
+.pass .l .row{display:flex;gap:16px;font-size:12.5px;color:#4E5B7C}
+.pass .l .row b{display:block;font:600 15px var(--serif);color:var(--paperInk)}
+.pass .r{position:relative;padding:16px 18px 14px 16px;border-left:2px dashed rgba(26,38,71,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.pass .r::before,.pass .r::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--night)}
+.pass .r::before{top:-10px}.pass .r::after{bottom:-10px}
+.pass .qr{width:96px;height:96px}
+.pass .qr svg{width:100%;height:100%;display:block}
+.pass .r span{font:600 8px var(--caps);letter-spacing:.2em;color:var(--goldD)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:999px;font:600 12.5px var(--sans);letter-spacing:.06em;text-decoration:none;text-align:center;border:0;cursor:pointer;
+  color:#2E1C08;background:linear-gradient(180deg,#F7DDA4,#E2B26E 55%,#C4914D)}
+.btn.line{background:none;color:var(--gold);box-shadow:inset 0 0 0 1.5px rgba(230,195,131,.6)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.wide{grid-column:1/-1}
+.small{font-size:13px;color:var(--ink2);text-align:center;margin:0}
+/* timeline */
+.tl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:62px 1fr;gap:14px;position:relative;padding-bottom:18px}
+.tl li::before{content:"";position:absolute;left:69px;top:10px;bottom:0;width:1px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .t{font:600 14px var(--sans);color:var(--gold);text-align:right;font-variant-numeric:tabular-nums}
+.tl .t small{display:block;font:500 9.5px var(--sans);letter-spacing:.1em;color:var(--ink2)}
+.tl .c{position:relative;padding-left:16px;min-width:0}
+.tl .c::before{content:"";position:absolute;left:-4px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--night);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.tl li.you .c::before{background:var(--gold);box-shadow:0 0 12px rgba(230,195,131,.7)}
+.tl b{display:block;font:600 19px/1.2 var(--serif);color:var(--ink)}
+.tl span{font-size:13.5px;color:var(--ink2)}
+.tl .pill{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:99px;font:600 9.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;background:rgba(230,195,131,.15);color:var(--gold)}
+.tl li.dim{opacity:.5}
+/* panels */
+.panel{border-radius:18px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:16px 16px 14px}
+.menu{display:grid;gap:10px}
+.menu div b{display:block;font:600 10px var(--caps);letter-spacing:.2em;color:var(--gold);margin-bottom:2px}
+.menu div span{font-size:14px;color:var(--ink)}
+.upsell{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.place{display:grid;gap:4px}
+.place b{font:600 21px/1.15 var(--serif);color:#fff}
+.place span{font-size:14px;color:var(--ink2)}
+.know{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.know div{border-radius:14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:12px 12px 10px;display:flex;flex-direction:column;gap:3px}
+.know svg{width:20px;height:20px;color:var(--gold)}
+.know b{font:600 16px/1.15 var(--serif);color:#fff}
+.know span{font-size:12.5px;line-height:1.35;color:var(--ink2)}
+.cause{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.cause .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(230,195,131,.12);box-shadow:inset 0 0 0 1px rgba(230,195,131,.5);color:var(--gold)}
+.cause .ic svg{width:24px;height:24px}
+.cause p{margin:0;font-size:14px;color:var(--ink2)}
+.cause p b{color:#fff;font-weight:500}
+.photo{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.photo img{border-radius:12px;aspect-ratio:9/14;object-fit:cover;box-shadow:0 12px 24px -10px rgba(0,0,0,.7)}
+.photo b{display:block;font:600 20px/1.15 var(--serif);color:#fff}
+.photo p{margin:4px 0 10px;font-size:13.5px;color:var(--ink2)}
+.soon{display:inline-block;padding:7px 12px;border-radius:99px;font:600 11px var(--sans);letter-spacing:.08em;color:var(--ice);box-shadow:inset 0 0 0 1px var(--line)}
+.friends{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;padding:18px 16px;border-radius:18px;background:linear-gradient(160deg,#1A3266,#0F1E44);box-shadow:inset 0 0 0 1px rgba(230,195,131,.35)}
+.friends b{font:500 24px/1.15 var(--serif);color:#fff}
+.friends p{margin:0;font-size:14px;color:var(--ink2)}
+.friends .eb{font:600 10px var(--caps);letter-spacing:.24em;color:var(--gold)}
+#copied{font-size:12.5px;color:var(--gold);min-height:1em}
+.friends .fine{font-size:12px;color:var(--ink2);opacity:.85}
+.friends .who{display:flex;justify-content:center;margin:2px 0}
+.friends .who i{width:34px;height:34px;margin:0 -5px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--sans);font-style:normal;color:#2E1C08;background:linear-gradient(180deg,#F7DDA4,#C4914D);box-shadow:0 0 0 2px #12224A}
+.friends .who i.add{background:#12224A;color:var(--gold);box-shadow:0 0 0 2px #12224A,inset 0 0 0 1.5px var(--gold)}
+/* ticket choice (friend view) */
+.tix2{display:grid;gap:10px}
+.tk{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border-radius:16px;padding:14px 16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.tk.best{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.tk small{grid-column:1/-1;font:600 9.5px var(--caps);letter-spacing:.2em;color:var(--gold)}
+.tk b{font:600 22px/1.1 var(--serif);color:#fff}
+.tk em{font-style:normal;font:600 11px var(--sans);letter-spacing:.08em;color:var(--ice);white-space:nowrap}
+.tk span{grid-column:1/-1;font-size:13.5px;line-height:1.4;color:var(--ink2)}
+/* tonight bar + floating ticket button */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));background:linear-gradient(90deg,#1F3B78,#0F1E44);box-shadow:0 1px 0 rgba(230,195,131,.45),0 10px 24px -12px rgba(0,0,0,.7)}
+.topbar div{font-size:12.5px;line-height:1.3;color:var(--ink)}
+.topbar b{display:block;font:600 10px var(--caps);letter-spacing:.22em;color:var(--gold)}
+.topbar .btn{padding:9px 14px;font-size:11.5px;white-space:nowrap}
+.addtix{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom,0px) + 50px);z-index:41;display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;text-decoration:none;
+  font:600 12px var(--sans);letter-spacing:.06em;color:#2E1C08;background:linear-gradient(180deg,#F7DDA4,#E2B26E 55%,#C4914D);box-shadow:0 12px 28px -8px rgba(0,0,0,.75),0 0 0 1px rgba(255,236,190,.5);transition:opacity .4s,transform .4s}
+.addtix svg{width:16px;height:16px}
+.addtix.away{opacity:0;transform:translateY(10px);pointer-events:none}
+.addtix.early{opacity:0;transform:translateY(10px);pointer-events:none}
+html.locked .addtix{display:none}
+footer{text-align:center;padding:24px 18px 10px;display:flex;flex-direction:column;gap:10px;align-items:center}
+footer .glow{font:600 11px var(--caps);letter-spacing:.3em;color:#fff}
+footer small{font-size:12px;color:var(--ink2);max-width:34ch}
+footer .ilu{display:flex;align-items:center;gap:8px;margin-top:6px;font:500 11px var(--sans);letter-spacing:.12em;color:var(--ink2)}
+footer .ilu img{width:26px;height:26px}
+.again{background:none;border:0;color:var(--gold);font:500 13px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sample{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;padding:6px 12px;border-radius:99px;background:rgba(6,12,28,.82);box-shadow:inset 0 0 0 1px var(--line);font:500 11px var(--sans);color:var(--ink2);white-space:nowrap}
+html.locked .sample{display:none}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style></head>
+<body>
+
+<!-- ============ THE ROOM (stays behind the whole invitation) ============ -->
+<div id="stage" aria-hidden="true">
+  <div class="scroll" id="scroller">
+    <div class="scene" id="scene">
+      <img src="img/marquee-off.webp" alt="">
+      <img class="lit up" id="lUp" src="img/marquee-on.webp" alt="">
+      <img class="lit d1" src="img/marquee-on.webp" alt="">
+      <img class="lit d2" src="img/marquee-on.webp" alt="">
+      <img class="lit d3" src="img/marquee-on.webp" alt="">
+      <img class="lit d4" src="img/marquee-on.webp" alt="">
+      <img class="lit all" id="lAll" src="img/marquee-on.webp" alt="">
+    </div>
+  </div>
+  <div class="shade"></div>
+  <canvas id="sparks"></canvas>
+  <div class="dim" id="dim"></div>
+</div>
+
+<section class="opening" id="intro" aria-label="Your invitation">
+  <div class="copy">
+    <div class="before">
+      <div class="k">GLOW THE EVENT STORE</div>
+      <div class="for">has set the room for</div>
+      <div class="nm gname">Alex Morgan</div>
+      <div class="msg">The lights are still off. Switch them on.</div>
+    </div>
+    <div class="after">
+      <div class="nm"><span class="gfirst">Alex</span>, you're in</div>
+      <div class="ev">STARLIGHT<br>HOLIDAY NEW YEAR'S EVE GALA</div>
+      <div class="when">December 31 · Pop-Up @ The Annex</div>
+    </div>
+  </div>
+  <div class="cta">
+    <button id="go" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg><span id="goTxt">Turn on the lights</span></button>
+    <span class="snd">Sound on for the full effect</span>
+  </div>
+</section>
+
+<!-- ============ INSIDE ============ -->
+<main id="inside">
+  <div class="topbar" id="tonight" hidden>
+    <div><b>TONIGHT ✦ STARLIGHT</b><span id="tonightTxt">Last tickets · Party-only doors 9 pm</span></div>
+    <a class="btn tix" target="_blank" rel="noopener">Get tickets</a>
+  </div>
+  <section class="hero">
+    <canvas id="stars"></canvas>
+    <span class="pres">GLOW THE EVENT STORE PRESENTS</span>
+    <h1>Starlight</h1>
+    <span class="what">HOLIDAY<br>NEW YEAR'S EVE GALA</span>
+    <span class="tag">Ring in 2027 in style</span>
+    <span class="date">THURSDAY · DECEMBER 31 · 2026</span>
+    <div class="hi"><b>You're on the list, <em class="gfirst">Alex</em></b><span>Your ticket is confirmed. Everything for your night is right here.</span></div>
+    <div class="count" id="count" aria-label="Countdown to the gala">
+      <div><b id="cd">--</b><small>DAYS</small></div><div><b id="ch">--</b><small>HRS</small></div><div><b id="cm">--</b><small>MIN</small></div><div><b id="cs">--</b><small>SEC</small></div>
+    </div>
+    <span class="scrollcue">Your night is below ↓</span>
+  </section>
+
+  <section class="sheet" id="join" hidden>
+    <p class="eyebrow">JOIN <span class="gfrom">ALEX</span></p>
+    <h2>Pick your ticket, <em>in one tap</em></h2>
+    <div class="tix2">
+      <div class="tk best"><small>FULL GALA EXPERIENCE</small><b>The whole night</b><em>FROM 6:30 PM</em><span>Champagne reception, dinner by Scanway, Shameless live, the DJ and the midnight countdown.</span></div>
+      <div class="tk"><small>PARTY-ONLY</small><b>The party</b><em>FROM 9:00 PM</em><span>Shameless live, the DJ, party favours and the countdown to 2027.</span></div>
+    </div>
+    <a class="btn tix" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z"/><path d="M12 9v6M9 12h6"/></svg>Get my ticket</a>
+    <p class="small" id="joinNote">Secure checkout on Showpass, in about a minute. $5 from every ticket supports the Nova Scotia Sport Hall of Fame.</p>
+  </section>
+
+  <section class="sheet" id="passSec">
+    <p class="eyebrow">YOUR PASS</p>
+    <h2>Show this <em>at the door</em></h2>
+    <div class="pass">
+      <div class="l">
+        <small>STARLIGHT · NYE GALA</small>
+        <span class="nm gname">Alex Morgan</span>
+        <span class="ty gtype">FULL GALA EXPERIENCE</span>
+        <div class="row"><div>Doors<b id="doors">6:30 pm</b></div><div>Guests<b>2</b></div><div>Ticket<b>GLW-0412</b></div></div>
+      </div>
+      <div class="r"><div class="qr" id="qr" aria-label="Check-in QR code"></div><span>FAST CHECK-IN</span></div>
+    </div>
+    <div class="btns">
+      <a class="btn" id="cal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Add to calendar</a>
+      <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=7101+Chebucto+Rd+Halifax+NS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Directions</a>
+    </div>
+    <p class="small">We'll send you a reminder on December 30 and on the day.</p>
+  </section>
+
+  <section class="sheet" id="bring">
+    <div class="friends">
+      <span class="eb" id="bringEb">TICKETS STILL AVAILABLE</span>
+      <div class="who" aria-hidden="true"><i class="ginit">A</i><i class="add">+1</i></div>
+      <b id="bringTitle">Who's coming with you?</b>
+      <p id="bringTxt">Midnight is better together. Get their ticket in one tap, or send them your invitation so they can join you.</p>
+      <div class="btns" style="width:100%">
+        <a class="btn tix" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z"/><path d="M12 9v6M9 12h6"/></svg>Get a ticket</a>
+        <button class="btn line" id="share" type="button">Invite a friend</button>
+      </div>
+      <span class="fine">No searching: it opens the Starlight checkout directly.</span>
+      <span id="copied" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <p class="eyebrow">YOUR NIGHT</p>
+    <h2>From champagne <em>to midnight</em></h2>
+    <div class="rule"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/></svg></div>
+    <ol class="tl" id="tl"></ol>
+  </section>
+
+  <section class="sheet" id="dinner">
+    <p class="eyebrow">DINNER BY SCANWAY</p>
+    <h2>A buffet of <em>global flavours</em></h2>
+    <div class="panel menu" id="menu">
+      <div><b>Welcome reception</b><span>Smoked salmon, bruschetta, charcuterie and cheese, dips and crisps, and a glass of champagne</span></div>
+      <div><b>Salad bowl bar</b><span>Greens, quinoa, couscous, roasted vegetables, chickpeas and seeds</span></div>
+      <div><b>Kebab bazaar</b><span>Chicken tikka and paneer skewers, biryani rice, samosas, chickpea ragout</span></div>
+      <div><b>Carving station</b><span>Slow-roasted prime rib with au jus and horseradish, loaded mashed potato bar</span></div>
+      <div><b>Pasta station</b><span>Penne with tomato-basil pesto and grilled vegetables</span></div>
+      <div><b>Desserts</b><span>Sticky toffee pudding, cheesecake bites, chocolate strawberries, pavlova and trifles</span></div>
+    </div>
+    <div class="panel upsell" id="upsell" hidden>
+      <p class="sub">Your Party-only ticket starts at 9:00 pm. Dinner and the champagne reception come with the Full Gala Experience.</p>
+      <a class="btn tix" target="_blank" rel="noopener">Upgrade to the Full Gala</a>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <p class="eyebrow">GETTING THERE</p>
+    <h2>Pop-Up <em>@ The Annex</em></h2>
+    <div class="panel place">
+      <b>7101 Chebucto Road, Suite 2A, Halifax</b>
+      <span>At the Halifax Shopping Centre Annex, behind Walmart and beside Planet Fitness. Parking is free.</span>
+    </div>
+    <div class="btns">
+      <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=7101+Chebucto+Rd+Halifax+NS" target="_blank" rel="noopener">Google Maps</a>
+      <a class="btn line" href="https://maps.apple.com/?q=7101+Chebucto+Rd,+Halifax,+NS" target="_blank" rel="noopener">Apple Maps</a>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <p class="eyebrow">GOOD TO KNOW</p>
+    <h2>Before <em>you go</em></h2>
+    <div class="know">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3l3 3 3-3M7 5l-3 4 3 2v10h10V11l3-2-3-4"/></svg><b>Cocktail attire</b><span>Dress to sparkle.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8.5" cy="12" r="2"/><path d="M13 10.5h5M13 13.5h3"/></svg><b>19+ only</b><span>Bring your photo ID.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0L8 3ZM12 13v7M8.5 20h7"/></svg><b>Cash bar</b><span>Drinks for purchase all night.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6a2 2 0 1 1 2 2c-1 0-2 .8-2 2v1M3 19l9-7 9 7H3Z"/></svg><b>Coat check</b><span>Suggested $10 donation to the Hall of Fame.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 7V5h10v2M7 18v2M17 18v2"/></svg><b>Free parking</b><span>Right outside the Annex.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg><b>No outside food</b><span>Or drinks, please.</span></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <p class="eyebrow">A NIGHT WITH A CAUSE</p>
+    <div class="panel cause">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5"/></svg></div>
+      <p>Your host is <b>Bruce Rainnie</b>, CBC Sports broadcaster. <b>$5 from every ticket</b> and every coat check donation supports the <b>Nova Scotia Sport Hall of Fame</b>.</p>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <p class="eyebrow">ON THE NIGHT</p>
+    <div class="panel photo">
+      <img src="img/m-selfie.jpg" alt="Two guests in a selfie with the gold Starlight photo frame">
+      <div>
+        <b>Your Starlight photo frame</b>
+        <p>Take your photos with the gala's gold frame, right from this invitation, and keep them. Share your favourite with Glow to enter the draw for 2 tickets to NYE 2027.</p>
+        <span class="soon">Opens Dec 31 at 6:30 pm</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="glow">GLOW · THE EVENT STORE</span>
+    <small>Starlight Holiday New Year's Eve Gala, in support of the Nova Scotia Sport Hall of Fame.</small>
+    <button class="again" id="again" type="button">Turn the lights on again</button>
+    <span class="ilu"><img src="img/sello-ilusion-oro.webp" alt="">Invitation by Ilusión Invites</span>
+  </footer>
+</main>
+<a class="addtix tix" id="addtix" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z"/><path d="M12 9v6M9 12h6"/></svg><span id="addtixTxt">Add a ticket</span></a>
+<div class="sample">Sample for Glow · details from the public ticket page</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function () {
+  // ---- guest + ticket type ----
+  var q = new URLSearchParams(location.search);
+  var name = (q.get('i') || q.get('para') || 'Alex Morgan').replace(/[<>]/g, '').slice(0, 50);
+  var party = (q.get('t') || '').toLowerCase() === 'party' || location.hash === '#party';
+  // A friend opening a guest's shared link: ?de=Name. Day-of preview: ?dia=1 (it also switches on by itself on Dec 31, Halifax time).
+  var from = (q.get('de') || '').replace(/[<>]/g, '').slice(0, 40).trim();
+  var halifaxDay = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
+  var today = q.get('dia') === '1' || location.hash === '#hoy' || halifaxDay === '2026-12-31';
+  // ONE ticket link for every button. For the real event, put Glow's Showpass tracking link here so Glow sees the tickets the invitations sold.
+  var TICKETS = 'https://www.showpass.com/glownye26/';
+  document.querySelectorAll('.tix').forEach(function (a) { a.href = TICKETS; });
+  var first = name.split(' ')[0];
+  document.querySelectorAll('.ginit').forEach(function (e) { e.textContent = first.charAt(0).toUpperCase(); });
+  if (from) {
+    var fFirst = from.split(' ')[0];
+    party = false; name = from;
+    document.querySelector('.opening .for').textContent = 'an invitation to Starlight from';
+    document.querySelector('.opening .msg').textContent = fFirst + ' is going and wants you there. Switch on the lights.';
+    document.querySelector('.opening .after .nm').textContent = 'Join ' + fFirst;
+    document.querySelector('.hero .hi').innerHTML = '<b>Ring in 2027 with <em>' + fFirst.replace(/[&]/g, '') + '</em></b><span>Tickets are still available. Pick yours below, in one tap.</span>';
+    document.querySelectorAll('.gfrom').forEach(function (e) { e.textContent = fFirst.toUpperCase(); });
+    document.getElementById('join').hidden = false;
+    document.getElementById('passSec').hidden = true;
+    document.getElementById('bring').hidden = true;
+    document.getElementById('addtixTxt').textContent = 'Get my ticket';
+  }
+  if (today) {
+    document.getElementById('tonight').hidden = false;
+    document.getElementById('bringEb').textContent = 'TONIGHT · LAST TICKETS';
+    document.getElementById('bringTitle').textContent = 'Someone joining you last minute?';
+    document.getElementById('bringTxt').textContent = 'Get their ticket right now, in one tap. Party-only doors open at 9:00 pm, so there is still time.';
+    document.getElementById('joinNote').textContent = 'Tonight! Full Gala doors at 6:30 pm, Party-only at 9:00 pm. Secure checkout on Showpass, in about a minute.';
+    if (!from) document.querySelector('.hero .hi span').textContent = 'Tonight is the night. Everything for your night is right here.';
+  }
+  var TYPE = party ? 'PARTY-ONLY TICKET' : 'FULL GALA EXPERIENCE';
+  document.querySelectorAll('.gname').forEach(function (e) { e.textContent = name; });
+  document.querySelectorAll('.gfirst').forEach(function (e) { e.textContent = name.split(' ')[0]; });
+  document.querySelectorAll('.gtype').forEach(function (e) { e.textContent = TYPE; });
+  document.getElementById('doors').textContent = party ? '9:00 pm' : '6:30 pm';
+  if (party) { document.getElementById('menu').hidden = true; document.getElementById('upsell').hidden = false; document.querySelector('#dinner h2').innerHTML = 'Dinner <em>is an upgrade</em>'; }
+
+  // ---- timeline ----
+  var T = [
+    ['6:30', 'PM', 'Welcome reception', 'Doors open. Champagne, appetizers and time to explore the décor and photo spots.', 'full'],
+    ['7:30', 'PM', 'Buffet dinner', 'Scanway\'s dinner stations, with global flavours.', 'full'],
+    ['9:00', 'PM', 'The party begins', 'Party-only guests arrive and the party favours come out.', 'all'],
+    ['9:30', 'PM', 'Shameless takes the stage', 'Live music on the LED dance floor.', 'all'],
+    ['12:00', 'AM', 'Countdown to 2027', 'The midnight countdown, with special surprises.', 'all'],
+    ['12:30', 'AM', 'DJ until 1:00 am', 'Keep dancing into the new year.', 'all']
+  ];
+  document.getElementById('tl').innerHTML = T.map(function (t, i) {
+    var mine = party ? t[4] === 'all' : true;
+    var you = !from && ((party && t[0] === '9:00') || (!party && i === 0));
+    return '<li class="' + (mine ? '' : 'dim') + (you ? ' you' : '') + '"><div class="t">' + t[0] + '<small>' + t[1] + '</small></div><div class="c"><b>' + t[2] + '</b><span>' + t[3] + '</span>' +
+      (you ? '<br><span class="pill">Your doors open</span>' : '') + (!mine ? '<br><span class="pill">Full Gala tickets</span>' : '') + '</div></li>';
+  }).join('');
+
+  // ---- calendar link (6:30 pm AST = 22:30 UTC) ----
+  var start = party ? '20270101T010000Z' : '20261231T223000Z';
+  var cal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Starlight Holiday NYE Gala') +
+    '&dates=' + start + '/20270101T050000Z&location=' + encodeURIComponent('Pop-Up @ The Annex, 7101 Chebucto Rd, Suite 2A, Halifax, NS') +
+    '&details=' + encodeURIComponent('Glow The Event Store · ' + TYPE.toLowerCase() + ' · Cocktail attire · 19+');
+  document.getElementById('cal').href = cal;
+
+  // ---- check-in QR ----
+  try { var qr = qrcode(0, 'M'); qr.addData('GLW-0412|' + name + '|' + TYPE); qr.make();
+    var n = qr.getModuleCount(), s = '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges"><path fill="#1A2647" d="';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) s += 'M' + c + ' ' + r + 'h1v1h-1z';
+    document.getElementById('qr').innerHTML = s + '"/></svg>'; } catch (e) {}
+
+  // ---- countdown to doors (AST, UTC-4) ----
+  var target = new Date(party ? '2026-12-31T21:00:00-04:00' : '2026-12-31T18:30:00-04:00').getTime();
+  if (today && halifaxDay !== '2026-12-31') target = Date.now() + (party ? 7.2 : 4.7) * 3600e3; // preview of the day: hours, not days
+  function pad(x) { return (x < 10 ? '0' : '') + x; }
+  function tick() { var d = Math.max(0, target - Date.now()), S = Math.floor(d / 1000);
+    document.getElementById('cd').textContent = Math.floor(S / 86400); document.getElementById('ch').textContent = pad(Math.floor(S % 86400 / 3600));
+    document.getElementById('cm').textContent = pad(Math.floor(S % 3600 / 60)); document.getElementById('cs').textContent = pad(S % 60); }
+  tick(); setInterval(tick, 1000);
+
+  // ---- sparkles (intro + hero) ----
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sky(cv, count, fall) {
+    var x = cv.getContext('2d'), P = [], w, h, dpr = Math.min(2, window.devicePixelRatio || 1);
+    function size() { w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener('resize', size);
+    for (var i = 0; i < count; i++) P.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + .3, p: Math.random() * 6.3, v: Math.random() * .00025 + .00008, g: Math.random() < .3 });
+    function draw(t) {
+      x.clearRect(0, 0, w, h);
+      P.forEach(function (s) {
+        if (fall && !reduce) { s.y += s.v; if (s.y > 1) { s.y = 0; s.x = Math.random(); } }
+        var a = .35 + .65 * Math.abs(Math.sin(t / 900 + s.p));
+        x.fillStyle = s.g ? 'rgba(242,214,160,' + a + ')' : 'rgba(255,255,255,' + a * .85 + ')';
+        x.beginPath(); x.arc(s.x * w, s.y * h, s.r, 0, 6.29); x.fill();
+        if (s.r > 1.4) { x.strokeStyle = x.fillStyle; x.lineWidth = .6; x.beginPath(); x.moveTo(s.x * w - s.r * 3, s.y * h); x.lineTo(s.x * w + s.r * 3, s.y * h); x.moveTo(s.x * w, s.y * h - s.r * 3); x.lineTo(s.x * w, s.y * h + s.r * 3); x.stroke(); }
+      });
+      if (!reduce) requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+  sky(document.getElementById('stars'), 70, false);
+
+  // ---- sound, all made in the browser (starts from the guest's tap) ----
+  var AC = null;
+  function ac() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} return AC; }
+  function noise(dur, f, q, vol, t0) { var A = ac(); if (!A) return; var n = A.sampleRate * dur, b = A.createBuffer(1, n, A.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    var s = A.createBufferSource(), bp = A.createBiquadFilter(), g = A.createGain(); s.buffer = b; bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; g.gain.value = vol;
+    s.connect(bp); bp.connect(g); g.connect(A.destination); s.start(A.currentTime + (t0 || 0)); }
+  function thump(f, vol, len, t0) { var A = ac(); if (!A) return; var o = A.createOscillator(), g = A.createGain(), t = A.currentTime + (t0 || 0);
+    o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .5, t + len); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    o.connect(g); g.connect(A.destination); o.start(t); o.stop(t + len + .05); }
+  function switchClick() { noise(.03, 3200, 1.2, .9); thump(140, .35, .09); noise(.02, 2200, 2, .5, .07); }
+  function relay() { noise(.05, 900, 1.5, .8); thump(95, .45, .16); noise(.4, 5500, .7, .05, .02); }
+  var hum = null;
+  function humOn() { var A = ac(); if (!A || hum) return; var o = A.createOscillator(), o2 = A.createOscillator(), lp = A.createBiquadFilter(), g = A.createGain();
+    o.type = 'sawtooth'; o.frequency.value = 60; o2.type = 'sine'; o2.frequency.value = 120; lp.type = 'lowpass'; lp.frequency.value = 260; g.gain.value = 0;
+    o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(A.destination); o.start(); o2.start();
+    g.gain.linearRampToValueAtTime(.018, A.currentTime + 1.2); g.gain.linearRampToValueAtTime(.006, A.currentTime + 5); hum = { g: g, o: [o, o2] }; }
+  function humOff() { if (!hum || !AC) return; var h = hum; hum = null; h.g.gain.linearRampToValueAtTime(0, AC.currentTime + .6); setTimeout(function () { h.o.forEach(function (o) { try { o.stop(); } catch (e) {} }); }, 800); }
+  function chime() { var A = ac(); if (!A) return; var now = A.currentTime;
+    [1318.5, 1568, 1975.5, 2637, 3136].forEach(function (f, i) { var o = A.createOscillator(), g = A.createGain(), t = now + i * .11; o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.08, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + 2.2); o.connect(g); g.connect(A.destination); o.start(t); o.stop(t + 2.3); }); }
+
+  // ---- VERSION B: soft bell per number, a gold spark trail, then the page rises out of the room ----
+  function tink(f, t0, vol) { var A = ac(); if (!A) return; var t = A.currentTime + (t0 || 0);
+    [1, 2.76, 5.4].forEach(function (m, k) { var o = A.createOscillator(), g = A.createGain(); o.type = 'sine'; o.frequency.value = f * m;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime((vol || .06) / (k + 1), t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + 1.8 / (k + 1));
+      o.connect(g); g.connect(A.destination); o.start(t); o.stop(t + 2); }); }
+  function swish(t0, dur) { var A = ac(); if (!A) return; var n = A.sampleRate * dur, b = A.createBuffer(1, n, A.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+    var src = A.createBufferSource(), bp = A.createBiquadFilter(), g = A.createGain(), t = A.currentTime + (t0 || 0); src.buffer = b; bp.type = 'bandpass'; bp.Q.value = 1.4;
+    bp.frequency.setValueAtTime(1800, t); bp.frequency.exponentialRampToValueAtTime(7000, t + dur); g.gain.value = .05; src.connect(bp); bp.connect(g); g.connect(A.destination); src.start(t); }
+
+  var stage = document.getElementById('stage'), scene = document.getElementById('scene'), scroller = document.getElementById('scroller'), dim = document.getElementById('dim');
+  var intro = document.getElementById('intro'), goBtn = document.getElementById('go'), goTxt = document.getElementById('goTxt');
+  var D = stage.querySelectorAll('.d1,.d2,.d3,.d4'), lUp = document.getElementById('lUp'), lAll = document.getElementById('lAll');
+  var sheets = document.querySelectorAll('.sheet'), state = 0, timers = [];
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('in'); }); }, { threshold: .12 }) : null;
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+
+  // sparks canvas
+  var cv = document.getElementById('sparks'), cx = cv.getContext('2d'), P = [], comets = [], dpr = Math.min(2, window.devicePixelRatio || 1), running = false;
+  function size() { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener('resize', size);
+  var DX = [.12, .39, .63, .83], DY = .64;
+  function digitPt(i) { var r = scene.getBoundingClientRect(); return { x: r.left + r.width * DX[i], y: r.top + r.height * DY }; }
+  function burst(x, y, n) { for (var i = 0; i < n; i++) { var a = Math.random() * 6.283, v = 1 + Math.random() * 3.4;
+    P.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.6, life: 1, dec: .010 + Math.random() * .014, r: .8 + Math.random() * 1.8 }); } }
+  function comet(from, to, ms, done) { comets.push({ a: from, b: to, t0: performance.now(), ms: ms, done: done }); }
+  function loop(now) {
+    cx.clearRect(0, 0, innerWidth, innerHeight); cx.globalCompositeOperation = 'lighter';
+    comets = comets.filter(function (c) { var k = Math.min(1, (now - c.t0) / c.ms), e = 1 - Math.pow(1 - k, 3);
+      var x = c.a.x + (c.b.x - c.a.x) * e, y = c.a.y + (c.b.y - c.a.y) * e - Math.sin(Math.PI * e) * 40;
+      for (var j = 0; j < 3; j++) P.push({ x: x, y: y, vx: (Math.random() - .5) * .8, vy: (Math.random() - .2) * .8, life: .9, dec: .03 + Math.random() * .02, r: 1 + Math.random() * 1.4 });
+      var g = cx.createRadialGradient(x, y, 0, x, y, 16); g.addColorStop(0, 'rgba(255,246,220,1)'); g.addColorStop(.35, 'rgba(242,206,140,.65)'); g.addColorStop(1, 'rgba(230,195,131,0)');
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, 16, 0, 6.29); cx.fill();
+      if (k >= 1) { c.done && c.done(); return false; } return true; });
+    P = P.filter(function (p) { p.x += p.vx; p.y += p.vy; p.vy += .045; p.vx *= .985; p.life -= p.dec;
+      if (p.life <= 0) return false; cx.fillStyle = 'rgba(247,221,164,' + p.life + ')'; cx.beginPath(); cx.arc(p.x, p.y, p.r * p.life + .3, 0, 6.29); cx.fill(); return true; });
+    cx.globalCompositeOperation = 'source-over';
+    if (P.length || comets.length) requestAnimationFrame(loop); else running = false;
+  }
+  function kick() { if (!running) { running = true; requestAnimationFrame(loop); } }
+
+  // crystal snowflakes while the room is on screen
+  var flakeTimer = null;
+  function flake() { if (scrollY > innerHeight * .7) return; var f = document.createElement('img'), sz = 18 + Math.random() * 46, far = sz < 32;
+    f.src = 'img/copo-' + (1 + Math.floor(Math.random() * 2)) + '.webp'; f.alt = ''; f.className = 'flake';
+    f.style.left = (Math.random() * 100) + '%'; f.style.width = sz + 'px'; f.style.opacity = far ? .5 : .85; if (far) f.style.filter = 'blur(1.2px)';
+    f.style.setProperty('--dx', ((Math.random() - .5) * 120) + 'px'); f.style.setProperty('--rot', ((Math.random() - .5) * 540) + 'deg');
+    f.style.animationDuration = (far ? 12 : 8) + Math.random() * 5 + 's';
+    stage.appendChild(f); setTimeout(function () { f.remove(); }, 18000); }
+  function flakesOn() { if (reduce || flakeTimer) return; flakeTimer = setInterval(flake, 900); }
+  function flakesOff() { clearInterval(flakeTimer); flakeTimer = null; stage.querySelectorAll('.flake').forEach(function (f) { f.remove(); }); }
+
+  // the room dims and drifts back as the page rises over it
+  var ticking = false;
+  function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false;
+    var p = Math.min(1, scrollY / innerHeight);
+    scroller.style.transform = 'translateY(' + (-p * 6) + 'vh) scale(' + (1 + p * .08) + ')';
+    dim.style.opacity = (p * .78).toFixed(3);
+    intro.querySelector('.copy').style.opacity = Math.max(0, 1 - p * 1.6).toFixed(3);
+    goBtn.style.opacity = Math.max(0, 1 - p * 2.5).toFixed(3);
+    var at = document.getElementById('addtix'); if (at) at.classList.toggle('early', p < .55); }); }
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  var NOTES = [1046.5, 1318.5, 1568, 2093];
+  function lightsOn() {
+    state = 1; ac(); goBtn.classList.add('busy'); document.documentElement.classList.add('on'); kick();
+    var start = { x: -30, y: innerHeight * .5 };
+    swish(0, .5);
+    D.forEach(function (d, i) {
+      later(function () {
+        var from = i ? digitPt(i - 1) : start;
+        comet(from, digitPt(i), i ? 380 : 520, function () { d.classList.add('on'); var pt = digitPt(i); burst(pt.x, pt.y, 34); tink(NOTES[i], 0, .07); });
+        kick();
+      }, 150 + i * 520);
+    });
+    later(function () { lUp.classList.add('on'); lAll.classList.add('on'); tink(2637, 0, .05); chime(); flakesOn();
+      var r = scene.getBoundingClientRect(); for (var k = 0; k < 4; k++) { var pt = digitPt(k); burst(pt.x, pt.y - r.height * .02, 14); } kick(); }, 150 + 4 * 520 + 250);
+    later(function () { goTxt.textContent = 'Open my night'; goBtn.querySelector('svg').innerHTML = '<path d="M6 9l6 6 6-6"/>'; goBtn.classList.remove('busy');
+      document.documentElement.classList.remove('locked'); state = 2;
+      sheets.forEach(function (s) { io ? io.observe(s) : s.classList.add('in'); }); }, 3600);
+  }
+  function rise() { window.scrollTo({ top: Math.round(innerHeight * .96), behavior: reduce ? 'auto' : 'smooth' }); }
+  function tap() { if (state === 0) lightsOn(); else if (state === 2) rise(); }
+  goBtn.addEventListener('click', function (e) { e.stopPropagation(); tap(); });
+  intro.addEventListener('click', function () { if (state === 0) tap(); });
+  document.getElementById('again').addEventListener('click', function () {
+    timers.forEach(clearTimeout); timers = []; P = []; comets = []; flakesOff();
+    window.scrollTo({ top: 0, behavior: 'auto' }); onScroll();
+    document.documentElement.classList.remove('on'); document.documentElement.classList.add('locked');
+    D.forEach(function (d) { d.classList.remove('on'); }); lUp.classList.remove('on'); lAll.classList.remove('on');
+    goTxt.textContent = 'Turn on the lights'; goBtn.querySelector('svg').innerHTML = '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>';
+    sheets.forEach(function (s) { s.classList.remove('in'); }); state = 0;
+  });
+
+  // ---- invite a friend: they get this invitation in "join me" mode, with the one-tap ticket button ----
+  document.getElementById('share').addEventListener('click', function () {
+    var u = location.origin + location.pathname + '?de=' + encodeURIComponent(first), out = document.getElementById('copied');
+    var txt = first + ' is going to the Starlight NYE Gala and wants you there ✨';
+    if (location.protocol === 'file:' || !/^https?:/.test(location.protocol)) u = 'https://ilusioninvites.com/i/glow-starlight/b/?de=' + encodeURIComponent(first);
+    if (navigator.share) { navigator.share({ title: 'Starlight NYE Gala', text: txt, url: u }).catch(function () {}); return; }
+    try { navigator.clipboard.writeText(txt + ' ' + u).then(function () { out.textContent = 'Invitation link copied. Paste it in a message to your friends.'; }, function () { out.textContent = u; }); }
+    catch (e) { out.textContent = u; }
+  });
+
+  // ---- floating ticket button: steps aside while a ticket card is on screen ----
+  var addtix = document.getElementById('addtix');
+  if ('IntersectionObserver' in window) {
+    var seen = {};
+    var watch = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+      addtix.classList.toggle('away', Object.keys(seen).some(function (k) { return seen[k]; })); });
+    ['join', 'bring', 'tonight'].forEach(function (id) { var el = document.getElementById(id); if (el && !el.hidden) watch.observe(el); });
+  }
+})();
+</script>
+</body></html>
