@@ -196,17 +196,37 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 .cf.framed .ca .in { position: absolute; left: var(--wl); top: var(--wt); width: var(--ww); height: var(--wh); border-radius: 0; -webkit-mask: url(img/marco-ventana.png) 0 0 / 100% 100%; mask: url(img/marco-ventana.png) 0 0 / 100% 100%; }
 .cf.framed .ca::after { content: ''; position: absolute; inset: 0; background: url(img/marco-galeria.webp) center / 100% 100% no-repeat; pointer-events: none; filter: drop-shadow(0 18px 22px rgba(30, 45, 70, .45)); }
 .cf.framed .ca img { object-position: 50% 12%; }
+/* her song: the official video on the same pearl mat as the photos */
+.songBy { margin: 6px 0 0; font: italic 500 19px/1.2 var(--f-head); color: #E8EEF6; text-shadow: 0 1px 8px rgba(20, 35, 60, .5); }
+.songCard { position: relative; width: min(100%, 440px); margin: 22px auto 0; padding: 8px; border-radius: 3px; background: linear-gradient(160deg, #FFFFFF, #EEF2F7 45%, #FFFFFF 62%, #E4EAF2); box-shadow: 0 0 0 1px rgba(160, 176, 196, .55), 0 26px 50px rgba(20, 35, 60, .35); }
+.songCard::after { content: ''; position: absolute; inset: 4px; border: 1px solid rgba(160, 176, 198, .55); border-radius: 2px; pointer-events: none; }
+.yt { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #DDE5EE; } .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .cfhint { margin: 16px 0 0; font: 600 9.5px/1.6 var(--f-caps); letter-spacing: .3em; margin-right: -.3em; color: rgba(236, 242, 250, .82); text-shadow: 0 1px 8px rgba(20, 35, 60, .5); }
 .cfnav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
 .cfnav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .1); color: #fff; font-size: 20px; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .dots { display: flex; gap: 8px; } .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .35); transition: background .4s, transform .4s; } .dots i.on { background: #fff; transform: scale(1.3); box-shadow: 0 0 8px #fff; }
-.lightbox { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px; background: rgba(10, 16, 30, .86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .5s; }
+/* full-size view: a pearl album page; the photo uncropped on a white mat with a silver hairline, her name above, small photos below */
+.lightbox { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom)); background: #E8EDF3; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
 .lightbox.on { opacity: 1; pointer-events: auto; }
-.lightbox img { max-height: 78svh; max-width: 100%; border-radius: 160px 160px 14px 14px; box-shadow: 0 0 0 2px #DDE4EC, 0 30px 60px rgba(0, 0, 0, .5); transform: scale(.88); transition: transform .6s cubic-bezier(.3, 1.3, .5, 1), opacity .25s; }
-.lightbox.on img { transform: none; } .lightbox img.swap { opacity: 0; }
-.lbx { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .8); background: rgba(255, 255, 255, .12); color: #fff; font-size: 24px; cursor: pointer; }
-.lba { position: absolute; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .1); color: #fff; font-size: 22px; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); } .lba.p { left: 10px; } .lba.n { right: 10px; }
-.lbc { position: absolute; left: 0; right: 0; bottom: calc(22px + env(safe-area-inset-bottom)); text-align: center; font: 600 10px/1 var(--f-caps); letter-spacing: .3em; color: #fff; }
+.lbBg { position: absolute; inset: -80px; background: #DDE5EE center / cover no-repeat; filter: blur(40px) saturate(.7) brightness(1.15); opacity: .6; transition: opacity .5s; }
+.lightbox::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 80% 60% at 50% 45%, rgba(255, 255, 255, .5), rgba(226, 233, 242, .82) 72%, rgba(214, 223, 235, .92)); }
+.lightbox > :not(.lbBg) { position: relative; z-index: 2; }
+.lbTop { text-align: center; line-height: 1; }
+.lbK { display: block; font: 600 9.5px/1 var(--f-caps); letter-spacing: .42em; margin-right: -.42em; color: #7488A3; }
+.lbN { display: block; margin-top: 6px; font: 400 36px/1 var(--f-script); color: var(--blue-d); }
+.lbPh { margin: 0; padding: 9px; border-radius: 3px; background: linear-gradient(160deg, #FFFFFF, #EEF2F7 45%, #FFFFFF 62%, #E4EAF2); box-shadow: 0 0 0 1px rgba(160, 176, 196, .55), 0 30px 60px rgba(45, 65, 95, .26), 0 6px 14px rgba(45, 65, 95, .14); transform: scale(.95) translateY(12px); opacity: 0; transition: transform .9s cubic-bezier(.2, .8, .2, 1), opacity .7s ease; }
+.lbPh::after { content: ''; position: absolute; inset: 4px; border: 1px solid rgba(160, 176, 198, .55); border-radius: 2px; pointer-events: none; }
+.lightbox.on .lbPh { transform: none; opacity: 1; }
+.lbPh img { display: block; width: auto; height: auto; max-height: calc(100svh - 270px); max-width: calc(100vw - 50px); transition: opacity .35s ease, transform .55s cubic-bezier(.2, .8, .2, 1); }
+.lbPh img.gl { opacity: 0; transform: translateX(-26px); } .lbPh img.gr { opacity: 0; transform: translateX(26px); }
+.lbc { font: 600 10px/1 var(--f-caps); letter-spacing: .36em; margin-right: -.36em; color: #5F7590; }
+.lbThumbs { display: flex; gap: 9px; }
+.lbThumbs button { width: 42px; height: 56px; padding: 0; border: 0; border-radius: 3px; overflow: hidden; background: #fff; cursor: pointer; opacity: .5; box-shadow: 0 0 0 1px rgba(160, 176, 196, .6), 0 4px 10px rgba(45, 65, 95, .16); transition: opacity .4s, transform .4s, box-shadow .4s; }
+.lbThumbs button.on { opacity: 1; transform: translateY(-3px); box-shadow: 0 0 0 2px #fff, 0 0 0 3px #9FB0C6, 0 8px 16px rgba(45, 65, 95, .22); }
+.lbThumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lbx { position: absolute !important; top: calc(14px + env(safe-area-inset-top)); right: 14px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(140, 158, 182, .6); background: rgba(255, 255, 255, .7); color: var(--blue-d); font-size: 22px; line-height: 1; cursor: pointer; }
+.lba { position: absolute !important; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(140, 158, 182, .6); background: rgba(255, 255, 255, .7); color: var(--blue-d); font-size: 22px; cursor: pointer; } .lba.p { left: 14px; } .lba.n { right: 14px; }
+@media (max-width: 640px) { .lba { display: none; } }
 
 /* family: her parents and her madrina written on the pearl satin inside a real crystal arch dressed with her dress flowers and blue chiffon */
 .famSec { padding-top: 10px; }
@@ -382,7 +402,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
 </section>
 
 <canvas id="glitter" aria-hidden="true"></canvas>
-<div class="lightbox" id="lightbox" role="dialog" aria-label="Galería"><img id="lbImg" alt="Foto de la quinceañera"><div class="lbc" id="lbCount"></div><button type="button" class="lbx" id="lbClose" aria-label="Cerrar">×</button><button type="button" class="lba p" id="lbPrev" aria-label="Anterior">‹</button><button type="button" class="lba n" id="lbNext" aria-label="Siguiente">›</button></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Galería"><div class="lbBg" id="lbBg"></div><div class="lbTop"><span class="lbK">MIS QUINCE</span><span class="lbN" id="lbName">Naomi Paulette</span></div><figure class="lbPh"><img id="lbImg" alt="Foto de la quinceañera"></figure><div class="lbc" id="lbCount"></div><div class="lbThumbs" id="lbThumbs"></div><button type="button" class="lbx" id="lbClose" aria-label="Cerrar">×</button><button type="button" class="lba p" id="lbPrev" aria-label="Anterior">‹</button><button type="button" class="lba n" id="lbNext" aria-label="Siguiente">›</button></div>
 
 <main id="main">
   <div class="atmo" aria-hidden="true"><div class="room" id="room"></div><div class="tint"></div><div class="beam b1"></div><div class="beam b2"></div><canvas id="bokeh"></canvas></div>
@@ -479,6 +499,14 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
     <div class="cf reveal" id="cf"></div>
     <div class="cfnav reveal"><button type="button" id="cfPrev" aria-label="Anterior">‹</button><div class="dots" id="dots"></div><button type="button" id="cfNext" aria-label="Siguiente">›</button></div>
     <p class="cfhint reveal" id="cfHint">TOCA UNA FOTO PARA VERLA</p>
+  </section>
+
+  <section id="cancionSec">
+    <div class="kicker reveal">LA CANCIÓN DE MIS XV</div>
+    <h2 class="reveal">Young and Beautiful</h2>
+    <p class="songBy reveal">Lana Del Rey</p>
+    <div class="songCard reveal"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/o_1aF54DO60?rel=0&amp;playsinline=1" title="Lana Del Rey · Young and Beautiful" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
+    <p class="cfhint reveal">DALE PLAY Y ESCÚCHALA CONMIGO</p>
   </section>
 
   <section class="ringSec" id="fecha">
@@ -740,23 +768,30 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
 
   // ---------- her photos in arches: swipe, the center one is large; tap it to see it full ----------
   var FOTOS = CONFIG.fotos, cf = $('cf'), dots = $('dots'), cfi = 0, CA = [], lb = $('lightbox'), lbImg = $('lbImg'), cur0 = 0, swiped = false;
-  function show(i) { cur0 = (i + FOTOS.length) % FOTOS.length; lbImg.classList.add('swap'); setTimeout(function () { lbImg.src = 'img/' + FOTOS[cur0]; lbImg.classList.remove('swap'); }, lb.classList.contains('on') ? 200 : 0); $('lbCount').textContent = (cur0 + 1) + ' DE ' + FOTOS.length; }
-  FOTOS.forEach(function (f, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'ca'; b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.innerHTML = '<div class="in"><img src="img/' + f + '" alt=""' + (i < 2 ? '' : ' loading="lazy"') + ' style="object-position:' + ((CONFIG.foco || [])[i] || '50%') + ' 12%"></div>'; b.addEventListener('click', function () { if (cfMoved) return; if (i === cfi) { show(i); lb.classList.add('on'); buzz(6); } else go(i); }); cf.appendChild(b); CA.push(b); dots.appendChild(document.createElement('i')); });
+  function show(i, dir) { var N = FOTOS.length, n = (i + N) % N, open = lb.classList.contains('on'); if (open && n === cur0) return; if (dir == null) dir = i > cur0 ? 1 : -1; cur0 = n;
+    function put() { lbImg.src = 'img/' + FOTOS[n]; $('lbBg').style.backgroundImage = 'url(img/' + FOTOS[n] + ')'; }
+    if (open) { lbImg.className = dir > 0 ? 'gl' : 'gr'; setTimeout(function () { put(); lbImg.style.transition = 'none'; lbImg.className = dir > 0 ? 'gr' : 'gl'; void lbImg.offsetWidth; lbImg.style.transition = ''; lbImg.className = ''; }, 260); } else put();
+    $('lbCount').textContent = (n + 1) + ' · ' + N; [].forEach.call($('lbThumbs').children, function (t, k) { t.classList.toggle('on', k === n); }); }
+  function openLb(i) { cur0 = -1; show(i); lb.classList.add('on'); document.documentElement.style.overflow = 'hidden'; buzz(6); }
+  function closeLb() { lb.classList.remove('on'); document.documentElement.style.overflow = ''; }
+  FOTOS.forEach(function (f, i) { var t = document.createElement('button'); t.type = 'button'; t.setAttribute('aria-label', 'Foto ' + (i + 1)); t.innerHTML = '<img src="img/' + f + '" alt="" loading="lazy" style="object-position:' + ((CONFIG.foco || [])[i] || '50%') + ' 15%">'; t.addEventListener('click', function (e) { e.stopPropagation(); show(i); }); $('lbThumbs').appendChild(t); });
+  $('lbName').textContent = CONFIG.name;
+  FOTOS.forEach(function (f, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'ca'; b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.innerHTML = '<div class="in"><img src="img/' + f + '" alt=""' + (i < 2 ? '' : ' loading="lazy"') + ' style="object-position:' + ((CONFIG.foco || [])[i] || '50%') + ' 12%"></div>'; b.addEventListener('click', function () { if (cfMoved) return; if (i === cfi) openLb(i); else go(i); }); cf.appendChild(b); CA.push(b); dots.appendChild(document.createElement('i')); });
   function lay() { var N = CA.length; CA.forEach(function (b, i) { var o = ((i - cfi) % N + N) % N; if (o > N / 2) o -= N; var a = Math.abs(o); b.classList.toggle('c', o === 0); b.style.zIndex = 10 - a; b.style.opacity = a > 2 ? 0 : a === 2 ? .35 : 1; b.style.pointerEvents = a > 1 ? 'none' : ''; b.style.filter = a ? 'brightness(.65)' : ''; b.style.transform = 'translateX(' + (o * 52) + '%) translateZ(' + (-a * 160) + 'px) rotateY(' + (-o * 22) + 'deg) translateY(' + (a * 6) + '%)'; }); [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === cfi); }); }
   function go(i) { var n = (i + FOTOS.length) % FOTOS.length; if (n === cfi) return; cfi = n; lay(); buzz(5); var r = CA[cfi].getBoundingClientRect(); for (var s = 0; s < 3; s++) burst(r.left + Math.random() * r.width, r.top + Math.random() * r.height * .4, 6); }
   lay();
-  if (FOTOS.length < 2) { document.querySelector('.cfnav').style.display = 'none'; $('lbCount').style.display = 'none'; $('cfHint').textContent = 'TOCA LA FOTO PARA VERLA COMPLETA'; $('lbPrev').hidden = $('lbNext').hidden = true; }
-  $('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); show(cur0 - 1); }); $('lbNext').addEventListener('click', function (e) { e.stopPropagation(); show(cur0 + 1); });
+  if (FOTOS.length < 2) { document.querySelector('.cfnav').style.display = 'none'; $('lbCount').style.display = 'none'; $('cfHint').textContent = 'TOCA LA FOTO PARA VERLA COMPLETA'; $('lbPrev').hidden = $('lbNext').hidden = true; $('lbThumbs').hidden = true; }
+  $('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); show(cur0 - 1, -1); }); $('lbNext').addEventListener('click', function (e) { e.stopPropagation(); show(cur0 + 1, 1); });
   // the photos glide on their own while the gallery is on screen; any touch pauses it for a while
   var cfVis = false, cfHold = 0; new IntersectionObserver(function (es) { cfVis = es[0].isIntersecting; if (cfVis) cfHold = Math.max(cfHold, Date.now() + 3500); }, { threshold: .5 }).observe(cf);
   ['pointerdown', 'click'].forEach(function (ev) { $('galSec').addEventListener(ev, function () { cfHold = Date.now() + 12000; }); });
   if (FOTOS.length > 1) setInterval(function () { if (cfVis && !lb.classList.contains('on') && Date.now() > cfHold && !document.hidden) { cfi = (cfi + 1) % FOTOS.length; lay(); } }, 4200);
   $('cfPrev').addEventListener('click', function () { go(cfi - 1); }); $('cfNext').addEventListener('click', function () { go(cfi + 1); });
   var cx0 = null, cfMoved = false; cf.addEventListener('pointerdown', function (e) { cx0 = e.clientX; cfMoved = false; }); cf.addEventListener('pointerup', function (e) { if (cx0 != null && Math.abs(e.clientX - cx0) > 40) { cfMoved = true; go(cfi + (e.clientX < cx0 ? 1 : -1)); setTimeout(function () { cfMoved = false; }, 50); } cx0 = null; });
-  $('lbClose').addEventListener('click', function (e) { e.stopPropagation(); lb.classList.remove('on'); });
-  lb.addEventListener('click', function (e) { if (swiped) { swiped = false; return; } if (e.target === lb) lb.classList.remove('on'); });
-  var lx0 = null; lb.addEventListener('pointerdown', function (e) { lx0 = e.clientX; }); lb.addEventListener('pointerup', function (e) { if (lx0 != null && Math.abs(e.clientX - lx0) > 40) { swiped = true; show(cur0 + (e.clientX < lx0 ? 1 : -1)); } lx0 = null; });
-  document.addEventListener('keydown', function (e) { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') lb.classList.remove('on'); if (e.key === 'ArrowRight') show(cur0 + 1); if (e.key === 'ArrowLeft') show(cur0 - 1); });
+  $('lbClose').addEventListener('click', function (e) { e.stopPropagation(); closeLb(); });
+  lb.addEventListener('click', function (e) { if (swiped) { swiped = false; return; } if (!e.target.closest('.lbPh, .lbThumbs, button')) closeLb(); });
+  var lx0 = null; lb.addEventListener('pointerdown', function (e) { lx0 = e.clientX; }); lb.addEventListener('pointerup', function (e) { if (lx0 != null && Math.abs(e.clientX - lx0) > 40) { swiped = true; show(cur0 + (e.clientX < lx0 ? 1 : -1), e.clientX < lx0 ? 1 : -1); } lx0 = null; });
+  document.addEventListener('keydown', function (e) { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') show(cur0 + 1, 1); if (e.key === 'ArrowLeft') show(cur0 - 1, -1); });
 
   // ---------- crystal butterflies: each wanders on its own slow path inside its section ----------
   function butterflies(host, n, size) {
