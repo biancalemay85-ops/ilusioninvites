@@ -314,6 +314,9 @@ html.locked .addtix{display:none}
 #photocam .stage{position:relative;width:min(100%,calc((100vh - 130px) * .5625));width:min(100%,calc((100svh - 130px) * .5625));aspect-ratio:9/16;overflow:hidden;border-radius:4px;background:#0A1430}
 #photocam video,#photocam #shot,#photocam #clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #photocam video.mirror{transform:scaleX(-1)}
+#photocam #vid{object-fit:contain}
+#photocam #vidbg{filter:blur(22px) brightness(.5);transform:scale(1.15)}
+#photocam #vidbg.mirror{transform:scale(1.15) scaleX(-1)}
 #photocam #overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #photocam .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #photocam .flash.go{animation:flash .5s ease-out}
@@ -542,6 +545,7 @@ html.locked .sample{display:none}
 <a class="addtix tix" id="addtix" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z"/><path d="M12 9v6M9 12h6"/></svg><span id="addtixTxt">Add a ticket</span></a>
 <div id="photocam" hidden role="dialog" aria-modal="true" aria-label="Starlight photo frame">
   <div class="stage" id="stage">
+    <video id="vidbg" playsinline muted autoplay aria-hidden="true"></video>
     <video id="vid" playsinline muted autoplay></video>
     <video id="clip" playsinline loop hidden></video>
     <div class="recpill" id="recPill" hidden><i></i><span id="recT">0:00</span> / 0:15</div>
@@ -827,25 +831,35 @@ html.locked .sample{display:none}
   Promise.all([fontsReady, ready(selfie)]).then(drawPrev);
   sponsorImgs.forEach(function (im) { im.onload = drawPrev; });
 
-  var camEl = $('photocam'), vid = $('vid'), shot = $('shot'), stream = null, facing = 'user', lastBlob = null, lastUrl = null;
+  var camEl = $('photocam'), vid = $('vid'), vidbg = $('vidbg'), shot = $('shot'), stream = null, facing = 'user', lastBlob = null, lastUrl = null;
   function stopCam() { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
   var mode = 'photo', rec = null, chunks = [], recT0 = 0, recRAF = 0, MAXSEC = 15, lastKind = 'photo', clip = $('clip'), shutter = $('shutter');
   function startCam() {
     stopCam(); $('camErr').hidden = true;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('camErr').hidden = false; return; }
-    var want = { video: { facingMode: facing, width: { ideal: 1080 }, height: { ideal: 1920 } }, audio: mode === 'video' };
+    // the camera's full natural view (4:3, like the phone's Photo mode); a tall 9:16 request makes phones crop = looks zoomed in
+    var want = { video: { facingMode: facing, width: { ideal: 1440 }, height: { ideal: 1080 }, resizeMode: { ideal: 'none' } }, audio: mode === 'video' };
     navigator.mediaDevices.getUserMedia(want).catch(function (e) { if (want.audio) { want.audio = false; return navigator.mediaDevices.getUserMedia(want); } throw e; }).then(function (st) {
-      stream = st; vid.srcObject = st; vid.classList.toggle('mirror', facing === 'user'); vid.play().catch(function () {});
+      stream = st; [vid, vidbg].forEach(function (v) { v.srcObject = st; v.classList.toggle('mirror', facing === 'user'); v.play().catch(function () {}); });
     }).catch(function () { $('camErr').hidden = false; });
   }
-  function live() { shot.hidden = true; clip.pause(); clip.hidden = true; vid.hidden = false; $('liveBar').hidden = false; $('afterBar').hidden = true; $('modes').hidden = false; $('flipCam').hidden = false; }
+  function live() { shot.hidden = true; clip.pause(); clip.hidden = true; vid.hidden = vidbg.hidden = false; $('liveBar').hidden = false; $('afterBar').hidden = true; $('modes').hidden = false; $('flipCam').hidden = false; }
   function openCam() { fontsReady.then(function () { var o = $('overlay').getContext('2d'); o.clearRect(0, 0, FW, FH); drawFrame(o); });
     camEl.hidden = false; H.classList.add('camopen'); live(); startCam(); }
   function closeCam() { if (rec) { rec.onstop = null; recReset(); } clip.pause(); stopCam(); camEl.hidden = true; H.classList.remove('camopen'); }
   function finish2(cv) { cv.toBlob(function (b) { lastBlob = b; if (lastUrl) URL.revokeObjectURL(lastUrl); lastUrl = URL.createObjectURL(b); shot.src = lastUrl;
-    lastKind = 'photo'; $('saveShot').textContent = 'Save photo'; shot.hidden = false; vid.hidden = true; $('liveBar').hidden = true; $('afterBar').hidden = false; $('modes').hidden = true; stopCam(); }, 'image/jpeg', .92); }
+    lastKind = 'photo'; $('saveShot').textContent = 'Save photo'; shot.hidden = false; vid.hidden = vidbg.hidden = true; $('liveBar').hidden = true; $('afterBar').hidden = false; $('modes').hidden = true; stopCam(); }, 'image/jpeg', .92); }
+  // The whole camera picture, never cropped: it sits over a soft blurred copy of itself that fills the Stories shape.
+  var bgc = D.createElement('canvas'); bgc.width = 36; bgc.height = 64; var bgx = bgc.getContext('2d');
+  function paintScene(c, W, H, src, sw, sh, mirror) {
+    var kb = Math.max(36 / sw, 64 / sh); bgx.save(); if (mirror) { bgx.translate(36, 0); bgx.scale(-1, 1); } bgx.drawImage(src, (36 - sw * kb) / 2, (64 - sh * kb) / 2, sw * kb, sh * kb); bgx.restore();
+    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(bgc, 0, 0, W, H); c.fillStyle = 'rgba(4,7,18,.42)'; c.fillRect(0, 0, W, H);
+    var close = Math.abs(sw / sh - W / H) < .07, k = close ? Math.max(W / sw, H / sh) : Math.min(W / sw, H / sh), w = sw * k, h = sh * k, x = (W - w) / 2, y = (H - h) / 2;
+    c.save(); if (mirror) { c.translate(W, 0); c.scale(-1, 1); } c.drawImage(src, mirror ? W - x - w : x, y, w, h); c.restore();
+    if (!close && y > 1) { var f = Math.min(70, y) * W / 1080, g1 = c.createLinearGradient(0, y, 0, y + f), g2 = c.createLinearGradient(0, y + h, 0, y + h - f);
+      [g1, g2].forEach(function (g) { g.addColorStop(0, 'rgba(4,7,18,.55)'); g.addColorStop(1, 'rgba(4,7,18,0)'); }); c.fillStyle = g1; c.fillRect(0, y, W, f); c.fillStyle = g2; c.fillRect(0, y + h - f, W, f); } }
   function compose(src, sw, sh, mirror) { var cv = D.createElement('canvas'); cv.width = FW; cv.height = FH; var c = cv.getContext('2d');
-    cover(c, src, sw, sh, mirror); drawFrame(c); finish2(cv); }
+    paintScene(c, FW, FH, src, sw, sh, mirror); drawFrame(c); finish2(cv); }
   $('tryCam').addEventListener('click', openCam); $('tryCam2').addEventListener('click', openCam);
   $('camClose').addEventListener('click', closeCam);
   $('flipCam').addEventListener('click', function () { facing = facing === 'user' ? 'environment' : 'user'; startCam(); });
@@ -862,8 +876,7 @@ html.locked .sample{display:none}
     var cv = D.createElement('canvas'), RW = 720, RH = 1280; cv.width = RW; cv.height = RH;
     if (!window.MediaRecorder || !cv.captureStream) { $('copied').textContent = 'Video isn\'t supported in this browser. Photos work!'; return; }
     var c = cv.getContext('2d'), ov = $('overlay'), mirror = facing === 'user';
-    function draw() { var sw = vid.videoWidth, sh = vid.videoHeight, k = Math.max(RW / sw, RH / sh), w = sw * k, h = sh * k;
-      c.save(); if (mirror) { c.translate(RW, 0); c.scale(-1, 1); } c.drawImage(vid, (RW - w) / 2, (RH - h) / 2, w, h); c.restore(); c.drawImage(ov, 0, 0, RW, RH);
+    function draw() { paintScene(c, RW, RH, vid, vid.videoWidth, vid.videoHeight, mirror); c.drawImage(ov, 0, 0, RW, RH);
       var t = (performance.now() - recT0) / 1000; shutter.style.setProperty('--p', Math.min(t / MAXSEC, 1)); $('recT').textContent = '0:' + ('0' + Math.min(MAXSEC, Math.floor(t))).slice(-2);
       if (t >= MAXSEC) { rec.stop(); return; } recRAF = requestAnimationFrame(draw); }
     recT0 = performance.now(); draw();
@@ -874,7 +887,7 @@ html.locked .sample{display:none}
     chunks = []; rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
     rec.onstop = function () { var type = ((rec && rec.mimeType) || mt || 'video/webm').split(';')[0], blob = new Blob(chunks, { type: type }); recReset();
       lastBlob = blob; lastKind = type.indexOf('mp4') > -1 ? 'mp4' : 'webm'; if (lastUrl) URL.revokeObjectURL(lastUrl); lastUrl = URL.createObjectURL(blob);
-      stopCam(); vid.hidden = true; shot.hidden = true; clip.src = lastUrl; clip.hidden = false; clip.muted = false; clip.play().catch(function () { clip.muted = true; clip.play().catch(function () {}); });
+      stopCam(); vid.hidden = vidbg.hidden = true; shot.hidden = true; clip.src = lastUrl; clip.hidden = false; clip.muted = false; clip.play().catch(function () { clip.muted = true; clip.play().catch(function () {}); });
       $('saveShot').textContent = 'Save video'; $('liveBar').hidden = true; $('afterBar').hidden = false; $('modes').hidden = true; };
     rec.start(250); shutter.classList.add('rec'); shutter.setAttribute('aria-label', 'Stop recording'); $('recPill').hidden = false; $('modes').hidden = true; $('flipCam').hidden = true; $('camClose').hidden = true;
   }
