@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Starlight NYE Proposal</title>
+<title>Starlight NYE · Ilusión Guest Experience</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="A proposal from Ilusión Invites for Glow The Event Store's Starlight Holiday NYE Gala, December 31, 2026.">
 <meta name="theme-color" content="#0B1A36">
@@ -227,11 +227,74 @@ p{margin:0 0 10px;color:var(--ink2)}
   .print-only{display:block}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ---- v3: phone journey ---- */
+.journey{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+@media (min-width:700px){.journey{grid-template-columns:repeat(4,1fr)}}
+.step{display:flex;flex-direction:column;gap:7px}
+.phone{border-radius:26px;padding:5px;background:linear-gradient(145deg,#3a3d46,#121318 45%,#2b2d34);box-shadow:0 18px 34px -20px rgba(10,20,45,.7)}
+.phone img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:21px}
+.journey .phone img{aspect-ratio:390/740}
+.step small{font:600 9.5px Cinzel,serif;letter-spacing:.18em;color:var(--gold)}
+.step small i{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:var(--navy);color:var(--goldL);font:600 9.5px Jost;font-style:normal;letter-spacing:0}
+.step span{font-size:12.8px;line-height:1.38;color:var(--ink)}
+.gets4{display:grid;gap:10px;margin-top:14px}
+@media (min-width:700px){.gets4{grid-template-columns:1fr 1fr}}
+.g4{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 14px;border-radius:16px;background:var(--ivory);box-shadow:inset 0 0 0 1px var(--line)}
+.g4.hot{background:linear-gradient(160deg,#12274F,#0B1A36);box-shadow:none;color:var(--ice)}
+.g4 .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--gold2);color:var(--gold)}
+.g4.hot .ic{background:linear-gradient(180deg,#F7DDA4,#C4914D);box-shadow:none;color:#3A2210}
+.g4 .ic svg{width:18px;height:18px}
+.g4 b{display:block;font:600 18px/1.15 'Cormorant Garamond',serif;color:var(--ink)}
+.g4.hot b{color:#fff}
+.g4 p{margin:2px 0 0;font-size:12.8px;line-height:1.4}
+.g4.hot p{color:var(--ice)}
+/* ticket booster */
+.boost{display:grid;gap:14px;margin-top:12px}
+@media (min-width:700px){.boost{grid-template-columns:repeat(3,1fr)}}
+.boost .step span{font-size:13.2px}
+.boost .step b{font:600 18px/1.15 'Cormorant Garamond',serif;color:var(--ink)}
+.upg{display:flex;align-items:center;gap:12px;margin-top:14px;padding:11px 16px;border-radius:16px;background:linear-gradient(135deg,#FFF7E6,#F6E6C6);box-shadow:inset 0 0 0 1px var(--gold2);font-size:13.4px;color:#4d3e2c}
+.upg b{color:var(--ink)}
+.count2{display:grid;gap:12px;margin-top:12px}
+@media (min-width:700px){.count2{grid-template-columns:1fr auto}}
+.measure{padding:13px 16px;border-radius:18px;background:var(--ivory);box-shadow:inset 0 0 0 1px var(--line)}
+.measure h3{font:600 10.5px Cinzel,serif;letter-spacing:.2em;color:var(--gold);margin:0 0 8px}
+.measure ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.measure li{display:flex;gap:7px;font-size:12.8px;line-height:1.35;color:var(--ink)}
+.measure li svg{flex:none;width:15px;height:15px;margin-top:2px}
+.qrbox{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--navy);color:var(--ice);max-width:340px}
+.qrbox #qr{flex:none;width:92px;height:92px;background:#fff;border-radius:10px;padding:6px}
+.qrbox #qr svg{width:100%;height:100%;display:block}
+.qrbox b{display:block;font:500 19px/1.15 'Cormorant Garamond',serif;color:#fff}
+.qrbox p{margin:3px 0 6px;font-size:12.4px;color:var(--ice)}
+.qrbox .url{font:500 11.5px Jost;color:var(--goldL)}
+.qrbox .btn{padding:8px 14px;font-size:11.5px}
+/* offer */
+.phases{display:grid;gap:10px;margin-top:12px}
+@media (min-width:700px){.phases{grid-template-columns:repeat(3,1fr)}}
+.phase{padding:13px 14px;border-radius:16px;background:var(--ivory);box-shadow:inset 0 0 0 1px var(--line)}
+.phase h3{font:600 10.5px Cinzel,serif;letter-spacing:.2em;color:var(--gold);margin:0 0 7px}
+.phase ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.phase li{display:flex;gap:7px;font-size:12.8px;line-height:1.36;color:var(--ink)}
+.phase li svg{flex:none;width:15px;height:15px;margin-top:2px}
+.extras{display:grid;gap:10px;margin-top:10px}
+@media (min-width:700px){.extras{grid-template-columns:1fr 1fr}}
+.ex{padding:11px 14px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.ex b{display:block;font:600 17px/1.15 'Cormorant Garamond',serif;color:var(--ink)}
+.ex p{margin:2px 0 0;font-size:12.6px;line-height:1.38}
+.photos-note{margin-top:10px;padding:11px 16px;border-radius:16px;background:var(--navy);color:var(--ice);font-size:12.8px;line-height:1.45}
+.photos-note b{color:var(--goldL);font-weight:500}
+@media print{
+  .journey{grid-template-columns:repeat(4,1fr)}.gets4{grid-template-columns:repeat(4,1fr);gap:8px}.g4{grid-template-columns:1fr;gap:6px;padding:11px 12px}.g4 p{font-size:12.2px}.boost{grid-template-columns:repeat(3,1fr)}
+  .count2{grid-template-columns:1fr auto}.phases{grid-template-columns:repeat(3,1fr)}.extras{grid-template-columns:1fr 1fr}
+  .qrbox .btn{display:none}
+}
 </style></head>
 <body>
 <div class="doc">
 
-<!-- ================= PAGE 1 · COVER + WHAT WE NOTICED ================= -->
+<!-- ================= PAGE 1 · COVER + THE GUEST JOURNEY ================= -->
 <div class="page">
   <header class="band">
     <svg class="sky" id="sky" aria-hidden="true"></svg>
@@ -239,117 +302,90 @@ p{margin:0 0 10px;color:var(--ink2)}
       <div class="ilu"><img src="img/sello-ilusion-oro.webp" alt=""><div><b>Ilusión</b><small>INVITES</small></div></div>
       <div class="for">Prepared for Dave O'Connor<b>Glow · The Event Store</b></div>
     </div>
-    <p class="eyebrow">A proposal for the Starlight Holiday NYE Gala</p>
-    <h1>Make midnight <em>last longer</em></h1>
-    <p class="sub">Glow is already creating a beautiful night. We'd like to add what guests keep on their phones: a personal invitation, a one-tap way to bring their friends, every photo in one album, and a message on January 1 that brings them back next year.</p>
+    <p class="eyebrow">Ilusión Guest Experience · Starlight Holiday NYE Gala</p>
+    <h1>More tickets. <em>Happier guests.</em></h1>
+    <p class="sub">One personal invitation on every guest's phone. It sells tickets for Glow, answers guests' questions before they ask, guides their night, and brings them back next year.</p>
     <p class="meta">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Thursday, December 31, 2026 · 6:30 pm</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Thursday, December 31, 2026</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Pop-Up @ The Annex, Halifax</span>
-      <span>Proposal GLW-2026-02 · December 15, 2026</span>
+      <span>Proposal GLW-2026-03 · December 15, 2026</span>
     </p>
   </header>
   <div class="stripe"></div>
-
   <div class="pad">
-    <div class="hero">
-      <figure class="shot"><img src="img/hero.jpg" alt="Champagne toast under fireworks" style="object-position:50% 40%"><figcaption>RING IN 2027<span>Winter elegance: blues, shimmering lights, twinkling stars</span></figcaption></figure>
-      <div class="col">
-        <figure class="shot"><img src="img/m-letrero.jpg" alt="Starlight welcome sign on a gold easel" style="object-position:50% 28%"><figcaption>WELCOME SIGN<span>With the photo-album QR</span></figcaption></figure>
-        <figure class="shot"><img src="img/m-pantalla.jpg" alt="Venue screen inviting guests to share photos"><figcaption>ON THE SCREEN<span>"Share your photos of the night"</span></figcaption></figure>
-      </div>
+    <p class="eyebrow"><span class="num">1</span>The guest journey</p>
+    <h2>Everything happens <em>on their phone</em></h2>
+    <p>No app to download. Every ticket holder gets a personal link that does the work, from the day they buy to January 1.</p>
+    <div class="journey">
+      <div class="step"><div class="phone"><img src="img/ph-1-invite.jpg" alt="Invitation: the lights turn on and it says Dave, you're in"></div><small><i>1</i>THEIR INVITATION</small><span>A personal welcome that feels like the gala: "Dave, you're in."</span></div>
+      <div class="step"><div class="phone"><img src="img/ph-2-bring.jpg" alt="Who's coming with you? card with Get a ticket and Invite a friend buttons"></div><small><i>2</i>BRING A FRIEND</small><span>One tap opens the Starlight checkout. No searching for the page.</span></div>
+      <div class="step"><div class="phone"><img src="img/ph-3-night.jpg" alt="Timeline of the night"></div><small><i>3</i>THE NIGHT</small><span>Their ticket, the times and directions, right in their hand.</span></div>
+      <div class="step"><div class="phone"><img src="img/ph-6-thanks.jpg" alt="Thank-you page with a survey and a gift"></div><small><i>4</i>JANUARY 1</small><span>A thank-you, a 30-second survey and a gift for answering.</span></div>
     </div>
-
-    <p class="eyebrow" style="margin-top:18px"><span class="num">1</span>What we noticed</p>
-    <h2>Four moments <em>we can make even better</em></h2>
-    <div class="noticed" id="noticed"></div>
-    <div class="sell">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z"/><path d="M12 9v6M9 12h6"/></svg></div>
-      <div><small>MORE TICKETS, RIGHT UP TO DECEMBER 31</small><b>Every guest becomes a ticket seller</b>
-      <p>One tap on <em>"Who's coming with you?"</em> opens the Starlight checkout, and <em>"Invite a friend"</em> sends friends their own invitation. On December 31 it becomes <em>"Last tickets tonight"</em>, plus a one-tap <em>Full Gala upgrade</em>.</p></div>
+    <div class="gets4">
+      <div class="g4 hot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z"/><path d="M12 9v6M9 12h6"/></svg></div><div><b>More tickets sold</b><p>Bring-a-friend, last-minute "tonight" tickets and Full Gala upgrades, always one tap from checkout.</p></div></div>
+      <div class="g4"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-1v-6h3M4 13h3v6H6a2 2 0 0 1-2-2v-5"/></svg></div><div><b>Better customer service</b><p>Every answer is already on their phone, so Glow's team gets fewer calls and messages.</p></div></div>
+      <div class="g4"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><b>Real numbers</b><p>How many opened their invitation, tapped "Get a ticket" and bought through it.</p></div></div>
+      <div class="g4"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><div><b>A head start on 2027</b><p>Guest ratings, a "first to know" list for NYE 2027 and event leads, all with permission.</p></div></div>
     </div>
   </div>
 </div>
 
-<!-- ================= PAGE 2 · THE PACKAGES ================= -->
+<!-- ================= PAGE 2 · THE TICKET BOOSTER ================= -->
 <div class="page">
   <div class="pad">
-    <p class="eyebrow"><span class="num">2</span>Packages for December 31</p>
-    <h2>The Ilusión <em>Guest Experience</em></h2>
-    <p>We take care of Glow's guests before, during and after the gala. Each package includes everything in the one before it. Choose what fits; nothing changes how Glow runs the room.</p>
+    <p class="eyebrow"><span class="num">2</span>The ticket booster</p>
+    <h2>Every guest becomes <em>a ticket seller</em></h2>
+    <p>People decide to go out together. The best moment to sell a ticket is when a guest is talking with a friend, and with Ilusión the button is already in their hand.</p>
+    <div class="boost">
+      <div class="step"><div class="phone"><img src="img/ph-2-bring.jpg" alt="Who's coming with you?"></div><b>"Who's coming with you?"</b><span>Right below their own ticket, one tap opens the Starlight checkout.</span></div>
+      <div class="step"><div class="phone"><img src="img/ph-4-friend.jpg" alt="Friend's invitation with ticket choice"></div><b>Friends get their own invitation</b><span>"Invite a friend" sends a personal "Dave wants you there" invitation, with both tickets one tap away.</span></div>
+      <div class="step"><div class="phone"><img src="img/ph-5-tonight.jpg" alt="Tonight bar with last tickets"></div><b>December 31: last tickets</b><span>On the day, a "Tonight" bar appears with the checkout, for plans made at the last minute.</span></div>
+    </div>
+    <div class="upg"><svg style="flex:none;width:22px;height:22px;color:#9E6D3A" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z"/><path d="M12 9v6M9 12h6"/></svg><span><b>Plus a one-tap upgrade:</b> Party-only guests see what dinner includes and can upgrade to the Full Gala from their invitation.</span></div>
+    <div class="count2">
+      <div class="measure"><h3>Every tap is counted</h3><ul><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Invitations opened</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>"Get a ticket" taps</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Friends invited</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tickets sold through the invitations*</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full Gala upgrades</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Results report on January 8</span></li></ul><p style="margin:8px 0 0;font-size:11px;color:#8a93a8">*With one Showpass tracking link from Glow on every ticket button.</p></div>
+      <div class="qrbox"><div id="qr" aria-label="QR code to the sample invitation"></div><div><b>Try it on your phone</b><p>Turn on the lights, then tap "Get a ticket" and "Invite a friend".</p><a class="btn" id="demo" href="https://ilusioninvites.com/i/glow-starlight/?i=Dave" target="_blank" rel="noopener">Open it ›</a><span class="url print-only">ilusioninvites.com/i/glow-starlight</span></div></div>
+    </div>
+  </div>
+</div>
 
+<!-- ================= PAGE 3 · THE OFFER ================= -->
+<div class="page">
+  <div class="pad">
+    <p class="eyebrow"><span class="num">3</span>The offer</p>
+    <h2>The first one <em>is on us</em></h2>
     <div class="gift">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5M12 9c-1-3-5-5-6-2.5S9 9 12 9Zm0 0c1-3 5-5 6-2.5S15 9 12 9Z"/></svg></div>
-      <div><b>The first one is on us.</b><p>"Starlight Moments" is complimentary for this gala, as a pilot. Glow gets the album, the reel and the numbers, and decides afterwards if we keep working together.</p></div>
+      <div><b>The Starlight Guest Experience is complimentary for this gala.</b><p>A pilot: Glow keeps every ticket sale, sees the results, and decides afterwards if we keep working together.</p></div>
+    </div>
+    <div class="phases">
+      <div class="phase"><h3>Before the night</h3><ul><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A personal invitation for every ticket holder (Full Gala or Party-only version)</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>"Who's coming with you?" ticket button</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>"Invite a friend" invitations</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reminders on December 30 and 31</span></li></ul></div>
+      <div class="phase"><h3>On the night</h3><ul><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>"Last tickets tonight" bar with the checkout</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One-tap upgrade to the Full Gala</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Their ticket, the timeline, dinner and directions, one tap away</span></li></ul></div>
+      <div class="phase"><h3>After</h3><ul><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>January 1 thank-you</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>30-second survey with a gift chosen by Glow (for example, early access to NYE 2027)</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Results report on January 8</span></li></ul></div>
     </div>
 
-    <div class="pk" id="pk"></div>
+    <p class="eyebrow" style="margin-top:16px">Optional extras · preferred partner rate</p>
+    <div class="extras">
+      <div class="ex"><b>Starlight photo frame</b><p>Guests take photos with the gala's gold frame, or a sponsor's, from their invitation, and keep them.</p></div>
+      <div class="ex"><b>Photo challenge with a prize</b><p>Guests who share their best photo enter a draw for 2 tickets to NYE 2027.</p></div>
+      <div class="ex"><b>VIP invitations</b><p>For the host, Hall of Fame guests, partners and Glow's best clients, with RSVP and a live VIP list.</p></div>
+      <div class="ex"><b>Text-message reminder</b><p>One "See you tonight" text on December 31, on top of the email reminders.</p></div>
+    </div>
+    <div class="photos-note"><b>About photos:</b> guests keep their own photos. Glow only receives the ones guests choose to share, with their permission, in exchange for a chance to win. That makes the content real, happy and safe to use in Glow's 2027 marketing.</div>
 
     <div class="split">
-      <div><h3>What Glow does</h3><ul><li>Sends us the final details and approves the designs.</li><li>Adds one link to the Showpass confirmation email.</li><li>Puts our QR cards on the tables and our slide on the screen.</li></ul></div>
-      <div class="us"><h3>What Ilusión does</h3><ul><li>Designs everything to match the Starlight décor.</li><li>Builds, sends and monitors every link and reminder.</li><li>Collects the photos, edits the reel and writes the report.</li></ul></div>
+      <div><h3>What Glow does</h3><ul><li>Shares the ticket-holder list (names, emails, ticket type), or sends our links through Showpass.</li><li>Approves the design and picks the survey gift.</li><li>Creates one Showpass tracking link.</li></ul></div>
+      <div class="us"><h3>What Ilusión does</h3><ul><li>Designs everything to match the Starlight décor.</li><li>Builds every personal link, sends it and monitors it.</li><li>Runs the survey and writes the results report.</li></ul></div>
     </div>
-
     <ol class="tl">
-      <li class="key"><b>Dec 18</b>Glow confirms the package</li>
-      <li><b>Dec 21</b>Designs ready for review</li>
-      <li><b>Dec 23</b>Links sent, printables delivered</li>
-      <li><b>Dec 30–31</b>Reminders go out</li>
-      <li class="key"><b>Jan 1</b>Album, reel and thank-you</li>
-      <li><b>Jan 8</b>Results report for Glow</li>
+      <li class="key"><b>Dec 18</b>Glow confirms</li>
+      <li><b>Dec 21</b>Design ready for review</li>
+      <li><b>Dec 23</b>Invitations go out</li>
+      <li><b>Dec 30–31</b>Reminders + "tonight" tickets</li>
+      <li class="key"><b>Jan 1</b>Thank-you + survey</li>
+      <li><b>Jan 8</b>Results report</li>
     </ol>
-  </div>
-</div>
-
-<!-- ================= PAGE 3 · SEE IT ON THE NIGHT ================= -->
-<div class="page">
-  <div class="pad">
-    <p class="eyebrow"><span class="num">3</span>See it on the night</p>
-    <h2>One look, <em>from the door to midnight</em></h2>
-    <p>Every piece follows the gala's own theme: midnight blue, gold and starlight.</p>
-    <div class="gal">
-      <figure class="shot tall"><img src="img/m-letrero.jpg" alt="Welcome sign at the entrance" style="object-position:50% 30%"><figcaption>ENTRANCE<span>Welcome sign with the album QR</span></figcaption></figure>
-      <figure class="shot wide"><img src="img/m-pantalla.jpg" alt="Screen in the room" style="object-position:50% 30%"><figcaption>THE ROOM<span>Screen slide with a live photo count</span></figcaption></figure>
-      <figure class="shot sq g-pass"><img src="img/m-pieza.jpg" alt="VIP pass" style="object-position:35% 60%"><figcaption>VIP &amp; PARTNERS<span>Pass with a check-in QR</span></figcaption></figure>
-      <figure class="shot sq g-mesa"><img src="img/m-mesa.jpg" alt="Table card with QR" style="object-position:50% 55%"><figcaption>EVERY TABLE<span>Number + "share your photos"</span></figcaption></figure>
-      <figure class="shot sq g-self"><img src="img/m-selfie.jpg" alt="Guest selfie with the Starlight frame" style="object-position:50% 35%"><figcaption>PHOTO FRAME<span>Branded memories, shared</span></figcaption></figure>
-    </div>
-
-    <div class="phones-wrap">
-      <div>
-        <div class="phones">
-          <div class="ph"><div class="scr s-env">
-            <div class="tag">YOU'RE INVITED</div><div class="nm">Starlight</div>
-            <div class="envl"><div class="seal"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/></svg></div></div>
-            <div class="to">FOR</div><div class="who">Alex Morgan</div><div class="tap">TAP TO OPEN</div>
-          </div></div>
-          <div class="ph"><div class="scr s-night">
-            <div class="k">YOUR STARLIGHT NIGHT</div><h4>Your night</h4>
-            <div class="row"><b>6:30</b><span><strong>Welcome reception</strong>Champagne &amp; appetizers</span></div>
-            <div class="row"><b>7:30</b><span><strong>Buffet dinner</strong>Full Gala tickets</span></div>
-            <div class="row"><b>9:30</b><span><strong>Shameless, live</strong>Then the DJ</span></div>
-            <div class="row"><b>12:00</b><span><strong>Countdown to 2027</strong>On the dance floor</span></div>
-            <div class="chips"><span>Free parking</span><span>Coat check for a cause</span><span>Cocktail attire</span><span>19+</span></div>
-            <div class="cal">ADD TO CALENDAR</div>
-          </div></div>
-          <div class="ph"><div class="scr s-alb">
-            <div class="k">ALBUM OF THE NIGHT</div><h4>Starlight 2026</h4><small>1,248 photos &amp; videos</small>
-            <div class="grid" id="albgrid"></div>
-            <div class="dl">DOWNLOAD ALL</div>
-          </div></div>
-        </div>
-        <div class="ph-cap"><span>1 · THE INVITATION</span><span>2 · THEIR NIGHT</span><span>3 · THE ALBUM</span></div>
-      </div>
-      <div class="live">
-        <div id="qr" aria-label="QR code to a live sample"></div>
-        <div>
-          <b>Try one on your phone</b>
-          <p>Your own Starlight invitation. Turn on the lights, then tap <b style="color:#fff;font-weight:500">"Get a ticket"</b> and <b style="color:#fff;font-weight:500">"Invite a friend"</b>.</p>
-          <a class="btn" id="demo" href="https://ilusioninvites.com/i/glow-starlight/?i=Dave" target="_blank" rel="noopener">Open the sample ›</a>
-          <span class="url print-only">ilusioninvites.com/i/glow-starlight</span>
-        </div>
-      </div>
-    </div>
-    <p class="cap-note">Sample designs using the gala's public details. Final designs follow Glow's décor and approval.</p>
   </div>
 </div>
 
@@ -372,9 +408,9 @@ p{margin:0 0 10px;color:var(--ink2)}
       <div>
         <p class="eyebrow">Next steps</p>
         <ol class="steps">
-          <li><b>A 15-minute call or visit</b> this week to choose the package and confirm the details.</li>
-          <li><b>Confirm by Friday, December 18</b> so everything is ready and sent by December 23. Short on time? The photo pilot can still start until December 23, or we begin with Glow's next event.</li>
-          <li><b>We deliver</b> the album, reel and thank-you on January 1, and the results report on January 8.</li>
+          <li><b>A 15-minute call or visit</b> this week to answer questions and confirm the details.</li>
+          <li><b>Confirm by Friday, December 18</b> so the invitations go out on December 23. Too close this year? We start with Glow's next event.</li>
+          <li><b>We deliver</b> the thank-you and survey on January 1, and the results report on January 8.</li>
           <li><b>We meet in January</b> with the results and plan 2027 together, only if it made sense for Glow.</li>
         </ol>
       </div>
@@ -386,73 +422,28 @@ p{margin:0 0 10px;color:var(--ink2)}
       </div>
     </div>
 
-    <div class="why"><p><b>Why Ilusión:</b> a personal link for each guest, live RSVP, automatic reminders by email, a photo album without an app, and designs made to match the event, in English, French and Spanish. Guests only need a link, so it grows with Glow: from a 300-guest gala to Glow Gardens, with dedicated sending and data capacity for large audiences.</p></div>
-    <p class="fine">Ilusión Invites · Luxury digital invitations &amp; guest experiences · Canada &amp; Mexico. Printables are delivered as print-ready files; printing is not included. Guest information is used only for this event and never shared or sold. Glow's name and gala details are used only for this proposal; photos are samples.</p>
+    <div class="why"><p><b>Why Ilusión:</b> a personal link for each guest that sells tickets, answers questions and collects feedback, with designs made to match the event, in English, French and Spanish. Guests only need a link, so it grows with Glow: from a 300-guest gala to Glow Gardens, with dedicated sending and data capacity for large audiences.</p></div>
+    <p class="fine">Ilusión Invites · Luxury digital invitations &amp; guest experiences · Canada &amp; Mexico. Guest information is used only for this event and never shared or sold. Glow's name and gala details are used only for this proposal; photos are samples.</p>
   </div>
 </div>
 
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-var TICK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9EEF8" stroke="#C99A5B" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#16305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-var TICKB = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(243,221,168,.15)" stroke="#F3DDA8" stroke-width="1.2"/><path d="m7.2 12.4 3.1 3 6.5-6.6" fill="none" stroke="#F3DDA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-// 1 · what we noticed (seen on their public pages → what we add)
-var N = [
-  ['AFTER CHECKOUT', 'Tickets sell smoothly on Showpass. After that, guests have a receipt, and the details live on a ticket page.', 'A personal "Your Starlight Night" link with times, parking, dress code and the cause, plus reminders on Dec 30 and 31.'],
-  ['THE PHOTO OPS', 'The décor and photo ops will be stunning, but the best photos end up spread across hundreds of phones.', 'One QR on every table, no app needed: a shared album of the whole night, and content Glow can use to sell the 2027 gala.'],
-  ['HOST, CAUSE & PARTNERS', 'Bruce Rainnie hosts and part of every ticket supports the Nova Scotia Sport Hall of Fame. That is a great story to share.', 'VIP invitations for the host, Hall of Fame guests and partners, and the cause on the photo frame guests share.'],
-  ['JANUARY 1', 'When the music stops, so does the conversation with the guests, until tickets go on sale next year.', 'A thank-you with the album, a 30-second survey and a "Save the date: NYE 2027" list: next year\'s first buyers.']
-];
-document.getElementById('noticed').innerHTML = N.map(function (n, i) {
-  return '<div class="nt"><h3><i>' + (i + 1) + '</i>' + n[0] + '</h3><p class="seen">' + n[1] + '</p><p class="add"><b>We add ›</b><span>' + n[2] + '</span></p></div>';
-}).join('');
-
-// 2 · packages
-var P = [
-  {cls: 'free', tier: 'PILOT', name: 'Starlight Moments', price: 'Complimentary', lead: 'The photos of the night, collected and turned into content.',
-   inc: ['"Your Starlight Night" link with a one-tap "Bring a friend" ticket button', '"Share your photos" QR cards for every table', 'Screen slide and welcome-sign QR', 'One shared album, photos and videos, no app', 'Starlight photo frame for guest selfies', 'Recap reel ready on January 1'],
-   gets: '<b>Glow gets:</b> extra ticket sales, hundreds of real guest photos and a reel to promote 2027.'},
-  {cls: '', tier: 'VIP', name: 'Starlight VIP', price: 'Preferred partner rate', lead: 'A personal welcome for the people who matter most.',
-   plus: 'Everything in Moments, plus:',
-   inc: ['Personal digital invitations that open like a sealed envelope', 'For the host, Hall of Fame guests, partners and Glow\'s best clients', 'RSVP with plus-ones and dietary needs, live VIP list', 'VIP pass with a fast check-in QR', 'Partner logos on the photo frame'],
-   gets: '<b>Glow gets:</b> VIPs who feel looked after, and partners with numbers to show.'},
-  {cls: 'best', tier: 'COMPLETE', name: 'The Full Starlight Experience', price: 'Preferred partner rate', lead: 'Every guest, from ticket to January 1.', flag: 'MOST VALUE',
-   plus: 'Everything in VIP, plus:',
-   inc: ['"Your Starlight Night" link for every ticket holder', '"Bring a friend", "Last tickets tonight" and Full Gala upgrade buttons, tracked', 'Reminders on Dec 30 and 31: time, parking, dress code', 'Welcome sign, table numbers and menu cards, print-ready', 'Midnight countdown for the screen', 'Thank-you, 30-second survey and a 2027 early list', 'Results report for Glow'],
-   gets: '<b>Glow gets:</b> more tickets sold, fewer questions, happier guests and a head start on 2027.'}
-];
-document.getElementById('pk').innerHTML = P.map(function (p) {
-  var t = p.cls === 'best' ? TICKB : TICK;
-  return '<div class="pkg ' + p.cls + '">' + (p.flag ? '<span class="flag">' + p.flag + '</span>' : '') +
-    '<span class="tier">' + p.tier + '</span><h3>' + p.name + '</h3><span class="price">' + p.price + '</span><p class="lead">' + p.lead + '</p><ul>' +
-    (p.plus ? '<li class="plus">' + p.plus + '</li>' : '') +
-    p.inc.map(function (x) { return '<li>' + t + '<span>' + x + '</span></li>'; }).join('') + '</ul><p class="gets">' + p.gets + '</p></div>';
-}).join('');
-
-// 4 · 2027 opportunities
 var S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
 var O = [
   ['<svg ' + S + '><rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>', 'Invitations on every order', 'Weddings and corporate quotes get one more line: <em>"Digital invitation &amp; RSVP, matching your décor."</em> Extra profit, no stock.'],
   ['<svg ' + S + '><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 11.5l2 2 4-4"/></svg>', 'Live headcount for Glow\'s team', 'Guests confirm on their invitation, so Glow sees the real numbers early: <em>exact chairs, linens and tables</em>, fewer last-minute changes.'],
-  ['<svg ' + S + '><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>', 'Glow Gardens corporate nights', 'A ready package for groups of 20+: <em>the company\'s invitation, RSVP, entry time and a branded photo frame</em>, booked in two clicks.'],
-  ['<svg ' + S + '><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2M4 12h16"/></svg>', 'Theme in a box &amp; sponsors', 'Each Glow theme gets a matching invitation and signage set, and sponsors get <em>a photo moment with real numbers</em> for their recap.']
+  ['<svg ' + S + '><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>', 'Glow Gardens, at scale', 'The same ticket booster for Glow Gardens: <em>every visitor can bring friends in one tap</em>, and corporate groups get their own invitation.'],
+  ['<svg ' + S + '><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2M4 12h16"/></svg>', 'Theme in a box &amp; sponsors', 'Each Glow theme gets a matching invitation, and sponsors get <em>their logo on the photo frame, with real numbers</em> for their recap.']
 ];
 document.getElementById('opp').innerHTML = O.map(function (o) { return '<div class="op"><div class="ic">' + o[0] + '</div><div><b>' + o[1] + '</b><p>' + o[2] + '</p></div></div>'; }).join('');
-
-// album grid: crops of our sample photos
-var A = [['m-selfie.jpg', '50% 30%'], ['hero.jpg', '50% 30%'], ['m-mesa.jpg', '20% 40%'], ['m-pantalla.jpg', '85% 70%'], ['m-letrero.jpg', '50% 80%'], ['m-pieza.jpg', '30% 20%'], ['hero.jpg', '30% 80%'], ['m-selfie.jpg', '50% 90%'], ['m-mesa.jpg', '90% 60%']];
-document.getElementById('albgrid').innerHTML = A.map(function (a) { return '<i style="background-image:url(img/' + a[0] + ');background-position:' + a[1] + '"></i>'; }).join('');
-
-// header stars
 (function () {
   var s = document.getElementById('sky'), h = '', seed = 7;
   function r() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
   for (var i = 0; i < 70; i++) { var x = r() * 100, y = r() * 100, z = r(); h += '<circle cx="' + x + '%" cy="' + y + '%" r="' + (z * 1.2 + .3).toFixed(2) + '" fill="#fff" opacity="' + (z * .6 + .15).toFixed(2) + '"/>'; }
   s.setAttribute('width', '100%'); s.setAttribute('height', '100%'); s.innerHTML = h;
 })();
-
-// QR to the live sample
 try { var q = qrcode(0, 'M'); q.addData(document.getElementById('demo').href); q.make(); document.getElementById('qr').innerHTML = q.createSvgTag({cellSize: 4, margin: 0}); } catch (e) {}
 </script>
 </body></html>
