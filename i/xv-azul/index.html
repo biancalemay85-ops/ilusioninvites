@@ -148,14 +148,14 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 .hero .date { font: 500 clamp(17px, 5vw, 21px)/1 var(--f-caps); letter-spacing: .3em; margin: 12px -.3em 0 0; text-shadow: 0 1px 10px rgba(10, 20, 40, .9); }
 
 /* 2 · the letter: an ivory scroll rolled shut and tied with her blue satin bow; untie it and it unrolls, the words appear */
-.scroll { position: relative; width: min(82vw, 350px); margin: 40px auto 0; z-index: 2; cursor: pointer; transition: margin-bottom 1.2s ease; margin-bottom: 190px; }
+.scroll { position: relative; width: min(94vw, 440px); margin: 40px auto 0; z-index: 2; cursor: pointer; transition: margin-bottom 1.2s ease; margin-bottom: 190px; }
 .scroll.on { margin-bottom: 0; }
 .rod { position: relative; z-index: 3; }
 .rod img { width: 100%; height: auto; filter: drop-shadow(0 10px 12px rgba(5, 10, 25, .5)); }
 .rod.top { margin-bottom: -10px; z-index: 4; } .rod.top img { filter: drop-shadow(0 6px 8px rgba(5, 10, 25, .28)); }
 .rod.bot { margin-top: -10px; }
 .sheet { position: relative; z-index: 2; height: 0; overflow: hidden; transition: height 2s cubic-bezier(.6, 0, .2, 1); }
-.sheet .pg { position: relative; padding: 40px calc(8.8% + 24px) 38px; background: linear-gradient(180deg, rgba(200, 189, 168, .85) 0, rgba(217, 209, 194, .97) 2%, rgba(217, 209, 194, .97) 11%, rgba(217, 209, 194, 0) 18%, rgba(217, 209, 194, 0) 90%, rgba(217, 209, 194, .9) 96%, rgba(206, 194, 172, .9) 100%) 0 0 / calc(100% - 17.6%) 100% no-repeat, url(img/papel.webp) 0 0 / 100% 100%; background-position: 50% 0, 0 0; filter: drop-shadow(0 12px 16px rgba(5, 10, 25, .4)); }
+.sheet .pg { position: relative; padding: 40px calc(8.8% + 16px) 38px; background: linear-gradient(180deg, rgba(200, 189, 168, .85) 0, rgba(217, 209, 194, .97) 2%, rgba(217, 209, 194, .97) 11%, rgba(217, 209, 194, 0) 18%, rgba(217, 209, 194, 0) 90%, rgba(217, 209, 194, .9) 96%, rgba(206, 194, 172, .9) 100%) 0 0 / calc(100% - 17.6%) 100% no-repeat, url(img/papel.webp) 0 0 / 100% 100%; background-position: 50% 0, 0 0; filter: drop-shadow(0 12px 16px rgba(5, 10, 25, .4)); }
 .sheet .pg::before { content: ''; position: absolute; top: 18px; bottom: 18px; left: calc(8.8% + 10px); right: calc(8.8% + 10px); border: 1px solid rgba(150, 165, 185, .55); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .35), inset 0 0 0 4px rgba(150, 165, 185, .3); pointer-events: none; }
 .sheet .gem { display: block; width: 46px; height: 12px; margin: 0 auto; background: radial-gradient(circle at 50% 50%, #9FB0C6 0 2px, transparent 2.6px), linear-gradient(90deg, transparent, #9FB0C6 30%, #C9D3E0 50%, #9FB0C6 70%, transparent) center / 100% 1px no-repeat; }
 .sheet .ln { opacity: 0; filter: blur(5px); transform: translateY(8px); letter-spacing: .06em; transition: opacity 1.2s ease, filter 1.4s ease, transform 1.4s cubic-bezier(.2, .8, .2, 1), letter-spacing 1.6s ease; }
@@ -169,8 +169,10 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 .sheet p.q.o { margin-top: 8px; } .sheet p.q.o::before { content: '\201C'; display: block; height: 30px; margin-bottom: 4px; font: 500 70px/1 var(--f-head); color: #A3B3C8; text-shadow: 0 1px 0 #fff; }
 .sheet p.q.o + p.q::after { content: '\201D'; color: #A3B3C8; margin-left: 2px; }
 .sheet p.inv { font: 400 clamp(16px, 4.5vw, 18px)/1.6 var(--f-head); font-style: normal; color: #3C4E66; margin-top: 18px; }
-.sheet p.names { margin: 14px 0 0; font: 600 clamp(11.5px, 3.3vw, 13px)/1.7 var(--f-caps); font-style: normal; letter-spacing: .16em; color: var(--blue-d); }
-.sheet p.names span { display: block; margin: 2px 0; font: italic 500 18px/1.3 var(--f-head); letter-spacing: 0; color: #8A9AB0; }
+.sheet p.names { position: relative; margin: 18px 0 4px; padding: 16px 0 14px; font-style: normal; }
+.sheet p.names::before, .sheet p.names::after { content: ''; position: absolute; left: 50%; width: 46%; margin-left: -23%; height: 1px; background: linear-gradient(90deg, transparent, #A3B3C8, transparent); } .sheet p.names::before { top: 0; } .sheet p.names::after { bottom: 0; }
+.sheet p.names b { display: block; font: 400 clamp(29px, 8vw, 36px)/1.15 var(--f-script); color: #3E5E88; text-shadow: 0 1px 0 rgba(255, 255, 255, .8), 0 0 18px rgba(126, 151, 176, .25); }
+.sheet p.names span { display: block; margin: 4px 0 0; font: 400 34px/1 var(--f-script); color: #9AACC2; text-shadow: 0 1px 0 #fff; }
 .bowAt { position: relative; height: 0; z-index: 6; }
 .bow { position: absolute; left: 50%; top: -32px; width: clamp(92px, 27vw, 112px); margin-left: calc(clamp(92px, 27vw, 112px) / -2); transform-origin: 50% 14%; pointer-events: none; }
 .bow img { width: 100%; filter: drop-shadow(0 8px 10px rgba(5, 10, 25, .45)); animation: sway 4s ease-in-out infinite; transform-origin: 50% 14%; }
@@ -231,18 +233,33 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 
 /* family: her parents and her madrina written on the pearl satin inside a real crystal arch dressed with her dress flowers and blue chiffon */
 /* her photo inside the crystal arch with her dress flowers; the flowers and chiffon stay in front of the photo */
-.fotoArco { position: relative; width: min(100vw, 440px); margin: 8px 0 0 calc(50% - min(50vw, 220px)); aspect-ratio: 733 / 1100; cursor: pointer; }
-.fotoArco .ph { position: absolute; left: 28.6%; width: 41.6%; top: 15.4%; height: 67.8%; overflow: hidden; border-radius: 50% 50% 0 0 / 21% 21% 0 0; background: #E9EEF4; }
-.fotoArco .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.02); transition: transform 6s ease; }
-.fotoArco:hover .ph img, .fotoArco.in .ph img { transform: scale(1.07); }
-.fotoArco .ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .14), transparent 30%, transparent 75%, rgba(255, 255, 255, .12)), linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .45) 50%, transparent 60%) -150% 0 / 250% 100% no-repeat; animation: glassSweep 7s ease-in-out 2s infinite; }
-@keyframes glassSweep { 0%, 60% { background-position: 0 0, -150% 0; } 100% { background-position: 0 0, 150% 0; } }
-.fotoArco .fr { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: brightness(1.07) saturate(.82) drop-shadow(0 18px 26px rgba(20, 35, 60, .38)); }
+/* her photo, almost the full width: crystal columns run down both sides and the top and bottom melt into the page */
+#galSec { padding-top: 6px; padding-bottom: 36px; }
+.fotoArco { --cw: clamp(30px, 9vw, 42px); position: relative; display: flex; width: min(100vw, 480px); margin: 18px 0 0 calc(50% - min(50vw, 240px)); cursor: pointer;
+  -webkit-mask: linear-gradient(180deg, transparent, #000 6%, #000 91%, transparent); mask: linear-gradient(180deg, transparent, #000 6%, #000 91%, transparent); }
+.fotoArco .ph { position: relative; flex: 1; aspect-ratio: .74; overflow: hidden; background: #E9EEF4; }
+.fotoArco .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.02); transition: transform 7s ease; }
+.fotoArco.in .ph img { transform: scale(1.07); }
+.fotoArco .ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .4) 50%, transparent 60%) -150% 0 / 250% 100% no-repeat; animation: glassSweep 7s ease-in-out 2s infinite; }
+@keyframes glassSweep { 0%, 60% { background-position: -150% 0; } 100% { background-position: 150% 0; } }
+.fotoArco .col { flex: 0 0 var(--cw); background: url(img/cristal-col-r.webp) 0 0 / 100% auto repeat-y; filter: brightness(1.06) saturate(.85); }
+.fotoArco .col.l { background-image: url(img/cristal-col-l.webp); margin-right: -1px; } .fotoArco .col.r { margin-left: -1px; }
+.fotoArco .fl { position: absolute; pointer-events: none; height: auto; filter: drop-shadow(0 8px 12px rgba(20, 35, 60, .35)); }
+.fotoArco .fl.a { width: 30%; right: -7%; top: 3%; transform: rotate(10deg); }
+.fotoArco .fl.b { width: 24%; left: -6%; bottom: 4%; transform: rotate(190deg); }
 .famSec { padding-top: 10px; }
-.fam { position: relative; width: min(86vw, 360px); margin: 10px auto 0; aspect-ratio: .6024; color: var(--navy); }
-.fam::before { content: ''; position: absolute; left: 15.71%; top: 19.45%; width: 68.43%; height: 74.27%; -webkit-mask: url(img/marco-ventana.png) 0 0 / 100% 100%; mask: url(img/marco-ventana.png) 0 0 / 100% 100%; background: radial-gradient(ellipse 90% 60% at 50% 40%, #FFFFFF, #F3F6F9 55%, #E4EAF1); }
-.fam::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: url(img/marco-galeria.webp) center / 100% 100% no-repeat; filter: drop-shadow(0 18px 22px rgba(30, 45, 70, .45)); }
-.fam .inner { position: absolute; z-index: 1; left: 19%; right: 19%; top: 29%; bottom: 10%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+/* parents + madrina on a thick crystal card: frosted glass, bevelled edge, silver corners, a shine that follows the finger */
+.fam { --mx: 28%; --my: 18%; --sx: 20%; position: relative; width: min(88vw, 380px); margin: 12px auto 0; padding: 50px 30px 44px; border-radius: 16px; color: var(--navy);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .78), rgba(234, 240, 248, .58) 45%, rgba(255, 255, 255, .7)); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .95), inset 0 0 0 7px rgba(255, 255, 255, .22), inset 0 0 0 8px rgba(165, 185, 212, .5), inset -4px -6px 14px rgba(110, 138, 175, .22), inset 4px 6px 14px rgba(255, 255, 255, .5),
+    0 1px 0 1px rgba(170, 188, 212, .7), 0 7px 0 -1px rgba(205, 216, 232, .85), 0 8px 0 -1px rgba(140, 160, 188, .6), 0 32px 54px rgba(15, 30, 55, .38); overflow: hidden; touch-action: pan-y; }
+.fam::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; background: linear-gradient(var(--ang, 125deg), rgba(255, 255, 255, .95), rgba(176, 208, 255, .65) 25%, rgba(255, 214, 236, .5) 45%, rgba(206, 255, 236, .5) 65%, rgba(255, 255, 255, .95)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.fam .glint { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 30%), linear-gradient(112deg, transparent 32%, rgba(255, 255, 255, .6) 41%, transparent 47%, transparent 57%, rgba(205, 228, 255, .4) 61%, transparent 68%); background-size: 100% 100%, 280% 100%; background-position: 0 0, var(--sx) 0; background-repeat: no-repeat; }
+.fam .corner { position: absolute; width: 58px; height: 58px; filter: drop-shadow(0 1px 1px rgba(40, 60, 90, .35)); pointer-events: none; }
+.fam .corner.tl { left: 9px; top: 9px; } .fam .corner.tr { right: 9px; top: 9px; transform: scaleX(-1); } .fam .corner.bl { left: 9px; bottom: 9px; transform: scaleY(-1); } .fam .corner.br { right: 9px; bottom: 9px; transform: scale(-1); }
+.fam .ripple { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; pointer-events: none; border: 1.5px solid rgba(255, 255, 255, .95); box-shadow: 0 0 18px rgba(200, 225, 255, .9), inset 0 0 12px rgba(255, 255, 255, .8); animation: famRipple 1.1s ease-out forwards; }
+@keyframes famRipple { to { transform: scale(13); opacity: 0; } }
+.fam .inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .fam .kicker { color: #6F84A0; text-shadow: none; font-size: 9.5px; letter-spacing: .3em; margin-right: -.3em; }
 .fam h2 { color: var(--navy); text-shadow: none; font-size: clamp(40px, 11vw, 48px); margin: 4px 0 14px; }
 .fam .pn { margin: 0; font: 600 clamp(18px, 5.3vw, 22px)/1.25 var(--f-head); color: #2F4766; }
@@ -469,7 +486,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
   <section id="galSec">
     <div class="kicker reveal">ESTA SOY YO</div>
     <h2 class="reveal">Mis quince</h2>
-    <div class="fotoArco reveal" id="fotoArco" role="button" tabindex="0" aria-label="Ver mi galería"><div class="ph"><img id="fotoMain" src="img/sesion-1.webp" alt="Naomi Paulette"></div><img class="fr" src="img/arco-foto.webp" alt=""></div>
+    <div class="fotoArco reveal" id="fotoArco" role="button" tabindex="0" aria-label="Ver mi galería"><i class="col l"></i><div class="ph"><img id="fotoMain" src="img/sesion-1.webp" alt="Naomi Paulette"></div><i class="col r"></i><img class="fl a" src="img/flores-vestido.webp" alt=""><img class="fl b" src="img/flores-vestido.webp" alt=""></div>
     <div class="cf" id="cf" hidden></div>
     <div class="cfnav" hidden><button type="button" id="cfPrev" aria-label="Anterior">‹</button><div class="dots" id="dots"></div><button type="button" id="cfNext" aria-label="Siguiente">›</button></div>
     <button type="button" class="btn reveal galBtn" id="galBtn">Ver mi galería</button>
@@ -489,7 +506,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
           <p class="ln q">Hoy celebramos tu vida y tu alegría con las personas que más apreciamos.</p>
           <i class="gem ln" style="margin-top:22px"></i>
           <p class="ln inv">Ante tal momento tan importante en la vida de nuestra hija,</p>
-          <p class="ln names">Porfirio Juárez García<span>y</span>Alemania Rios Santos</p>
+          <p class="ln names"><b>Porfirio Juárez García</b><span>&amp;</span><b>Alemania Rios Santos</b></p>
           <p class="ln inv">tenemos el honor de invitarles a la celebración de XV años de nuestra amada hija</p>
           <div class="from ln" id="from">Nombre</div>
         </div>
@@ -500,8 +517,12 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
     </div>
   </section>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cornG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#AEBBCC"/><stop offset=".6" stop-color="#F4F7FA"/><stop offset="1" stop-color="#8E9DB2"/></linearGradient>
+    <symbol id="cornerP" viewBox="0 0 64 64"><g fill="none" stroke="url(#cornG)" stroke-linecap="round"><path d="M5 60V18Q5 5 18 5H60" stroke-width="1.8"/><path d="M11 54V21Q11 11 21 11H54" stroke-width=".9"/><path d="M19 19c9 0 10 11 3 11-5 0-5-6-1-6" stroke-width="1.3"/><path d="M19 19c0 9 11 10 11 3 0-5-6-5-6-1" stroke-width="1.3"/></g><path d="M5 5l3.2 3.2L5 11.4 1.8 8.2z" fill="url(#cornG)"/><circle cx="60" cy="5" r="1.6" fill="url(#cornG)"/><circle cx="5" cy="60" r="1.6" fill="url(#cornG)"/></symbol></defs></svg>
   <section class="famSec" id="famSec">
-    <div class="fam reveal" role="group" aria-label="Con el amor de mis papás Porfirio Juárez y Alemania Rios, y de mi madrina Adriana Rios">
+    <div class="fam reveal" id="fam" role="group" aria-label="Con el amor de mis papás Porfirio Juárez y Alemania Rios, y de mi madrina Adriana Rios">
+      <i class="glint"></i>
+      <svg class="corner tl" viewBox="0 0 64 64" aria-hidden="true"><use href="#cornerP"/></svg><svg class="corner tr" viewBox="0 0 64 64" aria-hidden="true"><use href="#cornerP"/></svg><svg class="corner bl" viewBox="0 0 64 64" aria-hidden="true"><use href="#cornerP"/></svg><svg class="corner br" viewBox="0 0 64 64" aria-hidden="true"><use href="#cornerP"/></svg>
       <div class="inner">
         <div class="kicker">CON EL AMOR DE</div>
         <h2>Mis papás</h2>
@@ -800,6 +821,14 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
   lb.addEventListener('click', function (e) { if (swiped) { swiped = false; return; } if (!e.target.closest('.lbPh, .lbThumbs, button')) closeLb(); });
   var lx0 = null; lb.addEventListener('pointerdown', function (e) { lx0 = e.clientX; }); lb.addEventListener('pointerup', function (e) { if (lx0 != null && Math.abs(e.clientX - lx0) > 40) { swiped = true; show(cur0 + (e.clientX < lx0 ? 1 : -1), e.clientX < lx0 ? 1 : -1); } lx0 = null; });
   document.addEventListener('keydown', function (e) { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') show(cur0 + 1, 1); if (e.key === 'ArrowLeft') show(cur0 - 1, -1); });
+
+  // ---------- crystal card: the shine follows the finger, drifts by itself when idle; a touch sends a ring of light ----------
+  (function () { var fam = $('fam'); if (!fam) return; var last = 0;
+    function setL(x, y) { fam.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); fam.style.setProperty('--my', (y * 100).toFixed(1) + '%'); fam.style.setProperty('--sx', (100 - x * 100).toFixed(1) + '%'); fam.style.setProperty('--ang', (100 + x * 60).toFixed(0) + 'deg'); }
+    fam.addEventListener('pointermove', function (e) { var r = fam.getBoundingClientRect(); last = Date.now(); setL((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
+    fam.addEventListener('pointerdown', function (e) { var r = fam.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; last = Date.now(); setL(x / r.width, y / r.height);
+      var g = document.createElement('i'); g.className = 'ripple'; g.style.left = x + 'px'; g.style.top = y + 'px'; fam.appendChild(g); setTimeout(function () { g.remove(); }, 1200); burst(e.clientX, e.clientY, 10); buzz(6); });
+    (function drift(t) { requestAnimationFrame(drift); if (Date.now() - last < 2500) return; var s = t / 1000; setL(.5 + .38 * Math.sin(s * .45), .3 + .2 * Math.sin(s * .31 + 1)); })(0); })();
 
   // ---------- crystal butterflies: each wanders on its own slow path inside its section ----------
   function butterflies(host, n, size) {
