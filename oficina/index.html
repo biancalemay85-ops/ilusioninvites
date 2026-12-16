@@ -157,6 +157,7 @@
 </div></section>
 
 <script>
+try { localStorage.setItem('ilu-yo', '1'); } catch (e) {}  // this is her own device: never count her visits
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbwLSkVg670lTXk73S5B_zP-ay8Kpwj7xFRDBXJPta3QF27T_Jy1zRBG3t_n2oZhiuc/exec';
   var KEY = ''; try { var hk = /[#&]k=([\w-]+)/.exec(location.hash); if (hk) { KEY = hk[1]; localStorage.setItem('ilu-board-k', KEY); history.replaceState(null, '', location.pathname); } else KEY = localStorage.getItem('ilu-board-k') || ''; } catch (e) {}
@@ -231,6 +232,7 @@
       '</div><div>' +
         '<div class="card"><h2>Dinero <small>pedidos confirmados</small></h2>' + (Object.keys(cur).length ? Object.keys(cur).map(function (c) { var m = cur[c]; return '<div class="money"><div><b>' + money(m.v) + '</b><span>Vendido · ' + c + '</span></div><div><b>' + money(m.c) + '</b><span>Cobrado</span></div><div><b>' + money(m.f) + '</b><span>Por cobrar</span></div></div>'; }).join('') : '<p class="muted">Todavía no hay pedidos confirmados.</p>') + '</div>' +
         '<div class="card"><h2>Próximos eventos</h2>' + (upcoming.length ? '<ul class="rows">' + upcoming.map(function (x) { return '<li><span class="d">' + short(x.d) + '</span><span class="x">' + esc(name(x.o)) + '<br><small>' + esc(x.o.evento || '') + ' · ' + esc(x.o.pedido) + '</small></span></li>'; }).join('') + '</ul>' : '<p class="muted">Sin eventos con fecha todavía.</p>') + '</div>' +
+        glowCard() +
         visitsCard() +
         '<div class="card"><h2>Socios <small>' + SO.length + '</small></h2>' + (SO.length ? '<ul class="rows">' + SO.map(function (a) { var g = 0, p = 0; for (var c in a.totales) { g += a.totales[c].ganada; p += a.totales[c].porPagar; } return '<li><span class="x">' + esc(a.n) + '<br><small>' + a.visitas + ' visitas · ' + a.pedidos + ' pedidos · ganado ' + money(g) + (p ? ' · <b>por pagar ' + money(p) + '</b>' : '') + '</small></span></li>'; }).join('') + '</ul>' : '<p class="muted">Agrega a tus socios en la pestaña Socios.</p>') + '</div>' +
       '</div></div>';
@@ -252,8 +254,37 @@
   function fuenteName(f) { var m = /^(ig|fb|wa|tt)-(.+)$/.exec(f); if (m) return NET[m[1]] + ' · ' + (KIND[m[2]] || m[2].replace(/-/g, ' ')); if (/^socio-/.test(f)) return 'Socio · ' + f.slice(6); return { directo: 'Directo (sin etiqueta)', instagram: 'Instagram', facebook: 'Facebook', google: 'Google', whatsapp: 'WhatsApp', tiktok: 'TikTok', buscador: 'Buscador', personal: 'Tu cuenta personal', amigas: 'Amigas / familia' }[f] || f.replace(/-/g, ' '); }
   function pageName(p) { var m; if (!p || p === 'nuevo' || p === 'inicio') return 'Página principal'; if ((m = /^nuevo\/coleccion\/(.+)/.exec(p))) return 'Colección ' + ({ 'xv-anos': 'XV años', 'baby-shower': 'Baby shower', 'ano-nuevo': 'Año nuevo', cumpleanos: 'Cumpleaños' }[m[1]] || m[1].replace(/-/g, ' ')); if ((m = /^nuevo\/experiencia\/(.+)/.exec(p))) return 'Experiencia ' + m[1].replace(/-/g, ' '); if ((m = /^demos\/([^/]+)/.exec(p))) return 'Demo ' + ({ 'xv-caja-musica': 'XV Ana Paula', 'baby-revelacion': '¿Niña o niño?', 'boda-olivo': 'Relieve de Olivo', 'boda-piedra': 'Piedra y Ágata' }[m[1]] || m[1].replace(/-/g, ' ')); if (/^plan-de-boda/.test(p)) return 'Guía de boda'; if (/^wedding-plan/.test(p)) return 'Wedding guide'; if (/^i\//.test(p)) return 'Invitación de clienta'; return p; }
   function ago(iso) { var m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 1 ? 'ahora' : m < 60 ? 'hace ' + m + ' min' : m < 1440 ? 'hace ' + Math.round(m / 60) + ' h' : 'hace ' + Math.round(m / 1440) + ' d'; }
+  // ---- Glow (Dave): did they open the invitation / proposal / report? (cuenta.js on /i/glow-starlight/*)
+  var GPAGE = { c: 'Invitación de muestra', proposal: 'Propuesta', report: 'Reporte de muestra', thanks: 'Página de gracias' };
+  var GDEV = { iphone: 'iPhone', android: 'Android', mac: 'Mac', windows: 'PC Windows', ipad: 'iPad', tablet: 'Tablet', otro: 'otro aparato' };
+  function glowCard() {
+    var G = VI.filter(function (r) { return /^glow-/.test(r[1] || '') && /^i\/glow-starlight/.test(r[2] || ''); });
+    var pg = function (r) { return (String(r[2]).split('/')[2] || 'c'); }, vis = [], open = {}, per = {};
+    G.forEach(function (r) {
+      var k = r[3] + '|' + r[2], m = /^glow-(?:([a-z0-9]+)-)?([a-z]+)$/.exec(r[1]) || [];
+      if (!r[4]) { var g = { t: r[0], p: pg(r), who: m[1] || '', dev: GDEV[m[2]] || m[2] || '', v: r[3], acts: [], time: '' }; vis.push(g); open[k] = g;
+        var x = per[g.p] = per[g.p] || { n: 0, ppl: {} }; x.n++; x.ppl[r[3]] = 1; return; }
+      var o = open[k]; if (!o) return;
+      if (/^tiempo-/.test(r[4])) o.time = r[4].slice(7).replace('min', ' min').replace(/s$/, ' seg');
+      else if (r[4] === 'abrio-puertas') o.acts.push('abrió las puertas');
+      else if (r[4] === 'leyo-todo') o.acts.push('leyó hasta el final');
+      else if (r[4] === 'leyo-mitad') { if (o.acts.indexOf('leyó hasta el final') < 0) o.acts.push('leyó la mitad'); }
+      else if (/^toco-open-your-inv/.test(r[4])) return;
+      else if (/^toco-/.test(r[4])) o.acts.push('tocó «' + r[4].slice(5).replace(/-/g, ' ') + '»');
+    });
+    vis.forEach(function (g) { var i = g.acts.indexOf('leyó la mitad'); if (i >= 0 && g.acts.indexOf('leyó hasta el final') >= 0) g.acts.splice(i, 1); });
+    var head = Object.keys(GPAGE).map(function (k) { var x = per[k]; return '<div><b>' + (x ? x.n : 0) + '</b><span>' + GPAGE[k] + (x ? ' · ' + Object.keys(x.ppl).length + (Object.keys(x.ppl).length === 1 ? ' aparato' : ' aparatos') : '') + '</span></div>'; }).join('');
+    var last = vis.slice(-12).reverse();
+    return '<div class="card"><h2>Glow · ¿Lo abrieron? <small>veces que abrieron cada link</small></h2>' +
+      '<div class="money" style="grid-template-columns:repeat(2,1fr)">' + head + '</div>' +
+      (last.length ? '<p class="muted" style="margin:14px 0 4px">Cada vez que lo abrieron</p><ul class="rows">' + last.map(function (g) {
+        return '<li><span class="d" style="width:78px">' + esc(ago(g.t)) + '</span><span class="x">' + esc(GPAGE[g.p] || g.p) + ' · ' + esc(g.dev) + '<br><small>' +
+          esc([g.time ? 'estuvo ' + g.time : ''].concat(g.acts).filter(Boolean).join(' · ') || 'lo abrió') + '</small></span></li>'; }).join('') + '</ul>' +
+        '<p class="muted" style="margin-top:10px;font-size:12px">Cada aparato distinto (su celular, su computadora, alguien a quien se lo reenvió) cuenta como uno nuevo. El PDF adjunto al correo no se puede contar.</p>'
+        : '<p class="muted" style="margin-top:12px">Todavía nadie lo ha abierto.</p>') + '</div>';
+  }
   function visitsCard() {
-    var rows = VI.filter(function (r) { return !PRIV.test(r[2] || ''); }), now = Date.now(), d7 = now - 7 * 864e5, t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    var rows = VI.filter(function (r) { return !PRIV.test(r[2] || '') && !/^glow-/.test(r[1] || ''); }), now = Date.now(), d7 = now - 7 * 864e5, t0 = new Date(); t0.setHours(0, 0, 0, 0);
     var arr = rows.filter(function (r) { return !r[4]; }), wk = arr.filter(function (r) { return new Date(r[0]) >= d7; });
     var today = arr.filter(function (r) { return new Date(r[0]) >= t0; }).length, uniq = {}; wk.forEach(function (r) { uniq[r[3]] = 1; });
     var wa = rows.filter(function (r) { return r[4] === 'clic-whatsapp' && new Date(r[0]) >= d7; }).length;
