@@ -894,6 +894,7 @@ if (!('ResizeObserver' in window)) window.ResizeObserver = function (cb) { this.
     $('paseN').textContent = g.l === 1 ? '1 persona' : g.l + ' personas'; $('pase').hidden = false;
     try { sessionStorage.setItem('ilu-g-' + GCODE, JSON.stringify(g)); } catch (e) {}
   }
+  $('paseN').textContent = '2 personas'; $('pase').hidden = false;   // general link: 2 people (a personal link replaces this)
   if (GCODE) {
     try { var g0 = JSON.parse(sessionStorage.getItem('ilu-g-' + GCODE) || 'null'); if (g0 && g0.n) setGuest(g0); } catch (e) {}
     fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ quien: 1, evento: CONFIG.evento, codigo: GCODE }) })
