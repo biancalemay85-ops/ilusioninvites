@@ -381,6 +381,7 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 
 /* 7 · confirm: the crystal flower opens and lights up */
 .rsvpSec { overflow: hidden; }
+html.hold main, html.hold .atmo .room { display: none; }
 #rsvp .btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .15s ease, opacity .3s; } #rsvp .btn:active { transform: scale(.96); }
 #rsvp .btn.busy { pointer-events: none; opacity: .85; background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .7) 50%, transparent 70%), linear-gradient(#fff, #E7EDF5); background-size: 220% 100%, 100% 100%; animation: busySheen 1.1s linear infinite; }
 @keyframes busySheen { from { background-position: 120% 0, 0 0; } to { background-position: -120% 0, 0 0; } }
@@ -442,6 +443,13 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
 @media (prefers-reduced-motion: reduce) { .door, .reveal, .hero .txt > *, .sheet, .ca, .scene { transition-duration: .01s !important; } .seam, .heaven, .above, .btn::after, .flower .bud, .flower .lux { animation: none; } .done .flower .bloom { animation: none; opacity: 0; } }
 </style>
 <script>document.documentElement.classList.add('locked'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+<script>
+// slow connections: the cover downloads first; everything inside waits until the cover is up (or the guest taps, or 7 s)
+(function () { var R = document.documentElement; R.classList.add('hold'); var done = false;
+  function go() { if (done) return; done = true; R.classList.remove('hold'); }
+  var im = new Image(); im.onload = im.onerror = function () { setTimeout(go, 400); }; im.src = 'img/puerta.webp';
+  setTimeout(go, 7000); document.addEventListener('pointerdown', go, true); document.addEventListener('click', go, true); })();
+</script>
 
 <section class="intro" id="intro" aria-label="Invitación cerrada. Toca el sello para abrirla.">
   <div class="door l"><div class="face"></div><div class="shade"></div><div class="sh"><img src="img/sello-corona.webp" alt=""></div><div class="edge"></div><div class="back"></div></div>
