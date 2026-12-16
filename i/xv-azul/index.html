@@ -382,6 +382,13 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 
 /* 7 · confirm: the crystal flower opens and lights up */
 .rsvpSec { overflow: hidden; }
+#rsvp .btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .15s ease, opacity .3s; } #rsvp .btn:active { transform: scale(.96); }
+#rsvp .btn.busy { pointer-events: none; opacity: .85; background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .7) 50%, transparent 70%), linear-gradient(#fff, #E7EDF5); background-size: 220% 100%, 100% 100%; animation: busySheen 1.1s linear infinite; }
+@keyframes busySheen { from { background-position: 120% 0, 0 0; } to { background-position: -120% 0, 0 0; } }
+.flower.wait .bud { animation: budWait 1.2s ease-in-out infinite; } @keyframes budWait { 0%, 100% { transform: scale(.62); } 50% { transform: scale(.67); filter: brightness(1.15) drop-shadow(0 0 18px rgba(220, 235, 255, .9)); } }
+/* once they answer, the question above goes away: only the flower and the thank-you remain */
+.rsvpSec > .kicker, .rsvpSec > h2, .rsvpSec > .sub { max-height: 160px; overflow: hidden; transition: opacity .7s ease, max-height 1s ease .2s, margin 1s ease .2s, padding 1s ease .2s; }
+.rsvpSec.done > .kicker, .rsvpSec.done > h2, .rsvpSec.done > .sub { opacity: 0 !important; max-height: 0; margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; }
 .flower { position: relative; width: min(70vw, 290px); aspect-ratio: 1; margin: 6px auto -30px; pointer-events: none; z-index: 1; transition: width 1.4s cubic-bezier(.3, 1, .3, 1), margin 1.4s; }
 .flower img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 1.6s ease, transform 2.2s cubic-bezier(.2, 1, .3, 1), filter 2s; }
 .flower .bud { transform: scale(.62); filter: brightness(.9); animation: breathe 4s ease-in-out infinite; }
@@ -1036,11 +1043,11 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
   $('rsvp').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var name = $('rn').value.trim(); if (!name) { var i = $('rn'); i.classList.remove('bad'); void i.offsetWidth; i.classList.add('bad'); $('need').hidden = false; i.focus(); buzz(30); return; }
-    var seats = +$('rp').value, btn = this.querySelector('button[type=submit]'); btn.disabled = true; $('err').hidden = true;
-    var send = TEST ? Promise.resolve() : fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ rsvp: 1, evento: CONFIG.evento, codigo: '', invitado: name, asiste: ans, personas: ans === 'si' ? seats : 0 }) }).then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) throw 0; });
+    var seats = +$('rp').value, btn = this.querySelector('button[type=submit]'); if (btn.classList.contains('busy')) return; btn.classList.add('busy'); btn.dataset.t = btn.textContent; btn.textContent = 'Guardando…'; $('flower').classList.add('wait'); buzz(10); $('err').hidden = true;
+    var send = TEST ? new Promise(function (r) { setTimeout(r, 900); }) : fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ rsvp: 1, evento: CONFIG.evento, codigo: '', invitado: name, asiste: ans, personas: ans === 'si' ? seats : 0 }) }).then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) throw 0; });
     send.then(function () { bloom(name, seats); })
       .catch(function () { var s = $('err'); s.textContent = 'No se pudo guardar tu confirmación. Revisa tu conexión e inténtalo otra vez.'; s.hidden = false; })
-      .then(function () { btn.disabled = false; });
+      .then(function () { btn.classList.remove('busy'); btn.textContent = btn.dataset.t; $('flower').classList.remove('wait'); });
   });
 })();
 </script>
