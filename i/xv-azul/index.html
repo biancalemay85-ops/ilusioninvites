@@ -120,7 +120,7 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 @keyframes shine { 60%, 100% { transform: translateX(120%); } }
 
 /* 1 · the hero: we fly into the arch; her 15 shines inside it */
-.hero { padding: 0; height: 100svh; min-height: 620px; overflow: hidden; background: #4F6B8C; -webkit-mask: linear-gradient(#000 calc(100% - 90px), transparent); mask: linear-gradient(#000 calc(100% - 90px), transparent); }
+.hero { padding: 0; height: 100svh; min-height: 620px; overflow: hidden; background: #4F6B8C; -webkit-mask: linear-gradient(#000 calc(100% - 230px), rgba(0, 0, 0, .55) calc(100% - 120px), transparent); mask: linear-gradient(#000 calc(100% - 230px), rgba(0, 0, 0, .55) calc(100% - 120px), transparent); }
 .scene { position: absolute; left: 50%; top: 0; height: 100%; aspect-ratio: 9 / 16; min-width: 100%; translate: -50% 0; transform-origin: var(--ox) calc(var(--oy) + var(--oh) / 2); scale: 1; transition: scale 5.5s cubic-bezier(.3, .5, .2, 1); }
 .flying .scene { scale: 1.1; }
 .scene .ly { position: absolute; inset: 0; will-change: transform; }
@@ -234,19 +234,20 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 /* family: her parents and her madrina written on the pearl satin inside a real crystal arch dressed with her dress flowers and blue chiffon */
 /* her photo inside the crystal arch with her dress flowers; the flowers and chiffon stay in front of the photo */
 /* her photo, almost the full width: crystal columns run down both sides and the top and bottom melt into the page */
-#galSec { padding-top: 6px; padding-bottom: 36px; }
-.fotoArco { --cw: clamp(30px, 9vw, 42px); position: relative; display: flex; width: min(100vw, 480px); margin: 18px 0 0 calc(50% - min(50vw, 240px)); cursor: pointer;
-  -webkit-mask: linear-gradient(180deg, transparent, #000 6%, #000 91%, transparent); mask: linear-gradient(180deg, transparent, #000 6%, #000 91%, transparent); }
-.fotoArco .ph { position: relative; flex: 1; aspect-ratio: .74; overflow: hidden; background: #E9EEF4; }
+#galSec { position: relative; z-index: 3; margin-top: -170px; padding-top: 0; padding-bottom: 36px; }
+.fotoArco { --cw: clamp(30px, 9vw, 42px); position: relative; display: grid; grid-template-columns: var(--cw) 1fr var(--cw); width: min(100vw, 480px); margin: 22px 0 0 calc(50% - min(50vw, 240px)); cursor: pointer; filter: drop-shadow(0 22px 30px rgba(15, 30, 55, .4)); }
+.fotoArco .row { grid-column: 1 / -1; height: var(--cw); background: url(img/cristal-fila-arr.webp) 0 0 / auto 100% repeat-x; filter: brightness(1.06) saturate(.85); }
+.fotoArco .row.b { background-image: url(img/cristal-fila-aba.webp); }
+.fotoArco .ph { position: relative; aspect-ratio: .74; overflow: hidden; background: #E9EEF4; }
 .fotoArco .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.02); transition: transform 7s ease; }
 .fotoArco.in .ph img { transform: scale(1.07); }
 .fotoArco .ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .4) 50%, transparent 60%) -150% 0 / 250% 100% no-repeat; animation: glassSweep 7s ease-in-out 2s infinite; }
 @keyframes glassSweep { 0%, 60% { background-position: -150% 0; } 100% { background-position: 150% 0; } }
 .fotoArco .col { flex: 0 0 var(--cw); background: url(img/cristal-col-r.webp) 0 0 / 100% auto repeat-y; filter: brightness(1.06) saturate(.85); }
-.fotoArco .col.l { background-image: url(img/cristal-col-l.webp); margin-right: -1px; } .fotoArco .col.r { margin-left: -1px; }
+.fotoArco .col.l { background-image: url(img/cristal-col-l.webp); }
 .fotoArco .fl { position: absolute; pointer-events: none; height: auto; filter: drop-shadow(0 8px 12px rgba(20, 35, 60, .35)); }
-.fotoArco .fl.a { width: 30%; right: -7%; top: 3%; transform: rotate(10deg); }
-.fotoArco .fl.b { width: 24%; left: -6%; bottom: 4%; transform: rotate(190deg); }
+.fotoArco .fl.a { width: 30%; right: -7%; top: -2%; transform: rotate(10deg); }
+.fotoArco .fl.b { width: 24%; left: -6%; bottom: -1%; transform: rotate(190deg); }
 .famSec { padding-top: 10px; }
 /* parents + madrina on a thick crystal card: frosted glass, bevelled edge, silver corners, a shine that follows the finger */
 .fam { --mx: 28%; --my: 18%; --sx: 20%; position: relative; width: min(88vw, 380px); margin: 12px auto 0; padding: 50px 30px 44px; border-radius: 16px; color: var(--navy);
@@ -457,10 +458,6 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
       </div>
     </div>
     <div class="shade"></div>
-    <div class="txt">
-      <small>TE INVITO A CELEBRAR CONMIGO</small>
-      <p class="date">15 · ENERO · 2027</p>
-    </div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
         <linearGradient id="silv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#D6DEE8"/><stop offset=".52" stop-color="#7D8EA6"/><stop offset=".64" stop-color="#E4EAF1"/><stop offset=".86" stop-color="#A2B0C2"/><stop offset="1" stop-color="#F1F4F8"/></linearGradient>
@@ -491,9 +488,9 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
   </section>
 
   <section id="galSec">
-    <div class="kicker reveal">ESTA SOY YO</div>
-    <h2 class="reveal">Mis quince</h2>
-    <div class="fotoArco reveal" id="fotoArco" role="button" tabindex="0" aria-label="Ver mi galería"><i class="col l"></i><div class="ph"><img id="fotoMain" src="img/sesion-1.webp" alt="Naomi Paulette"></div><i class="col r"></i><img class="fl a" src="img/flores-vestido.webp" alt=""><img class="fl b" src="img/flores-vestido.webp" alt=""></div>
+    <div class="kicker reveal">TE INVITO A CELEBRAR CONMIGO</div>
+    <h2 class="reveal">mis quince años</h2>
+    <div class="fotoArco reveal" id="fotoArco" role="button" tabindex="0" aria-label="Ver mi galería"><i class="row t"></i><i class="col l"></i><div class="ph"><img id="fotoMain" src="img/sesion-1.webp" alt="Naomi Paulette"></div><i class="col r"></i><i class="row b"></i><img class="fl a" src="img/flores-vestido.webp" alt=""><img class="fl b" src="img/flores-vestido.webp" alt=""></div>
     <div class="cf" id="cf" hidden></div>
     <div class="cfnav" hidden><button type="button" id="cfPrev" aria-label="Anterior">‹</button><div class="dots" id="dots"></div><button type="button" id="cfNext" aria-label="Siguiente">›</button></div>
     <button type="button" class="btn reveal galBtn" id="galBtn">Ver mi galería</button>
@@ -518,7 +515,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
           <div class="from ln" id="from">Nombre</div>
         </div>
       </div>
-      <div class="bowAt"><div class="bow" id="bow"><img src="img/mono.webp" alt=""></div></div>
+      <div class="bowAt"><div class="bow" id="bow"><img src="img/lazo-vestido.webp" alt=""></div></div>
       <div class="rod bot"><img src="img/rollo-bot.webp" alt=""></div>
       <span class="tap">DESATA EL LISTÓN</span>
     </div>
@@ -597,7 +594,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
       <div class="veil" aria-hidden="true"></div>
       <div class="kicker reveal">MI REGALO</div>
       <h2 class="reveal">Lluvia de sobres</h2>
-      <img class="sobre reveal" src="img/sobre.webp" alt="">
+      <img class="sobre reveal" src="img/sobre-vestido.webp" alt="">
       <p class="sub reveal">Tu presencia es mi mejor regalo.<br>Si deseas tener un detalle conmigo, el día de la fiesta habrá <b>lluvia de sobres</b>.</p>
     </div>
   </section>
@@ -895,7 +892,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
   }
   // ---------- lluvia de sobres: little envelopes drift down while the section is on screen ----------
   (function () { var rain = $('rain'), sec = $('sobSec');
-    for (var k = 0; k < 8; k++) { var im = document.createElement('img'); im.src = 'img/sobre.webp'; im.alt = '';
+    for (var k = 0; k < 8; k++) { var im = document.createElement('img'); im.src = 'img/sobre-vestido.webp'; im.alt = '';
       var w = 24 + Math.random() * 16; im.style.cssText = '--x:' + ((k % 2 ? 86 : -2) + Math.random() * 9).toFixed(1) + '%;--w:' + w.toFixed(0) + 'px;--d:' + (9 + Math.random() * 6).toFixed(1) + 's;--dl:' + (-Math.random() * 14).toFixed(1) + 's;--r0:' + (-25 + Math.random() * 50).toFixed(0) + 'deg;--r1:' + (-25 + Math.random() * 50).toFixed(0) + 'deg;opacity:' + (.3 + w / 110).toFixed(2);
       rain.appendChild(im); }
     new IntersectionObserver(function (es) { sec.classList.toggle('on', es[0].isIntersecting); }).observe(sec); })();
