@@ -278,7 +278,7 @@ try { localStorage.setItem('ilu-yo', '1'); } catch (e) {}  // this is her own de
     return '<div class="card"><h2>Glow · ¿Lo abrieron? <small>veces que abrieron cada link</small></h2>' +
       '<div class="money" style="grid-template-columns:repeat(2,1fr)">' + head + '</div>' +
       (last.length ? '<p class="muted" style="margin:14px 0 4px">Cada vez que lo abrieron</p><ul class="rows">' + last.map(function (g) {
-        return '<li><span class="d" style="width:78px">' + esc(ago(g.t)) + '</span><span class="x">' + esc(GPAGE[g.p] || g.p) + ' · ' + esc(g.dev) + '<br><small>' +
+        return '<li><span class="d" style="width:78px">' + esc(ago(g.t)) + '</span><span class="x">' + esc(GPAGE[g.p] || g.p) + (g.who ? ' de <b>' + esc(g.who.charAt(0).toUpperCase() + g.who.slice(1)) + '</b>' : '') + ' · ' + esc(g.dev) + '<br><small>' +
           esc([g.time ? 'estuvo ' + g.time : ''].concat(g.acts).filter(Boolean).join(' · ') || 'lo abrió') + '</small></span></li>'; }).join('') + '</ul>' +
         '<p class="muted" style="margin-top:10px;font-size:12px">Cada aparato distinto (su celular, su computadora, alguien a quien se lo reenvió) cuenta como uno nuevo. El PDF adjunto al correo no se puede contar.</p>'
         : '<p class="muted" style="margin-top:12px">Todavía nadie lo ha abierto.</p>') + '</div>';
