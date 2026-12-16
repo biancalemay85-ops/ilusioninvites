@@ -230,16 +230,25 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 @media (max-width: 640px) { .lba { display: none; } }
 
 /* family: her parents and her madrina written on the pearl satin inside a real crystal arch dressed with her dress flowers and blue chiffon */
+/* her photo inside the crystal arch with her dress flowers; the flowers and chiffon stay in front of the photo */
+.fotoArco { position: relative; width: min(100vw, 440px); margin: 8px 0 0 calc(50% - min(50vw, 220px)); aspect-ratio: 733 / 1100; cursor: pointer; }
+.fotoArco .ph { position: absolute; left: 28.6%; width: 41.6%; top: 15.4%; height: 67.8%; overflow: hidden; border-radius: 50% 50% 0 0 / 21% 21% 0 0; background: #E9EEF4; }
+.fotoArco .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.02); transition: transform 6s ease; }
+.fotoArco:hover .ph img, .fotoArco.in .ph img { transform: scale(1.07); }
+.fotoArco .ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .14), transparent 30%, transparent 75%, rgba(255, 255, 255, .12)), linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .45) 50%, transparent 60%) -150% 0 / 250% 100% no-repeat; animation: glassSweep 7s ease-in-out 2s infinite; }
+@keyframes glassSweep { 0%, 60% { background-position: 0 0, -150% 0; } 100% { background-position: 0 0, 150% 0; } }
+.fotoArco .fr { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: brightness(1.07) saturate(.82) drop-shadow(0 18px 26px rgba(20, 35, 60, .38)); }
 .famSec { padding-top: 10px; }
-.fam { position: relative; width: min(100vw, 440px); margin: 6px 0 0 calc(50% - min(50vw, 220px)); aspect-ratio: 733 / 1100; background: url(img/arco-familia.webp) center / 100% 100% no-repeat; filter: drop-shadow(0 18px 26px rgba(20, 35, 60, .38)); color: var(--navy); }
-.fam::after { content: ''; position: absolute; inset: 0; pointer-events: none; -webkit-mask: url(img/arco-familia.webp) center / 100% 100%; mask: url(img/arco-familia.webp) center / 100% 100%; background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .5) 50%, transparent 58%) 0 0 / 300% 100% no-repeat; mix-blend-mode: screen; animation: sweep 7s ease-in-out 1.5s infinite; }
-.fam .inner { position: absolute; left: 30.5%; right: 30.5%; top: 21%; bottom: 19%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.fam .kicker { color: #6F84A0; text-shadow: none; font-size: 8.5px; letter-spacing: .3em; margin-right: -.3em; }
-.fam h2 { color: var(--navy); text-shadow: none; font-size: clamp(34px, 9.6vw, 42px); margin: 2px 0 10px; }
-.fam .pn { margin: 0; font: 600 clamp(16px, 4.6vw, 19px)/1.25 var(--f-head); color: #2F4766; }
-.fam .amp { display: block; font: 400 24px/1 var(--f-script); color: #7F93AD; margin: 2px 0; }
+.fam { position: relative; width: min(86vw, 360px); margin: 10px auto 0; aspect-ratio: .6024; color: var(--navy); }
+.fam::before { content: ''; position: absolute; left: 15.71%; top: 19.45%; width: 68.43%; height: 74.27%; -webkit-mask: url(img/marco-ventana.png) 0 0 / 100% 100%; mask: url(img/marco-ventana.png) 0 0 / 100% 100%; background: radial-gradient(ellipse 90% 60% at 50% 40%, #FFFFFF, #F3F6F9 55%, #E4EAF1); }
+.fam::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: url(img/marco-galeria.webp) center / 100% 100% no-repeat; filter: drop-shadow(0 18px 22px rgba(30, 45, 70, .45)); }
+.fam .inner { position: absolute; z-index: 1; left: 19%; right: 19%; top: 29%; bottom: 10%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.fam .kicker { color: #6F84A0; text-shadow: none; font-size: 9.5px; letter-spacing: .3em; margin-right: -.3em; }
+.fam h2 { color: var(--navy); text-shadow: none; font-size: clamp(40px, 11vw, 48px); margin: 4px 0 14px; }
+.fam .pn { margin: 0; font: 600 clamp(18px, 5.3vw, 22px)/1.25 var(--f-head); color: #2F4766; }
+.fam .amp { display: block; font: 400 28px/1 var(--f-script); color: #7F93AD; margin: 4px 0; }
 .fam .md { margin-top: 6px; }
-.fam .gemRow { margin: 16px 0 10px; } .fam .gemRow i { width: 34px; }
+.fam .gemRow { margin: 20px 0 12px; } .fam .gemRow i { width: 34px; }
 .gemRow { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 22px 0 4px; }
 .gemRow i { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, #A3B2C6); } .gemRow i + b + i { transform: scaleX(-1); }
 .gemRow b { width: 7px; height: 7px; rotate: 45deg; background: linear-gradient(135deg, #fff, #A9B8CB); box-shadow: 0 0 0 1px rgba(140, 158, 184, .6); }
@@ -457,6 +466,16 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
     </svg>
   </section>
 
+  <section id="galSec">
+    <div class="kicker reveal">ESTA SOY YO</div>
+    <h2 class="reveal">Mis quince</h2>
+    <div class="fotoArco reveal" id="fotoArco" role="button" tabindex="0" aria-label="Ver mi galería"><div class="ph"><img id="fotoMain" src="img/sesion-1.webp" alt="Naomi Paulette"></div><img class="fr" src="img/arco-foto.webp" alt=""></div>
+    <div class="cf" id="cf" hidden></div>
+    <div class="cfnav" hidden><button type="button" id="cfPrev" aria-label="Anterior">‹</button><div class="dots" id="dots"></div><button type="button" id="cfNext" aria-label="Siguiente">›</button></div>
+    <button type="button" class="btn reveal galBtn" id="galBtn">Ver mi galería</button>
+    <p class="cfhint reveal" id="cfHint"></p>
+  </section>
+
   <section id="cartaSec">
     <div class="kicker reveal">CON LA BENDICIÓN DE DIOS</div>
     <h2 class="reveal">Palabras de sus papás</h2>
@@ -492,15 +511,6 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
         <p class="pn md">Adriana Rios</p>
       </div>
     </div>
-  </section>
-
-  <section id="galSec">
-    <div class="kicker reveal">ESTA SOY YO</div>
-    <h2 class="reveal">Mis quince</h2>
-    <div class="cf reveal" id="cf"></div>
-    <div class="cfnav reveal"><button type="button" id="cfPrev" aria-label="Anterior">‹</button><div class="dots" id="dots"></div><button type="button" id="cfNext" aria-label="Siguiente">›</button></div>
-    <button type="button" class="btn reveal galBtn" id="galBtn">Ver mi galería</button>
-    <p class="cfhint reveal" id="cfHint"></p>
   </section>
 
   <section class="ringSec" id="fecha">
@@ -776,6 +786,8 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
   lay();
   document.querySelector('.cfnav').style.display = 'none'; $('cfHint').textContent = FOTOS.length > 1 ? FOTOS.length + ' FOTOS DE MI SESIÓN' : '';
   $('galBtn').addEventListener('click', function () { openLb(0); });
+  var fa = $('fotoArco'); $('fotoMain').src = 'img/' + FOTOS[0]; fa.addEventListener('click', function () { openLb(0); }); fa.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(0); } });
+  new IntersectionObserver(function (es) { if (es[0].isIntersecting) fa.classList.add('in'); }, { threshold: .4 }).observe(fa);
   if (FOTOS.length < 2) { $('lbCount').style.display = 'none'; $('galBtn').textContent = 'Ver mi foto'; $('lbPrev').hidden = $('lbNext').hidden = true; $('lbThumbs').hidden = true; }
   $('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); show(cur0 - 1, -1); }); $('lbNext').addEventListener('click', function (e) { e.stopPropagation(); show(cur0 + 1, 1); });
   // the photos glide on their own while the gallery is on screen; any touch pauses it for a while
