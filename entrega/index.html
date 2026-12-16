@@ -256,8 +256,19 @@
   if (!ev || !key) { $('msg').textContent = 'Abre esta página con el link que te enviamos.'; return; }
   $('help').href = 'https://wa.me/' + STUDIO + '?text=' + encodeURIComponent('Hola, tengo una duda sobre mi invitación (' + ev + ').');
 
-  fetch(API, { method: 'POST', body: JSON.stringify({ lista: 1, evento: ev, k: key }), credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (d) {
+  // shown instantly from the last visit (kept on this phone), while Google sends the fresh list (2–3 s);
+  // if anything changed, the page refreshes once with the new data
+  var CK = 'ilu-ent-' + ev + '-' + key, cached = null;
+  try { cached = JSON.parse(localStorage.getItem(CK) || 'null'); } catch (e) {}
+  var fresh = fetch(API, { method: 'POST', body: JSON.stringify({ lista: 1, evento: ev, k: key }), credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (d) {
     if (!d.ok) throw new Error(d.error || 'Sin respuesta');
+    var s = JSON.stringify(d); try { localStorage.setItem(CK, s); } catch (e) {}
+    if (cached) { if (JSON.stringify(cached) !== s && $('addF').hidden) location.reload(); return null; }
+    return d;
+  });
+  if (cached) fresh.catch(function () {});
+  (cached ? Promise.resolve(cached) : fresh).then(function (d) {
+    if (!d) return;
     var link = d.link || ('https://ilusioninvites.com/i/' + ev + '/');
     var titulo = d.titulo || 'Tu evento';
     if (d.paquete) $('paq').textContent = 'Tu paquete ' + d.paquete + ' está listo';

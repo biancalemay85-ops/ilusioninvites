@@ -84,8 +84,17 @@
   function load() {
     if (EVS.length > 1) return multi();
     if (!ev || !key) { $('upd').textContent = 'Abre esta página con el link que te enviamos.'; return; }
+    // the last list seen on this phone shows instantly; the fresh one from Google replaces it 2–3 s later
+    var CK = 'ilu-lista-' + ev + '-' + key;
+    if (!rows.length) try { var c0 = JSON.parse(localStorage.getItem(CK) || 'null'); if (c0) show(c0, true); } catch (e) {}
     fetch(API, { method: 'POST', body: JSON.stringify({ lista: 1, evento: ev, k: key }), credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d.ok) throw new Error(d.error || 'Sin respuesta');
+      try { localStorage.setItem(CK, JSON.stringify(d)); } catch (e) {}
+      show(d);
+    }).catch(function (e) { $('upd').textContent = rows.length ? 'Sin conexión · mostrando la última lista' : 'No se pudo cargar la lista (' + e.message + '). Revisa tu link.'; });
+  }
+  function show(d, old) {
+      {
       // one general link: guests type their own name, so the same person may answer twice; the latest answer wins
       var seen = {}, extra = [];
       (d.extra || []).forEach(function (x) { x.l = 0; var k = String(x.n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); if (k in seen) extra[seen[k]] = x; else { seen[k] = extra.length; extra.push(x); } });
@@ -100,9 +109,9 @@
       $('n-pen').textContent = rows.filter(function (r) { return st(r) === 'pen'; }).length;
       $('n-lug').textContent = d.invitados.reduce(function (a, r) { return a + (r.l || 0); }, 0);
       $('tot').hidden = false; $('bar').hidden = false;
-      $('upd').textContent = 'Se actualiza solo · ' + new Date().toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
+      $('upd').textContent = old ? 'Actualizando…' : 'Se actualiza solo · ' + new Date().toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
       render();
-    }).catch(function (e) { $('upd').textContent = 'No se pudo cargar la lista (' + e.message + '). Revisa tu link.'; });
+      }
   }
   /* one celebration on two days (e.g. Mass one day, reception the next): ?e=a,b&k=ka,kb shows each guest's answer for both */
   var LABELS = [], multiRows = null;
