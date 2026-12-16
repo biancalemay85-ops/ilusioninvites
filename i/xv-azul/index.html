@@ -253,7 +253,6 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 .fotoArco .fl.a { width: 33%; right: -6%; top: 6%; transform: rotate(24deg); }
 .fotoArco .fl.c { width: 22%; left: -3%; top: 13%; transform: scaleX(-1) rotate(28deg); }
 .fotoArco .fl.b { width: 30%; left: -6%; bottom: -4%; transform: rotate(200deg); }
-.fotoArco .petal { position: absolute; left: 0; top: 0; z-index: 5; width: 30px; height: auto; pointer-events: none; will-change: transform, opacity; filter: drop-shadow(0 6px 6px rgba(20, 35, 60, .28)); }
 /* the silk veil over her photo: one touch and it ripples away like water */
 .fotoArco .velo { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; touch-action: pan-y; transition: opacity .7s ease; background: url(img/seda-velo.webp) center / cover; }
 .fotoArco .velo.gone { opacity: 0; pointer-events: none; }
@@ -929,18 +928,10 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
     stone.onload = draw; addEventListener('resize', draw); if (document.fonts) document.fonts.ready.then(draw); new ResizeObserver(draw).observe(fa);
 
 
-    // petals: a handful burst from the finger, more lift off the edge of the opening silk and float down
-    var PET = [1, 2, 3, 4, 5, 6].map(function (n) { var im = new Image(); im.src = 'img/petalo-' + n + '.webp'; return im.src; });
-    function petal(x, y, delay, sz) { var el = document.createElement('img'); el.className = 'petal'; el.alt = ''; el.src = PET[Math.random() * 6 | 0]; el.style.width = sz + 'px'; fa.appendChild(el);
-      var fall = fa.clientHeight * (.75 + Math.random() * .35), sw = 18 + Math.random() * 26, ph0 = Math.random() * 6.3, r0 = Math.random() * 360, rr = (Math.random() - .5) * 200, dur = 4200 + Math.random() * 2600, k = [];
-      for (var i = 0; i <= 12; i++) { var t = i / 12; k.push({ offset: t, opacity: t < .1 ? t / .1 : t > .8 ? (1 - t) / .2 : 1,
-        transform: 'translate(' + (x - sz / 2 + Math.sin(t * 7 + ph0) * sw).toFixed(1) + 'px,' + (y + fall * t).toFixed(1) + 'px) rotate(' + (r0 + rr * t).toFixed(0) + 'deg) rotateY(' + (Math.sin(t * 5 + ph0) * 65).toFixed(0) + 'deg) scaleY(.78)' }); }
-      el.animate(k, { duration: dur, delay: delay, easing: 'linear', fill: 'both' }).onfinish = function () { el.remove(); }; }
-    function petals() { var W = fa.clientWidth; for (var i = 0; i < 18; i++) petal(W * (.08 + Math.random() * .84), -30 - Math.random() * 40, 250 + i * 110 + Math.random() * 150, 26 + Math.random() * 14); }
     var v = $('velo'), hint = $('veloHint'), done = false, gl = null;
     function finish() { if (done) return; done = true; hint.classList.add('off'); v.classList.add('gone'); setTimeout(function () { v.remove(); }, 800); }
     try { gl = v.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false }); } catch (e) {}
-    if (!gl) { v.addEventListener('click', function (e) { e.stopPropagation(); petals(); finish(); }); return; }
+    if (!gl) { v.addEventListener('click', function (e) { e.stopPropagation(); finish(); }); return; }
     var VS = 'attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0,1);}';
     var FS = 'precision mediump float;varying vec2 uv;uniform sampler2D tx;uniform float t,asp,R,ta;uniform vec2 tp,ia;uniform vec4 rp[6];' +
       'float h(vec2 q){vec2 a=vec2(q.x,q.y*asp);float z=.012*sin(q.x*5.+t*.7+sin(q.y*3.+t*.45)*1.4)+.009*sin(q.y*8.-t*.55+q.x*2.);' +
@@ -954,7 +945,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
       'gl_FragColor=vec4(col*a,a);}';
     function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
     var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl = null; v.addEventListener('click', function (e) { e.stopPropagation(); petals(); finish(); }); return; }
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl = null; v.addEventListener('click', function (e) { e.stopPropagation(); finish(); }); return; }
     gl.useProgram(pr); var bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
     var U = {}; ['tx', 't', 'asp', 'R', 'ta', 'tp', 'ia', 'rp'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
@@ -968,7 +959,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
     function ripple(q, amp) { var k = ri++ % 6; RP[k * 4] = q[0]; RP[k * 4 + 1] = q[1]; RP[k * 4 + 2] = (performance.now() - t0) / 1000; RP[k * 4 + 3] = amp; }
     var lastM = 0; v.addEventListener('pointermove', function (e) { if (tapAt >= 0 || e.pointerType === 'touch') return; var n = performance.now(); if (n - lastM > 140) { lastM = n; ripple(local(e), .7); } });
     v.addEventListener('pointerdown', function (e) { if (tapAt < 0) ripple(local(e), 1); });
-    v.addEventListener('click', function (e) { e.stopPropagation(); if (tapAt >= 0) return; tapP = local(e); tapAt = (performance.now() - t0) / 1000; hint.classList.add('off'); buzz(12); petals(); });
+    v.addEventListener('click', function (e) { e.stopPropagation(); if (tapAt >= 0) return; tapP = local(e); tapAt = (performance.now() - t0) / 1000; hint.classList.add('off'); buzz(12); });
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(v);
     (function loop() { if (done) return; requestAnimationFrame(loop); if (!vis || !ready || !W) return; var t = (performance.now() - t0) / 1000, asp = H / W;
       var ta = tapAt < 0 ? 0 : t - tapAt, R = ta > 0 ? Math.pow(ta, 1.3) * .62 : 0;
