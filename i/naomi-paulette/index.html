@@ -756,19 +756,17 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
         <div class="kicker">Y DE MI MADRINA</div>
         <p class="pn md">Adriana Rios</p>
       </div>
-      <canvas class="glit" id="glit" aria-hidden="true"></canvas>
-      <div class="glitHint" id="glitHint" aria-hidden="true"><b>DESLIZA TU DEDO DE LADO A LADO</b><span>para descubrirlo</span></div>
     </div>
   </section>
 
   <section class="ringSec" id="fecha">
     <div class="kicker reveal">GUARDA LA FECHA</div>
     <h2 class="reveal">El gran día</h2>
-    <div class="rscene" id="rscene" aria-label="Viernes 15 de enero de 2027, 7:00 de la noche">
+    <div class="rscene" id="rscene" aria-label="Viernes 15 de enero de 2027, 6:30 de la tarde">
       <div class="bg"></div>
       <div class="halo"></div>
       <canvas class="gl" id="ringGl"></canvas>
-      <div class="adate" aria-hidden="true"><span class="dw">VIERNES</span><span class="ln"></span><span class="dn">15</span><span class="dm">ENERO</span><span class="dy">2027</span><span class="ln" style="margin-bottom:10px"></span><span class="dh">7:00 de la noche</span></div>
+      <div class="adate" aria-hidden="true"><span class="dw">VIERNES</span><span class="ln"></span><span class="dn">15</span><span class="dm">ENERO</span><span class="dy">2027</span><span class="ln" style="margin-bottom:10px"></span><span class="dh">6:30 de la tarde</span></div>
     </div>
     <div class="count reveal" id="count" aria-label="Cuenta regresiva"><div><b id="cD">00</b><small>DÍAS</small></div><div><b id="cH">00</b><small>HORAS</small></div><div><b id="cM">00</b><small>MINUTOS</small></div><div><b id="cS">00</b><small>SEGUNDOS</small></div></div>
     <a class="btn reveal" id="calBtn" target="_blank" rel="noopener" href="#">Guardar la fecha</a>
@@ -781,7 +779,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
       <div class="crys reveal"><i class="gl2"></i>
         <small>LA CEREMONIA</small>
         <h3>Ceremonia</h3>
-        <div class="time">7:00 PM</div>
+        <div class="time">6:30 PM</div>
         <p class="nm">2da. Iglesia Apostólica</p>
         <p class="ad">Independencia #422, col. Niños Héroes<br>Villa de Álvarez, Col.</p>
         <a class="btn" target="_blank" rel="noopener" id="map1" href="#">Cómo llegar</a>
@@ -789,7 +787,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
       <div class="crys reveal"><i class="gl2"></i>
         <small>LA FIESTA</small>
         <h3>Recepción</h3>
-        <div class="time">9:00 PM</div>
+        <div class="time">8:30 PM</div>
         <p class="nm">Terraza Alicia</p>
         <p class="ad">Carretera a Nogueras, 28979<br>Cd. de Villa de Álvarez, Col.</p>
         <a class="btn" target="_blank" rel="noopener" id="map2" href="#">Cómo llegar</a>
@@ -862,7 +860,7 @@ if (!('ResizeObserver' in window)) window.ResizeObserver = function (cb) { this.
 (function () {
   var CONFIG = {
     name: 'Naomi Paulette',                                 // her name, as it appears on the invitation
-    date: '2027-01-15T19:00:00-06:00', end: '2027-01-16T02:00:00-06:00',
+    date: '2027-01-15T18:30:00-06:00', end: '2027-01-16T02:00:00-06:00',
     place: 'Terraza Alicia, carretera a Nogueras, Villa de Álvarez, Colima',
     map1: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('2da Iglesia Apostólica de la Fe en Cristo Jesús, Independencia 438, Niños Héroes, Colima'),
     map2: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Terraza Alicia, Villa de Álvarez, Colima'),
@@ -873,7 +871,7 @@ if (!('ResizeObserver' in window)) window.ResizeObserver = function (cb) { this.
   var API = 'https://script.google.com/macros/s/AKfycbwLSkVg670lTXk73S5B_zP-ay8Kpwj7xFRDBXJPta3QF27T_Jy1zRBG3t_n2oZhiuc/exec';
   var root = document.documentElement, $ = function (id) { return document.getElementById(id); }, q = new URLSearchParams(location.search);
   // a test run (the preview on this computer, or ?prueba) never writes to the real guest list
-  var LISTA = false;   // ← RSVP list NOT connected yet (owner is still testing): confirmations are not saved anywhere. Set true to connect.
+  var LISTA = true;    // ← RSVP list CONNECTED (2026-12-16): real confirmations are saved. Test with ?prueba.
   var TEST = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || q.has('prueba') || !LISTA;
   function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
   ['fname', 'from', 'toName'].forEach(function (id) { $(id).textContent = CONFIG.name; });
@@ -1224,7 +1222,7 @@ if (!('ResizeObserver' in window)) window.ResizeObserver = function (cb) { this.
   function pad(x) { return (x < 10 ? '0' : '') + x; }
   (function tick() { var s = Math.max(0, Math.floor((T - Date.now()) / 1000)); $('cD').textContent = pad(Math.floor(s / 86400)); $('cH').textContent = pad(Math.floor(s % 86400 / 3600)); $('cM').textContent = pad(Math.floor(s % 3600 / 60)); $('cS').textContent = pad(s % 60); setTimeout(tick, 1000); })();
   function gcal(d) { return new Date(d).toISOString().replace(/[-:]|\.\d{3}/g, ''); }
-  $('calBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('XV Años de ' + CONFIG.name) + '&dates=' + gcal(CONFIG.date) + '/' + gcal(CONFIG.end) + '&location=' + encodeURIComponent(CONFIG.place) + '&details=' + encodeURIComponent('Ceremonia 7:00 pm · 2da. Iglesia Apostólica, Independencia #422, Niños Héroes. Recepción 9:00 pm · Terraza Alicia.');
+  $('calBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('XV Años de ' + CONFIG.name) + '&dates=' + gcal(CONFIG.date) + '/' + gcal(CONFIG.end) + '&location=' + encodeURIComponent(CONFIG.place) + '&details=' + encodeURIComponent('Ceremonia 6:30 pm · 2da. Iglesia Apostólica, Independencia #422, Niños Héroes. Recepción 8:30 pm · Terraza Alicia.');
 
   // ---------- RSVP: confirm → the crystal flower opens and lights up, glitter rises out of it ----------
   var ans = 'si';
