@@ -836,7 +836,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
       <div class="yn" id="yn"><button type="button" data-v="si" aria-pressed="true">Sí, ahí estaré</button><button type="button" data-v="no" aria-pressed="false">No podré ir</button></div>
       <div class="pase" id="pase" hidden><small>TU INVITACIÓN ES PARA</small><b id="paseN"></b></div>
       <label for="rp">Personas</label>
-      <select id="rp"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      <select id="rp"><option>1</option><option selected>2</option></select>
       <button class="btn" type="submit">Confirmar</button>
     </form>
     <p class="err" id="err" hidden></p>
@@ -886,6 +886,7 @@ if (!('ResizeObserver' in window)) window.ResizeObserver = function (cb) { this.
   if (q.get('para')) $('guest').textContent = 'Para ' + q.get('para').slice(0, 60);
   // personal link (?i=code, made by the family on their page /entrega/): the guest's name and the seats the family gave them.
   // The form can't go above those seats, and the server caps them too.
+  // the general link (no ?i=) can confirm at most 2 people (the mom's choice, 2026-12-16)
   var GCODE = /^[a-z0-9]{3,12}$/.test(q.get('i') || '') ? q.get('i') : '', GUEST = null;
   function seatsTo(l) { var s = $('rp'); s.innerHTML = ''; for (var i = 1; i <= l; i++) { var o = document.createElement('option'); o.textContent = i; s.appendChild(o); } s.value = String(l); }
   function setGuest(g) {
