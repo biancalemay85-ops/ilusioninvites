@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap">
-<link rel="preload" as="image" href="img/puerta.webp">
-<link rel="preload" as="image" href="img/sello-corona.webp">
+<link rel="preload" as="image" href="img/puerta.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/sello-corona.webp" fetchpriority="high">
 <link rel="preload" as="image" href="img/telon-xv2.webp">
 <link rel="preload" as="image" href="img/xv-flores2.webp">
 <style>
@@ -30,7 +30,7 @@
   --blue: #7E97B0; --blue-d: #4C6480; --navy: #3E5878; --night: #4F6B8C; --silver: #C9D0DA; --pearl: #F5F6F8;
   --ink: #34465E; --soft: #66768A;
   --f-script: 'Great Vibes', cursive; --f-head: 'Cormorant Garamond', Georgia, serif; --f-caps: 'Cinzel', serif; --f-body: 'Jost', system-ui, sans-serif;
-  /* the open space between the curtains, as % of the stage (measured on telon-xv.webp) */
+  /* the open space between the curtains, as % of the stage (measured on the curtain photo) */
   --ox: 50%; --oy: 16%; --ow: 46%; --oh: 60%;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -195,7 +195,6 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 .cf.framed { --wl: 15.71%; --wt: 19.45%; --ww: 68.43%; --wh: 74.27%; height: clamp(390px, 122vw, 520px); }
 .cf.framed .ca { width: clamp(230px, 70vw, 300px); margin-left: calc(clamp(230px, 70vw, 300px) / -2); aspect-ratio: .6024; padding: 0; border-radius: 0; background: none; box-shadow: none; }
 .cf.framed .ca .in { position: absolute; left: var(--wl); top: var(--wt); width: var(--ww); height: var(--wh); border-radius: 0; -webkit-mask: url(img/marco-ventana.png) 0 0 / 100% 100%; mask: url(img/marco-ventana.png) 0 0 / 100% 100%; }
-.cf.framed .ca::after { content: ''; position: absolute; inset: 0; background: url(img/marco-galeria.webp) center / 100% 100% no-repeat; pointer-events: none; filter: drop-shadow(0 18px 22px rgba(30, 45, 70, .45)); }
 .cf.framed .ca img { object-position: 50% 12%; }
 /* her song: the official video on the same pearl mat as the photos */
 .songBy { margin: 6px 0 0; font: italic 500 19px/1.2 var(--f-head); color: #E8EEF6; text-shadow: 0 1px 8px rgba(20, 35, 60, .5); }
@@ -516,7 +515,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
   </section>
 
   <section id="galSec">
-    <div class="fotoArco reveal" id="fotoArco" role="button" tabindex="0" aria-label="Ver mi galería"><div class="ph" id="ph"><img id="fotoMain" src="img/sesion-1.webp" alt="Naomi Paulette"><canvas class="velo" id="velo" aria-hidden="true"></canvas><div class="veloHint" id="veloHint" aria-hidden="true"><i class="tap"></i><b>TOCA LA SEDA</b><span>para verme</span></div></div><canvas class="chain" id="chain" aria-hidden="true"></canvas><img class="fl a" src="img/flores-vestido.webp" alt=""><img class="fl c" src="img/flores-vestido.webp" alt=""><img class="fl b" src="img/flores-vestido.webp" alt=""></div>
+    <div class="fotoArco reveal" id="fotoArco" role="button" tabindex="0" aria-label="Ver mi galería"><div class="ph" id="ph"><img loading="lazy" decoding="async" id="fotoMain" src="img/sesion-1.webp" alt="Naomi Paulette"><canvas class="velo" id="velo" aria-hidden="true"></canvas><div class="veloHint" id="veloHint" aria-hidden="true"><i class="tap"></i><b>TOCA LA SEDA</b><span>para verme</span></div></div><canvas class="chain" id="chain" aria-hidden="true"></canvas><img loading="lazy" decoding="async" class="fl a" src="img/flores-vestido.webp" alt=""><img loading="lazy" decoding="async" class="fl c" src="img/flores-vestido.webp" alt=""><img loading="lazy" decoding="async" class="fl b" src="img/flores-vestido.webp" alt=""></div>
     <div class="cf" id="cf" hidden></div>
     <div class="cfnav" hidden><button type="button" id="cfPrev" aria-label="Anterior">‹</button><div class="dots" id="dots"></div><button type="button" id="cfNext" aria-label="Siguiente">›</button></div>
     <button type="button" class="btn reveal galBtn" id="galBtn">Ver mi galería</button>
@@ -527,7 +526,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
     <div class="kicker reveal">CON LA BENDICIÓN DE DIOS</div>
     <h2 class="reveal">Palabras de sus papás</h2>
     <div class="scroll reveal" id="scroll" role="button" tabindex="0" aria-label="Desata el listón y abre la carta">
-      <div class="rod top"><img src="img/rollo-top.webp" alt=""></div>
+      <div class="rod top"><img loading="lazy" decoding="async" src="img/rollo-top.webp" alt=""></div>
       <div class="sheet" id="sheet">
         <div class="pg" id="pg">
           <div class="to ln" id="toName">Naomi Paulette</div>
@@ -541,8 +540,8 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
           <div class="from ln" id="from">Nombre</div>
         </div>
       </div>
-      <div class="bowAt"><div class="bow" id="bow"><img src="img/lazo-vestido.webp" alt=""></div></div>
-      <div class="rod bot"><img src="img/rollo-bot.webp" alt=""></div>
+      <div class="bowAt"><div class="bow" id="bow"><img loading="lazy" decoding="async" src="img/lazo-vestido.webp" alt=""></div></div>
+      <div class="rod bot"><img loading="lazy" decoding="async" src="img/rollo-bot.webp" alt=""></div>
       <span class="tap">DESATA EL LISTÓN</span>
     </div>
   </section>
@@ -606,10 +605,10 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
     <div class="kicker reveal">LOS COLORES DE MI NOCHE</div>
     <h2 class="reveal">Mis colores</h2>
     <div class="palette reveal">
-      <div><img src="img/seda-cielo.webp" alt=""><span>AZUL CIELO</span></div>
-      <div><img src="img/seda-pastel.webp" alt=""><span>AZUL PASTEL</span></div>
-      <div><img src="img/seda-plata.webp" alt=""><span>PLATA</span></div>
-      <div><img src="img/seda-perla.webp" alt=""><span>PERLA</span></div>
+      <div><img loading="lazy" decoding="async" src="img/seda-cielo.webp" alt=""><span>AZUL CIELO</span></div>
+      <div><img loading="lazy" decoding="async" src="img/seda-pastel.webp" alt=""><span>AZUL PASTEL</span></div>
+      <div><img loading="lazy" decoding="async" src="img/seda-plata.webp" alt=""><span>PLATA</span></div>
+      <div><img loading="lazy" decoding="async" src="img/seda-perla.webp" alt=""><span>PERLA</span></div>
     </div>
   </section>
 
@@ -620,7 +619,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
       <div class="veil" aria-hidden="true"></div>
       <div class="kicker reveal">MI REGALO</div>
       <h2 class="reveal">Lluvia de sobres</h2>
-      <img class="sobre reveal" src="img/sobre-vestido.webp" alt="">
+      <img loading="lazy" decoding="async" class="sobre reveal" src="img/sobre-vestido.webp" alt="">
       <p class="sub reveal">Tu presencia es mi mejor regalo.<br>Si deseas tener un detalle conmigo, el día de la fiesta habrá <b>lluvia de sobres</b>.</p>
     </div>
   </section>
@@ -629,7 +628,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
     <div class="kicker reveal">CONFIRMA</div>
     <h2 class="reveal">¿Me acompañas?</h2>
     <p class="sub reveal">Me haría muy feliz verte esa noche.</p>
-    <div class="flower reveal" id="flower"><div class="rise"></div><div class="halo"></div><img class="bud" src="img/flor-cerrada.webp" alt=""><img class="bloom" src="img/flor-abierta.webp" alt=""><img class="full" src="img/flor-abierta.webp" alt=""><div class="lux"></div></div>
+    <div class="flower reveal" id="flower"><div class="rise"></div><div class="halo"></div><img loading="lazy" decoding="async" class="bud" src="img/flor-cerrada.webp" alt=""><img loading="lazy" decoding="async" class="bloom" src="img/flor-abierta.webp" alt=""><img loading="lazy" decoding="async" class="full" src="img/flor-abierta.webp" alt=""><div class="lux"></div></div>
     <form id="rsvp" class="reveal" novalidate>
       <label for="rn">Tu nombre</label>
       <input id="rn" autocomplete="name" placeholder="Nombre y apellido">
@@ -647,7 +646,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
   </section>
 
   <footer>
-    <img src="img/sello-corona.webp" alt="">
+    <img loading="lazy" decoding="async" src="img/sello-corona.webp" alt="">
     <div class="fn" id="fname">Nombre</div>
     <p>Te espero con mucha ilusión.</p>
   </footer>
@@ -655,6 +654,14 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
 <button class="music" id="music" aria-label="Música" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5.5l11-2v11a2.5 2.5 0 1 1-2-2.45V6.9L9 8.2z"/></svg></button>
 <audio id="song" loop preload="none"></audio>
 
+<script>
+// older phones: if the browser lacks these, use simple stand-ins so nothing stays hidden
+if (!('IntersectionObserver' in window)) window.IntersectionObserver = function (cb) { this.observe = function (el) { setTimeout(function () { cb([{ isIntersecting: true, target: el }]); }, 50); }; this.unobserve = this.disconnect = function () {}; };
+if (!('ResizeObserver' in window)) window.ResizeObserver = function (cb) { this.observe = function () { addEventListener('resize', function () { cb([]); }); setTimeout(function () { cb([]); }, 300); }; this.disconnect = function () {}; };
+// rescue: if anything ever goes wrong, a tap still opens the invitation
+(function () { var R = document.documentElement; function rescue() { R.classList.remove('locked'); R.classList.add('shown', 'revealed'); var i = document.getElementById('intro'); if (i) i.style.display = 'none'; [].forEach.call(document.querySelectorAll('.reveal, .rscene'), function (e) { e.classList.add('in'); }); }
+  document.addEventListener('click', function () { setTimeout(function () { if (!R.classList.contains('shown')) rescue(); }, 2600); }, true); })();
+</script>
 <script>
 (function () {
   var CONFIG = {
@@ -1016,8 +1023,6 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
       rain.appendChild(im); }
     new IntersectionObserver(function (es) { sec.classList.toggle('on', es[0].isIntersecting); }).observe(sec); })();
   var bfImg = new Image(); bfImg.onload = function () { butterflies($('fecha'), 2, 50); butterflies($('rsvpSec'), 2, 40); }; bfImg.src = 'img/mariposa.webp';
-  // the silver mirror frame for her photos (when img/marco-galeria.webp exists)
-  var mfImg = new Image(); mfImg.onload = function () { $('cf').classList.add('framed'); }; mfImg.src = 'img/marco-galeria.webp';
 
   var T = new Date(CONFIG.date).getTime();
   function pad(x) { return (x < 10 ? '0' : '') + x; }
