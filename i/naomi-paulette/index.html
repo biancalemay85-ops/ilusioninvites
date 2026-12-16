@@ -670,7 +670,8 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
   var API = 'https://script.google.com/macros/s/AKfycbwLSkVg670lTXk73S5B_zP-ay8Kpwj7xFRDBXJPta3QF27T_Jy1zRBG3t_n2oZhiuc/exec';
   var root = document.documentElement, $ = function (id) { return document.getElementById(id); }, q = new URLSearchParams(location.search);
   // a test run (the preview on this computer, or ?prueba) never writes to the real guest list
-  var TEST = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || q.has('prueba');
+  var LISTA = false;   // ← RSVP list NOT connected yet (owner is still testing): confirmations are not saved anywhere. Set true to connect.
+  var TEST = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || q.has('prueba') || !LISTA;
   function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
   ['fname', 'from', 'toName'].forEach(function (id) { $(id).textContent = CONFIG.name; });
   $('crysName').textContent = CONFIG.name; document.querySelector('.scene .nm').setAttribute('aria-label', 'Mis XV Años · ' + CONFIG.name);
