@@ -262,6 +262,7 @@ button { font: inherit; color: inherit; }
 .label { position: absolute; left: 0; right: 0; top: 24%; z-index: 8; text-align: center; pointer-events: none; transition: opacity .6s; }
 .label small { display: block; font: 600 10px/1 var(--f-caps); letter-spacing: .42em; margin-right: -.42em; color: #fff; text-shadow: 0 1px 6px rgba(10, 20, 40, .6); }
 .label b { display: block; font: 400 clamp(32px, 9vw, 44px)/1.15 var(--f-script); color: #fff; margin-top: 8px; text-shadow: 0 2px 12px rgba(10, 20, 40, .6); }
+.label b { padding: 0 max(25vw, calc(50vw - 115px)); } .label b.long { font-size: clamp(22px, 5.9vw, 30px); }
 .hint { position: absolute; left: 0; right: 0; top: calc(53% + clamp(100px, 28vw, 120px)); z-index: 8; text-align: center; font: 600 11px/1 var(--f-caps); letter-spacing: .34em; margin-right: -.34em; color: #fff; text-shadow: 0 0 10px rgba(10, 20, 40, .9); pointer-events: none; transition: opacity .4s; }
 .touched .label, .touched .hint { opacity: 0; } .touched .sring { animation: none; opacity: 0; }
 #glitter { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; z-index: 70; pointer-events: none; }
@@ -587,6 +588,10 @@ input, select { width: 100%; height: 48px; border-radius: 14px; border: 1px soli
 input.bad { border-color: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .5); animation: shake .45s; }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .need { font: italic 500 16px var(--f-head); color: #fff; margin: 8px 2px 0; }
+/* personal link: the seats the family gave this guest */
+.pase { margin: 18px 0 2px; padding: 12px 10px; border-radius: 14px; text-align: center; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+.pase small { display: block; font: 600 10px/1 var(--f-caps); letter-spacing: .26em; opacity: .85; }
+.pase b { display: block; margin-top: 6px; font: italic 500 22px/1.1 var(--f-head); }
 .yn { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .yn button { height: 48px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .6); background: rgba(255, 255, 255, .1); color: #fff; font: 500 15px var(--f-body); cursor: pointer; }
 .yn button[aria-pressed=true] { background: #fff; color: var(--navy); box-shadow: 0 3px 0 #9DAABB; }
@@ -829,6 +834,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
       <p class="need" id="need" hidden>Escribe tu nombre, por favor.</p>
       <label>¿Asistirás?</label>
       <div class="yn" id="yn"><button type="button" data-v="si" aria-pressed="true">Sí, ahí estaré</button><button type="button" data-v="no" aria-pressed="false">No podré ir</button></div>
+      <div class="pase" id="pase" hidden><small>TU INVITACIÓN ES PARA</small><b id="paseN"></b></div>
       <label for="rp">Personas</label>
       <select id="rp"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
       <button class="btn" type="submit">Confirmar</button>
@@ -878,6 +884,20 @@ if (!('ResizeObserver' in window)) window.ResizeObserver = function (cb) { this.
   $('crysName').textContent = CONFIG.name; document.querySelector('.scene .nm').setAttribute('aria-label', 'Mis XV Años · ' + CONFIG.name);
   if (CONFIG.name.length > 7) $('crysName').setAttribute('font-size', Math.max(66, 104 - (CONFIG.name.length - 7) * 9));
   if (q.get('para')) $('guest').textContent = 'Para ' + q.get('para').slice(0, 60);
+  // personal link (?i=code, made by the family on their page /entrega/): the guest's name and the seats the family gave them.
+  // The form can't go above those seats, and the server caps them too.
+  var GCODE = /^[a-z0-9]{3,12}$/.test(q.get('i') || '') ? q.get('i') : '', GUEST = null;
+  function seatsTo(l) { var s = $('rp'); s.innerHTML = ''; for (var i = 1; i <= l; i++) { var o = document.createElement('option'); o.textContent = i; s.appendChild(o); } s.value = String(l); }
+  function setGuest(g) {
+    GUEST = g; $('guest').textContent = 'Para ' + g.n; $('guest').classList.toggle('long', g.n.length > 14); $('rn').value = g.n; seatsTo(g.l);
+    $('paseN').textContent = g.l === 1 ? '1 persona' : g.l + ' personas'; $('pase').hidden = false;
+    try { sessionStorage.setItem('ilu-g-' + GCODE, JSON.stringify(g)); } catch (e) {}
+  }
+  if (GCODE) {
+    try { var g0 = JSON.parse(sessionStorage.getItem('ilu-g-' + GCODE) || 'null'); if (g0 && g0.n) setGuest(g0); } catch (e) {}
+    fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ quien: 1, evento: CONFIG.evento, codigo: GCODE }) })
+      .then(function (r) { return r.json(); }).then(function (g) { if (g && g.ok) setGuest({ n: g.n, l: g.l }); }).catch(function () {});
+  }
   $('map1').href = CONFIG.map1; $('map2').href = CONFIG.map2;
 
   // ---------- glitter bursts (on every touch) and showers ----------
@@ -1244,7 +1264,7 @@ if (!('ResizeObserver' in window)) window.ResizeObserver = function (cb) { this.
     ev.preventDefault();
     var name = $('rn').value.trim(); if (!name) { var i = $('rn'); i.classList.remove('bad'); void i.offsetWidth; i.classList.add('bad'); $('need').hidden = false; i.focus(); buzz(30); return; }
     var seats = +$('rp').value, btn = this.querySelector('button[type=submit]'); if (btn.classList.contains('busy')) return; btn.classList.add('busy'); btn.dataset.t = btn.textContent; btn.textContent = 'Guardando…'; $('flower').classList.add('wait'); buzz(10); $('err').hidden = true;
-    var send = TEST ? new Promise(function (r) { setTimeout(r, 900); }) : fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ rsvp: 1, evento: CONFIG.evento, codigo: '', invitado: name, asiste: ans, personas: ans === 'si' ? seats : 0 }) }).then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) throw 0; });
+    var send = TEST ? new Promise(function (r) { setTimeout(r, 900); }) : fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ rsvp: 1, evento: CONFIG.evento, codigo: GUEST ? GCODE : '', invitado: name, asiste: ans, personas: ans === 'si' ? seats : 0 }) }).then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) throw 0; });
     send.then(function () { bloom(name, seats); })
       .catch(function () { var s = $('err'); s.textContent = 'No se pudo guardar tu confirmación. Revisa tu conexión e inténtalo otra vez.'; s.hidden = false; })
       .then(function () { btn.classList.remove('busy'); btn.textContent = btn.dataset.t; $('flower').classList.remove('wait'); });
