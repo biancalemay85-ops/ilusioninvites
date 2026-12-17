@@ -411,7 +411,9 @@ function drop(arr, id) { var i = arr.findIndex(function (x) { return x.id === id
 function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('show'); }, 2400); }
 function copy(t, msg) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast(msg || 'Copiado'); }, function () { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); toast(msg || 'Copiado'); } catch (e) {} a.remove(); }); }
 function waLink(tel, msg) { var n = String(tel || '').replace(/\D/g, ''); if (n.length === 10) n = '52' + n; return WA + n + '?text=' + encodeURIComponent(msg); }
-function invLink(g) { return 'https://ilusioninvites.com/i/demo/?i=' + g.code; }
+// the public example opens a real demo invitation with the guest's name; a client's app keeps its own link
+function demoInv() { return 'https://ilusioninvites.com/demos/' + (S.cfg.tipo === 'xv' ? 'xv-valentina' : 'boda-regina-emilio') + '/'; }
+function invLink(g) { return CL ? 'https://ilusioninvites.com/i/demo/?i=' + g.code : demoInv() + '?para=' + encodeURIComponent(g.n); }
 function album() { return CL && CL.album ? CL.album.subir : 'https://ilusioninvites.com/fotos/?e=demo'; }
 function head(eye, title, sub) { return '<div class="page-h"><span class="eyebrow">' + eye + '</span><h1>' + title + '</h1>' + (sub ? '<p class="muted">' + sub + '</p>' : '') + '</div>'; }
 function addBtn(act, label, id) { return '<button class="add" type="button" data-a="' + act + '"' + (id != null ? ' data-id="' + id + '"' : '') + '>' + ic('plus') + label + '</button>'; }
@@ -681,7 +683,7 @@ var A = {
     var csv = '﻿' + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'invitados.csv'; document.body.appendChild(a); a.click(); a.remove(); toast('Lista descargada');
   },
-  general: function () { copy('https://ilusioninvites.com/i/demo/', 'Link general copiado'); },
+  general: function () { copy(CL ? 'https://ilusioninvites.com/i/demo/' : demoInv(), 'Link general copiado'); },
   mAdd: function () { CR.m.add(); }, mEdit: function (id) { CR.m.edit(id); },
   mOut: function (id) { find(S.invitados, id).mesa = ''; save(); render(); },
   pAdd: function () { CR.p.add(); }, pEdit: function (id) { CR.p.edit(id); },
