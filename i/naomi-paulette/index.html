@@ -536,6 +536,21 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 .palette span { display: block; margin-top: 8px; font: 600 8px/1.3 var(--f-caps); letter-spacing: .22em; margin-right: -.22em; color: #DCE6F2; }
 .colSec { padding-top: 40px; padding-bottom: 40px; }
 .colSec h2 { font-size: clamp(40px, 11vw, 50px); }
+/* dress code: only "Formal" + one swatch in the exact blue of her ball gown, reserved for her (the mom's request, 2026-12-17) */
+.exclu { margin-top: 18px; display: flex; flex-direction: column; align-items: center; }
+.exclu .tela { position: relative; width: clamp(120px, 36vw, 150px); aspect-ratio: 1; }
+.exclu .tela img { position: relative; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 14px rgba(5, 10, 25, .5)); }
+.exclu .halo { position: absolute; inset: -38%; border-radius: 50%; background: radial-gradient(closest-side, rgba(244, 247, 252, .55), rgba(226, 234, 245, .22) 55%, transparent 100%); }
+.exclu .brillo { position: absolute; inset: 12%; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(1.6px 1.6px at 22% 30%, #fff, transparent), radial-gradient(1.2px 1.2px at 64% 22%, #fff, transparent), radial-gradient(1.8px 1.8px at 48% 58%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 76% 64%, #fff, transparent), radial-gradient(1.4px 1.4px at 30% 76%, #fff, transparent), radial-gradient(1px 1px at 58% 84%, #fff, transparent);
+  animation: brilloT 2.6s ease-in-out infinite alternate; }
+.exclu .brillo + .brillo { animation-delay: -1.3s; }
+@keyframes brilloT { from { opacity: .25; } to { opacity: 1; } }
+.exclu .ex1 { margin-top: 16px; font: 600 10px/1.4 var(--f-caps); letter-spacing: .26em; margin-right: -.26em; color: #EEF3FA; }
+.exclu .ex2 { margin: 10px 0 0; font: italic 400 18px/1.45 var(--f-head); color: #DCE6F2; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .exclu .brillo { animation: none; } }
+@supports not (aspect-ratio: 1) { .exclu .tela { height: clamp(120px, 36vw, 150px); } }
 
 /* 6½ · lluvia de sobres: a soft pearl satin panel, little envelopes drift down like rain, one big envelope with her bow */
 .sobSec { padding: 30px 0; }
@@ -805,13 +820,12 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
   </section>
 
   <section class="colSec">
-    <div class="kicker reveal">LOS COLORES DE MI NOCHE</div>
-    <h2 class="reveal">Mis colores</h2>
-    <div class="palette reveal">
-      <div><img loading="lazy" decoding="async" src="img/seda-cielo.webp" alt=""><span>AZUL CIELO</span></div>
-      <div><img loading="lazy" decoding="async" src="img/seda-pastel.webp" alt=""><span>AZUL PASTEL</span></div>
-      <div><img loading="lazy" decoding="async" src="img/seda-plata.webp" alt=""><span>PLATA</span></div>
-      <div><img loading="lazy" decoding="async" src="img/seda-perla.webp" alt=""><span>PERLA</span></div>
+    <div class="kicker reveal">CÓDIGO DE VESTIMENTA</div>
+    <h2 class="reveal">Formal</h2>
+    <div class="exclu reveal">
+      <div class="tela"><i class="halo"></i><img loading="lazy" decoding="async" src="img/seda-vestido.webp" alt="Tela del color del vestido de la quinceañera"><i class="brillo"></i></div>
+      <span class="ex1">EXCLUSIVO PARA LA QUINCEAÑERA</span>
+      <p class="ex2">Este tono azul es el de mi vestido.<br>Con cariño, te pido no vestir de azul.</p>
     </div>
   </section>
 
