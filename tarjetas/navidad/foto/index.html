@@ -12,8 +12,9 @@
 /* Christmas photo frame: live camera (photo or 10 s video) or a photo from the gallery. Nothing is uploaded. */
 body{min-height:100vh;background:#1c0d07 center/cover fixed}main{max-width:500px;margin:0 auto;padding:14px 16px calc(26px + env(safe-area-inset-bottom));text-align:center}
 h1{font-size:46px!important;line-height:1!important}main>p{margin:0 0 12px;font-size:19px}
+.forma{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:400px;margin:0 auto 14px}.forma button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;background:rgba(255,243,223,.1);box-shadow:inset 0 0 0 1px rgba(255,226,170,.4);font:600 18px/1.1 CG,serif}.forma button[aria-pressed=true]{background:#FFF3DF;color:#7A1E22;box-shadow:none}.forma i{display:block;border:2px solid currentColor;border-radius:3px;width:20px;height:25px;flex:none;border-bottom-width:7px}.forma .r i{width:17px;height:30px;border-bottom-width:2px;border-radius:5px}
 .esc{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 24px 50px rgba(5,0,0,.7);background:#2a100a;max-width:min(100%,calc(62vh * .8));margin:0 auto}
-.esc canvas,.esc img,.esc #rv{display:block;width:100%;height:auto;aspect-ratio:4/5}.esc img,.esc #rv{position:absolute;inset:0;height:100%}
+.esc canvas,.esc img,.esc #rv{display:block;width:100%;height:auto;aspect-ratio:4/5}.esc.r{max-width:min(100%,calc(66vh * .5625))}.cam h1,.cam #sub{display:none}.cam .esc.r{max-width:min(100%,calc((100svh - 300px) * .5625))}.esc.r canvas,.esc.r img,.esc.r #rv{aspect-ratio:9/16}.esc img,.esc #rv{position:absolute;inset:0;height:100%}
 #cnt{position:absolute;left:0;right:0;top:34%;font:400 130px/1 GV,cursive;color:#FFF3D2;text-shadow:0 4px 20px #200}
 #rec{position:absolute;left:50%;top:12%;transform:translateX(-50%);background:rgba(140,20,20,.92);padding:5px 16px;border-radius:99px;font:600 18px CG,serif;white-space:nowrap}
 .fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bt{position:relative;display:grid;gap:10px;margin:16px auto 0;max-width:420px}
@@ -27,7 +28,8 @@ h1{font-size:46px!important;line-height:1!important}main>p{margin:0 0 12px;font-
 <main>
   <h1 class="gv foil" data-en="A Christmas photo">Una foto de Navidad</h1>
   <p id="sub" data-en="Get everyone together and smile">Junten a todos y sonrían</p>
-  <div class="esc"><canvas id="cv" width="1080" height="1350"></canvas><img id="ri" alt="" hidden><video id="rv" playsinline controls loop hidden></video><div id="cnt" hidden></div><div id="rec" hidden></div></div>
+  <div class="forma" id="forma" role="group" aria-label="Forma de la foto" data-en-label="Photo shape"><button type="button" data-f="cuadro" aria-pressed="true"><i></i><span data-en="Framed photo">Foto con marco</span></button><button type="button" class="r" data-f="reel" aria-pressed="false"><i></i><span data-en="Story or reel">Historia o reel</span></button></div>
+  <div class="esc" id="esc"><canvas id="cv" width="1080" height="1350"></canvas><img id="ri" alt="" hidden><video id="rv" playsinline controls loop hidden></video><div id="cnt" hidden></div><div id="rec" hidden></div></div>
   <div class="bt" id="b1"><button type="button" class="btn oro" id="abre" data-en="Open the camera">Abrir la cámara</button><button type="button" class="btn alt" id="gal" data-en="Choose a photo I already have">Elegir una foto que ya tengo</button></div>
   <div class="bt" id="b2" hidden><div class="modo"><button type="button" id="mf" aria-pressed="true" data-en="Photo">Foto</button><button type="button" id="mv" aria-pressed="false">Video</button></div>
     <div class="disp"><button type="button" id="sale" data-en="Close">Cerrar</button><button type="button" id="tomar" aria-label="Tomar" data-en-label="Take it"></button><button type="button" id="voltea" data-en="Turn camera">Voltear cámara</button></div></div>
@@ -37,20 +39,22 @@ h1{font-size:46px!important;line-height:1!important}main>p{margin:0 0 12px;font-
 </main>
 <video id="vi" playsinline muted hidden></video>
 <input type="file" id="arch" accept="image/*" hidden><input type="file" id="cap" accept="image/*" capture="user" hidden>
-<script src="../kit.js?v=2"></script><script src="../marco.js?v=2"></script>
+<script src="../kit.js?v=2"></script><script src="../marco.js?v=3"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), id = KIT.DIS[q.get('m')] ? q.get('m') : 'cabana', fam = ''; try { fam = decodeURIComponent(location.hash.slice(1)).slice(0, 40); } catch (e) {}
-  KIT.lang(q.get('l') || KIT.auto()); var T = KIT.T, cv = $('cv'), vi = $('vi'), pinta = null, st = null, cara = 'user', modo = 'foto', grab = null, res = null, url = '', tic = 0, raf = 0;
+  KIT.lang(q.get('l') || KIT.auto()); var T = KIT.T, cv = $('cv'), vi = $('vi'), pinta = null, st = null, cara = 'user', modo = 'foto', grab = null, res = null, url = '', forma = q.get('f') === 'reel' ? 'reel' : 'cuadro', ultima = null, tic = 0, raf = 0;
   document.body.style.backgroundImage = 'linear-gradient(rgba(28,10,4,.72),rgba(28,10,4,.82)),url(../img/' + KIT.DIS[id].f[1] + '.webp)';
   var listo = MARCO.lista(id, '../img/').then(function () { tam(1080); pinta(null); });
-  function tam(w) { cv.width = w; cv.height = w * 1.25; pinta = MARCO.crear(cv, id, fam); }
+  function tam(w) { cv.width = w; cv.height = Math.round(w * (forma === 'reel' ? 16 / 9 : 1.25)); $('esc').classList.toggle('r', forma === 'reel'); [].forEach.call($('forma').children, function (b) { b.setAttribute('aria-pressed', b.dataset.f === forma); }); pinta = MARCO.crear(cv, id, fam, forma); }
+  // switching shape: the live camera keeps running, and a photo already taken is framed again without repeating it
+  $('forma').onclick = function (e) { var b = e.target.closest('button'); if (!b || grab || tic || b.dataset.f === forma) return; forma = b.dataset.f; if (!$('b3').hidden && !ultima) { av(); fase(1); } listo.then(function () { tam(st && modo === 'video' ? 720 : 1080); if (st) return; pinta(!$('b3').hidden ? ultima : null, false, 1.2); if (!$('b3').hidden) cv.toBlob(function (x) { hecho(x, 'jpg'); }, 'image/jpeg', .92); }); };
   function av(t) { $('av').textContent = t || ''; }
-  function fase(n) { $('b1').hidden = n !== 1; $('b2').hidden = n !== 2; $('b3').hidden = n !== 3; $('ri').hidden = $('rv').hidden = true; if (n !== 3) { $('rv').pause(); $('rv').removeAttribute('src'); } }
+  function fase(n) { document.body.classList.toggle('cam', n === 2); if (n === 2) scrollTo(0, 0); $('b1').hidden = n !== 1; $('b2').hidden = n !== 2; $('b3').hidden = n !== 3; $('ri').hidden = $('rv').hidden = true; if (n !== 3) { $('rv').pause(); $('rv').removeAttribute('src'); } }
   function loop(now) { if (!st) return; raf = requestAnimationFrame(loop); pinta(vi, cara === 'user', now / 1000); }
   function cierra() { cancelAnimationFrame(raf); if (st) st.getTracks().forEach(function (t) { t.stop(); }); st = null; }
   function camara() { av(); if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return $('cap').click();
-    cierra(); var v = { facingMode: cara, width: { ideal: 1280 }, height: { ideal: 960 } };
+    cierra(); var v = { facingMode: cara, width: { ideal: 1920 }, height: { ideal: 1440 } };
     return navigator.mediaDevices.getUserMedia({ video: v, audio: modo === 'video' }).catch(function (e) { if (modo === 'video') return navigator.mediaDevices.getUserMedia({ video: v }); throw e; }).then(function (s) { st = s; vi.srcObject = s; vi.muted = true; return vi.play(); }).then(function () { return listo; }).then(function () { tam(modo === 'video' ? 720 : 1080); fase(2); raf = requestAnimationFrame(loop); })
       .catch(function () { cierra(); fase(1); av(T('No pudimos abrir la cámara. Dale permiso en tu teléfono, o elige una foto que ya tengas.', 'We couldn’t open the camera. Allow it on your phone, or choose a photo you already have.')); }); }
   $('abre').onclick = camara; $('voltea').onclick = function () { if (grab) return; cara = cara === 'user' ? 'environment' : 'user'; camara(); };
@@ -58,8 +62,8 @@ h1{font-size:46px!important;line-height:1!important}main>p{margin:0 0 12px;font-
   function pone(m) { if (grab || tic) return; modo = m; $('mf').setAttribute('aria-pressed', m === 'foto'); $('mv').setAttribute('aria-pressed', m === 'video'); $('tomar').classList.toggle('v', m === 'video'); camara(); }
   $('mf').onclick = function () { pone('foto'); }; $('mv').onclick = function () { pone('video'); }; if (!window.MediaRecorder || !cv.captureStream) $('mv').hidden = true;
   $('tomar').onclick = function () { if (grab) return grab.stop(); if (tic) return; var n = 3; $('cnt').hidden = false; $('cnt').textContent = n; tic = setInterval(function () { n--; if (n) { $('cnt').textContent = n; return; } clearInterval(tic); tic = 0; $('cnt').hidden = true; if (!st) return; modo === 'foto' ? foto() : video(); }, 800); };
-  function foto() { pinta(vi, cara === 'user', 1.2); cierra(); cv.toBlob(function (b) { hecho(b, 'jpg'); }, 'image/jpeg', .92); }
-  function video() {
+  function foto() { ultima = document.createElement('canvas'); ultima.width = vi.videoWidth; ultima.height = vi.videoHeight; var u = ultima.getContext('2d'); if (cara === 'user') { u.translate(ultima.width, 0); u.scale(-1, 1); } u.drawImage(vi, 0, 0); pinta(ultima, false, 1.2); cierra(); cv.toBlob(function (b) { hecho(b, 'jpg'); }, 'image/jpeg', .92); }
+  function video() { ultima = null;
     var s = cv.captureStream(30), tipo = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0], ch = [], t0 = Date.now(), iv; st.getAudioTracks().forEach(function (a) { s.addTrack(a); });
     grab = new MediaRecorder(s, tipo ? { mimeType: tipo, videoBitsPerSecond: 5e6 } : undefined); grab.ondataavailable = function (e) { if (e.data.size) ch.push(e.data); };
     grab.onstop = function () { clearInterval(iv); $('rec').hidden = true; $('tomar').classList.remove('on'); var tp = (grab.mimeType || 'video/webm').split(';')[0]; grab = null; cierra(); if (ch.length) hecho(new Blob(ch, { type: tp }), /mp4/.test(tp) ? 'mp4' : 'webm'); };
@@ -72,7 +76,7 @@ h1{font-size:46px!important;line-height:1!important}main>p{margin:0 0 12px;font-
   }
   $('comp').onclick = function () { navigator.share({ files: [res] }).catch(function () {}); };
   $('otra').onclick = function () { av(); fase(1); camara(); };
-  function deArchivo() { var f = this.files[0]; this.value = ''; if (!f) return; av(); var u = URL.createObjectURL(f), i = new Image(); i.onload = function () { listo.then(function () { tam(1080); pinta(i, false, 1.2); URL.revokeObjectURL(u); cv.toBlob(function (b) { hecho(b, 'jpg'); }, 'image/jpeg', .92); }); }; i.onerror = function () { av(T('No pudimos leer esa foto. Prueba con otra.', 'We couldn’t read that photo. Try another one.')); }; i.src = u; }
+  function deArchivo() { var f = this.files[0]; this.value = ''; if (!f) return; av(); var u = URL.createObjectURL(f), i = new Image(); i.onload = function () { listo.then(function () { ultima = i; tam(1080); pinta(i, false, 1.2); cv.toBlob(function (b) { hecho(b, 'jpg'); }, 'image/jpeg', .92); }); }; i.onerror = function () { av(T('No pudimos leer esa foto. Prueba con otra.', 'We couldn’t read that photo. Try another one.')); }; i.src = u; }
   $('gal').onclick = function () { $('arch').click(); }; $('arch').onchange = $('cap').onchange = deArchivo; addEventListener('pagehide', cierra);
 })();
 </script>
