@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ilusioninvites.com/i/bautizo-eliette/">
 <meta name="theme-color" content="#F6EDE6">
-<link rel="preload" as="image" href="img/sobre.webp">
-<link rel="preload" as="image" href="img/tarjeta.webp">
+<link rel="preload" as="image" href="img/sobre.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/tarjeta.webp" fetchpriority="low">
 <link rel="preload" as="image" href="img/sello.webp">
 <style>
 /* fonts served from this site (no wait on Google) */
@@ -188,11 +188,11 @@ button { font: inherit; color: inherit; }
 .env .inside { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 4.5%, 50% 27.2%, 0 4.5%); background: linear-gradient(180deg, #E4D5C3, #EFE4D6 70%); box-shadow: inset 0 18px 30px rgba(90, 60, 50, .25); }
 .env .card { position: absolute; left: 8%; top: 9%; width: 84%; aspect-ratio: 9 / 16; background: url(img/tarjeta.webp) center / cover; box-shadow: 0 6px 18px rgba(80, 50, 45, .25); transition: transform 1.25s cubic-bezier(.3, .1, .2, 1); }
 .slide .env .card { transform: translateY(-64%); }
-.env .body { position: absolute; inset: 0; background: url(img/sobre.webp) center / 100% 100%; clip-path: polygon(0 4.5%, 50% 27.2%, 100% 4.5%, 100% 100%, 0 100%); filter: drop-shadow(0 -2px 3px rgba(80, 50, 40, .25)); }
+.env .body { position: absolute; inset: 0; background: url(img/sobre.webp) center / 100% 100%, var(--mini) center / 100% 100%; clip-path: polygon(0 4.5%, 50% 27.2%, 100% 4.5%, 100% 100%, 0 100%); filter: drop-shadow(0 -2px 3px rgba(80, 50, 40, .25)); }
 .env .flap { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 0; transition: transform 1.15s cubic-bezier(.5, .02, .25, 1); z-index: 4; }
 .open .env .flap { transform: rotateX(-172deg); }
 .flap .f, .flap .b { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 4.5%, 50% 27.2%, 0 4.5%); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.flap .f { background: url(img/sobre.webp) center / 100% 100%; }
+.flap .f { background: url(img/sobre.webp) center / 100% 100%, var(--mini) center / 100% 100%; }
 .flap .b { background: linear-gradient(0deg, #F3EADD, #E8DCCB); transform: rotateX(180deg); }
 /* soft moving light across the relief */
 .env .glint { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(circle at var(--lx, 30%) var(--ly, 30%), rgba(255, 252, 245, .32), transparent 34%); mix-blend-mode: soft-light; transition: opacity .5s; }
@@ -318,9 +318,18 @@ footer img { width: 84px; margin: 0 auto 12px; filter: drop-shadow(0 6px 8px rgb
 footer .fn { font: 400 40px var(--f-script); color: var(--rose-d); }
 footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 0 0; }
 @media (prefers-reduced-motion: reduce) { .env, .flap, .card, .reveal, .card-in > *, .place .obj { transition-duration: .01s !important; } .seal::before { animation: none; } }
+:root { --mini: url(data:image/webp;base64,UklGRlQDAABXRUJQVlA4IEgDAABwFQCdASo8AGsAPtFUpEwoJKOiLbK+eQAaCUAY5Q5pD0zhKV6vfY6NR1oCHTt2ShGZ72yrDIvVSY1AsjcYBhLPSqMdvJchhH0sPV91LL7Qvvb7mRIsmpf3jTqsESYFtb3o76ef2SV8zewIkm6omzIVjglfZsizMJu7hrPIvirwgbk7+OBexmo0Hc+TnXyPjqFd7CVNP6DJozQ7Go9Ej7fjhBym6TYCawm/LchS1z6wLEQu4AAA/vcTAS/KzoQlP983KBD6QcNI6DICpPZGUmLfYKrY9PVmzKgXZQ3bYd9oZbvZQZcB7uF0bhLDEPcZM7otAr8n1Rd7CdcXiJ9itTRW3q3zbZlusLRHX/ydBqACW/9dD7HWuAJHADea4K4NP34t7VummrNZGnLJKJcjkjQDM1os9a5RLt1iHXjMQHo22thGghb/2YI2G4XBWPL4NCMMd4gDXdxmSCzQcLiRjfptDWzQHbKePpFXUOUmCXyAQCJ6NWYHIPGU8A3CmKg7spYaFmdLPGLkwdylonB5TOLfa5nVgVSuoY40OIg/jOGbWb3O+r/CHqhDZwdupEgdjduRmbfi0l9M55ynF+leXFAUc6dxYQUO9+MsRsn1TYHeGPr4BOsf4iIZLBYEZvCiBdseY2LI/6GMjTwwRf4jJyp8heA/MI1qDv2j4e3stxJLP3cXlih6tPyo0JQ7uVJt1SQw5mKFFELZYZlPjg1Chv5ugCBXT+kK5G2f2lykjoo5M2ntWKMuB0pzJv+bhr/bGmxht6xSPAfZCdxCeO1FwNCtV9vxFMkpmKpHLveW2odl8AXqml71ZmArJNBUJ2OOWC0KRBMYAbWOPLCwP4nL0Z68BnEsopKH7Ti4NqdQHYeyWyW0iDSBYhRo3OCeFK1XApzWC2kZhYTKDacXMcZVHHn0HrIyxdd7N4xxh8QVRDi6dh8h9mHJ8fUUnaWd1iVTOKP6/Gv9xPblMToZKcuQ4Wzpc7KBpSP/zRmpYdumVoXYT8Crx/dUGFrwKN3rmaAv5CzDkJju1zL+iaBLe80jW3Txw9xTMlsvo50hYfEWEud/L0jOxAOTrG4dGeK3XYFNmjQaRzLv3YiLErItVLPrYY0aYUtF28WAAAA=); } /* tiny blurred envelope shown while the real one downloads */
+html.hold main, html.hold main *, html.hold main *::before, html.hold main *::after { background-image: none !important; }
 </style>
 <script>document.documentElement.classList.add('locked'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
 
+<script>
+// slow connections: the envelope downloads first; the pictures inside wait until it is up (or the guest taps, or 6 s)
+(function () { var R = document.documentElement; R.classList.add('hold'); var done = false;
+  function go() { if (done) return; done = true; R.classList.remove('hold'); }
+  var im = new Image(); im.onload = im.onerror = function () { setTimeout(go, 400); }; im.src = 'img/sobre.webp';
+  setTimeout(go, 6000); document.addEventListener('pointerdown', go, true); document.addEventListener('click', go, true); })();
+</script>
 <section class="intro" id="intro" aria-label="Invitación sellada">
   <div class="env" id="env">
     <div class="inside"></div>
@@ -347,7 +356,7 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
   </section>
 
   <section class="bless">
-    <img class="rosary" id="rosary" src="img/rosario.webp" alt="">
+    <img loading="lazy" decoding="async" class="rosary" id="rosary" src="img/rosario.webp" alt="">
     <div class="kicker reveal">BAJO SU MANTO</div>
     <h2 class="reveal">Bendición</h2>
     <div class="arch reveal"><img src="img/virgen.webp" alt="La Virgen María con una bebé en brazos" loading="lazy"><div class="halo"></div></div>
@@ -363,7 +372,7 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
 
     <div class="places">
       <div class="place reveal">
-        <img class="obj" src="img/capilla.webp" alt="">
+        <img loading="lazy" decoding="async" class="obj" src="img/capilla.webp" alt="">
         <h3>Misa</h3>
         <div class="what">CEREMONIA RELIGIOSA</div>
         <p>Parroquia San Juan Bosco<br>Colonia La Albarrada</p>
@@ -371,7 +380,7 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
         <a class="btn glit" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Parroquia%20San%20Juan%20Bosco%20Colonia%20La%20Albarrada">Cómo llegar</a>
       </div>
       <div class="place reveal">
-        <img class="obj" src="img/kiosco.webp" alt="">
+        <img loading="lazy" decoding="async" class="obj" src="img/kiosco.webp" alt="">
         <h3>Recepción</h3>
         <div class="what">CELEBRAMOS EN</div>
         <p>Terraza Medina<br>Avenida Oyamel 872<br>Colonia Prados del Sur</p>
@@ -402,7 +411,7 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
       <a class="btn wa" id="waBtn" target="_blank" rel="noopener" hidden>Avisar por WhatsApp</a>
     </form>
     <div class="printer" id="printer">
-      <img class="machine" src="img/maquina.webp" alt="">
+      <img loading="lazy" decoding="async" class="machine" src="img/maquina.webp" alt="">
       <div class="feed" id="feed">
         <div class="ticket" id="ticket">
           <div class="t-in">
@@ -420,7 +429,7 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
   </section>
 
   <footer>
-    <img src="img/sello.webp" alt="">
+    <img loading="lazy" decoding="async" src="img/sello.webp" alt="">
     <div class="fn">Eliette Alejandra</div>
     <p>Te espero con mucho cariño.</p>
   </footer>
@@ -549,26 +558,42 @@ footer p { font: 500 italic 18px var(--f-head); color: var(--soft); margin: 6px 
   var going = 'si';
   document.querySelectorAll('#yn button').forEach(function (b) { b.addEventListener('click', function () { going = b.dataset.v; document.querySelectorAll('#yn button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $('rp').disabled = going === 'no'; }); });
   if (q.get('para')) $('rn').value = q.get('para').slice(0, 60);
+  // weak signal: up to 3 tries of 25 s each; the same rid on every try, so the list never counts one answer twice
+  var RID = {};
+  function enviar(b) {
+    var key = JSON.stringify(b), n = 0; if (!RID[key]) RID[key] = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).slice(0, 20);
+    var body = JSON.stringify(Object.assign({ rid: RID[key] }, b));
+    function go() {
+      n++;
+      var t, late = new Promise(function (_, no) { t = setTimeout(function () { no(0); }, 25000); });
+      return Promise.race([fetch(API, { method: 'POST', credentials: 'omit', body: body }).then(function (r) { return r.json(); }), late])
+        .then(function (d) { clearTimeout(t); if (!d.ok) throw 0; delete RID[key]; return d; }, function (e) { clearTimeout(t); throw e; })
+        .catch(function (e) { if (n >= 3) throw e; return new Promise(function (r) { setTimeout(r, n * 1500); }).then(go); });
+    }
+    return go();
+  }
   $('rsvp').addEventListener('submit', function () {
     var name = $('rn').value.trim(); if (!name) { $('rn').focus(); return; }
-    var seats = +$('rp').value;
-    if (going === 'si') {
-      $('pWho').textContent = name; $('pSeats').textContent = seats + (seats === 1 ? ' lugar' : ' lugares');
-      $('pNo').textContent = 'Nº ' + String(100 + Math.floor(Math.random() * 900)).padStart(4, '0');
-      $('printer').classList.add('on'); printPass();
-      setTimeout(function () { $('printer').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 400);
-    }
-    // save the answer to the family's live list (ilusioninvites.com/lista/)
-    var btn = this.querySelector('.btn'); btn.disabled = true;
-    fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ rsvp: 1, evento: EVENTO, codigo: '', invitado: name, asiste: going, personas: going === 'si' ? seats : 0 }) })
-      .then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) throw 0; showSent(going === 'si' ? '¡Listo! Tu confirmación quedó guardada.' : 'Gracias por avisarnos, ' + name.split(' ')[0] + '. Te vamos a extrañar.'); })
+    var seats = +$('rp').value, si = going === 'si';
+    // save the answer to the family's live list (ilusioninvites.com/lista/); the pass prints only after it is really saved
+    var btn = this.querySelector('.btn'), bt = btn.textContent; if (btn.disabled) return; btn.disabled = true; btn.textContent = 'Guardando…'; $('sent').hidden = true;
+    enviar({ rsvp: 1, evento: EVENTO, codigo: '', invitado: name, asiste: going, personas: si ? seats : 0 })
+      .then(function () { showSent(si ? '¡Listo! Tu confirmación quedó guardada.' : 'Gracias por avisarnos, ' + name.split(' ')[0] + '. Te vamos a extrañar.'); gracias(); })
       .catch(function () { showSent('No se pudo guardar. Revisa tu conexión e inténtalo otra vez.'); })
-      .then(function () { btn.disabled = false; });
-    if (!CONFIG.whatsapp) return;
-    var msg = going === 'si' ? '¡Hola! Confirmo para el bautizo de Eliette Alejandra: ' + name + ', ' + seats + (seats === 1 ? ' persona.' : ' personas.') : '¡Hola! Soy ' + name + '. Lamentablemente no podré ir al bautizo de Eliette Alejandra.';
-    // a button the guest taps (phones block WhatsApp windows that open by themselves); it appears once the pass has printed
-    var wa = $('waBtn'); wa.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg); wa.hidden = true;
-    setTimeout(function () { wa.hidden = false; }, going === 'si' ? 3200 : 300);
+      .then(function () { btn.disabled = false; btn.textContent = bt; });
+    function gracias() {
+      if (si) {
+        $('pWho').textContent = name; $('pSeats').textContent = seats + (seats === 1 ? ' lugar' : ' lugares');
+        $('pNo').textContent = 'Nº ' + String(100 + Math.floor(Math.random() * 900)).padStart(4, '0');
+        $('printer').classList.add('on'); printPass();
+        setTimeout(function () { $('printer').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 400);
+      }
+      if (!CONFIG.whatsapp) return;
+      var msg = si ? '¡Hola! Confirmo para el bautizo de Eliette Alejandra: ' + name + ', ' + seats + (seats === 1 ? ' persona.' : ' personas.') : '¡Hola! Soy ' + name + '. Lamentablemente no podré ir al bautizo de Eliette Alejandra.';
+      // a button the guest taps (phones block WhatsApp windows that open by themselves); it appears once the pass has printed
+      var wa = $('waBtn'); wa.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg); wa.hidden = true;
+      setTimeout(function () { wa.hidden = false; }, si ? 3200 : 300);
+    }
   });
   function showSent(t) { var e = $('sent'); e.textContent = t; e.hidden = false; }
   function printPass() {

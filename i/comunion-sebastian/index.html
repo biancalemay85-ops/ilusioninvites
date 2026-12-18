@@ -15,9 +15,9 @@
 <meta property="og:url" content="https://ilusioninvites.com/i/comunion-sebastian/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/sello.webp">
-<link rel="preload" as="image" href="img/sobre.webp">
+<link rel="preload" as="image" href="img/sobre.webp" fetchpriority="high">
 <link rel="preload" as="image" href="img/sello.webp">
-<link rel="preload" as="image" href="img/tarjeta.webp">
+<link rel="preload" as="image" href="img/tarjeta.webp" fetchpriority="low">
 <style>
 /* fonts served from this site (no wait on Google) */
 @font-face {
@@ -205,12 +205,12 @@ button { font: inherit; color: inherit; }
 @keyframes rays { to { rotate: 360deg; } }
 .env .card { position: absolute; left: 15%; top: 6%; width: 70%; aspect-ratio: 9 / 16; background: url(img/tarjeta.webp) center / cover; box-shadow: 0 6px 18px rgba(50, 60, 80, .25); transition: transform 1.5s cubic-bezier(.3, .1, .2, 1); z-index: 2; }
 .slide .env .card { transform: translateY(-62%); }
-.env .body { position: absolute; inset: 0; z-index: 3; background: url(img/sobre.webp) center / 100% 100%; clip-path: polygon(0 0, var(--fx) 0, 50% var(--fy), calc(100% - var(--fx)) 0, 100% 0, 100% 100%, 0 100%); filter: drop-shadow(0 -2px 3px rgba(60, 60, 70, .25)); }
+.env .body { position: absolute; inset: 0; z-index: 3; background: url(img/sobre.webp) center / 100% 100%, var(--mini) center / 100% 100%; clip-path: polygon(0 0, var(--fx) 0, 50% var(--fy), calc(100% - var(--fx)) 0, 100% 0, 100% 100%, 0 100%); filter: drop-shadow(0 -2px 3px rgba(60, 60, 70, .25)); }
 .env .flap { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 0; transition: transform 1.2s cubic-bezier(.5, .02, .25, 1); z-index: 4; }
 .open .env .flap { transform: rotateX(-174deg); }
 .slide .env .flap { z-index: 0; }
 .flap .f, .flap .b { position: absolute; inset: 0; clip-path: polygon(var(--fx) 0, calc(100% - var(--fx)) 0, 50% var(--fy)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.flap .f { background: url(img/sobre.webp) center / 100% 100%; }
+.flap .f { background: url(img/sobre.webp) center / 100% 100%, var(--mini) center / 100% 100%; }
 .flap .b { background: linear-gradient(0deg, #F1ECE3, #E3DCD0); transform: rotateX(180deg); }
 .env .glint { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(circle at var(--lx, 30%) var(--ly, 30%), rgba(255, 252, 240, .34), transparent 34%); mix-blend-mode: soft-light; transition: opacity .5s; }
 .open .env .glint { opacity: 0; }
@@ -414,9 +414,18 @@ html.revealed .music.on { opacity: 1; pointer-events: auto; }
 .music[aria-pressed="true"]::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid rgba(194, 148, 82, .6); animation: ring 2.4s ease-out infinite; }
 @keyframes ring { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .env, .flap, .card, .reveal, .card-in > *, .party .cake, .keep .flip { transition-duration: .01s !important; } .seal::before, .env .light, .still .beam, .name { animation: none; } }
+:root { --mini: url(data:image/webp;base64,UklGRmABAABXRUJQVlA4IFQBAAAwCwCdASo8AFcAPtFeqk6oJSQppXgMATAaCWUAzjgRviirBiGN+uoZVFrjTKR65qg89Yea6y73u+R+ULJhmvV1PRG8dK+7vHEWk952I7WZkZ7kgZzNKuqxUs9uaySO0G4IIAD+64+ZlMVvWfFmgY63lsBSfN95Mo3YESQL8ixNQNwVM7e9K8cd8QKke+XO8pKH4RRHFJGB8bebQNeNy2wbuxw12tYpacWttcnhn+MIus7c0GFIV+bl6G/Hdusj/bhHVFJADV089iWpREwS8DmB2w1z2ObnvJq98lrPTE8eHUxw0z4x5DhwA+QroGJrKpdCb8Vjt2//chDTOLrzZtfkenLUOfn8xwe7IgViNLdW4E1ke4oaScB4iVJ1+szaI+52mrIrXAoiAjQJQIaUZcLf+FnE8cXUO7Nu8LiRhaQYcTJTc3foXU7JaB53RVyaek9xIQAA); } /* tiny blurred envelope shown while the real one downloads */
+html.hold main, html.hold main *, html.hold main *::before, html.hold main *::after { background-image: none !important; }
 </style>
 <script>document.documentElement.classList.add('locked'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
 
+<script>
+// slow connections: the envelope downloads first; the pictures inside wait until it is up (or the guest taps, or 6 s)
+(function () { var R = document.documentElement; R.classList.add('hold'); var done = false;
+  function go() { if (done) return; done = true; R.classList.remove('hold'); }
+  var im = new Image(); im.onload = im.onerror = function () { setTimeout(go, 400); }; im.src = 'img/sobre.webp';
+  setTimeout(go, 6000); document.addEventListener('pointerdown', go, true); document.addEventListener('click', go, true); })();
+</script>
 <section class="intro" id="intro" aria-label="Invitación sellada">
   <div class="env" id="env">
     <div class="inside"></div>
@@ -431,7 +440,7 @@ html.revealed .music.on { opacity: 1; pointer-events: auto; }
   <div class="hint" id="hint">TOCA EL SELLO</div>
 </section>
 <canvas id="motes" aria-hidden="true"></canvas>
-<audio id="song" preload="auto" loop></audio>
+<audio id="song" preload="none" loop></audio>
 <button class="music" id="music" type="button" aria-pressed="true" aria-label="Música"><svg class="on1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5V6.2l10-2.2v11.3"/><circle cx="6.5" cy="17.5" r="2.6"/><circle cx="16.5" cy="15.3" r="2.6"/><path d="M9 6.2l10-2.2v2.6L9 8.8z"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 17V7l10-2v9"/><circle cx="6.5" cy="17.5" r="2.4" fill="currentColor" stroke="none"/><path d="M3 3l18 18"/></svg></button>
 
 <main id="main">
@@ -449,7 +458,7 @@ html.revealed .music.on { opacity: 1; pointer-events: auto; }
   <section class="portrait">
     <div class="kicker reveal">CON TODO MI CORAZÓN</div>
     <h2 class="reveal">Mi Primera Comunión</h2>
-    <div class="arch reveal glit"><div class="ph"><img src="img/foto.webp" alt="Sebastian el día de su Primera Comunión"></div><img class="fr" src="img/marco-arco.webp" alt=""><img class="sprig l" src="img/ramita-hojas-doradas.webp" alt=""><img class="sprig" src="img/ramita-hojas-doradas.webp" alt=""></div>
+    <div class="arch reveal glit"><div class="ph"><img loading="lazy" decoding="async" src="img/foto.webp" alt="Sebastian el día de su Primera Comunión"></div><img loading="lazy" decoding="async" class="fr" src="img/marco-arco.webp" alt=""><img loading="lazy" decoding="async" class="sprig l" src="img/ramita-hojas-doradas.webp" alt=""><img loading="lazy" decoding="async" class="sprig" src="img/ramita-hojas-doradas.webp" alt=""></div>
   </section>
 
   <section class="bread">
@@ -508,7 +517,7 @@ html.revealed .music.on { opacity: 1; pointer-events: auto; }
     <div class="kicker reveal">EL DÍA</div>
     <h2 class="reveal">Programa</h2>
     <div class="beads reveal" id="beads">
-      <div class="strand"><img src="img/rosario.webp" alt="" id="rosImg"></div>
+      <div class="strand"><img loading="lazy" decoding="async" src="img/rosario.webp" alt="" id="rosImg"></div>
       <div class="halo" id="halo"></div>
       <div class="ev l" data-i="0"><b>12:00</b><span>Santa Misa</span><em>Viernes 18 de diciembre</em></div>
       <div class="ev r" data-i="1"><b>2:00</b><span>Recepción</span><em>Sábado 19 · comida en jardín</em></div>
@@ -530,10 +539,10 @@ html.revealed .music.on { opacity: 1; pointer-events: auto; }
     <p class="lead reveal">Confirma tu asistencia y enciende conmigo la vela de mi Primera Comunión.</p>
     <div class="altar" id="altar">
       <div class="candle" id="candle">
-        <img src="img/cirio-apagado.webp" alt="Vela de Primera Comunión con cáliz dorado y moño azul">
-        <img class="lit" src="img/cirio-luz.webp" alt="">
+        <img loading="lazy" decoding="async" src="img/cirio-apagado.webp" alt="Vela de Primera Comunión con cáliz dorado y moño azul">
+        <img loading="lazy" decoding="async" class="lit" src="img/cirio-luz.webp" alt="">
         <div class="aura"></div>
-        <img class="flame" id="flame" src="img/llama.webp" alt="">
+        <img loading="lazy" decoding="async" class="flame" id="flame" src="img/llama.webp" alt="">
       </div>
       <div class="wickhint" id="wickhint">TU CONFIRMACIÓN LA ENCIENDE</div>
     </div>
@@ -551,14 +560,14 @@ html.revealed .music.on { opacity: 1; pointer-events: auto; }
     <p class="sent" id="sent" hidden></p>
     <div class="keep" id="keep">
       <div class="flip">
-        <div class="face"><img src="img/estampita.webp" alt="Recordatorio de Primera Comunión"><div class="txt"><small>RECUERDO DE MI PRIMERA COMUNIÓN</small><div class="g" id="kName"></div><p id="kMsg">Gracias por acompañarme</p><div class="d">SEBASTIAN · 18 · XII · 2026</div></div></div>
+        <div class="face"><img loading="lazy" decoding="async" src="img/estampita.webp" alt="Recordatorio de Primera Comunión"><div class="txt"><small>RECUERDO DE MI PRIMERA COMUNIÓN</small><div class="g" id="kName"></div><p id="kMsg">Gracias por acompañarme</p><div class="d">SEBASTIAN · 18 · XII · 2026</div></div></div>
         <div class="back"></div>
       </div>
     </div>
   </section>
 
   <footer>
-    <img src="img/sello.webp" alt="">
+    <img loading="lazy" decoding="async" src="img/sello.webp" alt="">
     <div class="fn foil">Sebastian</div>
     <p>Te espero con mucho cariño.</p>
     <small class="credit">Música: Preludio en Do mayor, BWV 846 (Bach) · Kimiko Ishizaka, welltemperedclavier.org · CC BY 3.0</small>
@@ -705,16 +714,31 @@ html.revealed .music.on { opacity: 1; pointer-events: auto; }
   var ans = { misa: 'si', fiesta: 'si' };
   document.querySelectorAll('.yn').forEach(function (g) { g.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { ans[g.dataset.p] = b.dataset.v; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $('rp').disabled = ans.misa === 'no' && ans.fiesta === 'no'; }); }); });
   if (q.get('para')) $('rn').value = q.get('para').slice(0, 60);
+  // weak signal: up to 3 tries of 25 s each; the same rid on every try, so the list never counts one answer twice
+  var RID = {};
+  function enviar(b) {
+    var key = JSON.stringify(b), n = 0; if (!RID[key]) RID[key] = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).slice(0, 20);
+    var body = JSON.stringify(Object.assign({ rid: RID[key] }, b));
+    function go() {
+      n++;
+      var t, late = new Promise(function (_, no) { t = setTimeout(function () { no(0); }, 25000); });
+      return Promise.race([fetch(API, { method: 'POST', credentials: 'omit', body: body }).then(function (r) { return r.json(); }), late])
+        .then(function (d) { clearTimeout(t); if (!d.ok) throw 0; return d; }, function (e) { clearTimeout(t); throw e; })
+        .catch(function (e) { if (n >= 3) throw e; return new Promise(function (r) { setTimeout(r, n * 1500); }).then(go); });
+    }
+    return go();
+  }
   $('rsvp').addEventListener('submit', function () {
     var name = $('rn').value.trim(); if (!name) { $('rn').focus(); return; }
     var seats = +$('rp').value, first = name.split(' ')[0], any = ans.misa === 'si' || ans.fiesta === 'si';
     var both = ans.misa === 'si' && ans.fiesta === 'si', which = both ? 'Misa y Recepción' : ans.misa === 'si' ? 'Santa Misa' : 'Recepción';
     // save both answers to the family's live list (one list per day)
-    var btn = this.querySelector('button[type=submit]'); btn.disabled = true;
-    Promise.all(['misa', 'fiesta'].map(function (k) { return fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ rsvp: 1, evento: EVENTOS[k], codigo: '', invitado: name, asiste: ans[k], personas: ans[k] === 'si' ? seats : 0 }) }).then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) throw 0; }); }))
-      .then(function () { var s = $('sent'); s.textContent = any ? '¡Gracias, ' + first + '! Tu vela ya está encendida · ' + which + '.' : 'Gracias, ' + first + '. Tu vela me acompañará esos días.'; s.hidden = false; })
+    var btn = this.querySelector('button[type=submit]'), bt = btn.textContent; if (btn.disabled) return; btn.disabled = true; btn.textContent = 'Guardando…'; $('sent').hidden = true;
+    Promise.all(['misa', 'fiesta'].map(function (k) { return enviar({ rsvp: 1, evento: EVENTOS[k], codigo: '', invitado: name, asiste: ans[k], personas: ans[k] === 'si' ? seats : 0 }); }))
+      .then(function () { var s = $('sent'); s.textContent = any ? '¡Gracias, ' + first + '! Tu vela ya está encendida · ' + which + '.' : 'Gracias, ' + first + '. Tu vela me acompañará esos días.'; s.hidden = false; gracias(); })
       .catch(function () { var s = $('sent'); s.textContent = 'No se pudo guardar tu confirmación. Revisa tu conexión e inténtalo otra vez.'; s.hidden = false; })
-      .then(function () { btn.disabled = false; });
+      .then(function () { btn.disabled = false; btn.textContent = bt; });
+    function gracias() { // only after the answer is really saved
     altar.scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(light, 600);
     $('kName').textContent = name;
@@ -724,6 +748,7 @@ html.revealed .music.on { opacity: 1; pointer-events: auto; }
     var msg = any ? '¡Hola! Confirmo para la Primera Comunión de Sebastian (' + which + '): ' + name + ', ' + seats + (seats === 1 ? ' persona.' : ' personas.') : '¡Hola! Soy ' + name + '. Lamentablemente no podré ir a la Primera Comunión de Sebastian.';
     var wa = $('waBtn'); wa.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg);
     setTimeout(function () { wa.hidden = false; }, 3200);
+    }
   });
 })();
 </script>

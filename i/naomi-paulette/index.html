@@ -540,8 +540,8 @@ h2 { font: 400 clamp(48px, 13vw, 62px)/1.05 var(--f-script); color: #fff; margin
 .exclu { margin-top: 18px; display: flex; flex-direction: column; align-items: center; }
 .exclu .tela { position: relative; width: clamp(120px, 36vw, 150px); aspect-ratio: 1; }
 .exclu .tela img { position: relative; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 14px rgba(5, 10, 25, .5)); }
-.exclu .halo { position: absolute; inset: -38%; border-radius: 50%; background: radial-gradient(closest-side, rgba(244, 247, 252, .55), rgba(226, 234, 245, .22) 55%, transparent 100%); }
-.exclu .brillo { position: absolute; inset: 12%; pointer-events: none; mix-blend-mode: screen;
+.exclu .halo { position: absolute; top: -38%; right: -38%; bottom: -38%; left: -38%; border-radius: 50%; background: radial-gradient(closest-side, rgba(244, 247, 252, .55), rgba(226, 234, 245, .22) 55%, transparent 100%); }
+.exclu .brillo { position: absolute; top: 12%; right: 12%; bottom: 12%; left: 12%; pointer-events: none; mix-blend-mode: screen;
   background: radial-gradient(1.6px 1.6px at 22% 30%, #fff, transparent), radial-gradient(1.2px 1.2px at 64% 22%, #fff, transparent), radial-gradient(1.8px 1.8px at 48% 58%, #fff, transparent),
     radial-gradient(1.2px 1.2px at 76% 64%, #fff, transparent), radial-gradient(1.4px 1.4px at 30% 76%, #fff, transparent), radial-gradient(1px 1px at 58% 84%, #fff, transparent);
   animation: brilloT 2.6s ease-in-out infinite alternate; }
@@ -639,7 +639,7 @@ footer p { font: italic 500 18px var(--f-head); color: #E6EDF6; margin: 6px 0 0;
 </style>
 <script>
 // older iPhones (iOS 13 and before) can't show .webp images: switch every image to its JPG/PNG copy in img/old/
-(function () { var M = {"arco.webp": "arco.jpg", "corona-xv.webp": "corona-xv.png", "cristal-fila-arr.webp": "cristal-fila-arr.png", "flor-abierta.webp": "flor-abierta.png", "flor-cerrada.webp": "flor-cerrada.png", "flores-vestido.webp": "flores-vestido.png", "fondo-sobres.webp": "fondo-sobres.png", "lazo-vestido.webp": "lazo-vestido.png", "mariposa.webp": "mariposa.png", "papel.webp": "papel.png", "puerta.webp": "puerta.jpg", "rollo-bot.webp": "rollo-bot.png", "rollo-top.webp": "rollo-top.png", "seda-cielo.webp": "seda-cielo.png", "seda-pastel.webp": "seda-pastel.png", "seda-perla.webp": "seda-perla.png", "seda-plata.webp": "seda-plata.png", "seda-velo.webp": "seda-velo.jpg", "sello-corona.webp": "sello-corona.png", "sesion-1.webp": "sesion-1.jpg", "sesion-2.webp": "sesion-2.jpg", "sesion-3.webp": "sesion-3.jpg", "sesion-4.webp": "sesion-4.jpg", "sobre-vestido.webp": "sobre-vestido.png", "telon-xv2.webp": "telon-xv2.jpg", "xv-flores2.webp": "xv-flores2.png"}, R = document.documentElement, no = false;
+(function () { var M = {"arco.webp": "arco.jpg", "corona-xv.webp": "corona-xv.png", "cristal-fila-arr.webp": "cristal-fila-arr.png", "flor-abierta.webp": "flor-abierta.png", "flor-cerrada.webp": "flor-cerrada.png", "flores-vestido.webp": "flores-vestido.png", "fondo-sobres.webp": "fondo-sobres.png", "lazo-vestido.webp": "lazo-vestido.png", "mariposa.webp": "mariposa.png", "papel.webp": "papel.png", "puerta.webp": "puerta.jpg", "rollo-bot.webp": "rollo-bot.png", "rollo-top.webp": "rollo-top.png", "seda-cielo.webp": "seda-cielo.png", "seda-pastel.webp": "seda-pastel.png", "seda-perla.webp": "seda-perla.png", "seda-plata.webp": "seda-plata.png", "seda-velo.webp": "seda-velo.jpg", "seda-vestido2.webp": "seda-vestido2.png", "sello-corona.webp": "sello-corona.png", "sesion-1.webp": "sesion-1.jpg", "sesion-2.webp": "sesion-2.jpg", "sesion-3.webp": "sesion-3.jpg", "sesion-4.webp": "sesion-4.jpg", "sobre-vestido.webp": "sobre-vestido.png", "telon-xv2.webp": "telon-xv2.jpg", "xv-flores2.webp": "xv-flores2.png"}, R = document.documentElement, no = false;
   function fix(u) { if (!no || typeof u !== 'string') return u; return u.replace(/img\/([\w-]+\.webp)/g, function (a, f) { return M[f] ? 'img/old/' + M[f] : a; }); }
   var d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
   if (d && d.set) Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, enumerable: d.enumerable, get: d.get, set: function (v) { d.set.call(this, fix(v)); } });
@@ -1280,11 +1280,25 @@ if (!('ResizeObserver' in window)) window.ResizeObserver = function (cb) { this.
     setTimeout(function () { var r = $('flower').getBoundingClientRect(); for (var i = 0; i < 2; i++) setTimeout(function () { burst(r.left + r.width / 2, r.top + r.height * .45, 14, 200); }, i * 350); rainUntil = performance.now() + 1500; }, 2200);
     if (CONFIG.whatsapp) { var msg = ans === 'si' ? '¡Hola! Confirmo para los XV de ' + CONFIG.name + ': ' + name + ', ' + seats + (seats === 1 ? ' persona.' : ' personas.') : '¡Hola! Soy ' + name + '. Lamentablemente no podré ir a los XV de ' + CONFIG.name + '.'; var wa = $('waBtn'); wa.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg); wa.hidden = false; }
   }
+  // weak signal: up to 3 tries of 25 s each; the same rid on every try, so the list never counts one answer twice
+  var RID = {};
+  function enviar(b) {
+    var key = JSON.stringify(b), n = 0; if (!RID[key]) RID[key] = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).slice(0, 20);
+    var body = JSON.stringify(Object.assign({ rid: RID[key] }, b));
+    function go() {
+      n++;
+      var t, late = new Promise(function (_, no) { t = setTimeout(function () { no(0); }, 25000); });
+      return Promise.race([fetch(API, { method: 'POST', credentials: 'omit', body: body }).then(function (r) { return r.json(); }), late])
+        .then(function (d) { clearTimeout(t); if (!d.ok) throw 0; delete RID[key]; return d; }, function (e) { clearTimeout(t); throw e; })
+        .catch(function (e) { if (n >= 3) throw e; return new Promise(function (r) { setTimeout(r, n * 1500); }).then(go); });
+    }
+    return go();
+  }
   $('rsvp').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var name = $('rn').value.trim(); if (!name) { var i = $('rn'); i.classList.remove('bad'); void i.offsetWidth; i.classList.add('bad'); $('need').hidden = false; i.focus(); buzz(30); return; }
     var seats = +$('rp').value, btn = this.querySelector('button[type=submit]'); if (btn.classList.contains('busy')) return; btn.classList.add('busy'); btn.dataset.t = btn.textContent; btn.textContent = 'Guardando…'; $('flower').classList.add('wait'); buzz(10); $('err').hidden = true;
-    var send = TEST ? new Promise(function (r) { setTimeout(r, 900); }) : fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ rsvp: 1, evento: CONFIG.evento, codigo: GUEST ? GCODE : '', invitado: name, asiste: ans, personas: ans === 'si' ? seats : 0 }) }).then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) throw 0; });
+    var send = TEST ? new Promise(function (r) { setTimeout(r, 900); }) : enviar({ rsvp: 1, evento: CONFIG.evento, codigo: GUEST ? GCODE : '', invitado: name, asiste: ans, personas: ans === 'si' ? seats : 0 });
     send.then(function () { bloom(name, seats); })
       .catch(function () { var s = $('err'); s.textContent = 'No se pudo guardar tu confirmación. Revisa tu conexión e inténtalo otra vez.'; s.hidden = false; })
       .then(function () { btn.classList.remove('busy'); btn.textContent = btn.dataset.t; $('flower').classList.remove('wait'); });
