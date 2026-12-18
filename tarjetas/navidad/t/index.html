@@ -100,7 +100,11 @@ section{display:grid;position:relative}
 #fin p{margin:0 auto;max-width:330px;font-size:18px}#fin .firma{font:400 34px/1.2 GV,cursive;color:#F2D9A4;margin-bottom:6px}
 #gratis{margin-bottom:14px!important}#gratis a{color:#FFE7BC;white-space:nowrap;text-underline-offset:4px;display:inline-block;padding:6px}
 #fin .marca{font-size:15px;opacity:.75;margin-top:4px}#fin .marca a{color:inherit}
-#otra{color:#E9D2AE}
+#otra{color:#E9D2AE}#elige a{color:#F0D6AC;display:inline-block;padding:10px;text-underline-offset:4px}
+#tienda{position:fixed;z-index:25;bottom:0;left:50%;width:min(100vw,540px);transform:translateX(-50%);padding:6px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(36,12,6,.94);box-shadow:0 -1px 0 rgba(242,197,107,.55),0 -14px 30px rgba(10,2,0,.45);color:#FFEFD2}
+#tienda .cu{display:flex;align-items:center;justify-content:space-between}#tienda .cu button{width:56px;height:48px;display:flex;align-items:center;justify-content:center;color:#F7D58C}#tienda .cu svg{width:28px;height:28px}#tienda .cu div{text-align:center}#tN{display:block;font:600 20px/1.15 CG,serif}#tP{display:flex;gap:7px;justify-content:center;margin-top:5px}#tP i{width:7px;height:7px;border-radius:50%;background:rgba(255,236,200,.35)}#tP i.s{background:#F2C56B}
+#tienda .ac{display:flex;gap:10px}#tienda .btn{min-height:52px;font-size:18px;padding:8px 12px;white-space:nowrap}#tF{flex:0 0 38%}
+.tienda #pista{bottom:calc(124px + env(safe-area-inset-bottom))}.tienda #fin{padding-bottom:calc(150px + env(safe-area-inset-bottom))}.tienda.conF #s1 .cont{height:calc(100vh - 112px);height:calc(100svh - 112px);min-height:470px;padding-bottom:calc(88px + env(safe-area-inset-bottom))}.tienda #s1{min-height:0}.tienda #grande{z-index:40}
 #impresa{display:none}
 @media (prefers-reduced-motion:reduce){#brillo,#pista button,#s1 .baja svg{animation:none}.sube{transition:none}}
 @media print{@page{size:5in 7in;margin:0}html,body,body.cerrado{height:auto!important;overflow:visible!important}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}#movil,#abrir,#polvo,#grande,#vuelo{display:none!important}
@@ -139,14 +143,17 @@ section{display:grid;position:relative}
     <div class="cont"><h2 class="gv foil sube" data-en="Now it’s your turn">Ahora les toca a ustedes</h2><p data-en="Take a photo or a video with this frame, or a full-screen one for your stories. Send it to us or keep it.">Tómense una foto o un video con este marco, o en pantalla completa para sus historias. Mándennoslo o guárdenlo.</p><canvas id="marcoV" width="648" height="810"></canvas>
       <a class="btn oro" id="irFoto" data-en="Take our photo">Tomarnos la foto</a></div></section>
   <footer id="fin"><p class="firma" id="firma"></p><button type="button" class="link" id="otra" data-en="Open it again">Abrirla otra vez</button>
+    <p id="elige" hidden><a href="../crear/" data-en="Try a free one, without photos">Probar una gratis, sin fotos</a></p>
     <p id="gratis"><span data-en="Want to send a card like this to your family?">¿Quieres mandarle una tarjeta así a tu familia?</span> <a id="tuya" href="../?de=tarjeta-navidad" data-en="Make yours free">Haz la tuya gratis</a></p>
     <p class="marca" id="marca"><span data-en="Made with">Hecha con</span> <a href="https://ilusioninvites.com/?de=tarjeta-navidad">Ilusión Invites</a></p></footer>
 </main>
+<div id="tienda" hidden><div class="cu"><button type="button" id="tA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="tN"></b><span id="tP" aria-hidden="true"></span></div><button type="button" id="tS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="ac"><button type="button" class="btn alt" id="tF"></button><a class="btn oro" id="tQ"></a></div></div><input type="file" id="tI" accept="image/*" hidden>
 <canvas id="polvo"></canvas>
 <div id="grande" hidden><img alt=""></div>
 <div id="impresa"></div>
 
-<script src="../luces.js?v=2"></script><script src="../kit.js?v=2"></script><script src="../marco.js?v=3"></script>
+<script src="../luces.js?v=2"></script><script src="../kit.js?v=3"></script><script src="../marco.js?v=3"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); }, all = function (s) { return [].slice.call(document.querySelectorAll(s)); }, T = KIT.T, quiet = KIT.quiet;
@@ -158,6 +165,7 @@ section{display:grid;position:relative}
     var m = KIT.DIS[q.get('m')] ? q.get('m') : 'cabana';
     card = { dis: m, plus: q.get('libre') ? 0 : 1, d: { cabana: T('Familia Torres', 'The Torres family'), noche: T('Familia Castillo', 'The Castillo family'), posada: T('Familia Ruiz', 'The Ruiz family'), bosque: T('Familia Ortega', 'The Ortega family') }[m], p: { cabana: T('Abuelita Lupe', 'Grandma Lupe'), noche: T('Tía Carmen', 'Aunt Carmen'), posada: T('los primos', 'The cousins'), bosque: T('Daniel y Sofía', 'Daniel & Sofia') }[m], m: { cabana: 0, noche: 2, posada: 0, bosque: 1 }[m], fotos: (q.get('fotos') === '1' ? [1] : [1, 2, 3]).map(function (n) { return '../img/m-' + m + '-' + n + '.webp'; }) };
   }
+  var mia = muestra && card.plus && !q.get('fotos') ? KIT.mia() : {}; if (mia.d) card.d = mia.d; if (mia.foto) { card.fotos = [mia.foto]; card.p = T('mi familia', 'my family'); }
   var id = KIT.DIS[card.dis] ? card.dis : 'cabana', E = KIT.DIS[id], plus = !!card.plus, img = function (n) { return '../img/' + n + '.webp'; };
   if (E.claro) document.body.classList.add('claro');
 
@@ -179,6 +187,17 @@ section{display:grid;position:relative}
   if (!document.body.classList.contains('conF')) { // no photo: greeting and letter share the first picture, so nothing looks empty
     document.querySelector('#s1 .cont').insertBefore(document.querySelector('.carta'), document.querySelector('.baja')); document.querySelector('.baja').remove(); $('s2').remove();
     var tl = document.querySelector('#s3 .f'); tl.classList.remove('tela'); tl.id = 'i2'; var cl = document.createElement('canvas'); cl.className = 'luz'; cl.id = 'l2'; tl.after(cl); document.body.classList.add('sinF');
+  }
+  // our samples are the shop window: slide to the next design, try your photo, or take this one, without going back
+  if (muestra && plus) {
+    var KS = Object.keys(KIT.DIS), ix = KS.indexOf(id), ir = function (k) { location.replace('?m=' + k + '&va=1' + (q.get('yo') ? '&yo=1' : '')); }, pasa = function (d) { ir(KS[(ix + d + KS.length) % KS.length]); };
+    document.body.classList.add('tienda'); $('tienda').hidden = $('elige').hidden = false; $('tN').textContent = E.n[KIT.L === 'en' ? 1 : 0]; $('tP').innerHTML = KS.map(function (k) { return '<i' + (k === id ? ' class="s"' : '') + '></i>'; }).join('');
+    $('tA').setAttribute('aria-label', T('Diseño anterior', 'Previous design')); $('tS').setAttribute('aria-label', T('Diseño siguiente', 'Next design')); $('tA').onclick = function () { pasa(-1); }; $('tS').onclick = function () { pasa(1); };
+    $('tQ').textContent = T('Quiero esta', 'I want this') + ' · ' + KIT.precio(1); $('tQ').href = '../crear/?plan=fotos&m=' + id; $('tF').textContent = mia.foto ? T('Cambiar foto', 'Change photo') : T('Nuestra foto', 'Our photo');
+    $('tF').onclick = function () { $('tI').click(); }; $('tI').onchange = function () { var f = this.files[0]; this.value = ''; if (f) KIT.achica(f).then(function (u) { if (u) { var v = KIT.mia(); v.foto = u; KIT.mia(v); ir(id); } }); };
+    var x0 = null, y0 = 0; addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 && $('grande').hidden ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchend', function (e) { if (x0 === null) return; var c = e.changedTouches[0], dx = c.clientX - x0, dy = c.clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dx) > 2.2 * Math.abs(dy)) pasa(dx < 0 ? 1 : -1); }, { passive: true });
+    addEventListener('load', function () { if (q.get('va')) setTimeout(function () { if (!A.hidden) abrir(); }, 900); setTimeout(function () { [1, KS.length - 1].forEach(function (d) { var v = KS[(ix + d) % KS.length]; [img(KIT.DIS[v].f[0]), img(KIT.DIS[v].f[1]), '../img/m-' + v + '-1.webp'].forEach(function (u) { new Image().src = u; }); }); }, 2500); });
   }
   if (previa && !plus) $('tuya').onclick = function (e) { e.preventDefault(); };
 
