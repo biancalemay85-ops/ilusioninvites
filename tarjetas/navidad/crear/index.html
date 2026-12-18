@@ -88,7 +88,7 @@ textarea{height:130px;resize:none;display:block}.cnt{text-align:right;font-size:
   function link() { return new URL('../t/', location.href).href + '#' + KIT.pack(card); }
   $('listo').onclick = function () {
     if (plus) {
-      $('et').textContent = T('¡Qué bonita quedó!', 'It looks beautiful!'); $('ep').innerHTML = ''; var pr = document.createElement('span'); pr.className = 'precio'; pr.textContent = T('$199 MXN', '$20 CAD'); $('ep').append(pr, document.createElement('br'), T('Escríbenos por WhatsApp, te pedimos las fotos por ahí y te mandamos tu link.', 'Message us on WhatsApp. We’ll ask for your photos there and send you your link.'));
+      $('et').textContent = T('¡Qué bonita quedó!', 'It looks beautiful!'); $('ep').innerHTML = ''; var pr = document.createElement('span'); pr.className = 'precio'; pr.textContent = T('$34 MXN', '$4.99 CAD'); $('ep').append(pr, document.createElement('br'), T('Escríbenos por WhatsApp, te pedimos las fotos por ahí y te mandamos tu link.', 'Message us on WhatsApp. We’ll ask for your photos there and send you your link.'));
       $('wa').textContent = T('Pedirla por WhatsApp', 'Order on WhatsApp'); $('wa').href = 'https://wa.me/16048391163?text=' + encodeURIComponent(T('¡Hola! Quiero la tarjeta de Navidad con fotos.\nDiseño: ', 'Hi! I’d like the Christmas photo card.\nDesign: ') + KIT.DIS[dis].n[KIT.L === 'en' ? 1 : 0] + T('\nPara: ', '\nFor: ') + card.p + T('\nDe: ', '\nFrom: ') + card.d + T('\nMensaje: ', '\nMessage: ') + (typeof card.m === 'number' ? KIT.MSJ[KIT.L][card.m] : card.m));
       $('copiar').hidden = true; $('imp').hidden = false;
     } else {
