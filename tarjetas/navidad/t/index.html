@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#2A120A">
 <link rel="stylesheet" href="../kit.css?v=3">
 <style>
-/* one opening (the envelope), then a page you simply scroll: picture → letter → something to touch → (photos → photo frame) */
+/* one opening (the envelope), then a page you simply scroll: picture → letter → (more photos, only if there are) → something to touch → photo frame */
 body.cerrado{overflow:hidden;height:100vh;height:100dvh}
 html{overflow-x:hidden}#movil{overflow-x:clip;max-width:540px;margin:0 auto;position:relative;background:#1c0d07;box-shadow:0 0 80px rgba(0,0,0,.7)}
 #abrir{position:fixed;z-index:20;top:0;bottom:0;left:50%;width:min(100vw,540px);transform:translateX(-50%);overflow:hidden;background:#1c0d07;cursor:pointer;transition:opacity .8s}
@@ -84,7 +84,7 @@ section{display:grid;position:relative}
 #s3.colgado #o1{order:2}#s3.colgado .pista2{order:3}
 .pista2{font:500 13px/1.5 CZ,serif;letter-spacing:.14em;text-transform:uppercase;margin:0}
 
-#s4 .cont{padding-top:128px}
+#s4 .cont{padding-top:128px}#s4:not([hidden])+#s3 .tela{transform:scaleY(-1)}
 .fotos{width:min(100%,420px);display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;margin-top:18px}
 .fo{background:#FFFDF8;padding:9px 9px 34px;box-shadow:0 16px 30px rgba(10,2,0,.55);border-radius:2px;width:100%;display:block}.fo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .fo.g{grid-column:1/-1}.fo.g img{aspect-ratio:1/1.05;object-position:50% 40%}
@@ -133,11 +133,11 @@ section{display:grid;position:relative}
       <h2 id="c1"></h2><p class="m" id="c2"></p><p class="c" data-en="With love,">Con cariño,</p><p class="d" id="c3"></p></article></div></section>
   <section id="s4" hidden><div class="fondo"><img class="f tela" alt=""></div><img class="tira" src="../img/foquitos.webp" alt="" style="grid-area:1/1">
     <div class="cont"><h2 class="gv foil sube" data-en="Our moments">Nuestros momentos</h2><div class="fotos" id="fotos"></div></div></section>
+  <section id="s3"><div class="fondo"><img class="f tela" alt=""></div>
+    <div class="cont"><h2 class="gv foil sube" id="o1"></h2><button type="button" id="toca"><img id="oi" alt=""><canvas id="og"></canvas></button><p class="pista2" id="o2"></p></div></section>
   <section id="s5" hidden><div class="fondo"><img class="f" id="i5" alt=""><canvas class="luz" id="l5"></canvas></div>
     <div class="cont"><h2 class="gv foil sube" data-en="Now it’s your turn">Ahora les toca a ustedes</h2><p data-en="Take a photo or a video with this frame, or a full-screen one for your stories. Send it to us or keep it.">Tómense una foto o un video con este marco, o en pantalla completa para sus historias. Mándennoslo o guárdenlo.</p><canvas id="marcoV" width="648" height="810"></canvas>
       <a class="btn oro" id="irFoto" data-en="Take our photo">Tomarnos la foto</a></div></section>
-  <section id="s3"><div class="fondo"><img class="f tela" alt=""></div>
-    <div class="cont"><h2 class="gv foil sube" id="o1"></h2><button type="button" id="toca"><img id="oi" alt=""><canvas id="og"></canvas></button><p class="pista2" id="o2"></p></div></section>
   <footer id="fin"><p class="firma" id="firma"></p><button type="button" class="link" id="otra" data-en="Open it again">Abrirla otra vez</button>
     <p id="gratis"><span data-en="Want to send a card like this to your family?">¿Quieres mandarle una tarjeta así a tu familia?</span> <a id="tuya" href="../?de=tarjeta-navidad" data-en="Make yours free">Haz la tuya gratis</a></p>
     <p class="marca" id="marca"><span data-en="Made with">Hecha con</span> <a href="https://ilusioninvites.com/?de=tarjeta-navidad">Ilusión Invites</a></p></footer>
@@ -156,7 +156,7 @@ section{display:grid;position:relative}
   KIT.lang(card ? card.l : KIT.auto()); T = KIT.T;
   if (muestra) {
     var m = KIT.DIS[q.get('m')] ? q.get('m') : 'cabana';
-    card = { dis: m, plus: q.get('libre') ? 0 : 1, d: { cabana: T('Familia Torres', 'The Torres family'), noche: T('Familia Castillo', 'The Castillo family'), posada: T('Familia Ruiz', 'The Ruiz family'), bosque: T('Familia Ortega', 'The Ortega family') }[m], p: { cabana: T('Abuelita Lupe', 'Grandma Lupe'), noche: T('Tía Carmen', 'Aunt Carmen'), posada: T('los primos', 'The cousins'), bosque: T('Daniel y Sofía', 'Daniel & Sofia') }[m], m: { cabana: 0, noche: 2, posada: 0, bosque: 1 }[m], fotos: [1, 2, 3].map(function (n) { return '../img/m-' + m + '-' + n + '.webp'; }) };
+    card = { dis: m, plus: q.get('libre') ? 0 : 1, d: { cabana: T('Familia Torres', 'The Torres family'), noche: T('Familia Castillo', 'The Castillo family'), posada: T('Familia Ruiz', 'The Ruiz family'), bosque: T('Familia Ortega', 'The Ortega family') }[m], p: { cabana: T('Abuelita Lupe', 'Grandma Lupe'), noche: T('Tía Carmen', 'Aunt Carmen'), posada: T('los primos', 'The cousins'), bosque: T('Daniel y Sofía', 'Daniel & Sofia') }[m], m: { cabana: 0, noche: 2, posada: 0, bosque: 1 }[m], fotos: (q.get('fotos') === '1' ? [1] : [1, 2, 3]).map(function (n) { return '../img/m-' + m + '-' + n + '.webp'; }) };
   }
   var id = KIT.DIS[card.dis] ? card.dis : 'cabana', E = KIT.DIS[id], plus = !!card.plus, img = function (n) { return '../img/' + n + '.webp'; };
   if (E.claro) document.body.classList.add('claro');
