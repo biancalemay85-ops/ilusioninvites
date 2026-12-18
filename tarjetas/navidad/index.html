@@ -17,8 +17,6 @@
 .luz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;pointer-events:none}
 #hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(18px + env(safe-area-inset-top)) 16px 44px}
 #hero .pic{position:absolute;inset:0 0 auto;height:100vh;height:100svh}#hero .pic img{width:100%;height:100%;object-fit:cover;display:block}#hero .pic::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(50,14,4,.72),rgba(40,12,4,.3) 45%,#1c0a04)}
-#prueba{width:100%;max-width:440px;margin:0 0 22px;padding:12px 14px 10px;border-radius:18px;background:rgba(45,14,6,.78);box-shadow:inset 0 0 0 1.5px rgba(242,197,107,.75)}#prueba label{display:block;font:600 20px/1.2 CG,serif;margin-bottom:8px}#prueba>div{display:flex;gap:8px}#prueba input{flex:1;min-width:0;height:50px;border:0;border-radius:12px;padding:0 14px;font:600 19px CG,serif;background:#FFFDF8;color:#4A2414}#prueba input::placeholder{color:#8a6a56;font-weight:500}
-#pf{display:flex;align-items:center;justify-content:center;gap:7px;height:50px;border-radius:12px;padding:0 13px;font:600 18px/1 CG,serif;white-space:nowrap;background:linear-gradient(#FBE7B4,#E2B45E 60%,#C9923C);color:#4A2108}#pf svg{width:23px;height:23px}#pf img{width:36px;height:36px;object-fit:cover;border-radius:7px}#hero #priv{font-size:16px;margin:7px 0 0}
 .his{display:grid;gap:26px;justify-items:center}.his img{width:min(78%,320px);border:9px solid #FFFDF8;border-bottom-width:34px;box-shadow:0 24px 46px rgba(0,0,0,.6);rotate:-2deg;aspect-ratio:4/5;object-fit:cover}.his ol{list-style:none;margin:18px auto 0;padding:0;max-width:360px}.his li{font-size:23px;line-height:1.3;padding:10px 0;text-align:center}.his li+li{border-top:1px solid rgba(242,197,107,.35)}
 .pap .cal{margin:12px 0 0;text-align:center;font-size:18px;line-height:1.3}
 #fija{position:fixed;z-index:10;left:0;right:0;bottom:0;padding:26px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(24,8,3,.92) 60%);transform:translateY(110%);visibility:hidden;transition:transform .35s,visibility .35s}#fija.si{transform:none;visibility:visible}#fija .btn{max-width:400px;margin:0 auto}
@@ -29,79 +27,70 @@
 .sec{padding:74px 0;position:relative}.sec h2{font-size:clamp(46px,12vw,64px)}.sec .in{text-align:center;max-width:460px;margin:2px auto 30px;font-size:21px}
 .tela{background:url(img/tela-vino.webp) center/cover}.tela::before{content:'';position:absolute;inset:0;background:rgba(28,8,6,.35)}.tela>*{position:relative}
 .luces{position:absolute!important;top:0;left:50%;width:min(760px,130%);max-width:none;transform:translateX(-50%);pointer-events:none}
-.dos{display:grid;gap:22px;max-width:820px;margin:0 auto}
+.dos{display:grid;gap:22px;max-width:1080px;margin:0 auto}
 .pap{background:linear-gradient(170deg,rgba(255,252,244,.5),rgba(240,220,188,.5)),url(img/lino.webp) center/cover,#FBF0DC;color:#4A2414;border-radius:6px;padding:34px 28px 30px;position:relative;box-shadow:0 26px 50px rgba(10,2,0,.6);display:flex;flex-direction:column}
 .pap::before{content:'';position:absolute;inset:11px;border:1.5px solid #C98F3C;pointer-events:none}.pap h3{font:400 42px/1.1 GV,cursive;color:#8C1F23;margin:0}.pap .pr{font:600 30px/1.1 CG,serif;margin:2px 0 14px}
 .pap ul{list-style:none;margin:0 0 22px;padding:0;flex:1}.pap li{padding:8px 0 8px 32px;position:relative;font-size:20px;line-height:1.3}.pap li svg{position:absolute;left:0;top:10px;width:21px;height:21px;color:#A8782B}
 .pap .pino{position:absolute;left:50%;top:-34px;width:96%;transform:translateX(-50%);filter:drop-shadow(0 8px 7px rgba(40,12,0,.4));pointer-events:none}.pap.fotos{padding-top:70px;margin-top:20px}
 .pap .btn{position:relative}
-.gal{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;width:100%;max-width:1000px}
-.dd{text-align:center}.dd>a:first-child{color:inherit;text-decoration:none;display:block}.dd .btn{min-height:50px;padding:8px 10px;margin-top:8px;font-size:19px}.tel{display:block;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(242,197,107,.75),0 20px 40px rgba(0,0,0,.55);aspect-ratio:9/16;color:inherit;text-decoration:none}.tel img{width:100%;height:100%;object-fit:cover;display:block}.tel::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(40,10,0,.6),transparent 40%,transparent 62%,rgba(28,8,2,.8))}
-.tel b{position:absolute;z-index:1;left:0;right:0;top:4.5%;font:400 clamp(22px,6.9vw,42px)/1 GV,cursive;white-space:nowrap;padding:.2em 0}html[lang=en] .tel b{font-size:clamp(20px,6vw,35px)}.tel i{position:absolute;z-index:1;left:8px;right:8px;top:15.5%;height:9.5%;display:flex;align-items:center;justify-content:center;font:600 clamp(16px,4.4vw,21px)/1.05 CG,serif;text-shadow:0 2px 8px #300c00;overflow:hidden;overflow-wrap:anywhere}.tel i.l{font-size:clamp(13px,3.6vw,18px)}.tel .pf{position:absolute;z-index:1;left:50%;top:27%;width:66%;height:auto;aspect-ratio:4/5;transform:translateX(-50%);border:5px solid #FFFDF8;box-shadow:0 12px 24px rgba(15,3,0,.6);object-position:50% 38%}.tel span{position:absolute;z-index:1;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;padding:9px 18px;border-radius:99px;background:rgba(60,18,8,.85);box-shadow:inset 0 0 0 1px rgba(255,220,160,.6);font:600 17px/1.2 CG,serif}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:840px;margin-top:6px}
+.dd{display:block;text-decoration:none}.dd .btn{min-height:50px;padding:6px 4px;margin-top:10px;font-size:clamp(16px,4.3vw,21px);line-height:1.05}.tel{display:block;position:relative;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(242,197,107,.75),0 20px 40px rgba(0,0,0,.55);aspect-ratio:1/2}.tel img{width:100%;height:100%;object-fit:cover;display:block}.tel::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(40,10,0,.6),transparent 40%,transparent 62%,rgba(28,8,2,.8))}
+.tel b{position:absolute;z-index:1;left:0;right:0;top:7%;font:400 clamp(24px,7.2vw,52px)/.95 GV,cursive;padding:.1em 0}.tel .pf{position:absolute;z-index:1;left:50%;top:36%;width:80%;height:auto;aspect-ratio:4/5;transform:translateX(-50%);border:4px solid #FFFDF8;box-shadow:0 12px 24px rgba(15,3,0,.6);object-position:50% 38%}.tel span{position:absolute;z-index:1;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;padding:9px 18px;border-radius:99px;background:rgba(60,18,8,.85);box-shadow:inset 0 0 0 1px rgba(255,220,160,.6);font:600 17px/1.2 CG,serif}
 .dd h3{font:600 23px/1.15 CG,serif;margin:10px 0 0;text-shadow:0 2px 8px #200800}
 .foto{display:flex;flex-direction:column;align-items:center}.foto .in{margin-bottom:26px}.foto .btn{max-width:360px}
 .par{display:flex;justify-content:center;align-items:flex-end;gap:14px;width:100%;max-width:560px}.par figure{margin:0;text-align:center}.par figure:first-child{flex:1.28}.par figure:last-child{flex:.9}.par canvas{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 22px 44px rgba(0,0,0,.6)}.par figcaption{font:600 18px/1.2 CG,serif;margin-top:12px}
 .fams{display:flex;justify-content:center;gap:12px;margin:22px 0 26px}.fams button{width:66px;height:66px;border-radius:50%;overflow:hidden;padding:0;box-shadow:0 0 0 2px rgba(255,236,200,.5);opacity:.75}.fams button[aria-pressed=true]{box-shadow:0 0 0 4px #F2C56B;opacity:1}.fams img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
 #pie{text-align:center;padding:10px 20px calc(44px + env(safe-area-inset-bottom));font-size:19px}#pie p{margin:10px auto 0;max-width:380px}#pie img{width:54px}#pie a{color:#F0D6AC;display:inline-block;padding:10px 8px;text-underline-offset:4px}#mar{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:#FFEFD2;text-decoration:none;font:600 19px/1 CG,serif;text-shadow:0 2px 8px #300c00}#mar img{width:30px;height:30px;object-fit:contain}#dias{display:block;color:#F7D58C;font-weight:600}
-@media(min-width:760px){.his{grid-template-columns:340px minmax(0,460px);gap:70px;align-items:center;justify-content:center}.his img{width:100%}.dos{grid-template-columns:1fr 1fr;align-items:stretch}.pap,.pap.fotos{margin-top:30px;padding-top:62px}.luces{width:600px}#opciones .w{padding-top:130px!important}.gal{grid-template-columns:repeat(4,1fr)}.tel b{font-size:38px}#hero .pic img,#hero .luz{object-position:50% 62%}}
+@media(min-width:900px){.dos{grid-template-columns:repeat(3,1fr)!important}}@media(min-width:760px){.his{grid-template-columns:340px minmax(0,460px);gap:70px;align-items:center;justify-content:center}.his img{width:100%}.dos{grid-template-columns:1fr 1fr;align-items:stretch}.pap,.pap.fotos{margin-top:30px;padding-top:62px}.luces{width:600px}#opciones .w{padding-top:130px!important}.gal{gap:24px}.tel{aspect-ratio:9/16}.tel .pf{top:35%;width:70%}.tel b{font-size:44px;top:6%}#hero .pic img,#hero .luz{object-position:50% 62%}}
 </style>
 </head>
 <body>
 <header id="hero"><div class="pic"><img src="img/casa.webp" alt=""><canvas class="luz" id="l1"></canvas></div><canvas id="nieve"></canvas>
   <a id="mar" href="https://ilusioninvites.com/?de=tarjetas-navidad"><img src="img/ilusion.webp" alt="">Ilusión Invites</a>
   <div><h1 class="gv foil" data-en="Send a Christmas hug">Manda un abrazo de Navidad</h1><p data-en="A card that opens like a real one, for the people you love, wherever they are.">Una tarjeta que se abre como las de verdad, para los que quieres, estén donde estén.</p></div>
-  <form id="prueba" autocomplete="off"><label for="pn" data-en="See it with your family">Mírala con tu familia</label>
-    <div><input type="text" id="pn" maxlength="40" placeholder="Familia Torres" data-en-ph="The Miller family"><button type="button" id="pf"><img alt="" id="pfi" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><span id="pft"></span></button></div>
-    <p id="priv" data-en="Your photo stays on your phone.">Tu foto no sale de tu teléfono.</p></form><input type="file" id="arch" accept="image/*" hidden>
   <div class="gal" id="gal"></div></header>
 
 <section class="sec" id="historia"><div class="w his"><img src="img/m-cabana-2.webp" alt="" loading="lazy"><div><h2 class="gv foil" data-en="Picture the moment they open it">Imagínate cuando la abran</h2>
-  <ol><li data-en="They see their name on the envelope.">Ven su nombre en el sobre.</li><li data-en="It opens, and there you all are.">Se abre, y ahí están ustedes.</li><li data-en="They read what you wrote to them.">Leen lo que les escribiste.</li><li data-en="And they answer with a photo of their own.">Y te contestan con una foto suya.</li></ol></div></div></section>
+  <ol><li data-en="An envelope arrives, sealed for them.">Les llega un sobre sellado.</li><li data-en="It opens, and there you all are.">Se abre, y ahí están ustedes.</li><li data-en="They read your message.">Leen tu mensaje.</li><li data-en="And they answer with a photo of their own.">Y te contestan con una foto suya.</li></ol></div></div></section>
 
 <section class="sec tela" id="marcos"><div class="w foto"><h2 class="gv foil" data-en="And they can answer you with a photo">Y te contestan con una foto</h2>
   <p class="in" data-en="The photo card comes with a Christmas frame. Your family takes a photo or a video with it and sends it back to you.">La tarjeta con fotos trae un marco de Navidad. Tu familia se toma una foto o un video con él y te lo manda.</p>
   <div class="par"><figure><canvas id="fm" width="648" height="810"></canvas><figcaption data-en="As a photo">Como foto</figcaption></figure><figure><canvas id="fr" width="540" height="960"></canvas><figcaption data-en="For your stories">Para historias</figcaption></figure></div>
-  <div class="fams" id="fams"></div>
-  <a class="btn alt" id="probar" href="foto/?m=cabana" data-en="Try it with my camera">Probarlo con mi cámara</a></div></section>
+  <div class="fams" id="fams"></div></div></section>
 
 <section class="sec" id="opciones"><img class="luces" src="img/foquitos.webp" alt="">
-  <div class="w" style="padding-top:64px"><h2 class="gv foil" data-en="Make yours today">Haz la tuya hoy</h2><p class="in"><span data-en="Add your photo, choose your message and send it however you like.">Pones tu foto, eliges tu mensaje y la mandas como tú quieras.</span> <b id="dias"></b></p>
+  <div class="w" style="padding-top:64px"><h2 class="gv foil" data-en="Make yours today">Haz la tuya hoy</h2><p class="in"><span data-en="Pick your design, send us your photo and share your card however you like.">Elige tu diseño, mándanos tu foto y compártela como tú quieras.</span> <b id="dias"></b></p>
   <div class="dos" id="dos">
-    <article class="pap fotos"><img class="pino" src="img/pino.webp" alt=""><h3 data-en="With your photos">Con tus fotos</h3><div class="pr" data-en="$4.99 CAD">$34 MXN</div><ul data-l="2"></ul><a class="btn oro mia" href="crear/?plan=fotos" data-en="Make mine">Hacer la mía</a><p class="cal" data-en="You see it before you pay. One payment, no subscription.">La ves antes de pagar. Un solo pago, sin suscripción.</p></article>
+    <article class="pap fotos"><img class="pino" src="img/pino.webp" alt=""><h3 data-en="For everyone">Para todos</h3><div class="pr" data-p="0"></div><ul data-l="2"></ul><a class="btn oro" href="crear/?plan=fotos" data-en="I want it">La quiero</a></article>
+    <article class="pap"><h3 data-en="Pack of 5">Paquete de 5</h3><div class="pr" data-p="1"></div><ul data-l="3"></ul><a class="btn oro" href="crear/?plan=fotos&p=5" data-en="I want the pack">Quiero el paquete</a></article>
     <article class="pap"><h3 data-en="Try it free">Pruébala gratis</h3><div class="pr">$0</div><ul data-l="1"></ul><a class="btn" href="crear/" data-en="Make mine free">Hacer la mía gratis</a><a class="link" style="text-align:center;margin-bottom:-12px;position:relative" href="t/?m=cabana&libre=1" data-en="See an example">Ver un ejemplo</a></article>
   </div></div></section>
 
 <footer id="pie"><img src="img/ilusion.webp" alt=""><p><b>Ilusión Invites</b><br><span data-en="We make digital invitations and cards for families.">Hacemos invitaciones y tarjetas digitales para familias.</span></p><p><span data-en="Any questions? Write to us:">¿Tienes dudas? Escríbenos:</span><br><a href="https://wa.me/16048391163" target="_blank" rel="noopener">WhatsApp</a> <a href="https://www.instagram.com/ilusion_invites" target="_blank" rel="noopener">Instagram</a> <a href="https://ilusioninvites.com/?de=tarjetas-navidad" data-en="Our website">Nuestra página</a></p></footer>
 
-<div id="fija"><a class="btn oro mia" href="crear/?plan=fotos"></a></div>
+<div id="fija"><a class="btn oro" href="crear/?plan=fotos"></a></div>
 
-<script src="luces.js?v=2"></script><script src="kit.js?v=3"></script><script src="marco.js?v=3"></script>
+<script src="luces.js?v=2"></script><script src="kit.js?v=4"></script><script src="marco.js?v=3"></script>
 <script>
 (function () {
   KIT.lang(KIT.auto()); var T = KIT.T, $ = function (i) { return document.getElementById(i); }, ok = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
-  var L1 = [T('El sobre con su nombre', 'The envelope with their name'), T('Tu mensaje y tu firma', 'Your message and signature'), T('El diseño de la cabaña, sin fotos', 'The cabin design, without photos')],
-    L2 = [T('La foto de tu familia al abrirla', 'Your family’s photo when it opens'), T('Cuatro diseños y hasta 6 fotos', 'Four designs and up to 6 photos'), T('El marco para que te contesten con su foto', 'The frame so they can answer with a photo'), T('Versión para imprimir', 'A version to print'), T('Se abre en cualquier teléfono, sin bajar nada', 'Opens on any phone, nothing to download')];
-  [L1, L2].forEach(function (l, i) { document.querySelector('[data-l="' + (i + 1) + '"]').innerHTML = l.map(function (t) { return '<li>' + ok + t + '</li>'; }).join(''); });
-  var N = { cabana: T('Familia Torres', 'The Torres family'), noche: T('Familia Castillo', 'The Castillo family'), posada: T('Familia Ruiz', 'The Ruiz family'), bosque: T('Familia Ortega', 'The Ortega family') }, KS = Object.keys(N), va = 0, cual = 'cabana', mia = KIT.mia();
-  $('gal').innerHTML = KS.map(function (k) { return '<div class="dd"><a href="t/?m=' + k + '"><div class="tel"><img src="img/' + k + '-m.webp" alt=""><b class="foil">' + T('Feliz Navidad', 'Merry Christmas') + '</b><i></i><img class="pf" alt=""><span>' + T('Ábrela', 'Open it') + '</span></div><h3>' + KIT.DIS[k].n[KIT.L === 'en' ? 1 : 0] + '</h3></a><a class="btn oro" href="crear/?plan=fotos&m=' + k + '">' + T('Quiero esta', 'I want this one') + '</a></div>'; }).join('');
-  // the photo frame in its two shapes, with a sample family or with theirs
+  var L1 = [T('Tu mensaje y tu firma', 'Your message and signature'), T('El diseño de la cabaña, sin fotos', 'The cabin design, without photos')],
+    L2 = [T('Una tarjeta, y la mandas a todos los que quieras', 'One card, and you send it to everyone you want'), T('Con las fotos de tu familia, hasta 6', 'With your family’s photos, up to 6'), T('El marco para que te contesten con su foto', 'The frame so they can answer with a photo'), T('Se abre en cualquier teléfono, sin bajar nada', 'Opens on any phone, nothing to download')],
+    L3 = [T('Cinco tarjetas, cada una con su nombre en el sobre', 'Five cards, each with their name on the envelope'), T('Para los que quieres sorprender más', 'For the ones you most want to surprise'), T('Con todo lo de la tarjeta para todos', 'With everything in the card for everyone')];
+  document.querySelectorAll('[data-p]').forEach(function (e) { e.textContent = KIT.precio(e.dataset.p === '1'); });
+  [L1, L2, L3].forEach(function (l, i) { document.querySelector('[data-l="' + (i + 1) + '"]').innerHTML = l.map(function (t) { return '<li>' + ok + t + '</li>'; }).join(''); });
+  var N = { cabana: T('Familia Torres', 'The Torres family'), noche: T('Familia Castillo', 'The Castillo family'), posada: T('Familia Ruiz', 'The Ruiz family'), bosque: T('Familia Ortega', 'The Ortega family') }, KS = KIT.VER, va = 0;
+  // all the designs together; each button is the design itself
+  $('gal').innerHTML = KS.map(function (k) { return '<a class="dd" href="t/?m=' + k + '"><div class="tel"><img src="img/' + k + '-m.webp" alt=""><b class="foil">' + T('Feliz Navidad', 'Merry Christmas') + '</b><img class="pf" src="img/s-' + k + '.webp" alt=""></div><span class="btn oro">' + KIT.DIS[k].n[KIT.L === 'en' ? 1 : 0] + '</span></a>'; }).join('');
+  // the photo frame in its two shapes, with each sample family
   function marco(k) {
-    var yo = ++va; cual = k; $('probar').href = 'foto/?m=' + k + (mia.d ? '#' + encodeURIComponent(mia.d) : ''); [].forEach.call($('fams').children, function (b) { b.setAttribute('aria-pressed', b.dataset.k === k); });
-    var i = new Image(), ci = new Promise(function (r) { i.onload = i.onerror = r; }); i.src = mia.foto || 'img/m-' + k + '-1.webp';
-    Promise.all([MARCO.lista(k, 'img/'), ci]).then(function () { if (yo !== va) return; MARCO.crear($('fm'), k, mia.d || N[k])(i, false, 1.2); MARCO.crear($('fr'), k, mia.d || N[k], 'reel')(i, false, 1.2); });
+    var yo = ++va; [].forEach.call($('fams').children, function (b) { b.setAttribute('aria-pressed', b.dataset.k === k); });
+    var i = new Image(), ci = new Promise(function (r) { i.onload = i.onerror = r; }); i.src = 'img/m-' + k + '-1.webp';
+    Promise.all([MARCO.lista(k, 'img/'), ci]).then(function () { if (yo !== va) return; MARCO.crear($('fm'), k, N[k])(i, false, 1.2); MARCO.crear($('fr'), k, N[k], 'reel')(i, false, 1.2); });
   }
-  KS.forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.innerHTML = '<img alt="" loading="lazy">'; b.setAttribute('aria-label', T('Ver el marco de ', 'See the frame for ') + KIT.DIS[k].n[KIT.L === 'en' ? 1 : 0]); b.onclick = function () { marco(k); }; $('fams').appendChild(b); });
-  // their own name and photo on every card, right here
-  function viste() {
-    KS.forEach(function (k, n) { var d = $('gal').children[n], e = d.querySelector('i'); e.textContent = mia.d || N[k]; e.className = e.textContent.length > 18 ? 'l' : ''; d.querySelector('.pf').src = mia.foto || 'img/s-' + k + '.webp'; $('fams').children[n].firstChild.src = 'img/' + (mia.foto ? k + '-m' : 's-' + k) + '.webp'; });
-    $('pfi').hidden = !mia.foto; if (mia.foto) $('pfi').src = mia.foto; $('pf').querySelector('svg').style.display = mia.foto ? 'none' : ''; $('pft').textContent = mia.foto ? T('Cambiar', 'Change') : T('Nuestra foto', 'Our photo');
-  }
-  var mt; function cambia() { KIT.mia(mia); viste(); clearTimeout(mt); mt = setTimeout(function () { if (va) marco(cual); }, 500); }
-  $('pn').value = mia.d || ''; viste(); $('pn').oninput = function () { mia.d = this.value.trim(); cambia(); }; $('prueba').onsubmit = function (e) { e.preventDefault(); $('pn').blur(); };
-  $('pf').onclick = function () { $('arch').click(); }; $('arch').onchange = function () { var f = this.files[0]; this.value = ''; if (f) KIT.achica(f).then(function (u) { if (u) { mia.foto = u; cambia(); } }); };
-  addEventListener('pageshow', function (e) { if (e.persisted) { mia = KIT.mia(); viste(); } });
+  KS.forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.innerHTML = '<img alt="" loading="lazy" src="img/s-' + k + '.webp">'; b.setAttribute('aria-label', T('Ver el marco de ', 'See the frame for ') + N[k]); b.onclick = function () { marco(k); }; $('fams').appendChild(b); });
   var h = new Date(), dd = Math.round((new Date(h.getFullYear(), 11, 25) - new Date(h.getFullYear(), h.getMonth(), h.getDate())) / 864e5); if (dd > 0 && dd < 60) $('dias').textContent = dd === 1 ? T('Mañana es Navidad.', 'Christmas is tomorrow.') : T('Faltan ' + dd + ' días para Navidad.', 'Christmas is ' + dd + ' days away.');
-  $('fija').firstChild.textContent = T('Hacer la mía', 'Make mine') + ' · ' + KIT.precio(1);
+  $('fija').firstChild.textContent = T('La quiero', 'I want it') + ' · ' + KIT.precio();
   var fv = {}, fo = new IntersectionObserver(function (es) { es.forEach(function (e) { fv[e.target.id] = e.isIntersecting; }); $('fija').classList.toggle('si', !fv.hero && !fv.opciones && !fv.pie); }); ['hero', 'opciones', 'pie'].forEach(function (x) { fo.observe($(x)); });
   var ic = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; ic.disconnect(); marco('cabana'); }, { rootMargin: '600px' }); ic.observe($('fm'));
   var nv = KIT.nieve(80), prev = 0, ve = 1; new IntersectionObserver(function (e) { ve = e[0].isIntersecting; }).observe($('hero'));

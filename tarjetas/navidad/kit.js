@@ -12,10 +12,9 @@ var KIT = (function () {
   K.pack = function (o) { return btoa(String.fromCharCode.apply(null, new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
   K.unpack = function (h) { try { var o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); }))); return o && o.p && o.d ? { p: String(o.p).slice(0, 32), d: String(o.d).slice(0, 40), m: typeof o.m === 'number' ? (K.MSJ.es[o.m] ? o.m : 0) : String(o.m || '').slice(0, 220), l: o.l === 'en' ? 'en' : 'es' } : null; } catch (e) { return null; } };
   // the four designs: table, opening picture, picture behind the letter, cloth, what hangs on the letter, what you can touch
-  K.precio = function (n) { return K.L === 'en' ? '$' + (4.99 * n).toFixed(2) + ' CAD' : '$' + 34 * n + ' MXN'; };
-  K.achica = function (f) { return new Promise(function (r) { var u = URL.createObjectURL(f), i = new Image(); i.onload = function () { var k = Math.min(1, 1300 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = i.naturalWidth * k; c.height = i.naturalHeight * k; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); r(c.toDataURL('image/jpeg', .85)); }; i.onerror = function () { r(null); }; i.src = u; }); };
-  // name and photo tried on the first page: stay in this tab only, never sent
-  K.mia = function (v) { try { if (v) sessionStorage.setItem('navidad', JSON.stringify(v)); return JSON.parse(sessionStorage.getItem('navidad')) || {}; } catch (e) { return v || {}; } };
+  K.VER = ['cabana', 'noche', 'posada']; // the three on sale; 'bosque' is kept but hidden (Bianca, 2026-12-18: 3 examples, no more)
+  // one purchase = one general card the family sends to everyone; or a pack of 5, each with its own name
+  K.precio = function (pack) { return K.L === 'en' ? (pack ? '$9.99 CAD' : '$4.99 CAD') : (pack ? '$68 MXN' : '$34 MXN'); };
   K.DIS = {
     cabana: { n: ['La cabaña', 'The cabin'], f: ['mesa', 'casa', 'sala'], tela: 'tela-vino', top: 'pino', obj: 'globo', props: ['acebo', 'roja', 'pina'], cielo: 1 },
     noche: { n: ['Noche de paz', 'Silent night'], f: ['mesa-noche', 'noche-1', 'noche-2'], tela: 'tela-marfil', claro: 1, top: 'foquitos', obj: 'perla', props: ['copo', 'campana', 'perla'] },
