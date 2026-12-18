@@ -275,7 +275,9 @@
   if (cached) fresh.catch(function () {});
   (cached ? Promise.resolve(cached) : fresh).then(function (d) {
     if (!d) return;
-    var link = d.link || ('https://ilusioninvites.com/i/' + ev + '/');
+    var base = d.link || ('https://ilusioninvites.com/i/' + ev + '/');   // files (cover, videos, sign) always come from our site
+    // events whose guests get another address for the same invitation (a copy on Cloudflare Pages: upload it again after every change)
+    var link = { 'xv-azul': 'https://xv-naomi-paulette.pages.dev/' }[ev] || base;
     var titulo = d.titulo || 'Tu evento';
     if (d.paquete) $('paq').textContent = 'Tu paquete ' + d.paquete + ' está listo';
     $('t').textContent = titulo; document.title = titulo + ' · Tu entrega';
@@ -293,7 +295,7 @@
     $('cpInv').addEventListener('click', function () { copy(link, 'Link copiado'); });
     if (navigator.share) $('shInv').addEventListener('click', function () { navigator.share({ title: titulo, text: titulo, url: link }).catch(function () {}); });
     else $('shInv').hidden = true;
-    var cover = $('cover'); cover.onload = function () { cover.hidden = false; }; cover.src = link + 'img/compartir.jpg';
+    var cover = $('cover'); cover.onload = function () { cover.hidden = false; }; cover.src = base + 'img/compartir.jpg';
 
     // 2. one card per guest
     var guests = d.invitados || [];
@@ -305,8 +307,8 @@
     // after the family changes the seats: a short note for the guest (same link, it already shows the new number)
     function aviso(g) {
       var nom = /^(familia|fam\.|los|las|sr\.?|sra\.?)\s/i.test(g.n) ? g.n : String(g.n).split(' ')[0];
-      return '¡Hola, ' + nom + '! 🤍 Actualizamos tu invitación: ahora es para ' + (g.l === 1 ? '1 persona' : g.l + ' personas') + '. Es el mismo link, ' +
-        (st(g) === 'si' ? 'ábrelo y vuelve a confirmar con ' + (g.l === 1 ? 'tu lugar' : 'tus ' + g.l + ' lugares') : 'ábrelo y confírmanos desde ahí') + ':\n' + link + '?i=' + g.c;
+      return '¡Hola, ' + nom + '! 🤍 Actualizamos tu invitación: ahora es para ' + (g.l === 1 ? '1 persona' : g.l + ' personas') + '. ' + (link === base ? 'Es el mismo link, ábrelo' : 'Ábrela aquí') +
+        (st(g) === 'si' ? ' y vuelve a confirmar con ' + (g.l === 1 ? 'tu lugar' : 'tus ' + g.l + ' lugares') : ' y confírmanos desde ahí') + ':\n' + link + '?i=' + g.c;
     }
     function card(g, isNew) {
       var s = st(g), pill = s === 'si' ? 'Confirmó · ' + g.personas : s === 'no' ? 'No va' : 'Sin responder';
@@ -384,24 +386,24 @@
         var h = new Date(d.album.hasta + 'T12:00:00');
         $('albNote').textContent = 'Pueden subir fotos hasta el ' + h.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' }) + '. Todas se guardan para ti.';
       }
-      var sign = link + 'entregables/letrero-qr-5x7.png';
+      var sign = base + 'entregables/letrero-qr-5x7.png';
       exists(sign).then(function (ok) { if (ok) { $('dlSign').href = sign; $('dlSign').hidden = false; } });
       n = 5;
     }
 
     // extras for Gala and Experiencia: the planner app, the photo frame, the printables (from entregables/entrega.json)
-    fetch(link + 'entregables/entrega.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (x) {
+    fetch(base + 'entregables/entrega.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (x) {
       if (!x) return;
       if (x.agenda) { $('verAge').href = x.agenda; $('s-age').hidden = false; $('nAge').hidden = false; }
       if (x.marco) {
         $('verMar').href = x.marco.link; $('s-mar').hidden = false;
         if (window.qrcode) { var qm = qrcode(0, 'M'); qm.addData(x.marco.link); qm.make(); $('qrM').innerHTML = qm.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
-        if (x.marco.tarjeta) { $('dlMar').href = link + 'entregables/' + x.marco.tarjeta; $('dlMar').hidden = false; }
+        if (x.marco.tarjeta) { $('dlMar').href = base + 'entregables/' + x.marco.tarjeta; $('dlMar').hidden = false; }
       }
       if (x.imprimibles && x.imprimibles.length) {
         $('imps').innerHTML = x.imprimibles.map(function (p) {
-          return '<div class="imp">' + (p.img ? '<img src="' + esc(link + 'entregables/' + p.img) + '" alt="">' : '') + '<div><b>' + esc(p.t) + '</b><small>' + esc(p.d || '') + '</small>' +
-            '<a class="btn alt" href="' + esc(link + 'entregables/' + p.pdf) + '" target="_blank" rel="noopener">Descargar PDF</a></div></div>';
+          return '<div class="imp">' + (p.img ? '<img src="' + esc(base + 'entregables/' + p.img) + '" alt="">' : '') + '<div><b>' + esc(p.t) + '</b><small>' + esc(p.d || '') + '</small>' +
+            '<a class="btn alt" href="' + esc(base + 'entregables/' + p.pdf) + '" target="_blank" rel="noopener">Descargar PDF</a></div></div>';
         }).join('');
         $('s-imp').hidden = false; $('nImp').hidden = false;
       }
@@ -409,7 +411,7 @@
     });
 
     // 5. videos (only if they're there)
-    var vv = link + 'entregables/video-invitacion-vertical.mp4', vc = link + 'entregables/video-invitacion-cuadrado.mp4';
+    var vv = base + 'entregables/video-invitacion-vertical.mp4', vc = base + 'entregables/video-invitacion-cuadrado.mp4';
     Promise.all([exists(vv), exists(vc)]).then(function (r) {
       if (r[0]) { $('vv').src = vv + '#t=0.5'; $('dv').href = vv; $('v1').hidden = false; }
       if (r[1]) { $('vc').src = vc + '#t=0.5'; $('dc').href = vc; $('v2').hidden = false; }
