@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tómate una foto de Navidad</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Una foto o un video con marco de Navidad para tu familia.">
+<meta name="theme-color" content="#2A120A">
+<link rel="stylesheet" href="../kit.css?v=2">
+<style>
+/* Christmas photo frame: live camera (photo or 10 s video) or a photo from the gallery. Nothing is uploaded. */
+body{min-height:100vh;background:#1c0d07 center/cover fixed}main{max-width:500px;margin:0 auto;padding:14px 16px calc(26px + env(safe-area-inset-bottom));text-align:center}
+h1{font-size:46px!important;line-height:1!important}main>p{margin:0 0 12px;font-size:19px}
+.esc{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 24px 50px rgba(5,0,0,.7);background:#2a100a;max-width:min(100%,calc(62vh * .8));margin:0 auto}
+.esc canvas,.esc img,.esc #rv{display:block;width:100%;height:auto;aspect-ratio:4/5}.esc img,.esc #rv{position:absolute;inset:0;height:100%}
+#cnt{position:absolute;left:0;right:0;top:34%;font:400 130px/1 GV,cursive;color:#FFF3D2;text-shadow:0 4px 20px #200}
+#rec{position:absolute;left:50%;top:12%;transform:translateX(-50%);background:rgba(140,20,20,.92);padding:5px 16px;border-radius:99px;font:600 18px CG,serif;white-space:nowrap}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bt{position:relative;display:grid;gap:10px;margin:16px auto 0;max-width:420px}
+.modo{display:flex;justify-content:center;gap:6px;background:rgba(0,0,0,.35);border-radius:99px;padding:4px;margin:0 auto;width:max-content}.modo button{min-height:44px;padding:8px 24px;border-radius:99px;font:600 18px CG,serif}.modo button[aria-pressed=true]{background:#FFF3DF;color:#7A1E22}
+.disp{display:flex;align-items:center;justify-content:space-between;max-width:330px;margin:0 auto;width:100%}.disp>button:not(#tomar),.disp>span{width:64px;min-height:44px;font:600 17px/1.1 CG,serif;text-decoration:underline;text-underline-offset:3px}
+#tomar{width:78px;height:78px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #1c0d07,0 0 0 8px #F2C56B,0 10px 24px rgba(0,0,0,.6)}#tomar.v{background:#B53535}#tomar.on{border-radius:20px;transform:scale(.7)}
+.nota{font-size:17px!important;color:#F0D6AC;margin:14px auto 0!important;max-width:380px}#av{color:#FFD9A8}
+</style>
+</head>
+<body>
+<main>
+  <h1 class="gv foil" data-en="A Christmas photo">Una foto de Navidad</h1>
+  <p id="sub" data-en="Get everyone together and smile">Junten a todos y sonrían</p>
+  <div class="esc"><canvas id="cv" width="1080" height="1350"></canvas><img id="ri" alt="" hidden><video id="rv" playsinline controls loop hidden></video><div id="cnt" hidden></div><div id="rec" hidden></div></div>
+  <div class="bt" id="b1"><button type="button" class="btn oro" id="abre" data-en="Open the camera">Abrir la cámara</button><button type="button" class="btn alt" id="gal" data-en="Choose a photo I already have">Elegir una foto que ya tengo</button></div>
+  <div class="bt" id="b2" hidden><div class="modo"><button type="button" id="mf" aria-pressed="true" data-en="Photo">Foto</button><button type="button" id="mv" aria-pressed="false">Video</button></div>
+    <div class="disp"><button type="button" id="sale" data-en="Close">Cerrar</button><button type="button" id="tomar" aria-label="Tomar" data-en-label="Take it"></button><button type="button" id="voltea" data-en="Turn camera">Voltear cámara</button></div></div>
+  <div class="bt" id="b3" hidden><button type="button" class="btn oro" id="comp" data-en="Send it to the family">Mandarla a la familia</button><div class="fila"><a class="btn alt" id="guarda" data-en="Save">Guardar</a><button type="button" class="btn alt" id="otra" data-en="Take another">Tomar otra</button></div></div>
+  <p class="nota" id="av" role="status"></p>
+  <p class="nota" data-en="Your photos and videos stay on your phone. Only you decide who gets them.">Tus fotos y videos se quedan en tu teléfono. Solo tú decides a quién se los mandas.</p>
+</main>
+<video id="vi" playsinline muted hidden></video>
+<input type="file" id="arch" accept="image/*" hidden><input type="file" id="cap" accept="image/*" capture="user" hidden>
+<script src="../kit.js?v=2"></script><script src="../marco.js?v=2"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), id = KIT.DIS[q.get('m')] ? q.get('m') : 'cabana', fam = ''; try { fam = decodeURIComponent(location.hash.slice(1)).slice(0, 40); } catch (e) {}
+  KIT.lang(q.get('l') || KIT.auto()); var T = KIT.T, cv = $('cv'), vi = $('vi'), pinta = null, st = null, cara = 'user', modo = 'foto', grab = null, res = null, url = '', tic = 0, raf = 0;
+  document.body.style.backgroundImage = 'linear-gradient(rgba(28,10,4,.72),rgba(28,10,4,.82)),url(../img/' + KIT.DIS[id].f[1] + '.webp)';
+  var listo = MARCO.lista(id, '../img/').then(function () { tam(1080); pinta(null); });
+  function tam(w) { cv.width = w; cv.height = w * 1.25; pinta = MARCO.crear(cv, id, fam); }
+  function av(t) { $('av').textContent = t || ''; }
+  function fase(n) { $('b1').hidden = n !== 1; $('b2').hidden = n !== 2; $('b3').hidden = n !== 3; $('ri').hidden = $('rv').hidden = true; if (n !== 3) { $('rv').pause(); $('rv').removeAttribute('src'); } }
+  function loop(now) { if (!st) return; raf = requestAnimationFrame(loop); pinta(vi, cara === 'user', now / 1000); }
+  function cierra() { cancelAnimationFrame(raf); if (st) st.getTracks().forEach(function (t) { t.stop(); }); st = null; }
+  function camara() { av(); if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return $('cap').click();
+    cierra(); var v = { facingMode: cara, width: { ideal: 1280 }, height: { ideal: 960 } };
+    return navigator.mediaDevices.getUserMedia({ video: v, audio: modo === 'video' }).catch(function (e) { if (modo === 'video') return navigator.mediaDevices.getUserMedia({ video: v }); throw e; }).then(function (s) { st = s; vi.srcObject = s; vi.muted = true; return vi.play(); }).then(function () { return listo; }).then(function () { tam(modo === 'video' ? 720 : 1080); fase(2); raf = requestAnimationFrame(loop); })
+      .catch(function () { cierra(); fase(1); av(T('No pudimos abrir la cámara. Dale permiso en tu teléfono, o elige una foto que ya tengas.', 'We couldn’t open the camera. Allow it on your phone, or choose a photo you already have.')); }); }
+  $('abre').onclick = camara; $('voltea').onclick = function () { if (grab) return; cara = cara === 'user' ? 'environment' : 'user'; camara(); };
+  $('sale').onclick = function () { if (grab) grab.stop(); cierra(); fase(1); tam(1080); pinta(null); };
+  function pone(m) { if (grab || tic) return; modo = m; $('mf').setAttribute('aria-pressed', m === 'foto'); $('mv').setAttribute('aria-pressed', m === 'video'); $('tomar').classList.toggle('v', m === 'video'); camara(); }
+  $('mf').onclick = function () { pone('foto'); }; $('mv').onclick = function () { pone('video'); }; if (!window.MediaRecorder || !cv.captureStream) $('mv').hidden = true;
+  $('tomar').onclick = function () { if (grab) return grab.stop(); if (tic) return; var n = 3; $('cnt').hidden = false; $('cnt').textContent = n; tic = setInterval(function () { n--; if (n) { $('cnt').textContent = n; return; } clearInterval(tic); tic = 0; $('cnt').hidden = true; if (!st) return; modo === 'foto' ? foto() : video(); }, 800); };
+  function foto() { pinta(vi, cara === 'user', 1.2); cierra(); cv.toBlob(function (b) { hecho(b, 'jpg'); }, 'image/jpeg', .92); }
+  function video() {
+    var s = cv.captureStream(30), tipo = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0], ch = [], t0 = Date.now(), iv; st.getAudioTracks().forEach(function (a) { s.addTrack(a); });
+    grab = new MediaRecorder(s, tipo ? { mimeType: tipo, videoBitsPerSecond: 5e6 } : undefined); grab.ondataavailable = function (e) { if (e.data.size) ch.push(e.data); };
+    grab.onstop = function () { clearInterval(iv); $('rec').hidden = true; $('tomar').classList.remove('on'); var tp = (grab.mimeType || 'video/webm').split(';')[0]; grab = null; cierra(); if (ch.length) hecho(new Blob(ch, { type: tp }), /mp4/.test(tp) ? 'mp4' : 'webm'); };
+    grab.start(500); $('tomar').classList.add('on'); $('rec').hidden = false; function seg() { var q = 10 - Math.floor((Date.now() - t0) / 1000); $('rec').textContent = T('Grabando · ', 'Recording · ') + Math.max(0, q) + ' s'; if (q <= 0 && grab) grab.stop(); } seg(); iv = setInterval(seg, 250);
+  }
+  function hecho(b, ext) {
+    if (!b) return; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b); res = new File([b], 'navidad-2026.' + ext, { type: b.type }); fase(3); av(ext === 'jpg' ? T('En iPhone también puedes dejar presionada la foto para guardarla.', 'On iPhone you can also press and hold the photo to save it.') : '');
+    if (ext === 'jpg') { $('ri').src = url; $('ri').hidden = false; } else { $('rv').src = url; $('rv').hidden = false; $('rv').play().catch(function () {}); }
+    $('guarda').href = url; $('guarda').download = res.name; var ok = false; try { ok = !!(navigator.canShare && navigator.canShare({ files: [res] })); } catch (e) {} $('comp').hidden = !ok;
+  }
+  $('comp').onclick = function () { navigator.share({ files: [res] }).catch(function () {}); };
+  $('otra').onclick = function () { av(); fase(1); camara(); };
+  function deArchivo() { var f = this.files[0]; this.value = ''; if (!f) return; av(); var u = URL.createObjectURL(f), i = new Image(); i.onload = function () { listo.then(function () { tam(1080); pinta(i, false, 1.2); URL.revokeObjectURL(u); cv.toBlob(function (b) { hecho(b, 'jpg'); }, 'image/jpeg', .92); }); }; i.onerror = function () { av(T('No pudimos leer esa foto. Prueba con otra.', 'We couldn’t read that photo. Try another one.')); }; i.src = u; }
+  $('gal').onclick = function () { $('arch').click(); }; $('arch').onchange = $('cap').onchange = deArchivo; addEventListener('pagehide', cierra);
+})();
+</script>
+<script src="/ruta.js" defer></script>
+</body>
+</html>
