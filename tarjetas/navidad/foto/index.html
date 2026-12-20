@@ -39,14 +39,14 @@ h1{font-size:46px!important;line-height:1!important}main>p{margin:0 0 12px;font-
 </main>
 <video id="vi" playsinline muted hidden></video>
 <input type="file" id="arch" accept="image/*" hidden><input type="file" id="cap" accept="image/*" capture="user" hidden>
-<script src="../kit.js?v=4"></script><script src="../marco.js?v=3"></script>
+<script src="../kit.js?v=4"></script><script src="../marco.js?v=4"></script>
 <script>
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), id = KIT.DIS[q.get('m')] ? q.get('m') : 'cabana', fam = ''; try { fam = decodeURIComponent(location.hash.slice(1)).slice(0, 40); } catch (e) {}
+  var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), id = KIT.DIS[q.get('m')] ? q.get('m') : 'cabana';
   KIT.lang(q.get('l') || KIT.auto()); var T = KIT.T, cv = $('cv'), vi = $('vi'), pinta = null, st = null, cara = 'user', modo = 'foto', grab = null, res = null, url = '', forma = q.get('f') === 'reel' ? 'reel' : 'cuadro', ultima = null, tic = 0, raf = 0;
   document.body.style.backgroundImage = 'linear-gradient(rgba(28,10,4,.72),rgba(28,10,4,.82)),url(../img/' + KIT.DIS[id].f[1] + '.webp)';
   var listo = MARCO.lista(id, '../img/').then(function () { tam(1080); pinta(null); });
-  function tam(w) { cv.width = w; cv.height = Math.round(w * (forma === 'reel' ? 16 / 9 : 1.25)); $('esc').classList.toggle('r', forma === 'reel'); [].forEach.call($('forma').children, function (b) { b.setAttribute('aria-pressed', b.dataset.f === forma); }); pinta = MARCO.crear(cv, id, fam, forma); }
+  function tam(w) { cv.width = w; cv.height = Math.round(w * (forma === 'reel' ? 16 / 9 : 1.25)); $('esc').classList.toggle('r', forma === 'reel'); [].forEach.call($('forma').children, function (b) { b.setAttribute('aria-pressed', b.dataset.f === forma); }); pinta = MARCO.crear(cv, id, forma); }
   // switching shape: the live camera keeps running, and a photo already taken is framed again without repeating it
   $('forma').onclick = function (e) { var b = e.target.closest('button'); if (!b || grab || tic || b.dataset.f === forma) return; forma = b.dataset.f; if (!$('b3').hidden && !ultima) { av(); fase(1); } listo.then(function () { tam(st && modo === 'video' ? 720 : 1080); if (st) return; pinta(!$('b3').hidden ? ultima : null, false, 1.2); if (!$('b3').hidden) cv.toBlob(function (x) { hecho(x, 'jpg'); }, 'image/jpeg', .92); }); };
   function av(t) { $('av').textContent = t || ''; }

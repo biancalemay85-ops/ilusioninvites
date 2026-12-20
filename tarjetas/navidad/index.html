@@ -70,7 +70,7 @@
 
 <div id="fija"><a class="btn oro" href="crear/?plan=fotos"></a></div>
 
-<script src="luces.js?v=2"></script><script src="kit.js?v=4"></script><script src="marco.js?v=3"></script>
+<script src="luces.js?v=2"></script><script src="kit.js?v=4"></script><script src="marco.js?v=4"></script>
 <script>
 (function () {
   KIT.lang(KIT.auto()); var T = KIT.T, $ = function (i) { return document.getElementById(i); }, ok = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
@@ -86,7 +86,7 @@
   function marco(k) {
     var yo = ++va; [].forEach.call($('fams').children, function (b) { b.setAttribute('aria-pressed', b.dataset.k === k); });
     var i = new Image(), ci = new Promise(function (r) { i.onload = i.onerror = r; }); i.src = 'img/m-' + k + '-1.webp';
-    Promise.all([MARCO.lista(k, 'img/'), ci]).then(function () { if (yo !== va) return; MARCO.crear($('fm'), k, N[k])(i, false, 1.2); MARCO.crear($('fr'), k, N[k], 'reel')(i, false, 1.2); });
+    Promise.all([MARCO.lista(k, 'img/'), ci]).then(function () { if (yo !== va) return; MARCO.crear($('fm'), k)(i, false, 1.2); MARCO.crear($('fr'), k, 'reel')(i, false, 1.2); });
   }
   KS.forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.innerHTML = '<img alt="" loading="lazy" src="img/s-' + k + '.webp">'; b.setAttribute('aria-label', T('Ver el marco de ', 'See the frame for ') + N[k]); b.onclick = function () { marco(k); }; $('fams').appendChild(b); });
   var h = new Date(), dd = Math.round((new Date(h.getFullYear(), 11, 25) - new Date(h.getFullYear(), h.getMonth(), h.getDate())) / 864e5); if (dd > 0 && dd < 60) $('dias').textContent = dd === 1 ? T('Mañana es Navidad.', 'Christmas is tomorrow.') : T('Faltan ' + dd + ' días para Navidad.', 'Christmas is ' + dd + ' days away.');

@@ -153,7 +153,7 @@ section{display:grid;position:relative}
 <div id="grande" hidden><img alt=""></div>
 <div id="impresa"></div>
 
-<script src="../luces.js?v=2"></script><script src="../kit.js?v=4"></script><script src="../marco.js?v=3"></script>
+<script src="../luces.js?v=2"></script><script src="../kit.js?v=4"></script><script src="../marco.js?v=4"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); }, all = function (s) { return [].slice.call(document.querySelectorAll(s)); }, T = KIT.T, quiet = KIT.quiet;
@@ -175,9 +175,9 @@ section{display:grid;position:relative}
   $('adorno').src = img(E.top); if (E.top !== 'pino') { $('adorno').classList.add('foco'); $('adorno').parentNode.classList.add('f2'); }
   var O = { globo: [T('Agita la esfera', 'Shake the globe'), T('Tócala y deja que nieve', 'Tap it and let it snow')], perla: [T('Un poco de magia', 'A little magic'), T('Toca la esfera', 'Tap the ornament')], pinata: [T('¡Dale, dale, dale!', 'Hit the piñata!'), T('Tócala tres veces', 'Tap it three times')], estrella: [T('Pide un deseo', 'Make a wish'), T('Toca la estrella', 'Tap the star')] }[E.obj];
   $('o1').textContent = O[0]; $('o2').textContent = O[1]; $('toca').setAttribute('aria-label', O[1]); $('oi').src = img(E.obj); if (E.obj !== 'globo') { $('toca').className = 'cuelga'; $('s3').classList.add('colgado'); }
-  function resto() { $('i2').src = img(E.f[2]); all('.tela').forEach(function (e) { e.src = img(E.tela); }); $('i5').src = img(E.f[1]); if (plus) MARCO.lista(id, '../img/').then(function () { var pintar = MARCO.crear($('marcoV'), id, card.d), ej = new Image(); pintar(null); ej.onload = function () { pintar(ej, false, 1.2); }; ej.src = (card.fotos && card.fotos[0]) || img(E.f[1]); }); }
+  function resto() { $('i2').src = img(E.f[2]); all('.tela').forEach(function (e) { e.src = img(E.tela); }); $('i5').src = img(E.f[1]); if (plus) MARCO.lista(id, '../img/').then(function () { var pintar = MARCO.crear($('marcoV'), id), ej = new Image(); pintar(null); ej.onload = function () { pintar(ej, false, 1.2); }; ej.src = (card.fotos && card.fotos[0]) || img(E.f[1]); }); }
   if (plus) {
-    $('gratis').hidden = $('marca').hidden = true; $('s5').hidden = false; $('irFoto').hidden = muestra; $('irFoto').href = '../foto/?m=' + id + '&l=' + KIT.L + '#' + encodeURIComponent(card.d); if (previa) $('irFoto').target = '_blank';
+    $('gratis').hidden = $('marca').hidden = true; $('s5').hidden = false; $('irFoto').hidden = muestra; $('irFoto').href = '../foto/?m=' + id + '&l=' + KIT.L; if (previa) $('irFoto').target = '_blank';
     var F = (card.fotos || []).slice(0, 6), P1 = F.shift(); $('s4').hidden = !F.length;
     if (P1) { document.body.classList.add('conF'); $('fh').hidden = false; $('fad').src = img(E.top); if (E.top !== 'pino') $('fad').classList.add('foco'); $('fp').alt = card.d; $('fp').onload = function () { if (this.naturalWidth > this.naturalHeight * 1.1) this.parentNode.classList.add('h'); }; $('fp').src = P1; document.querySelector('.marcoF').onclick = function () { $('grande').querySelector('img').src = P1; $('grande').hidden = false; }; }
     F.forEach(function (u, i) { var b = document.createElement('button'), im = new Image(); b.type = 'button'; b.className = 'fo sube' + ((F.length % 2 && !i) || F.length === 1 ? ' g' : ''); b.setAttribute('aria-label', T('Ver la foto grande', 'See the photo larger')); im.src = u; im.alt = ''; b.appendChild(im); b.onclick = function () { $('grande').querySelector('img').src = u; $('grande').hidden = false; }; $('fotos').appendChild(b); });
