@@ -105,6 +105,11 @@ section{display:grid;position:relative}
 #tienda .cu{display:flex;align-items:center;justify-content:space-between}#tienda .cu button{width:56px;height:48px;display:flex;align-items:center;justify-content:center;color:#F7D58C}#tienda .cu svg{width:28px;height:28px}#tienda .cu div{text-align:center}#tN{display:block;font:600 20px/1.15 CG,serif}#tP{display:flex;gap:7px;justify-content:center;margin-top:5px}#tP i{width:7px;height:7px;border-radius:50%;background:rgba(255,236,200,.35)}#tP i.s{background:#F2C56B}
 #tienda .ac{display:flex;gap:10px}#tienda .btn{min-height:52px;font-size:18px;padding:8px 12px;white-space:nowrap}#tF{flex:0 0 34%}
 .tienda #pista{bottom:calc(124px + env(safe-area-inset-bottom))}.tienda #fin{padding-bottom:calc(150px + env(safe-area-inset-bottom))}.tienda.conF #s1 .cont{height:calc(100vh - 112px);height:calc(100svh - 112px);min-height:470px;padding-bottom:calc(88px + env(safe-area-inset-bottom))}.tienda #s1{min-height:0}.tienda #grande{z-index:40}
+#s6{position:relative;z-index:3;background:#1c0d07;padding:46px 26px 6px;text-align:center}#s6 .cont{max-width:420px;margin:0 auto;min-height:0!important;height:auto!important;padding:0!important;display:block!important}#s6 p{font-size:19px;margin:14px 0 0}#precio6{font:600 32px/1.2 CG,serif;color:#F7D58C}
+.tres6{list-style:none;margin:18px auto 0;padding:0;counter-reset:p;max-width:330px;text-align:left}.tres6 li{counter-increment:p;display:flex;align-items:center;gap:14px;padding:9px 0;font-size:20px;line-height:1.25}.tres6 li::before{content:counter(p);flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(#FBE7B4,#C9923C);color:#4A2108;font:600 20px/34px CG,serif;text-align:center}
+#llega{position:absolute;z-index:6;left:20px;right:20px;top:calc(26px + env(safe-area-inset-top));margin:0;text-align:center;font:600 25px/1.2 CG,serif;color:#FFF3DF;text-shadow:0 2px 12px #200800,0 0 4px #200800;transition:opacity .4s}.abierto #llega{opacity:0}
+.solo #tienda{display:none}.solo.tienda #pista{bottom:calc(40px + env(safe-area-inset-bottom))}
+#cargando{position:fixed;inset:0;z-index:60;background:#1c0d07;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:30px;text-align:center;font-size:22px}#cargando p{max-width:320px;margin:0}#cargando .btn{max-width:280px}
 #impresa{display:none}
 @media (prefers-reduced-motion:reduce){#brillo,#pista button,#s1 .baja svg{animation:none}.sube{transition:none}}
 @media print{@page{size:5in 7in;margin:0}html,body,body.cerrado{height:auto!important;overflow:visible!important}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}#movil,#abrir,#polvo,#grande,#vuelo{display:none!important}
@@ -124,6 +129,7 @@ section{display:grid;position:relative}
     <div id="solapa"><div class="gira"><img class="a" src="../img/solapa.webp" alt=""><img class="b" src="../img/solapa-dentro.webp" alt=""></div></div>
     <div id="nombre"></div><div id="brillo"></div>
   </div>
+  <p id="llega" hidden data-en="This is how it reaches your family">Así le llega a tu familia</p>
   <div id="pista" class="caps"><button type="button" class="caps" data-en="Open your card">Abre tu tarjeta</button></div>
 </div>
 
@@ -142,6 +148,9 @@ section{display:grid;position:relative}
   <section id="s5" hidden><div class="fondo"><img class="f" id="i5" alt=""><canvas class="luz" id="l5"></canvas></div>
     <div class="cont"><h2 class="gv foil sube" data-en="Now it’s your turn">Ahora les toca a ustedes</h2><p data-en="Take a photo or a video with this frame, or a full-screen one for your stories. Send it to us or keep it.">Tómense una foto o un video con este marco, o en pantalla completa para sus historias. Mándennoslo o guárdenlo.</p><canvas id="marcoV" width="648" height="810"></canvas>
       <a class="btn oro" id="irFoto" data-en="Take our photo">Tomarnos la foto</a></div></section>
+  <section id="s6" hidden><div class="cont"><h2 class="gv foil sube" data-en="Send yours today">Manda la tuya hoy</h2>
+    <ol class="tres6"><li data-en="Pick your design and pay">Eliges tu diseño y pagas</li><li data-en="Add your photos and your message">Pones tus fotos y tu mensaje</li><li data-en="Send it to everyone you want">La mandas a todos los que quieras</li></ol>
+    <p><b id="precio6"></b><br><span data-en="One payment, no subscription.">Un solo pago, sin suscripción.</span></p></div></section>
   <footer id="fin"><p class="firma" id="firma"></p><button type="button" class="link" id="otra" data-en="Open it again">Abrirla otra vez</button>
     <p id="elige" hidden><a href="../crear/" data-en="Try a free one, without photos">Probar una gratis, sin fotos</a></p>
     <p id="gratis"><span data-en="Want to send a card like this to your family?">¿Quieres mandarle una tarjeta así a tu familia?</span> <a id="tuya" href="../?de=tarjeta-navidad" data-en="Make yours free">Haz la tuya gratis</a></p>
@@ -153,13 +162,14 @@ section{display:grid;position:relative}
 <div id="grande" hidden><img alt=""></div>
 <div id="impresa"></div>
 
-<script src="../luces.js?v=2"></script><script src="../kit.js?v=6"></script><script src="../marco.js?v=5"></script>
+<div id="cargando" hidden><p></p><button type="button" class="btn oro" hidden></button></div>
+<script src="../luces.js?v=2"></script><script src="../kit.js?v=7"></script><script src="../marco.js?v=5"></script>
 <script>
-(function () {
+function TARJETA_VA(dada) {
   var $ = function (i) { return document.getElementById(i); }, all = function (s) { return [].slice.call(document.querySelectorAll(s)); }, T = KIT.T, quiet = KIT.quiet;
   // who opens it: a shared link (after #), the maker's preview (inside its page), or one of our samples (?m=)
   var q = new URLSearchParams(location.search), previa = null; try { if (q.get('previa') && parent !== window) previa = parent.TARJETA; } catch (e) {}
-  var card = previa || KIT.unpack(location.hash.slice(1)), muestra = !card;
+  var card = previa || dada || KIT.unpack(location.hash.slice(1)), muestra = !card, B = muestra && PASO.ab === 'b' && !q.get('va');
   KIT.lang(card ? card.l : KIT.auto()); T = KIT.T;
   if (muestra) {
     var m = KIT.VER.indexOf(q.get('m')) >= 0 ? q.get('m') : 'cabana';
@@ -170,7 +180,7 @@ section{display:grid;position:relative}
 
   // fill it in
   $('i0').src = img(E.f[0]); $('i1').src = $('ip').src = img(E.f[1]);
-  $('nombre').textContent = T('Para', 'For') + '\n' + card.p; $('fam').textContent = card.d; if (card.d.length > 18) $('fam').classList.add('l');
+  if (!card.p) card.p = T('ti', 'you'); $('nombre').textContent = T('Para', 'For') + '\n' + card.p; $('fam').textContent = card.d; if (card.d.length > 18) $('fam').classList.add('l');
   $('c1').textContent = T('Para ', 'For ') + card.p; $('c2').textContent = typeof card.m === 'number' ? KIT.MSJ[KIT.L][card.m] : card.m; $('c3').textContent = $('firma').textContent = card.d;
   $('adorno').src = img(E.top); if (E.top !== 'pino') { $('adorno').classList.add('foco'); $('adorno').parentNode.classList.add('f2'); }
   var O = { globo: [T('Agita la esfera', 'Shake the globe'), T('Tócala y deja que nieve', 'Tap it and let it snow')], perla: [T('Un poco de magia', 'A little magic'), T('Toca la esfera', 'Tap the ornament')], pinata: [T('¡Dale, dale, dale!', 'Hit the piñata!'), T('Tócala tres veces', 'Tap it three times')], estrella: [T('Pide un deseo', 'Make a wish'), T('Toca la estrella', 'Tap the star')] }[E.obj];
@@ -190,12 +200,14 @@ section{display:grid;position:relative}
   // our samples are the shop window: slide to the next design, ask, or take this one, without going back
   if (muestra && plus) {
     var KS = KIT.VER, ix = KS.indexOf(id), ir = function (k) { location.replace('?m=' + k + '&va=1' + (q.get('yo') ? '&yo=1' : '')); }, pasa = function (d) { ir(KS[(ix + d + KS.length) % KS.length]); };
-    document.body.classList.add('tienda'); $('tienda').hidden = $('elige').hidden = false; $('tN').textContent = E.n[KIT.L === 'en' ? 1 : 0]; $('tP').innerHTML = KS.map(function (k) { return '<i' + (k === id ? ' class="s"' : '') + '></i>'; }).join('');
+    document.body.classList.add('tienda'); $('tienda').hidden = $('elige').hidden = $('s6').hidden = false; $('precio6').textContent = KIT.precio(); PASO.da('llego');
+    if (B) { document.body.classList.add('solo'); $('llega').hidden = false; } // page B: first only the envelope
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting && A.hidden) { o.disconnect(); PASO.da('final', id); } }, { threshold: .4 }).observe($('s6')); $('tN').textContent = E.n[KIT.L === 'en' ? 1 : 0]; $('tP').innerHTML = KS.map(function (k) { return '<i' + (k === id ? ' class="s"' : '') + '></i>'; }).join('');
     $('tA').setAttribute('aria-label', T('Diseño anterior', 'Previous design')); $('tS').setAttribute('aria-label', T('Diseño siguiente', 'Next design')); $('tA').onclick = function () { pasa(-1); }; $('tS').onclick = function () { pasa(1); };
     $('tQ').textContent = T('Quiero esta', 'I want this') + ' · ' + KIT.precio(); $('tQ').href = '../crear/?plan=fotos&m=' + id; $('tF').textContent = T('Pregunta', 'Question'); $('tF').href = 'https://wa.me/16048391163?text=' + encodeURIComponent(T('¡Hola! Tengo una pregunta sobre la tarjeta de Navidad ', 'Hi! I have a question about the Christmas card ') + E.n[KIT.L === 'en' ? 1 : 0] + '.');
     var x0 = null, y0 = 0; addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 && $('grande').hidden ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
     addEventListener('touchend', function (e) { if (x0 === null) return; var c = e.changedTouches[0], dx = c.clientX - x0, dy = c.clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dx) > 2.2 * Math.abs(dy)) pasa(dx < 0 ? 1 : -1); }, { passive: true });
-    addEventListener('load', function () { if (q.get('va')) setTimeout(function () { if (!A.hidden) abrir(); }, 900); setTimeout(function () { [1, KS.length - 1].forEach(function (d) { var v = KS[(ix + d) % KS.length]; [img(KIT.DIS[v].f[0]), img(KIT.DIS[v].f[1]), '../img/m-' + v + '-1.webp'].forEach(function (u) { new Image().src = u; }); }); }, 2500); });
+    var listo = function () { if (q.get('va')) setTimeout(function () { if (!A.hidden) abrir(); }, 900); setTimeout(function () { [1, KS.length - 1].forEach(function (d) { var v = KS[(ix + d) % KS.length]; [img(KIT.DIS[v].f[0]), img(KIT.DIS[v].f[1]), '../img/m-' + v + '-1.webp'].forEach(function (u) { new Image().src = u; }); }); }, 2500); }; if (document.readyState === 'complete') listo(); else addEventListener('load', listo);
   }
   if (previa && !plus) $('tuya').onclick = function (e) { e.preventDefault(); };
 
@@ -208,7 +220,7 @@ section{display:grid;position:relative}
   var A = $('abrir'), abierta = 0, ts = [];
   function en(ms, f) { ts.push(setTimeout(f, quiet ? Math.min(ms, 50) : ms)); }
   function abrir() {
-    if (abierta) return; abierta = 1; resto(); if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
+    if (abierta) return; abierta = 1; if (muestra && plus) { PASO.da('abrio', id); document.body.classList.remove('solo'); } resto(); if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
     A.classList.add('abierto'); M.style.transform = 'scale(1.1)';
     en(60, function () { A.classList.add('levanta'); }); en(1050, function () { A.classList.add('atras'); }); en(1150, function () { A.classList.add('sale'); });
     en(2500, function () {
@@ -263,8 +275,26 @@ section{display:grid;position:relative}
   // a 5x7 version to print or keep as a PDF
   window.imprimir = function () { var h = $('impresa'); h.innerHTML = '<div class="pp p1"><img alt=""><div></div></div><div class="pp p2"><div class="tres"></div><h2></h2><p></p><p class="d"></p></div>'; h.querySelector('.p1 img').src = img(E.f[1]); h.querySelector('.p1 div').textContent = T('Feliz Navidad', 'Merry Christmas'); if (card.fotos && card.fotos[0]) { var pf = new Image(); pf.className = 'pf'; pf.src = card.fotos[0]; h.querySelector('.p1').appendChild(pf); } (card.fotos || []).slice(1, 4).forEach(function (u) { var i = new Image(); i.src = u; h.querySelector('.tres').appendChild(i); }); h.querySelector('h2').textContent = $('c1').textContent; h.querySelector('.p2 p').textContent = $('c2').textContent; h.querySelector('.p2 .d').textContent = card.d; Promise.all([].map.call(h.querySelectorAll('img'), function (i) { return i.decode().catch(function () {}); })).then(function () { if (!window.__noprint) print(); }); };
   addEventListener('hashchange', function () { location.reload(); });
+}
+(function () {
+  var c = new URLSearchParams(location.search).get('c'), caja = document.getElementById('cargando');
+  function mas(src, f) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = f || null; document.body.appendChild(s); }
+  if (!c) { // our samples count visits; a free card with names in its link is never recorded
+    if (location.hash.length > 1) window.ILU_PRIVADO = 1;
+    return mas('../pasos.js?v=1', function () { TARJETA_VA(null); mas('/ruta.js'); });
+  }
+  // the card of a real family: no counters of any kind
+  function pide(n) {
+    caja.hidden = true; fetch('/api/t/c/' + encodeURIComponent(c), { credentials: 'omit' }).then(function (r) { if (r.status === 404) throw 404; if (!r.ok) throw r.status; return r.json(); }).then(function (j) {
+      j.fotos = j.fotos.map(function (f) { return '/api/t/f/' + f; }); if (j.fotos[0]) new Image().src = j.fotos[0]; TARJETA_VA({ dis: j.dis, plus: 1, p: j.p, d: j.d, m: j.m, l: j.l, fotos: j.fotos });
+    }).catch(function (e) {
+      if (e !== 404 && n < 2) return setTimeout(function () { pide(n + 1); }, 900 * (n + 1)); KIT.lang(KIT.auto());
+      var b = caja.querySelector('button'); caja.hidden = false; caja.querySelector('p').textContent = e === 404 ? KIT.T('Esta tarjeta todavía no está lista, o el enlace llegó incompleto.', 'This card isn’t ready yet, or the link is incomplete.') : KIT.T('La conexión está lenta. Tu tarjeta sigue aquí.', 'The connection is slow. Your card is still here.');
+      b.hidden = e === 404; b.textContent = KIT.T('Intentar otra vez', 'Try again'); b.onclick = function () { pide(0); };
+    });
+  }
+  pide(0);
 })();
 </script>
-<script src="/ruta.js" defer></script>
 </body>
 </html>

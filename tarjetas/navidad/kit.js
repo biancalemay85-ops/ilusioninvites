@@ -1,7 +1,8 @@
 /* shared pieces of the Christmas cards: language, the card inside the link, the four designs, lights and snow */
 var KIT = (function () {
   var D = document, quiet = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function iluAuto() { var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {} if (/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana)$/.test(z)) return 'es'; return /^es/i.test((navigator.languages || [navigator.language])[0] || '') ? 'es' : 'en'; }
+  var zona = ''; try { zona = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {} var MEX = /^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana)$/.test(zona);
+  function iluAuto() { if (MEX) return 'es'; return /^es/i.test((navigator.languages || [navigator.language])[0] || '') ? 'es' : 'en'; }
   var K = { quiet: quiet, L: 'es' };
   K.lang = function (l) { K.L = l === 'en' ? 'en' : 'es'; D.documentElement.lang = K.L; if (K.L === 'en') { D.querySelectorAll('[data-en]').forEach(function (e) { e.textContent = e.dataset.en; }); D.querySelectorAll('[data-en-ph]').forEach(function (e) { e.placeholder = e.dataset.enPh; }); D.querySelectorAll('[data-en-label]').forEach(function (e) { e.setAttribute('aria-label', e.dataset.enLabel); }); } };
   K.auto = function () { return new URLSearchParams(location.search).get('lang') || iluAuto(); };
@@ -14,7 +15,8 @@ var KIT = (function () {
   // the four designs: table, opening picture, picture behind the letter, cloth, what hangs on the letter, what you can touch
   K.VER = ['cabana', 'noche', 'posada']; // the three on sale; 'bosque' is kept but hidden (Bianca, 2026-12-18: 3 examples, no more)
   // one purchase = one general card the family sends to everyone; or a pack of 5, each with its own name
-  K.precio = function (pack) { return K.L === 'en' ? (pack ? '$9.99 CAD' : '$4.99 CAD') : (pack ? '$68 MXN' : '$34 MXN'); };
+  K.moneda = function () { return MEX ? 'mxn' : 'cad'; }; // by where they are, not by language: a Spanish phone in Canada pays in dollars
+  K.precio = function (pack) { return MEX ? (pack ? '$68 MXN' : '$34 MXN') : (pack ? '$9.99 CAD' : '$4.99 CAD'); };
   K.DIS = {
     cabana: { n: ['La cabaña', 'The cabin'], f: ['mesa', 'casa', 'sala'], tela: 'tela-vino', top: 'pino', obj: 'globo', props: ['acebo', 'roja', 'pina'], cielo: 1 },
     noche: { n: ['Noche de paz', 'Silent night'], f: ['mesa-noche', 'noche-1', 'noche-2'], tela: 'tela-marfil', claro: 1, top: 'foquitos', obj: 'perla', props: ['copo', 'campana', 'perla'] },

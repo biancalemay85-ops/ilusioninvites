@@ -8,34 +8,7 @@
 <meta name="description" content="Haz tu tarjeta de Navidad en un minuto y envíala por WhatsApp.">
 <meta name="theme-color" content="#2A120A">
 <link rel="stylesheet" href="../kit.css?v=2">
-<style>
-#crear{min-height:100vh;min-height:100svh;position:relative;padding:20px 18px 60px;display:flex;flex-direction:column;align-items:center}
-#crear .bg{position:fixed;inset:-20px;background:url(../img/sala.webp) 40% 60%/cover;filter:blur(7px) brightness(.5)}
-#crear>*:not(.bg){position:relative;width:100%;max-width:460px}
-#crear .atras{align-self:center;font:600 18px CG,serif;color:#F6DDB6;text-decoration:none;padding:8px 0}
-h1{font:400 clamp(44px,12.5vw,56px)/1.05 GV,cursive;margin:2px 0 4px;text-align:center;padding:.12em 0}
-.sub{text-align:center;margin:0 0 20px;font-size:21px}
-.panel{background:linear-gradient(170deg,#FFFaf0,#F6E7CE);color:#4A2414;border-radius:22px;padding:24px 20px;box-shadow:0 24px 60px rgba(10,2,0,.6),inset 0 0 0 1.5px #fff}
-label,.lab{display:block;font:600 20px CG,serif;margin:0 0 7px}.f{margin-bottom:20px}
-input[type=text],textarea{width:100%;background:#fff;border:1.5px solid #DDBF8E;border-radius:13px;padding:12px 14px;font:600 20px CG,serif;color:#4A2414;outline:none}
-input[type=text]:focus,textarea:focus{border-color:#9E2B2B;box-shadow:0 0 0 3px rgba(158,43,43,.15)}
-::placeholder{color:#8F7459;opacity:1}
-textarea{height:130px;resize:none;display:block}.cnt{text-align:right;font-size:16px;color:#7A5636;margin-top:3px}
-.op{display:block;width:100%;text-align:left;border:1.5px solid #DDBF8E;border-radius:13px;background:#fff;padding:11px 14px;margin-bottom:8px;font:500 18px/1.3 CG,serif;color:#4A2414}
-.op[aria-pressed=true]{border-color:#9E2B2B;background:#FFF3EE;box-shadow:inset 0 0 0 1px #9E2B2B}
-#fcual .op b{font-size:21px}#fnom input+input{margin-top:8px}.dis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dis button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;border-radius:14px;overflow:hidden;background:#fff;border:1.5px solid #DDBF8E;padding:0 0 7px;font:600 16px/1.1 CG,serif}.dis img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;margin-bottom:8px}.dis button[aria-pressed=true]{border-color:#9E2B2B;box-shadow:0 0 0 2px #9E2B2B;background:#FFF3EE}
-.fs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fs>*{aspect-ratio:4/5;border-radius:10px;overflow:hidden;position:relative}.fs img{width:100%;height:100%;object-fit:cover;display:block}
-.fs .mas{border:2px dashed #C98F3C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 17px/1.15 CG,serif;color:#7A1E22;background:rgba(255,255,255,.6);cursor:pointer;text-align:center;margin:0;padding:6px}.mas svg{width:28px;height:28px}
-.lab i{font-weight:500;color:#8a5a3a}.fs .x{position:absolute;right:0;top:0;width:40px;height:40px;display:flex;align-items:flex-start;justify-content:flex-end;padding:5px}.fs .x span{width:26px;height:26px;border-radius:50%;background:rgba(40,10,4,.85);color:#fff;font:600 25px/24px CG,serif;text-align:center}
-.nota{font-size:17px;color:#6B4528;margin:7px 0 0}
-.priv{text-align:center;font-size:17px;margin:16px 0 0;color:#F6DDB6}
-#ver{position:fixed;inset:0;background:#1c0d07;z-index:10;display:flex;flex-direction:column}#ver iframe{flex:1;width:100%;border:0;display:block}
-#barra{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:calc(9px + env(safe-area-inset-top)) 14px 9px;background:#34100A;font-size:17px;text-align:center}
-#barra button{min-height:44px;padding:9px 18px;border-radius:99px;font:600 18px CG,serif;background:#FFF3DF;color:#7A1E22;white-space:nowrap}#barra #listo{background:linear-gradient(#FBE7B4,#E2B45E);color:#4A2108}
-#enviar{position:fixed;inset:0;z-index:30;background:rgba(25,7,2,.72);display:flex;align-items:flex-end;justify-content:center}
-#enviar .panel{width:100%;max-width:480px;border-radius:26px 26px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom));text-align:center}
-#enviar h2{font:400 44px/1.1 GV,cursive;color:#8C1F23;margin:0 0 4px}#enviar p{margin:0 0 16px}#enviar .btn{margin-bottom:10px}#ped{list-style:none;margin:0 0 12px;padding:0;text-align:left}#ped li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #E3C99B;font-size:19px;line-height:1.2}#ped img{width:40px;height:50px;object-fit:cover;border-radius:5px;flex:none}#ped span{flex:1;min-width:0;overflow-wrap:anywhere}#ped button{width:44px;height:44px;font:600 26px/1 CG,serif;color:#7A1E22}#enviar .panel{max-height:94vh;overflow:auto}.precio{font:600 34px/1 CG,serif;color:#8C1F23}
-</style>
+<link rel="stylesheet" href="../hacer.css?v=1">
 </head>
 <body>
 <section id="crear">
@@ -46,25 +19,26 @@ textarea{height:130px;resize:none;display:block}.cnt{text-align:right;font-size:
     <div class="f" id="fdis" hidden><div class="lab" data-en="Choose your design">Elige tu diseño</div><div class="dis" id="dis"></div></div>
     <div class="f" id="fcual" hidden><div class="lab" data-en="Which one do you want?">¿Cuál quieres?</div><button type="button" class="op" data-k="0"></button><button type="button" class="op" data-k="1"></button></div>
     <div class="f" id="fpara"><label for="fp" data-en="Who is it for?">¿Para quién es?</label><input type="text" id="fp" maxlength="32" required placeholder="Abuelita Lupe" data-en-ph="Grandma Rose"></div>
-    <div class="f"><label for="fd" data-en="Who is it from?">¿De parte de quién?</label><input type="text" id="fd" maxlength="40" required placeholder="Familia Torres" data-en-ph="The Miller family"></div>
-    <div class="f" id="fnom" hidden><div class="lab" data-en="Who are the 5 cards for?">¿Para quiénes son las 5 tarjetas?</div></div>
-    <div class="f"><div class="lab" data-en="Choose your message">Elige tu mensaje</div><div id="ops"></div>
+    <div class="f" id="fde"><label for="fd" data-en="Who is it from?">¿De parte de quién?</label><input type="text" id="fd" maxlength="40" required placeholder="Familia Torres" data-en-ph="The Miller family"></div>
+    <div class="f" id="fmsj"><div class="lab" data-en="Choose your message">Elige tu mensaje</div><div id="ops"></div>
       <div id="propio" hidden><textarea id="fm"></textarea><div class="cnt" id="cnt"></div></div></div>
     <button class="btn" id="ir"></button>
+    <p class="mal" id="mal" role="alert" hidden></p><p class="seguro" id="seg" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-en="Secure payment with Stripe. One payment, no subscription.">Pago seguro con Stripe. Un solo pago, sin suscripción.</span></p>
+    <ol class="pasos" id="fpas" hidden><li data-en="Pay for your card">Pagas tu tarjeta</li><li data-en="Add your photos and your message">Pones tus fotos y tu mensaje</li><li data-en="Send it to everyone you want">La mandas a todos los que quieras</li></ol>
   </form>
   <p class="priv" id="priv"></p>
 </section>
 <div id="ver" hidden><div id="barra"><button type="button" id="editar" data-en="Edit">Editar</button><span data-en="This is how they’ll see it">Así la van a ver</span><button type="button" id="listo"></button></div></div>
 <div id="enviar" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="et"><h2 id="et"></h2><ul id="ped" hidden></ul><p id="ep"></p>
   <button type="button" class="btn" id="mas" hidden data-en="Choose how to send it">Elegir cómo mandarla</button><a class="btn wa" id="wa" target="_blank" rel="noopener"></a><a class="btn alt" id="correo" hidden data-en="By email">Por correo</a><button type="button" class="btn alt" id="copiar"></button><button type="button" class="link" id="cerrar" data-en="Back to my card">Volver a mi tarjeta</button></div></div>
-<script src="../kit.js?v=6"></script>
+<script src="../kit.js?v=7"></script><script src="../pasos.js?v=1"></script>
 <script>
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), plus = q.get('plan') === 'fotos', dis = KIT.VER.indexOf(q.get('m')) >= 0 ? q.get('m') : 'cabana', pack = q.get('p') === '5', LARGO = plus ? 450 : 220;
+  var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), plus = q.get('plan') === 'fotos', dis = KIT.VER.indexOf(q.get('m')) >= 0 ? q.get('m') : 'cabana', pack = q.get('p') === '5', LARGO = 220;
   KIT.lang(KIT.auto()); var T = KIT.T, EN = KIT.L === 'en' ? 1 : 0;
   $('t1').textContent = plus ? T('Tu tarjeta con fotos', 'Your photo card') : T('Haz tu tarjeta', 'Make your card');
-  $('t2').textContent = plus ? T('Dinos cómo la quieres.', 'Tell us how you want it.') : T('En un minuto. Es gratis.', 'It takes a minute. It’s free.');
-  $('priv').textContent = plus ? T('Un solo pago, sin suscripción.', 'One payment, no subscription.') : T('No guardamos tus nombres ni tu mensaje: viajan solo dentro de la tarjeta que envías.', 'We don’t save your names or your message: they travel only inside the card you send.');
+  $('t2').textContent = plus ? T('Elige tu diseño. Tus fotos las pones después de pagar.', 'Choose your design. You add your photos after paying.') : T('En un minuto. Es gratis.', 'It takes a minute. It’s free.');
+  $('priv').textContent = plus ? '' : T('No guardamos tus nombres ni tu mensaje: viajan solo dentro de la tarjeta que envías.', 'We don’t save your names or your message: they travel only inside the card you send.');
   $('listo').textContent = T('Enviar', 'Send'); $('ir').textContent = T('Ver mi tarjeta', 'See my card');
   // message
   var sel = 0; $('fm').maxLength = LARGO; $('fm').setAttribute('aria-label', T('Tu mensaje', 'Your message'));
@@ -73,27 +47,31 @@ textarea{height:130px;resize:none;display:block}.cnt{text-align:right;font-size:
   function cuenta() { $('cnt').textContent = $('fm').value.length + ' / ' + LARGO; } pick(0); cuenta(); $('fm').oninput = cuenta;
   // the photo card: design, one for everyone or a pack of 5, names
   if (plus) {
-    $('fdis').hidden = $('fcual').hidden = false; $('fpara').hidden = true; $('fp').required = false;
+    $('fdis').hidden = $('fcual').hidden = $('fpas').hidden = $('seg').hidden = false; $('fpara').hidden = $('fde').hidden = $('fmsj').hidden = true; $('fp').required = $('fd').required = false; PASO.da('quiero', dis); if (q.get('volvi')) { $('mal').hidden = false; $('mal').textContent = T('No se hizo ningún cobro. Puedes intentarlo otra vez.', 'You were not charged. You can try again.'); }
     KIT.VER.forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<img alt="" src="../img/' + k + '-m.webp">'; b.appendChild(document.createTextNode(KIT.DIS[k].n[KIT.L === 'en' ? 1 : 0])); b.setAttribute('aria-pressed', k === dis); b.onclick = function () { dis = k; [].forEach.call($('dis').children, function (x) { x.setAttribute('aria-pressed', x === b); }); }; $('dis').appendChild(b); });
-    var Ej = EN ? ['Grandma Rose', 'Aunt Mary', 'The Smiths', 'Uncle Joe', 'My godmother'] : ['Abuelita Lupe', 'Tía Carmen', 'Los primos', 'Tío Beto', 'Mi madrina'];
-    Ej.forEach(function (x, n) { var i = document.createElement('input'); i.type = 'text'; i.maxLength = 32; i.placeholder = x; i.setAttribute('aria-label', T('Nombre ', 'Name ') + (n + 1)); $('fnom').appendChild(i); });
-    var cs = $('fcual').querySelectorAll('.op'), elige = function (p) { pack = p; [].forEach.call(cs, function (b) { b.setAttribute('aria-pressed', (b.dataset.k === '1') === p); }); $('fnom').hidden = !p; [].forEach.call($('fnom').querySelectorAll('input'), function (i) { i.required = p; }); $('ir').textContent = T('Pedirla', 'Order it') + ' · ' + KIT.precio(p); };
+    var cs = $('fcual').querySelectorAll('.op'), elige = function (p) { pack = p; [].forEach.call(cs, function (b) { b.setAttribute('aria-pressed', (b.dataset.k === '1') === p); }); $('ir').textContent = PAGAR(); };
     [].forEach.call(cs, function (b) { var p = b.dataset.k === '1', h = document.createElement('b'); h.textContent = (p ? T('Paquete de 5', 'Pack of 5') : T('Una para todos', 'One for everyone')) + ' · ' + KIT.precio(p); b.append(h, document.createElement('br'), p ? T('Cinco tarjetas, cada una con su nombre.', 'Five cards, each with their name.') : T('La misma tarjeta para todos los que quieras.', 'The same card for everyone you want.')); b.onclick = function () { elige(p); }; }); elige(pack);
   }
   // preview: the real card, inside a window
   var card = null;
-  $('form').onsubmit = function (e) { e.preventDefault(); var p = $('fp').value.trim(), d = $('fd').value.trim(), m = sel === 3 ? $('fm').value.trim() : sel; if (plus) { if (d && m !== '') pide(d, typeof m === 'number' ? KIT.MSJ[KIT.L][m] : m); return; } if (!p || !d || m === '') return; card = { p: p, d: d, m: m, l: KIT.L }; document.activeElement.blur();
+  $('form').onsubmit = function (e) { e.preventDefault(); var p = $('fp').value.trim(), d = $('fd').value.trim(), m = sel === 3 ? $('fm').value.trim() : sel; if (plus) return paga(); if (!p || !d || m === '') return; card = { p: p, d: d, m: m, l: KIT.L }; document.activeElement.blur();
     window.TARJETA = Object.assign({ dis: 'cabana', plus: false, fotos: [] }, card); var f = document.createElement('iframe'); f.title = T('Tu tarjeta', 'Your card'); f.allow = 'camera; microphone; web-share'; f.src = '../t/?previa=1'; $('ver').appendChild(f); $('ver').hidden = false; document.body.style.overflow = 'hidden'; };
   $('editar').onclick = function () { $('ver').hidden = true; $('ver').querySelector('iframe').remove(); document.body.style.overflow = ''; };
   var COPIA = T('Copiarla para pegarla donde quieras', 'Copy it to paste anywhere');
   function link() { return new URL('../t/', location.href).href + '#' + KIT.pack(card); }
-  // the photo card is ordered here and paid before they ever see it with their own photo
-  function pide(d, m) {
-    var n = pack ? [].map.call($('fnom').querySelectorAll('input'), function (i) { return i.value.trim(); }) : [], li = document.createElement('li'); document.activeElement.blur();
-    $('et').textContent = T('Tu pedido', 'Your order'); $('ped').textContent = ''; $('ped').hidden = false; li.innerHTML = '<img alt=""><span></span>'; li.firstChild.src = '../img/' + dis + '-m.webp'; li.lastChild.textContent = KIT.DIS[dis].n[EN] + ', ' + (pack ? T('paquete de 5: ', 'pack of 5: ') + n.join(', ') : T('una para todos', 'one for everyone')); $('ped').appendChild(li);
-    var pr = document.createElement('span'); pr.className = 'precio'; pr.textContent = KIT.precio(pack); $('ep').textContent = ''; $('ep').append(pr, document.createElement('br'), T('Mándanos tu pedido y tus fotos (hasta 6) por WhatsApp.', 'Send us your order and your photos (up to 6) on WhatsApp.'));
-    $('wa').textContent = T('Mandar mi pedido', 'Send my order'); $('wa').href = 'https://wa.me/16048391163?text=' + encodeURIComponent((pack ? T('¡Hola! Quiero el paquete de 5 tarjetas de Navidad', 'Hi! I’d like the pack of 5 Christmas cards') : T('¡Hola! Quiero la tarjeta de Navidad con fotos', 'Hi! I’d like the Christmas photo card')) + ' (' + KIT.precio(pack) + ').\n' + T('Diseño: ', 'Design: ') + KIT.DIS[dis].n[EN] + (pack ? T('\nPara: ', '\nFor: ') + n.join(', ') : '') + T('\nDe: ', '\nFrom: ') + d + T('\nMensaje: ', '\nMessage: ') + m);
-    $('copiar').hidden = $('mas').hidden = $('correo').hidden = true; $('cerrar').textContent = T('Cambiar algo', 'Change something'); $('enviar').hidden = false;
+  // the photo card is paid first; photos, names and message come after (mi/). The price is set by the server
+  function PAGAR() { return T('Pagar', 'Pay') + ' · ' + KIT.precio(pack); }
+  function paga() {
+    var b = $('ir'); if (b.disabled) return; b.disabled = true; b.textContent = T('Un momento…', 'One moment…'); $('mal').hidden = true; PASO.da('pagar', dis);
+    fetch('/api/t/pedido', { method: 'POST', credentials: 'omit', body: JSON.stringify({ plan: pack ? 'p5' : 'una', m: dis, l: KIT.L, cur: KIT.moneda(), v: PASO.v, ab: PASO.ab, de: PASO.de, yo: PASO.yo }) }).then(function (r) { return r.json(); }).then(function (r) { if (!r.ok) throw r; location.href = r.ir; })
+      .catch(function () { b.disabled = false; b.textContent = PAGAR(); porWa(); });
+  }
+  // if the payment page can't open, the order is never lost: it goes by WhatsApp
+  function porWa() {
+    var li = document.createElement('li'); $('et').textContent = T('No pudimos abrir el pago', 'We couldn’t open the payment'); $('ped').textContent = ''; $('ped').hidden = false; li.innerHTML = '<img alt=""><span></span>'; li.firstChild.src = '../img/' + dis + '-m.webp'; li.lastChild.textContent = KIT.DIS[dis].n[EN] + ', ' + (pack ? T('paquete de 5', 'pack of 5') : T('una para todos', 'one for everyone')) + ' · ' + KIT.precio(pack); $('ped').appendChild(li);
+    $('ep').textContent = T('No se hizo ningún cobro. Inténtalo otra vez, o mándanos tu pedido por WhatsApp.', 'You were not charged. Try again, or send us your order on WhatsApp.');
+    $('wa').textContent = T('Mandar mi pedido', 'Send my order'); $('wa').href = 'https://wa.me/16048391163?text=' + encodeURIComponent((pack ? T('¡Hola! Quiero el paquete de 5 tarjetas de Navidad', 'Hi! I’d like the pack of 5 Christmas cards') : T('¡Hola! Quiero la tarjeta de Navidad con fotos', 'Hi! I’d like the Christmas photo card')) + ' (' + KIT.precio(pack) + ').\n' + T('Diseño: ', 'Design: ') + KIT.DIS[dis].n[EN]);
+    $('copiar').hidden = $('mas').hidden = $('correo').hidden = true; $('cerrar').textContent = T('Intentar otra vez', 'Try again'); $('enviar').hidden = false;
   }
   $('listo').onclick = function () {
       var u = link(), t = T('¡Hola, ' + card.p + '! 🎄 Te mandé una tarjeta de Navidad. Ábrela aquí:', 'Hi ' + card.p + '! 🎄 I sent you a Christmas card. Open it here:');
@@ -102,6 +80,7 @@ textarea{height:130px;resize:none;display:block}.cnt{text-align:right;font-size:
     $('enviar').hidden = false; };
   $('copiar').onclick = function () { var b = this, o = COPIA; navigator.clipboard.writeText(link()).then(function () { b.textContent = T('¡Copiada! Ya la puedes pegar', 'Copied! Now paste it anywhere'); }, function () { prompt(o, link()); }); setTimeout(function () { b.textContent = o; }, 2200); };
   $('cerrar').onclick = function () { $('enviar').hidden = true; };
+  addEventListener('pageshow', function (e) { if (e.persisted && plus) { $('ir').disabled = false; $('ir').textContent = PAGAR(); } });
 })();
 </script>
 <script src="/ruta.js" defer></script>

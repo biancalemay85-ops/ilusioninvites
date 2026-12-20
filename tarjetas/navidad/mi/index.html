@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu tarjeta de Navidad · Ilusión Invites</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2A120A">
+<link rel="stylesheet" href="../kit.css?v=2"><link rel="stylesheet" href="../hacer.css?v=1">
+<style>
+/* after paying: photos, names, message → the finished card and its links. Private page: nothing here is recorded */
+.fs button.f1{width:100%;height:100%;display:block}.fs .n1{position:absolute;left:0;right:0;bottom:0;background:rgba(122,30,34,.9);color:#FFF3DF;font:600 15px/1.2 CG,serif;padding:4px 2px;text-align:center}
+.fs .sube::after{content:'';position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:4px solid rgba(255,255,255,.5);border-top-color:#fff;animation:gira 1s linear infinite}.fs .sube img{filter:brightness(.6)}@keyframes gira{to{transform:rotate(1turn)}}
+.li{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;padding:12px 0;border-bottom:1px solid #E3C99B;text-align:left}.li b{font-size:20px;overflow-wrap:anywhere}.li .btn{width:auto;min-height:46px;padding:8px 20px;font-size:18px}.li .link{grid-column:1/-1;text-align:left;padding:4px 0 2px;color:#7A1E22;font-size:17px}
+#env .guarda{background:#FFF3EE;border-radius:12px;padding:12px 14px;margin:16px 0 4px;font-size:17px;text-align:left;line-height:1.3}#env .guarda button{padding:8px 0 0;color:#7A1E22}
+#espera{text-align:center;margin-top:24vh}#espera p{font-size:22px}#espera .btn{margin-top:18px}
+#fnom input+input{margin-top:8px}@media (prefers-reduced-motion:reduce){.fs .sube::after{animation-duration:3s}}
+</style>
+</head>
+<body>
+<section id="crear">
+  <div class="bg"></div>
+  <div id="espera"><h1 class="foil" id="e1" data-en="One moment">Un momento</h1><p id="e2"></p><a class="btn oro" id="e3" hidden></a><a class="link" id="e4" href="https://wa.me/16048391163" target="_blank" rel="noopener" hidden data-en="Write to us on WhatsApp">Escríbenos por WhatsApp</a></div>
+  <div id="todo" hidden>
+  <h1 class="foil" id="t1"></h1><p class="sub" id="t2"></p>
+  <form class="panel" id="form" autocomplete="off" novalidate>
+    <div class="f" id="ffo"><div class="lab"><span data-en="Your photos">Tus fotos</span> <i data-en="(1 is enough, up to 6)">(con 1 basta, hasta 6)</i></div><div class="fs" id="fs"></div><p class="nota" data-en="The first one goes on the cover. Tap another to make it the cover.">La primera va en la portada. Toca otra para ponerla de portada.</p></div>
+    <div class="f"><label for="fd" data-en="Who is it from?">¿De parte de quién?</label><input type="text" id="fd" maxlength="40" placeholder="Familia Torres" data-en-ph="The Miller family"></div>
+    <div class="f" id="fnom" hidden><div class="lab" data-en="Who are the 5 cards for?">¿Para quiénes son las 5 tarjetas?</div></div>
+    <div class="f"><div class="lab" data-en="Choose your message">Elige tu mensaje</div><div id="ops"></div><div id="propio" hidden><textarea id="fm" maxlength="450"></textarea><div class="cnt" id="cnt"></div></div></div>
+    <div class="f"><div class="lab" data-en="Your design">Tu diseño</div><div class="dis" id="dis"></div></div>
+    <button class="btn" id="ir" data-en="See my card">Ver mi tarjeta</button><p class="mal" id="mal" role="alert" hidden></p>
+  </form>
+  <p class="priv" data-en="Only people with your link can see your card.">Solo quien tenga tu enlace puede ver tu tarjeta.</p></div>
+</section>
+<input type="file" id="arch" accept="image/*" multiple hidden>
+<div id="ver" hidden><div id="barra"><button type="button" id="editar" data-en="Edit">Editar</button><span data-en="This is how they’ll see it">Así la van a ver</span><button type="button" id="listo" data-en="Send">Enviar</button></div></div>
+<div id="enviar" hidden><div class="panel" id="env" role="dialog" aria-modal="true" aria-labelledby="et"><h2 id="et" data-en="Your card is ready">Tu tarjeta está lista</h2><p id="ep"></p><div id="lis"></div>
+  <div class="guarda"><span data-en="Want to change something later? Open this page again with your private link. Don’t share that one.">¿Quieres cambiar algo después? Vuelve a esta página con tu enlace privado. Ese no lo compartas.</span><br><button type="button" class="link" id="priv2"></button></div>
+  <button type="button" class="link" id="cerrar" data-en="Back to my card">Volver a mi tarjeta</button></div></div>
+<script src="../kit.js?v=7"></script><script src="../pasos.js?v=1"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, k = location.hash.slice(1).replace(/[^a-z0-9]/g, ''), R = null, F = [], dis = 'cabana', sel = 0, T = KIT.T;
+  // the private key leaves the address bar right away and stays only in this browser
+  try { if (k) localStorage.setItem('ilu-mi', k); else k = localStorage.getItem('ilu-mi') || ''; } catch (e) {} if (location.hash) history.replaceState(null, '', location.pathname);
+  function pon(a, x) { for (var i in x) a[i] = x[i]; return a; }
+  function api(a, d) { return fetch('/api/t/' + a, { method: 'POST', credentials: 'omit', body: JSON.stringify(pon({ k: k }, d || {})) }).then(function (r) { return r.json().then(function (j) { j.st = r.status; return j; }); }); }
+  KIT.lang(KIT.auto()); $('e2').textContent = T('Estamos confirmando tu pago.', 'We’re confirming your payment.');
+  function aviso(h, p, b, u) { $('espera').hidden = false; $('todo').hidden = true; $('e1').textContent = h; $('e2').textContent = p; $('e3').hidden = !b; $('e3').textContent = b || ''; if (u) $('e3').href = u; $('e4').hidden = false; }
+  var n = 0;
+  function pide() {
+    if (!k) return aviso(T('Aquí harás tu tarjeta', 'You’ll make your card here'), T('Abre el enlace que te mandamos por correo, o elige una tarjeta.', 'Open the link we emailed you, or choose a card.'), T('Ver las tarjetas', 'See the cards'), '../');
+    api('mi').then(function (r) {
+      if (r.st === 404) return aviso(T('No encontramos tu pedido', 'We can’t find your order'), T('Revisa que el enlace esté completo.', 'Check that the link is complete.'), T('Ver las tarjetas', 'See the cards'), '../');
+      if (!r.ok) throw r; if (r.pagado) return abre(r);
+      if (n++ < 12) return setTimeout(pide, n < 4 ? 1500 : 4000); // some banks take a few seconds
+      aviso(T('Tu pago sigue en camino', 'Your payment is on its way'), T('Todavía no nos llega la confirmación. Te mandamos un correo en cuanto llegue; no pagues otra vez.', 'We don’t have the confirmation yet. We’ll email you as soon as it arrives; please don’t pay again.'), T('Revisar otra vez', 'Check again'), location.pathname);
+    }).catch(function () { if (n++ < 6) return setTimeout(pide, 2500); aviso(T('No hay conexión', 'No connection'), T('Tu pedido está guardado. Inténtalo otra vez.', 'Your order is saved. Please try again.'), T('Intentar otra vez', 'Try again'), location.pathname); });
+  }
+  function abre(r) {
+    R = r; KIT.lang(r.l); document.title = T('Tu tarjeta de Navidad', 'Your Christmas card'); $('espera').hidden = true; $('todo').hidden = false;
+    $('t1').textContent = r.listo ? T('Tu tarjeta', 'Your card') : T('¡Gracias!', 'Thank you!'); $('t2').textContent = r.listo ? T('Cambia lo que quieras. El enlace que ya mandaste sigue siendo el mismo.', 'Change anything you like. The link you already sent stays the same.') : T('Tu pago está listo. Ahora haz tu tarjeta.', 'Your payment is done. Now make your card.');
+    try { if (!r.listo && !localStorage.getItem('ilu-compra-' + r.ref)) { localStorage.setItem('ilu-compra-' + r.ref, 1); PASO.meta('Purchase', { value: r.monto / 100, currency: r.moneda.toUpperCase() }, r.ref); } } catch (e) {}
+    dis = r.dis; KIT.VER.forEach(function (d) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<img alt="" src="../img/' + d + '-m.webp">'; b.appendChild(document.createTextNode(KIT.DIS[d].n[KIT.L === 'en' ? 1 : 0])); b.setAttribute('aria-pressed', d === dis); b.onclick = function () { dis = d; [].forEach.call($('dis').children, function (x) { x.setAttribute('aria-pressed', x === b); }); }; $('dis').appendChild(b); });
+    var bo = {}; try { bo = JSON.parse(localStorage.getItem('ilu-borrador') || '{}'); if (bo.ref !== r.ref || r.listo) bo = {}; } catch (e) {}
+    if (r.plan === 'p5') { $('fnom').hidden = false; (KIT.L === 'en' ? ['Grandma Rose', 'Aunt Mary', 'The Smiths', 'Uncle Joe', 'My godmother'] : ['Abuelita Lupe', 'Tía Carmen', 'Los primos', 'Tío Beto', 'Mi madrina']).forEach(function (x, i) { var c = document.createElement('input'); c.type = 'text'; c.maxLength = 32; c.placeholder = x; c.value = (bo.nombres || [])[i] || r.cartas[i].nombre; c.setAttribute('aria-label', T('Nombre ', 'Name ') + (i + 1)); $('fnom').appendChild(c); }); }
+    $('fd').value = bo.familia || r.familia; $('fm').setAttribute('aria-label', T('Tu mensaje', 'Your message'));
+    KIT.MSJ[KIT.L].concat([T('Escribir mi propio mensaje', 'Write my own message')]).forEach(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'op'; b.textContent = t; b.onclick = function () { pick(i); if (i === 3) $('fm').focus(); }; $('ops').appendChild(b); });
+    var ms = bo.mensaje || r.mensaje, im = KIT.MSJ[KIT.L].indexOf(ms); if (ms && im < 0) { $('fm').value = ms; im = 3; } pick(Math.max(0, im)); cuenta(); $('fm').oninput = cuenta;
+    (bo.fotos || r.fotos).forEach(function (f) { F.push({ id: f, src: '/api/t/f/' + f }); }); pinta(); $('form').addEventListener('input', borrador);
+  }
+  function pick(i) { sel = i; [].forEach.call($('ops').children, function (b, j) { b.setAttribute('aria-pressed', j === i); }); $('propio').hidden = i !== 3; borrador(); }
+  function cuenta() { $('cnt').textContent = $('fm').value.length + ' / 450'; }
+  function nombres() { return [].map.call($('fnom').querySelectorAll('input'), function (i) { return i.value.trim(); }); }
+  function mensaje() { return sel === 3 ? $('fm').value.trim() : KIT.MSJ[KIT.L][sel]; }
+  function borrador() { if (R) try { localStorage.setItem('ilu-borrador', JSON.stringify({ ref: R.ref, familia: $('fd').value, mensaje: mensaje(), nombres: nombres(), fotos: F.filter(function (f) { return f.id; }).map(function (f) { return f.id; }) })); } catch (e) {} }
+  // photos: made smaller in the phone, then sent one by one
+  function pinta() {
+    $('fs').textContent = ''; F.forEach(function (f, i) {
+      var d = document.createElement('div'), b = document.createElement('button'), m = new Image(), x = document.createElement('button'); if (!f.id) d.className = 'sube'; b.type = x.type = 'button'; b.className = 'f1'; m.alt = T('Foto ', 'Photo ') + (i + 1); m.src = f.src; b.appendChild(m); b.setAttribute('aria-label', T('Poner de portada la foto ', 'Use as cover: photo ') + (i + 1)); b.onclick = function () { F.unshift(F.splice(i, 1)[0]); pinta(); borrador(); };
+      x.className = 'x'; x.innerHTML = '<span>×</span>'; x.setAttribute('aria-label', T('Quitar la foto ', 'Remove photo ') + (i + 1)); x.onclick = function () { f.fuera = 1; F.splice(F.indexOf(f), 1); pinta(); borrador(); }; d.append(b, x); if (!i) { var s = document.createElement('div'); s.className = 'n1'; s.textContent = T('Portada', 'Cover'); d.appendChild(s); } $('fs').appendChild(d); });
+    if (F.length < 6) { var a = document.createElement('button'); a.type = 'button'; a.className = 'mas'; a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'; a.appendChild(document.createTextNode(F.length ? T('Otra foto', 'Another') : T('Poner foto', 'Add photo'))); a.onclick = function () { $('arch').click(); }; $('fs').appendChild(a); }
+  }
+  function mal(t) { $('mal').textContent = t || ''; $('mal').hidden = !t; }
+  $('arch').onchange = function () { var fs = [].slice.call(this.files); this.value = ''; mal(); if (fs.length > 6 - F.length) mal(T('Caben hasta 6 fotos.', 'Up to 6 photos fit.')); fs.slice(0, 6 - F.length).forEach(function (a) { var f = { id: '', src: URL.createObjectURL(a) }; F.push(f); cola = cola.then(function () { return f.fuera ? 0 : manda(f); }); }); pinta(); };
+  var cola = Promise.resolve();
+  function chica(f) { return new Promise(function (ok, no) { var i = new Image(); i.onerror = function () { no('foto'); }; i.onload = function () { var e = Math.min(1, 1600 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * e); c.height = Math.round(i.naturalHeight * e); var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); c.toBlob(function (b) { b ? ok(b) : no('foto'); }, 'image/jpeg', .85); }; i.src = f.src; }); }
+  function manda(f) {
+    function va(b, t) { return fetch('/api/t/foto', { method: 'POST', credentials: 'omit', headers: { 'x-clave': k, 'content-type': 'image/jpeg' }, body: b }).then(function (r) { return r.json(); }).then(function (r) { if (!r.ok) throw r.error || 'red'; f.id = r.foto; }).catch(function (e) { if (e === 'muchas' || e === 'grande' || e === 'foto' || t > 2) throw e; return new Promise(function (s) { setTimeout(s, 1500 * (t + 1)); }).then(function () { return va(b, t + 1); }); }); }
+    return chica(f).then(function (b) { return va(b, 0); }).then(function () { pinta(); borrador(); }).catch(function (e) { var i = F.indexOf(f); if (i >= 0) F.splice(i, 1); pinta(); mal(e === 'foto' ? T('Una de las fotos no se pudo leer. Prueba con otra.', 'One photo couldn’t be read. Try another one.') : T('Una foto no se pudo subir. Revisa tu conexión y ponla otra vez.', 'One photo didn’t upload. Check your connection and add it again.')); });
+  }
+  $('form').onsubmit = function (e) {
+    e.preventDefault(); mal(); if (document.activeElement) document.activeElement.blur(); var b = $('ir'); if (b.disabled) return;
+    if (!F.length) { mal(T('Pon por lo menos una foto.', 'Add at least one photo.')); $('ffo').scrollIntoView({ behavior: 'smooth' }); return; } if (!$('fd').value.trim()) { mal(T('Escribe de parte de quién es.', 'Write who it’s from.')); $('fd').focus(); return; } if (!mensaje()) { mal(T('Escribe tu mensaje.', 'Write your message.')); $('fm').focus(); return; }
+    b.disabled = true; b.textContent = T('Guardando…', 'Saving…');
+    cola.then(function () { if (!F.length) throw 'foto'; return api('guardar', { m: dis, familia: $('fd').value, mensaje: mensaje(), nombres: nombres(), fotos: F.map(function (f) { return f.id; }) }); }).then(function (r) {
+      if (!r.ok) throw r; R = r; PASO.da('lista', dis); try { localStorage.removeItem('ilu-borrador'); } catch (e) {}
+      var f = document.createElement('iframe'); f.title = T('Tu tarjeta', 'Your card'); f.allow = 'camera; microphone; web-share'; f.src = '../t/?c=' + r.cartas[0].id; $('ver').appendChild(f); $('ver').hidden = false; document.body.style.overflow = 'hidden';
+    }).catch(function (e) { if (e !== 'foto') mal(T('No se pudo guardar. Revisa tu conexión e inténtalo otra vez.', 'It couldn’t be saved. Check your connection and try again.')); }).then(function () { b.disabled = false; b.textContent = T('Ver mi tarjeta', 'See my card'); });
+  };
+  $('editar').onclick = function () { $('ver').hidden = true; $('ver').querySelector('iframe').remove(); document.body.style.overflow = ''; scrollTo(0, 0); };
+  // sending: any app of the phone, or copy
+  function copia(u, b, t) { navigator.clipboard.writeText(u).then(function () { b.textContent = T('¡Copiado!', 'Copied!'); setTimeout(function () { b.textContent = t; }, 2200); }, function () { prompt(t, u); }); }
+  $('listo').onclick = function () {
+    var p5 = R.plan === 'p5', L = $('lis'); L.textContent = ''; $('ep').textContent = p5 ? T('Cada persona tiene su propio enlace.', 'Each person has their own link.') : T('Mándala a todos los que quieras. Es el mismo enlace para todos.', 'Send it to everyone you want. It’s the same link for all.');
+    R.cartas.forEach(function (c, i) {
+      var u = new URL('../t/?c=' + c.id, location.href).href, t = c.nombre ? T('¡Hola, ' + c.nombre + '! 🎄 Te mandamos una tarjeta de Navidad. Ábrela aquí:', 'Hi ' + c.nombre + '! 🎄 We sent you a Christmas card. Open it here:') : T('🎄 Te mandamos una tarjeta de Navidad. Ábrela aquí:', '🎄 We sent you a Christmas card. Open it here:'), cp = T('Copiar el enlace', 'Copy the link');
+      var a = document.createElement(navigator.share ? 'button' : 'a'); a.className = 'btn'; a.textContent = p5 ? T('Enviar', 'Send') : T('Enviar mi tarjeta', 'Send my card'); if (navigator.share) { a.type = 'button'; a.onclick = function () { navigator.share({ text: t, url: u }).catch(function () {}); }; } else { a.href = 'https://wa.me/?text=' + encodeURIComponent(t + '\n' + u); a.target = '_blank'; a.rel = 'noopener'; if (!p5) a.textContent = T('Por WhatsApp', 'On WhatsApp'); }
+      var x = document.createElement('button'); x.type = 'button'; x.className = p5 ? 'link' : 'btn alt'; x.textContent = cp; x.onclick = function () { copia(u, x, cp); };
+      if (p5) { var d = document.createElement('div'), b = document.createElement('b'); d.className = 'li'; b.textContent = c.nombre || T('Tarjeta ', 'Card ') + (i + 1); d.append(b, a, x); L.appendChild(d); } else L.append(a, x);
+    });
+    $('enviar').hidden = false; };
+  $('priv2').textContent = T('Copiar mi enlace privado', 'Copy my private link'); $('priv2').onclick = function () { copia(location.origin + location.pathname + '#' + k, this, T('Copiar mi enlace privado', 'Copy my private link')); };
+  $('cerrar').onclick = function () { $('enviar').hidden = true; };
+  pide();
+})();
+</script>
+</body>
+</html>

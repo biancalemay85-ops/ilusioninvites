@@ -156,6 +156,7 @@
   </div>
 </div></section>
 
+<script src="mapa.js?v=1"></script>
 <script>
 try { localStorage.setItem('ilu-yo', '1'); } catch (e) {}  // this is her own device: never count her visits
 (function () {
@@ -233,7 +234,7 @@ try { localStorage.setItem('ilu-yo', '1'); } catch (e) {}  // this is her own de
         '<div class="card"><h2>Dinero <small>pedidos confirmados</small></h2>' + (Object.keys(cur).length ? Object.keys(cur).map(function (c) { var m = cur[c]; return '<div class="money"><div><b>' + money(m.v) + '</b><span>Vendido · ' + c + '</span></div><div><b>' + money(m.c) + '</b><span>Cobrado</span></div><div><b>' + money(m.f) + '</b><span>Por cobrar</span></div></div>'; }).join('') : '<p class="muted">Todavía no hay pedidos confirmados.</p>') + '</div>' +
         '<div class="card"><h2>Próximos eventos</h2>' + (upcoming.length ? '<ul class="rows">' + upcoming.map(function (x) { return '<li><span class="d">' + short(x.d) + '</span><span class="x">' + esc(name(x.o)) + '<br><small>' + esc(x.o.evento || '') + ' · ' + esc(x.o.pedido) + '</small></span></li>'; }).join('') + '</ul>' : '<p class="muted">Sin eventos con fecha todavía.</p>') + '</div>' +
         glowCard() +
-        visitsCard() +
+        '<div id="mapa"></div>' + visitsCard() +
         '<div class="card"><h2>Socios <small>' + SO.length + '</small></h2>' + (SO.length ? '<ul class="rows">' + SO.map(function (a) { var g = 0, p = 0; for (var c in a.totales) { g += a.totales[c].ganada; p += a.totales[c].porPagar; } return '<li><span class="x">' + esc(a.n) + '<br><small>' + a.visitas + ' visitas · ' + a.pedidos + ' pedidos · ganado ' + money(g) + (p ? ' · <b>por pagar ' + money(p) + '</b>' : '') + '</small></span></li>'; }).join('') + '</ul>' : '<p class="muted">Agrega a tus socios en la pestaña Socios.</p>') + '</div>' +
       '</div></div>';
     function k(l, v, hot, go) { return '<button class="kpi' + (hot ? ' hot' : '') + '" data-go="' + go + '"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></button>'; }
@@ -243,6 +244,7 @@ try { localStorage.setItem('ilu-yo', '1'); } catch (e) {}  // this is her own de
     $('ref').onclick = load;
     var nNew = st('consulta').length;
     $('n-ped').textContent = nNew; $('n-ped').hidden = !nNew;
+    if (window.MAPA) MAPA(KEY, $('mapa'), window.MAPA_D);
     $('n-hoy').textContent = urgent; $('n-hoy').hidden = !urgent;
     $('n-soc').textContent = '$'; $('n-soc').hidden = !owed;
     $('upd').textContent = 'Actualizado ' + now.toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
