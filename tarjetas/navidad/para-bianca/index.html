@@ -117,6 +117,7 @@ section{display:grid;position:relative}
  .p1>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.p1>img.pf{position:relative;inset:auto;width:3.3in;height:4.1in;margin-top:.25in;object-position:50% 38%;border:7pt solid #FFFDF8;box-shadow:0 3pt 14pt rgba(20,4,0,.6)}.p1 div{position:relative;margin-top:.38in;font:400 56pt/1 GV,cursive;color:#FFF0C4;text-shadow:0 2px 10px #300}
  .p2{padding:.5in .5in;background:#FDF6E9;color:#4A2414;justify-content:center}.p2::before{content:'';position:absolute;inset:.2in;border:1.2pt solid #C98F3C}.p2 h2{font:400 30pt/1.1 GV,cursive;color:#8C1F23;margin:0 0 .1in}.p2 p{font:600 15pt/1.3 CV,cursive;margin:0 0 .12in;white-space:pre-line}.p2 .d{font:400 24pt/1.1 GV,cursive;color:#8C1F23;margin:0}
  .p2 .tres{display:flex;gap:.1in;justify-content:center;margin-bottom:.18in}.p2 .tres img{width:1.24in;height:1.55in;object-fit:cover;border:3pt solid #fff;box-shadow:0 1pt 5pt rgba(60,20,0,.4)}}
+.marcoF.h{aspect-ratio:1200/711;width:min(95%,560px);padding:8px}.marcoF.h .ad{top:-58px;width:106%}
 </style>
 </head>
 <body class="cerrado">
@@ -185,7 +186,7 @@ function TARJETA_VA(dada) {
   $('adorno').src = img(E.top); if (E.top !== 'pino') { $('adorno').classList.add('foco'); $('adorno').parentNode.classList.add('f2'); }
   var O = { globo: [T('Agita la esfera', 'Shake the globe'), T('Tócala y deja que nieve', 'Tap it and let it snow')], perla: [T('Un poco de magia', 'A little magic'), T('Toca la esfera', 'Tap the ornament')], pinata: [T('¡Dale, dale, dale!', 'Hit the piñata!'), T('Tócala tres veces', 'Tap it three times')], estrella: [T('Pide un deseo', 'Make a wish'), T('Toca la estrella', 'Tap the star')] }[E.obj];
   $('o1').textContent = O[0]; $('o2').textContent = O[1]; $('toca').setAttribute('aria-label', O[1]); $('oi').src = img(E.obj); if (E.obj !== 'globo') { $('toca').className = 'cuelga'; $('s3').classList.add('colgado'); }
-  function resto() { $('i2').src = img(E.f[2]); all('.tela').forEach(function (e) { e.src = img(E.tela); }); $('i5').src = img(E.f[1]); if (plus) MARCO.lista(id, '../img/').then(function () { var pintar = MARCO.crear($('marcoV'), id), ej = new Image(); pintar(null); ej.onload = function () { pintar(ej, false, 1.2); }; ej.src = (card.fotos && card.fotos[0]) || img(E.f[1]); }); }
+  function resto() { $('i2').src = img(E.f[2]); all('.tela').forEach(function (e) { e.src = img(E.tela); }); $('i5').src = img(E.f[1]); if (plus) MARCO.lista(id, '../img/').then(function () { var pintar = MARCO.crear($('marcoV'), id), ej = new Image(); pintar(null); ej.onload = function () { pintar(ej, false, 1.2); }; ej.src = card.ej || (card.fotos && card.fotos[0]) || img(E.f[1]); }); }
   if (plus) {
     $('gratis').hidden = $('marca').hidden = true; $('s5').hidden = false; $('irFoto').hidden = muestra; $('irFoto').href = '../foto/?m=' + id + '&l=' + KIT.L; if (previa) $('irFoto').target = '_blank';
     var F = (card.fotos || []).slice(0, 6), P1 = F.shift(); $('s4').hidden = !F.length;
@@ -276,7 +277,12 @@ function TARJETA_VA(dada) {
   window.imprimir = function () { var h = $('impresa'); h.innerHTML = '<div class="pp p1"><img alt=""><div></div></div><div class="pp p2"><div class="tres"></div><h2></h2><p></p><p class="d"></p></div>'; h.querySelector('.p1 img').src = img(E.f[1]); h.querySelector('.p1 div').textContent = T('Feliz Navidad', 'Merry Christmas'); if (card.fotos && card.fotos[0]) { var pf = new Image(); pf.className = 'pf'; pf.src = card.fotos[0]; h.querySelector('.p1').appendChild(pf); } (card.fotos || []).slice(1, 4).forEach(function (u) { var i = new Image(); i.src = u; h.querySelector('.tres').appendChild(i); }); h.querySelector('h2').textContent = $('c1').textContent; h.querySelector('.p2 p').textContent = $('c2').textContent; h.querySelector('.p2 .d').textContent = card.d; Promise.all([].map.call(h.querySelectorAll('img'), function (i) { return i.decode().catch(function () {}); })).then(function () { if (!window.__noprint) print(); }); };
   addEventListener('hashchange', function () { location.reload(); });
 }
-TARJETA_VA({"dis": "cabana", "plus": 1, "p": "Bianca", "d": "Tu familia", "m": "Feliz Navidad, hija.\n\nEste año tu lugar en la mesa se va a sentir vacío. Vamos a poner el árbol, vamos a cenar todos juntos, y vamos a hablar de ti toda la noche.\n\nTe extrañamos mucho. Estamos muy orgullosos de la mamá que eres.\n\nAunque estés lejos, esta siempre será tu casa.", "l": "es", "fotos": ["foto1.jpg", "foto2.jpg", "foto3.jpg"]});
+(function () { // the family picture is stored locked; the key travels after the # of the link and never reaches a server
+  var C = {"dis": "cabana", "plus": 1, "p": "Bianca", "d": "Tu familia", "m": "Feliz Navidad, hija.\n\nEste año tu lugar en la mesa se va a sentir vacío. Vamos a poner el árbol, vamos a cenar todos juntos, y vamos a hablar de ti toda la noche.\n\nTe extrañamos mucho. Estamos muy orgullosos de la mamá que eres.\n\nAunque estés lejos, esta siempre será tu casa.", "l": "es", "fotos": ["foto1.jpg", "foto2.jpg", "foto3.jpg"], "ej": "foto1.jpg"}, k = location.hash.slice(1), b64 = function (t) { return Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), function (x) { return x.charCodeAt(0); }); };
+  if (!k || !window.crypto || !crypto.subtle) return TARJETA_VA(C);
+  fetch('familia.bin').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (d) { return crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']).then(function (q) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, q, d.slice(12)); }); })
+    .then(function (p) { C.fotos = [URL.createObjectURL(new Blob([p], { type: 'image/jpeg' }))].concat(C.fotos); }).catch(function () {}).then(function () { TARJETA_VA(C); });
+})();
 </script>
 </body>
 </html>
