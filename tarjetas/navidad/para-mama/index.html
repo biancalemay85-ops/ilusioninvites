@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una tarjeta de Navidad para ti</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Ábrela: hay un mensaje para ti.">
+<meta property="og:title" content="Te enviaron una tarjeta de Navidad 🎄">
+<meta property="og:description" content="Ábrela: hay un mensaje para ti.">
+<meta property="og:image" content="https://ilusioninvites.com/tarjetas/navidad/img/compartir.jpg">
+<meta name="theme-color" content="#2A120A">
+<link rel="stylesheet" href="../kit.css?v=3">
+<style>
+/* one opening (the envelope), then a page you simply scroll: picture → letter → (more photos, only if there are) → something to touch → photo frame */
+body.cerrado{overflow:hidden;height:100vh;height:100dvh}
+html{overflow-x:hidden}#movil{overflow-x:clip;max-width:540px;margin:0 auto;position:relative;background:#1c0d07;box-shadow:0 0 80px rgba(0,0,0,.7)}
+#abrir{position:fixed;z-index:20;top:0;bottom:0;left:50%;width:min(100vw,540px);transform:translateX(-50%);overflow:hidden;background:#1c0d07;cursor:pointer;transition:opacity .8s}
+#mundo{position:absolute;left:50%;top:50%;transform-origin:50% 33%;transition:transform 2.6s cubic-bezier(.45,0,.2,1),filter 1.4s}
+#mundo>*{position:absolute}#mundo img{display:block;width:100%;height:100%;max-width:none}
+#mundo .todo{inset:0;object-fit:cover}
+.luz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;pointer-events:none}
+#mundo .sobre{left:18.61%;top:19.92%;width:65%;height:23.85%}
+#forro{z-index:1;opacity:0}#bolsillo{z-index:4;opacity:0}.abierto #forro,.abierto #bolsillo{opacity:1}
+#solapa{left:18.61%;top:19.92%;width:65%;height:18.2%;z-index:5;opacity:0;perspective:1500px}.abierto #solapa{opacity:1}
+#solapa .gira{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 1.7%;transition:transform 1.25s cubic-bezier(.45,.05,.3,1)}
+#solapa img{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}#solapa .b{transform:rotateX(180deg)}
+.levanta #solapa .gira{transform:rotateX(180deg)}.atras #solapa{z-index:2}
+#postal{z-index:3;left:20.8%;top:21.2%;width:60.4%;height:20.6%;opacity:0;background:#FBF0DC;padding:1.3%;box-shadow:0 2px 12px rgba(20,5,0,.5);transition:transform 1.5s cubic-bezier(.3,.6,.25,1)}
+#postal img{object-fit:cover}.abierto #postal{opacity:1}.sale #postal{transform:translateY(-84%)}
+#nombre{left:38.2%;top:55.6%;width:25.6%;height:19%;z-index:6;display:flex;align-items:center;justify-content:center;text-align:center;font:600 30px/1.05 CV,cursive;color:#5A2413;mix-blend-mode:multiply;white-space:pre-line;overflow-wrap:anywhere}
+#brillo{left:43%;top:28%;width:16%;height:11%;z-index:7;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,150,.42),rgba(255,190,90,0));mix-blend-mode:screen;animation:bri 2.4s ease-in-out infinite;pointer-events:none}.abierto #brillo{display:none}
+@keyframes bri{50%{transform:scale(1.5);opacity:.35}}
+#pista{position:absolute;z-index:8;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));text-align:center;transition:opacity .4s}
+#pista button{padding:14px 26px;border-radius:99px;background:rgba(60,18,8,.82);box-shadow:inset 0 0 0 1px rgba(255,220,160,.6),0 8px 20px rgba(20,4,0,.4);color:#FFF3DF;animation:lat 2s ease-in-out infinite}@keyframes lat{50%{transform:scale(1.05)}}
+.abierto #pista{opacity:0}
+#vuelo{position:fixed;z-index:21;overflow:hidden;background:#FBF0DC;box-shadow:0 10px 50px rgba(20,5,0,.6)}#vuelo img{width:100%;height:100%;object-fit:cover;display:block}
+
+section{display:grid;position:relative}
+.fondo{grid-area:1/1;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.fondo img.f{width:100%;height:100%;object-fit:cover;display:block}
+.fondo::after{content:'';position:absolute;inset:0;pointer-events:none}
+.cont{grid-area:1/1;position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 22px;text-align:center}
+.nieve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.sube{opacity:0;transform:translateY(34px);transition:opacity 1.1s,transform 1.1s cubic-bezier(.2,.7,.25,1)}.sube.ya{opacity:1;transform:none}
+
+#s1 .fondo::after{background:linear-gradient(rgba(40,10,0,.45),transparent 34%,transparent 66%,rgba(28,10,4,.8))}
+#s1 .cont{justify-content:flex-start;padding:calc(4.5vh + env(safe-area-inset-top)) 8px 0}
+/* with photos: greeting + the family's picture fill the first screen */
+.conF #s1 .cont{height:100vh;height:100svh;min-height:560px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.fh{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding-top:38px}
+.marcoF{position:relative;display:block;height:100%;max-height:min(112vw,600px);aspect-ratio:4/5;max-width:min(84%,430px);padding:10px;background:linear-gradient(160deg,#FFFDF8,#F3E6CF);border-radius:3px;box-shadow:0 26px 50px rgba(15,3,0,.7),inset 0 0 0 1px #fff}
+.marcoF #fp{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;box-shadow:0 0 0 1.5px #C98F3C}.marcoF.h{height:auto;width:min(90%,460px);max-width:none;aspect-ratio:5/4}
+.marcoF .ad{position:absolute;left:50%;top:-34px;width:114%;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 10px 8px rgba(30,8,0,.5));pointer-events:none}.marcoF .ad.foco{top:-30px;width:110%}.btn[hidden]{display:none}
+/* free: the letter starts right under the greeting */
+#s1 .carta{margin:70px 14px 110px;width:min(100% - 28px,410px)}
+#s1 .fam{font-size:clamp(30px,9.4vw,46px);line-height:1.05;text-wrap:balance;margin:0 10px;padding:.1em .1em}#s1 .fam.l{font-size:clamp(25px,7.2vw,36px);line-height:1.2}
+#s1 .para{font:600 clamp(20px,5.4vw,26px)/1.1 CG,serif;margin:0;text-shadow:0 2px 12px rgba(40,8,0,.95)}
+#s1 .fn{white-space:nowrap;font-size:clamp(46px,15.4vw,80px);line-height:1;padding-bottom:.06em}
+#s1 .baja{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:0;right:0;text-shadow:0 2px 8px #200800;display:flex;flex-direction:column;align-items:center;gap:6px}
+#s1 .baja svg{width:30px;height:30px;animation:baj 1.8s ease-in-out infinite}@keyframes baj{50%{transform:translateY(8px)}}
+
+#s2 .fondo::after{background:rgba(28,10,4,.34)}
+.carta{position:relative;width:min(100%,410px);color:#4A2414;padding:92px 30px 46px;background:linear-gradient(170deg,rgba(255,252,244,.45),rgba(240,220,188,.5)),url(../img/lino.webp) center/cover,#FBF0DC;border-radius:4px;box-shadow:0 30px 60px rgba(15,3,0,.65),inset 0 0 0 1px #fff}
+.carta::before{content:'';position:absolute;inset:13px;border:1.5px solid #C98F3C;box-shadow:inset 0 0 0 4px rgba(255,250,238,.9),inset 0 0 0 5px rgba(201,143,60,.45);pointer-events:none}
+.carta .adorno{position:absolute;left:50%;top:-44px;width:112%;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 12px 9px rgba(40,12,0,.45));pointer-events:none}
+.carta .adorno.foco{top:-14px;width:106%}.carta.f2{padding-top:108px}
+.carta .co{position:absolute;width:66px;bottom:5px}.carta .co.i{left:5px;transform:scaleY(-1)}.carta .co.d{right:5px;transform:scale(-1,-1)}
+.carta h2{font:400 46px/1.1 GV,cursive;color:#8C1F23;margin:0 0 14px;overflow-wrap:anywhere}
+.carta .m{font:600 29px/1.3 CV,cursive;margin:0 0 22px;white-space:pre-line;overflow-wrap:anywhere}
+.carta .c{font-size:20px;margin:0}.carta .d{font:400 40px/1.15 GV,cursive;color:#8C1F23;margin:2px 0 0;overflow-wrap:anywhere}
+
+#s3{overflow:clip}#s3 .fondo::after{background:radial-gradient(70% 45% at 50% 48%,rgba(255,200,120,.2),transparent 70%),radial-gradient(120% 80% at 50% 50%,transparent 45%,rgba(20,6,0,.55))}
+.claro #s3 .fondo::after{background:radial-gradient(90% 60% at 50% 50%,transparent 40%,rgba(120,80,40,.22))}
+.claro #s3 .cont,.claro #s4 .cont{color:#5A2A17}.claro #s3 .foil,.claro #s4 .foil{background:none;color:#8C1F23;filter:none}
+.tira{position:absolute;top:0;left:50%;width:112%;max-width:none;transform:translateX(-50%);z-index:2;pointer-events:none}
+#toca{position:relative;display:block;width:min(78vw,340px);margin:14px auto 12px;touch-action:manipulation}
+#toca img{display:block;width:100%;filter:drop-shadow(0 26px 26px rgba(10,2,0,.55))}#toca canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#toca.cuelga{width:min(58vw,250px);transform-origin:50% -40px;margin-top:40px}#toca.cuelga::before{content:'';position:absolute;left:50%;bottom:calc(100% - 8px);width:2px;height:60vh;margin-left:-1px;background:linear-gradient(90deg,#A97A35,#F6DFA4,#A97A35)}
+#toca.agita{animation:agi .75s cubic-bezier(.36,.07,.19,.97)}@keyframes agi{15%{transform:rotate(-6deg) translateX(-7px)}35%{transform:rotate(5deg) translateX(6px)}55%{transform:rotate(-3deg)}75%{transform:rotate(2deg)}}
+#toca.meneo{animation:men 2.6s ease-out}@keyframes men{12%{transform:rotate(13deg)}30%{transform:rotate(-10deg)}48%{transform:rotate(7deg)}66%{transform:rotate(-4deg)}84%{transform:rotate(2deg)}}
+#toca.fuera{opacity:0;transform:scale(1.15);transition:opacity .25s,transform .25s}
+#polvo{position:fixed;z-index:15;top:0;left:50%;width:min(100vw,540px);height:100%;transform:translateX(-50%);pointer-events:none}
+#s3.colgado #o1{order:2}#s3.colgado .pista2{order:3}
+.pista2{font:500 13px/1.5 CZ,serif;letter-spacing:.14em;text-transform:uppercase;margin:0}
+
+#s4 .cont{padding-top:128px}#s4:not([hidden])+#s3 .tela{transform:scaleY(-1)}
+.fotos{width:min(100%,420px);display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;margin-top:18px}
+.fo{background:#FFFDF8;padding:9px 9px 34px;box-shadow:0 16px 30px rgba(10,2,0,.55);border-radius:2px;width:100%;display:block}.fo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.fo.g{grid-column:1/-1}.fo.g img{aspect-ratio:1/1.05;object-position:50% 40%}
+.fo:nth-child(3n+1){rotate:-1.6deg}.fo:nth-child(3n+2){rotate:2deg}.fo:nth-child(3n){rotate:-2.4deg}
+#grande{position:fixed;inset:0;z-index:40;background:rgba(20,6,2,.93);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}#grande img{max-width:100%;max-height:88vh;border:9px solid #FFFDF8;box-shadow:0 20px 60px #000}
+
+#s5 .fondo::after{background:rgba(28,10,4,.55)}
+#marcoV{width:min(74vw,310px);aspect-ratio:4/5;display:block;margin:20px auto 22px;border-radius:8px;box-shadow:0 24px 46px rgba(10,2,0,.65)}
+#s5 p{margin:0 auto;max-width:360px;font-size:21px;text-shadow:0 2px 8px rgba(30,8,0,.9)}#s5 .btn{max-width:340px}#s5 .gv{font-size:50px}
+
+#s3 .luz{z-index:0}.sinF #s3 .fondo::after{background:radial-gradient(80% 60% at 50% 50%,rgba(28,10,4,.55),rgba(28,10,4,.35))}
+#fin{position:relative;z-index:3;text-align:center;padding:30px 26px calc(34px + env(safe-area-inset-bottom));background:#1c0d07;color:#E9D2AE}
+#fin p{margin:0 auto;max-width:330px;font-size:18px}#fin .firma{font:400 34px/1.2 GV,cursive;color:#F2D9A4;margin-bottom:6px}
+#gratis{margin-bottom:14px!important}#gratis a{color:#FFE7BC;white-space:nowrap;text-underline-offset:4px;display:inline-block;padding:6px}
+#fin .marca{font-size:15px;opacity:.75;margin-top:4px}#fin .marca a{color:inherit}
+#otra{color:#E9D2AE}#elige a{color:#F0D6AC;display:inline-block;padding:10px;text-underline-offset:4px}
+#tienda{position:fixed;z-index:25;bottom:0;left:50%;width:min(100vw,540px);transform:translateX(-50%);padding:6px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(36,12,6,.94);box-shadow:0 -1px 0 rgba(242,197,107,.55),0 -14px 30px rgba(10,2,0,.45);color:#FFEFD2}
+#tienda .cu{display:flex;align-items:center;justify-content:space-between}#tienda .cu button{width:56px;height:48px;display:flex;align-items:center;justify-content:center;color:#F7D58C}#tienda .cu svg{width:28px;height:28px}#tienda .cu div{text-align:center}#tN{display:block;font:600 20px/1.15 CG,serif}#tP{display:flex;gap:7px;justify-content:center;margin-top:5px}#tP i{width:7px;height:7px;border-radius:50%;background:rgba(255,236,200,.35)}#tP i.s{background:#F2C56B}
+#tienda .ac{display:flex;gap:10px}#tienda .btn{min-height:52px;font-size:18px;padding:8px 12px;white-space:nowrap}#tF{flex:0 0 34%}
+.tienda #pista{bottom:calc(124px + env(safe-area-inset-bottom))}.tienda #fin{padding-bottom:calc(150px + env(safe-area-inset-bottom))}.tienda.conF #s1 .cont{height:calc(100vh - 112px);height:calc(100svh - 112px);min-height:470px;padding-bottom:calc(88px + env(safe-area-inset-bottom))}.tienda #s1{min-height:0}.tienda #grande{z-index:40}
+#s6{position:relative;z-index:3;background:#1c0d07;padding:46px 26px 6px;text-align:center}#s6 .cont{max-width:420px;margin:0 auto;min-height:0!important;height:auto!important;padding:0!important;display:block!important}#s6 p{font-size:19px;margin:14px 0 0}#precio6{font:600 32px/1.2 CG,serif;color:#F7D58C}
+.tres6{list-style:none;margin:18px auto 0;padding:0;counter-reset:p;max-width:330px;text-align:left}.tres6 li{counter-increment:p;display:flex;align-items:center;gap:14px;padding:9px 0;font-size:20px;line-height:1.25}.tres6 li::before{content:counter(p);flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(#FBE7B4,#C9923C);color:#4A2108;font:600 20px/34px CG,serif;text-align:center}
+#llega{position:absolute;z-index:6;left:20px;right:20px;top:calc(26px + env(safe-area-inset-top));margin:0;text-align:center;font:600 25px/1.2 CG,serif;color:#FFF3DF;text-shadow:0 2px 12px #200800,0 0 4px #200800;transition:opacity .4s}.abierto #llega{opacity:0}
+.solo #tienda{display:none}.solo.tienda #pista{bottom:calc(40px + env(safe-area-inset-bottom))}
+#cargando{position:fixed;inset:0;z-index:60;background:#1c0d07;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:30px;text-align:center;font-size:22px}#cargando p{max-width:320px;margin:0}#cargando .btn{max-width:280px}
+#impresa{display:none}
+@media (prefers-reduced-motion:reduce){#brillo,#pista button,#s1 .baja svg{animation:none}.sube{transition:none}}
+@media print{@page{size:5in 7in;margin:0}html,body,body.cerrado{height:auto!important;overflow:visible!important}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}#movil,#abrir,#polvo,#grande,#vuelo{display:none!important}
+ #impresa{display:block}.pp{width:5in;height:6.99in;position:relative;overflow:hidden;break-after:page;display:flex;flex-direction:column;align-items:center;text-align:center}.pp:last-child{break-after:auto}
+ .p1>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.p1>img.pf{position:relative;inset:auto;width:3.3in;height:4.1in;margin-top:.25in;object-position:50% 38%;border:7pt solid #FFFDF8;box-shadow:0 3pt 14pt rgba(20,4,0,.6)}.p1 div{position:relative;margin-top:.38in;font:400 56pt/1 GV,cursive;color:#FFF0C4;text-shadow:0 2px 10px #300}
+ .p2{padding:.5in .5in;background:#FDF6E9;color:#4A2414;justify-content:center}.p2::before{content:'';position:absolute;inset:.2in;border:1.2pt solid #C98F3C}.p2 h2{font:400 30pt/1.1 GV,cursive;color:#8C1F23;margin:0 0 .1in}.p2 p{font:600 15pt/1.3 CV,cursive;margin:0 0 .12in;white-space:pre-line}.p2 .d{font:400 24pt/1.1 GV,cursive;color:#8C1F23;margin:0}
+ .p2 .tres{display:flex;gap:.1in;justify-content:center;margin-bottom:.18in}.p2 .tres img{width:1.24in;height:1.55in;object-fit:cover;border:3pt solid #fff;box-shadow:0 1pt 5pt rgba(60,20,0,.4)}}
+</style>
+</head>
+<body class="cerrado">
+<div id="abrir">
+  <div id="mundo">
+    <img class="todo" id="i0" alt=""><canvas class="luz" id="l0"></canvas>
+    <img class="sobre" id="forro" src="../img/forro.webp" alt="">
+    <div id="postal"><img id="ip" alt=""></div>
+    <img class="sobre" id="bolsillo" src="../img/bolsillo.webp" alt="">
+    <div id="solapa"><div class="gira"><img class="a" src="../img/solapa.webp" alt=""><img class="b" src="../img/solapa-dentro.webp" alt=""></div></div>
+    <div id="nombre"></div><div id="brillo"></div>
+  </div>
+  <p id="llega" hidden data-en="This is how it reaches your family">Así le llega a tu familia</p>
+  <div id="pista" class="caps"><button type="button" class="caps" data-en="Open your card">Abre tu tarjeta</button></div>
+</div>
+
+<main id="movil">
+  <section id="s1"><div class="fondo"><img class="f" id="i1" alt=""><canvas class="luz" id="l1"></canvas><canvas class="nieve" id="n1"></canvas></div>
+    <div class="cont"><h1 class="gv foil fn sube" data-en="Merry Christmas">Feliz Navidad</h1><p class="para sube" data-en="from">de parte de</p><p class="fam gv foil sube" id="fam"></p>
+      <div class="fh sube" id="fh" hidden><button type="button" class="marcoF"><img id="fp" alt=""><img class="ad" id="fad" alt=""></button></div>
+      <div class="baja"><span class="caps" data-en="Your message">Tu mensaje</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></div></div></section>
+  <section id="s2"><div class="fondo"><img class="f" id="i2" alt=""><canvas class="luz" id="l2"></canvas></div>
+    <div class="cont"><article class="carta sube"><img class="adorno" id="adorno" alt=""><img class="co i" src="../img/esquina.webp" alt=""><img class="co d" src="../img/esquina.webp" alt="">
+      <h2 id="c1"></h2><p class="m" id="c2"></p><p class="c" data-en="With love,">Con cariño,</p><p class="d" id="c3"></p></article></div></section>
+  <section id="s4" hidden><div class="fondo"><img class="f tela" alt=""></div><img class="tira" src="../img/foquitos.webp" alt="" style="grid-area:1/1">
+    <div class="cont"><h2 class="gv foil sube" data-en="Our moments">Nuestros momentos</h2><div class="fotos" id="fotos"></div></div></section>
+  <section id="s3"><div class="fondo"><img class="f tela" alt=""></div>
+    <div class="cont"><h2 class="gv foil sube" id="o1"></h2><button type="button" id="toca"><img id="oi" alt=""><canvas id="og"></canvas></button><p class="pista2" id="o2"></p></div></section>
+  <section id="s5" hidden><div class="fondo"><img class="f" id="i5" alt=""><canvas class="luz" id="l5"></canvas></div>
+    <div class="cont"><h2 class="gv foil sube" data-en="Now it’s your turn">Ahora les toca a ustedes</h2><p data-en="Take a photo or a video with this frame, or a full-screen one for your stories. Send it to us or keep it.">Tómense una foto o un video con este marco, o en pantalla completa para sus historias. Mándennoslo o guárdenlo.</p><canvas id="marcoV" width="648" height="810"></canvas>
+      <a class="btn oro" id="irFoto" data-en="Take our photo">Tomarnos la foto</a></div></section>
+  <section id="s6" hidden><div class="cont"><h2 class="gv foil sube" data-en="Send yours today">Manda la tuya hoy</h2>
+    <ol class="tres6"><li data-en="Pick your design and pay">Eliges tu diseño y pagas</li><li data-en="Add your photos and your message">Pones tus fotos y tu mensaje</li><li data-en="Send it to everyone you want">La mandas a todos los que quieras</li></ol>
+    <p><b id="precio6"></b><br><span data-en="One payment, no subscription.">Un solo pago, sin suscripción.</span></p></div></section>
+  <footer id="fin"><p class="firma" id="firma"></p><button type="button" class="link" id="otra" data-en="Open it again">Abrirla otra vez</button>
+    <p id="elige" hidden><a href="../crear/" data-en="Try a free one, without photos">Probar una gratis, sin fotos</a></p>
+    <p id="gratis"><span data-en="Want to send a card like this to your family?">¿Quieres mandarle una tarjeta así a tu familia?</span> <a id="tuya" href="../?de=tarjeta-navidad" data-en="Make yours free">Haz la tuya gratis</a></p>
+    <p class="marca" id="marca"><span data-en="Made with">Hecha con</span> <a href="https://ilusioninvites.com/?de=tarjeta-navidad">Ilusión Invites</a></p></footer>
+</main>
+<div id="tienda" hidden><div class="cu"><button type="button" id="tA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="tN"></b><span id="tP" aria-hidden="true"></span></div><button type="button" id="tS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="ac"><a class="btn alt" id="tF" target="_blank" rel="noopener"></a><a class="btn oro" id="tQ"></a></div></div>
+<canvas id="polvo"></canvas>
+<div id="grande" hidden><img alt=""></div>
+<div id="impresa"></div>
+
+<div id="cargando" hidden><p></p><button type="button" class="btn oro" hidden></button></div>
+<script src="../luces.js?v=2"></script><script src="../kit.js?v=6"></script><script src="../marco.js?v=5"></script>
+<script>
+function TARJETA_VA(dada) {
+  var $ = function (i) { return document.getElementById(i); }, all = function (s) { return [].slice.call(document.querySelectorAll(s)); }, T = KIT.T, quiet = KIT.quiet;
+  // who opens it: a shared link (after #), the maker's preview (inside its page), or one of our samples (?m=)
+  var q = new URLSearchParams(location.search), previa = null; try { if (q.get('previa') && parent !== window) previa = parent.TARJETA; } catch (e) {}
+  var card = previa || dada || KIT.unpack(location.hash.slice(1)), muestra = !card, B = muestra && PASO.ab === 'b' && !q.get('va');
+  KIT.lang(card ? card.l : KIT.auto()); T = KIT.T;
+  if (muestra) {
+    var m = KIT.VER.indexOf(q.get('m')) >= 0 ? q.get('m') : 'cabana';
+    card = { dis: m, plus: q.get('libre') ? 0 : 1, d: { cabana: T('Familia Torres', 'The Torres family'), noche: T('Familia Castillo', 'The Castillo family'), posada: T('Familia Ruiz', 'The Ruiz family'), bosque: T('Familia Ortega', 'The Ortega family') }[m], p: q.get('libre') ? T('Abuelita Lupe', 'Grandma Lupe') : T('ti', 'you'), m: { cabana: 0, noche: 2, posada: 0, bosque: 1 }[m], fotos: (q.get('fotos') === '1' ? [1] : [1, 2, 3]).map(function (n) { return '../img/m-' + m + '-' + n + '.webp'; }) };
+  }
+  var id = KIT.DIS[card.dis] ? card.dis : 'cabana', E = KIT.DIS[id], plus = !!card.plus, img = function (n) { return '../img/' + n + '.webp'; };
+  if (E.claro) document.body.classList.add('claro');
+
+  // fill it in
+  $('i0').src = img(E.f[0]); $('i1').src = $('ip').src = img(E.f[1]);
+  if (!card.p) card.p = T('ti', 'you'); $('nombre').textContent = T('Para', 'For') + '\n' + card.p; $('fam').textContent = card.d; if (card.d.length > 18) $('fam').classList.add('l');
+  $('c1').textContent = T('Para ', 'For ') + card.p; $('c2').textContent = typeof card.m === 'number' ? KIT.MSJ[KIT.L][card.m] : card.m; $('c3').textContent = $('firma').textContent = card.d;
+  $('adorno').src = img(E.top); if (E.top !== 'pino') { $('adorno').classList.add('foco'); $('adorno').parentNode.classList.add('f2'); }
+  var O = { globo: [T('Agita la esfera', 'Shake the globe'), T('Tócala y deja que nieve', 'Tap it and let it snow')], perla: [T('Un poco de magia', 'A little magic'), T('Toca la esfera', 'Tap the ornament')], pinata: [T('¡Dale, dale, dale!', 'Hit the piñata!'), T('Tócala tres veces', 'Tap it three times')], estrella: [T('Pide un deseo', 'Make a wish'), T('Toca la estrella', 'Tap the star')] }[E.obj];
+  $('o1').textContent = O[0]; $('o2').textContent = O[1]; $('toca').setAttribute('aria-label', O[1]); $('oi').src = img(E.obj); if (E.obj !== 'globo') { $('toca').className = 'cuelga'; $('s3').classList.add('colgado'); }
+  function resto() { $('i2').src = img(E.f[2]); all('.tela').forEach(function (e) { e.src = img(E.tela); }); $('i5').src = img(E.f[1]); if (plus) MARCO.lista(id, '../img/').then(function () { var pintar = MARCO.crear($('marcoV'), id), ej = new Image(); pintar(null); ej.onload = function () { pintar(ej, false, 1.2); }; ej.src = (card.fotos && card.fotos[0]) || img(E.f[1]); }); }
+  if (plus) {
+    $('gratis').hidden = $('marca').hidden = true; $('s5').hidden = false; $('irFoto').hidden = muestra; $('irFoto').href = '../foto/?m=' + id + '&l=' + KIT.L; if (previa) $('irFoto').target = '_blank';
+    var F = (card.fotos || []).slice(0, 6), P1 = F.shift(); $('s4').hidden = !F.length;
+    if (P1) { document.body.classList.add('conF'); $('fh').hidden = false; $('fad').src = img(E.top); if (E.top !== 'pino') $('fad').classList.add('foco'); $('fp').alt = card.d; $('fp').onload = function () { if (this.naturalWidth > this.naturalHeight * 1.1) this.parentNode.classList.add('h'); }; $('fp').src = P1; document.querySelector('.marcoF').onclick = function () { $('grande').querySelector('img').src = P1; $('grande').hidden = false; }; }
+    F.forEach(function (u, i) { var b = document.createElement('button'), im = new Image(); b.type = 'button'; b.className = 'fo sube' + ((F.length % 2 && !i) || F.length === 1 ? ' g' : ''); b.setAttribute('aria-label', T('Ver la foto grande', 'See the photo larger')); im.src = u; im.alt = ''; b.appendChild(im); b.onclick = function () { $('grande').querySelector('img').src = u; $('grande').hidden = false; }; $('fotos').appendChild(b); });
+    $('grande').onclick = function () { this.hidden = true; }; addEventListener('keydown', function (e) { if (e.key === 'Escape') $('grande').hidden = true; });
+  }
+  if (!document.body.classList.contains('conF')) { // no photo: greeting and letter share the first picture, so nothing looks empty
+    document.querySelector('#s1 .cont').insertBefore(document.querySelector('.carta'), document.querySelector('.baja')); document.querySelector('.baja').remove(); $('s2').remove();
+    var tl = document.querySelector('#s3 .f'); tl.classList.remove('tela'); tl.id = 'i2'; var cl = document.createElement('canvas'); cl.className = 'luz'; cl.id = 'l2'; tl.after(cl); document.body.classList.add('sinF');
+  }
+  // our samples are the shop window: slide to the next design, ask, or take this one, without going back
+  if (muestra && plus) {
+    var KS = KIT.VER, ix = KS.indexOf(id), ir = function (k) { location.replace('?m=' + k + '&va=1' + (q.get('yo') ? '&yo=1' : '')); }, pasa = function (d) { ir(KS[(ix + d + KS.length) % KS.length]); };
+    document.body.classList.add('tienda'); $('tienda').hidden = $('elige').hidden = $('s6').hidden = false; $('precio6').textContent = KIT.precio(); PASO.da('llego');
+    if (B) { document.body.classList.add('solo'); $('llega').hidden = false; } // page B: first only the envelope
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting && A.hidden) { o.disconnect(); PASO.da('final', id); } }, { threshold: .4 }).observe($('s6')); $('tN').textContent = E.n[KIT.L === 'en' ? 1 : 0]; $('tP').innerHTML = KS.map(function (k) { return '<i' + (k === id ? ' class="s"' : '') + '></i>'; }).join('');
+    $('tA').setAttribute('aria-label', T('Diseño anterior', 'Previous design')); $('tS').setAttribute('aria-label', T('Diseño siguiente', 'Next design')); $('tA').onclick = function () { pasa(-1); }; $('tS').onclick = function () { pasa(1); };
+    $('tQ').textContent = T('Quiero esta', 'I want this') + ' · ' + KIT.precio(); $('tQ').href = '../crear/?plan=fotos&m=' + id; $('tF').textContent = T('Pregunta', 'Question'); $('tF').href = 'https://wa.me/16048391163?text=' + encodeURIComponent(T('¡Hola! Tengo una pregunta sobre la tarjeta de Navidad ', 'Hi! I have a question about the Christmas card ') + E.n[KIT.L === 'en' ? 1 : 0] + '.');
+    var x0 = null, y0 = 0; addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 && $('grande').hidden ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchend', function (e) { if (x0 === null) return; var c = e.changedTouches[0], dx = c.clientX - x0, dy = c.clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dx) > 2.2 * Math.abs(dy)) pasa(dx < 0 ? 1 : -1); }, { passive: true });
+    var listo = function () { if (q.get('va')) setTimeout(function () { if (!A.hidden) abrir(); }, 900); setTimeout(function () { [1, KS.length - 1].forEach(function (d) { var v = KS[(ix + d) % KS.length]; [img(KIT.DIS[v].f[0]), img(KIT.DIS[v].f[1]), '../img/m-' + v + '-1.webp'].forEach(function (u) { new Image().src = u; }); }); }, 2500); }; if (document.readyState === 'complete') listo(); else addEventListener('load', listo);
+  }
+  if (previa && !plus) $('tuya').onclick = function (e) { e.preventDefault(); };
+
+  // the table always covers the screen, and every envelope piece sits in the same place of the picture
+  var M = $('mundo');
+  function medir() { var a = $('abrir'), w = a.clientWidth, h = a.clientHeight, W = Math.max(w, h * 9 / 16); M.style.width = W + 'px'; M.style.height = W * 16 / 9 + 'px'; M.style.marginLeft = -W / 2 + 'px'; M.style.marginTop = -W * 8 / 9 + 'px'; var n = $('nombre'), s = Math.round(W * .1); n.style.overflowWrap = n.style.wordBreak = 'normal'; n.style.fontSize = s + 'px'; while (s > 12 && (n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1)) n.style.fontSize = (--s) + 'px'; }
+  medir(); addEventListener('resize', medir); if (document.fonts) document.fonts.ready.then(medir);
+
+  // ---- the one opening: seal and flap lift, the postcard slides out and becomes the page
+  var A = $('abrir'), abierta = 0, ts = [];
+  function en(ms, f) { ts.push(setTimeout(f, quiet ? Math.min(ms, 50) : ms)); }
+  function abrir() {
+    if (abierta) return; abierta = 1; if (muestra && plus) { PASO.da('abrio', id); document.body.classList.remove('solo'); } resto(); if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
+    A.classList.add('abierto'); M.style.transform = 'scale(1.1)';
+    en(60, function () { A.classList.add('levanta'); }); en(1050, function () { A.classList.add('atras'); }); en(1150, function () { A.classList.add('sale'); });
+    en(2500, function () {
+      var r = $('postal').getBoundingClientRect(), c = $('movil').getBoundingClientRect(), v = document.createElement('div'), pad = parseFloat(getComputedStyle($('postal')).paddingTop) * 1.1, H = innerHeight;
+      v.id = 'vuelo'; v.innerHTML = '<img alt="" src="' + $('ip').src + '">'; document.body.appendChild(v); $('postal').style.opacity = 0; window.scrollTo(0, 0);
+      function fin() { document.body.classList.remove('cerrado'); A.hidden = true; ver1(); v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 1 : 500, fill: 'forwards' }).onfinish = function () { v.remove(); }; }
+      var an = v.animate([{ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', padding: pad + 'px' }, { left: c.left + 'px', top: '0px', width: c.width + 'px', height: H + 'px', padding: '0px' }], { duration: quiet ? 1 : 1300, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }); an.onfinish = fin; M.style.filter = 'brightness(.5)';
+    });
+  }
+  function ver1() { all('#s1 .sube').forEach(function (e, i) { setTimeout(function () { e.classList.add('ya'); }, 150 + i * 350); }); }
+  A.onclick = abrir;
+  $('otra').onclick = function () { abierta = 0; ts.forEach(clearTimeout); ts = []; scrollTo(0, 0); document.body.classList.add('cerrado'); A.className = ''; A.hidden = false; $('postal').style.opacity = ''; M.style.transform = M.style.filter = ''; all('#s1 .sube').forEach(function (e) { e.classList.remove('ya'); }); medir(); };
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !A.hidden) return; if (e.isIntersecting) e.target.classList.add('ya'); }); }, { threshold: .12 });
+  function mirar() { all('.sube').forEach(function (e) { if (!e.closest('#s1')) { io.unobserve(e); io.observe(e); } }); } new MutationObserver(function () { if (A.hidden) mirar(); }).observe(A, { attributes: true, attributeFilter: ['hidden'] });
+
+  // ---- something to touch: globe with real falling snow, hanging ornament, piñata, wishing star
+  var golpes = 0, gE = .25, gF = [], P = [], pol = $('polvo'), obs = {}, pr = {};
+  E.props.concat(['estrella', 'copo']).forEach(function (n) { obs[n] = 0; }); function prop(n) { if (!pr[n]) { pr[n] = new Image(); pr[n].src = img(n); } return pr[n]; }
+  for (var i = 0; i < 170; i++) gF.push({ x: .5 + (Math.random() - .5) * .5, y: .25 + Math.random() * .3, vx: 0, vy: 0, r: .0025 + Math.random() * .0055 });
+  function lluvia(n, names, fuerza) { var r = $('toca').getBoundingClientRect(), p = pol.getBoundingClientRect(), x = r.left - p.left + r.width / 2, y = r.top + r.height / 2; for (var i = 0; i < n; i++) { var a = Math.random() * 6.283, v = (1 + Math.random() * 5) * fuerza, nm = names && i % 3 === 0 ? names[(i / 3 | 0) % names.length] : ''; P.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3.2 * fuerza, s: nm ? 26 + Math.random() * 26 : 1.2 + Math.random() * 2.6, im: nm ? prop(nm) : 0, g: nm ? .16 : .07, rot: Math.random() * 6, vr: (Math.random() - .5) * .16, l: 1, d: nm ? .0055 : .009 + Math.random() * .008 }); } }
+  $('toca').onclick = function () {
+    var o = $('toca'); if (o.classList.contains('fuera')) return; if (navigator.vibrate) try { navigator.vibrate([12, 40, 12]); } catch (e) {}
+    var cl = E.obj === 'globo' ? 'agita' : 'meneo'; o.classList.remove(cl); void o.offsetWidth; o.classList.add(cl);
+    if (E.obj === 'globo') { gE = 1; if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function' && !o._p) { o._p = 1; DeviceMotionEvent.requestPermission().catch(function () {}); } }
+    else if (E.obj === 'perla') lluvia(30, ['copo'], 1); else if (E.obj === 'estrella') lluvia(150, 0, 1.5);
+    else { golpes++; if (golpes < 3) lluvia(18, 0, .8); else { golpes = 0; lluvia(150, ['estrella', 'acebo', 'campana', 'pina'], 1.7); o.classList.add('fuera'); $('o2').textContent = T('¡Feliz Navidad!', 'Merry Christmas!'); setTimeout(function () { o.classList.remove('fuera'); $('o2').textContent = O[1]; }, 4200); } }
+  };
+  if (E.obj === 'pinata') ['estrella', 'acebo', 'campana', 'pina'].forEach(prop); if (E.obj === 'perla') prop('copo');
+  var ult = 0; addEventListener('devicemotion', function (e) { var a = e.accelerationIncludingGravity; if (!a || E.obj !== 'globo' || !vis.s3) return; if (Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0) > 32 && performance.now() - ult > 900) { ult = performance.now(); $('toca').onclick(); } });
+
+  // ---- lights, snow and dust, only for what is on screen
+  var vis = {}, vo = new IntersectionObserver(function (es) { es.forEach(function (e) { vis[e.target.id] = e.isIntersecting; }); }); ['s1', 's2', 's3', 's5'].forEach(function (s) { if ($(s)) vo.observe($(s)); });
+  var nieva = KIT.nieve(90), prev = 0, limpio = 1;
+  function loop(now) {
+    requestAnimationFrame(loop); var t = now / 1000, dt = Math.min(.05, t - prev), k = dt * 60; prev = t;
+    if (!A.hidden) { if (LUCES[id + 0].length) KIT.luces($('l0'), LUCES[id + 0], t); }
+    if (A.hidden || abierta) {
+      if (vis.s1) { KIT.luces($('l1'), LUCES[id + 1], t); if (E.cielo || id === 'noche') nieva($('n1'), t, dt); } if (vis.s2 || (vis.s3 && !$('s2'))) KIT.luces($('l2'), LUCES[id + 2], t); if (vis.s5) KIT.luces($('l5'), LUCES[id + 1], t);
+      if (vis.s3 && E.obj === 'globo') globo(t, k);
+    }
+    if (P.length || !limpio) { var W = pol.clientWidth, H = pol.clientHeight, D = Math.min(2, devicePixelRatio || 1); if (pol.width !== Math.round(W * D) || pol.height !== Math.round(H * D)) { pol.width = Math.round(W * D); pol.height = Math.round(H * D); } var c = pol.getContext('2d'); c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); limpio = !P.length;
+      P = P.filter(function (p) { p.vx *= Math.pow(.985, k); p.vy += p.g * k; p.x += p.vx * k; p.y += p.vy * k; p.rot += p.vr * k; p.l -= p.d * k; if (p.l <= 0 || p.y > H + 60) return false; c.globalAlpha = Math.min(1, p.l * 2.4); if (p.im) { if (p.im.width) { c.save(); c.translate(p.x, p.y); c.rotate(p.rot); var h = p.s * p.im.height / p.im.width; c.drawImage(p.im, -p.s / 2, -h / 2, p.s, h); c.restore(); } } else { var r = p.s * 2.6 * (.75 + .25 * Math.sin(t * 18 + p.rot)); c.drawImage(KIT.halo, p.x - r * 1.6, p.y - r * 1.6, r * 3.2, r * 3.2); } return true; }); c.globalAlpha = 1; }
+  }
+  function globo(t, k) { // the glass: centre (50%, 38%) radius 42% of the width
+    var cv = $('og'), W = cv.clientWidth, H = cv.clientHeight, D = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(W * D)) { cv.width = Math.round(W * D); cv.height = Math.round(H * D); } var c = cv.getContext('2d'), R = H / W, cy = .435, rr = .425; c.setTransform(W * D, 0, 0, W * D, 0, 0); c.clearRect(0, 0, 1, R); c.save(); c.beginPath(); c.arc(.5, cy, rr, 0, 7); c.clip(); gE *= Math.pow(.987, k);
+    gF.forEach(function (f) { var suelo = .72 + (f.r - .005) * 3; if (f.y >= suelo && gE < .12) { f.y = suelo; f.vx = f.vy = 0; c.globalAlpha = 0; if (Math.random() < .004) { f.y = .1; f.x = .25 + Math.random() * .5; } return; }
+      f.vx += ((Math.random() - .5) * .0022 * gE + Math.sin(t * 2 + f.r * 900) * .00004) * k; f.vy += (.00004 + (Math.random() - .62) * .0042 * gE) * k; f.vx *= Math.pow(.975, k); f.vy *= Math.pow(.972, k); f.x += f.vx * k; f.y += f.vy * k;
+      var dx = f.x - .5, dy = f.y - cy, d = Math.hypot(dx, dy); if (d > rr - .012) { f.x = .5 + dx / d * (rr - .013); f.y = cy + dy / d * (rr - .013); f.vx *= -.3; f.vy *= -.3; }
+      c.globalAlpha = .92; c.fillStyle = '#fff'; c.beginPath(); c.arc(f.x, f.y, f.r, 0, 7); c.fill(); }); c.restore(); }
+  requestAnimationFrame(loop);
+
+  // a 5x7 version to print or keep as a PDF
+  window.imprimir = function () { var h = $('impresa'); h.innerHTML = '<div class="pp p1"><img alt=""><div></div></div><div class="pp p2"><div class="tres"></div><h2></h2><p></p><p class="d"></p></div>'; h.querySelector('.p1 img').src = img(E.f[1]); h.querySelector('.p1 div').textContent = T('Feliz Navidad', 'Merry Christmas'); if (card.fotos && card.fotos[0]) { var pf = new Image(); pf.className = 'pf'; pf.src = card.fotos[0]; h.querySelector('.p1').appendChild(pf); } (card.fotos || []).slice(1, 4).forEach(function (u) { var i = new Image(); i.src = u; h.querySelector('.tres').appendChild(i); }); h.querySelector('h2').textContent = $('c1').textContent; h.querySelector('.p2 p').textContent = $('c2').textContent; h.querySelector('.p2 .d').textContent = card.d; Promise.all([].map.call(h.querySelectorAll('img'), function (i) { return i.decode().catch(function () {}); })).then(function () { if (!window.__noprint) print(); }); };
+  addEventListener('hashchange', function () { location.reload(); });
+}
+TARJETA_VA({"dis": "posada", "plus": 1, "p": "Mamá", "d": "Bianca", "m": "Feliz Navidad, mamita linda.\n\nAunque este año no pueda estar cerca, me gusta recordar estas fechas con tus abrazos cálidos y llenos de amor, la comida tan rica que nos preparabas a todos y lo mucho que te esmeras en decorar la casa y crear un hogar para nosotros.\n\nAhora que soy mamá, entiendo todo el esmero y el amor que pones.\n\nGRACIAS.", "l": "es", "fotos": ["foto.jpg"]});
+</script>
+</body>
+</html>
