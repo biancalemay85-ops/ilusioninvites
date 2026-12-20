@@ -57,7 +57,7 @@ textarea{height:130px;resize:none;display:block}.cnt{text-align:right;font-size:
 <div id="ver" hidden><div id="barra"><button type="button" id="editar" data-en="Edit">Editar</button><span data-en="This is how they’ll see it">Así la van a ver</span><button type="button" id="listo"></button></div></div>
 <div id="enviar" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="et"><h2 id="et"></h2><ul id="ped" hidden></ul><p id="ep"></p>
   <button type="button" class="btn" id="mas" hidden data-en="Choose how to send it">Elegir cómo mandarla</button><a class="btn wa" id="wa" target="_blank" rel="noopener"></a><a class="btn alt" id="correo" hidden data-en="By email">Por correo</a><button type="button" class="btn alt" id="copiar"></button><button type="button" class="link" id="cerrar" data-en="Back to my card">Volver a mi tarjeta</button></div></div>
-<script src="../kit.js?v=4"></script>
+<script src="../kit.js?v=6"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), plus = q.get('plan') === 'fotos', dis = KIT.VER.indexOf(q.get('m')) >= 0 ? q.get('m') : 'cabana', pack = q.get('p') === '5', LARGO = plus ? 450 : 220;
