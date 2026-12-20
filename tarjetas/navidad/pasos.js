@@ -12,6 +12,8 @@ var PASO = (function () {
   if (q.has('ab') && history.replaceState) { q.delete('ab'); history.replaceState(history.state, '', location.pathname + (q + '' ? '?' + q : '') + location.hash); }
   if (PIXEL && !yo) { var f = w.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); }; w._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = []; var s = document.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.appendChild(s); f('init', PIXEL); }
   var META = { llego: 'PageView', abrio: 'ViewContent', quiero: 'AddToCart', pagar: 'InitiateCheckout' };
+  // the free page (g): only for people who don't come from the test of the two pages
+  P.gratis = function () { if (!P.ab) { P.ab = 'g'; L('ilu-ab', 'g'); } };
   P.meta = function (ev, datos, id) { if (w.fbq) w.fbq('track', ev, datos || {}, id ? { eventID: id } : undefined); };
   P.da = function (paso, m, n) {
     if (yo || (hechos[paso] && !n)) return; hechos[paso] = 1; if (META[paso]) P.meta(META[paso], m ? { content_ids: [m], content_type: 'product' } : {});

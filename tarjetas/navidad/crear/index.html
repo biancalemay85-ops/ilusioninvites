@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>if(!/[?&]plan=fotos/.test(location.search))location.replace('../gratis/'+location.search)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Haz tu tarjeta de Navidad · Ilusión Invites</title>
 <meta name="robots" content="noindex">
@@ -31,13 +32,14 @@
 <div id="ver" hidden><div id="barra"><button type="button" id="editar" data-en="Edit">Editar</button><span data-en="This is how they’ll see it">Así la van a ver</span><button type="button" id="listo"></button></div></div>
 <div id="enviar" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="et"><h2 id="et"></h2><ul id="ped" hidden></ul><p id="ep"></p>
   <button type="button" class="btn" id="mas" hidden data-en="Choose how to send it">Elegir cómo mandarla</button><a class="btn wa" id="wa" target="_blank" rel="noopener"></a><a class="btn alt" id="correo" hidden data-en="By email">Por correo</a><button type="button" class="btn alt" id="copiar"></button><button type="button" class="link" id="cerrar" data-en="Back to my card">Volver a mi tarjeta</button></div></div>
-<script src="../kit.js?v=7"></script><script src="../pasos.js?v=1"></script>
+<script src="../kit.js?v=7"></script><script src="../pasos.js?v=2"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), plus = q.get('plan') === 'fotos', dis = KIT.VER.indexOf(q.get('m')) >= 0 ? q.get('m') : 'cabana', pack = q.get('p') === '5', LARGO = 220;
+  var tengo = 0; try { tengo = (JSON.parse(localStorage.getItem('ilu-gratis') || '{}')).f; } catch (e) {} // photos tried on the free page
   KIT.lang(KIT.auto()); var T = KIT.T, EN = KIT.L === 'en' ? 1 : 0;
   $('t1').textContent = plus ? T('Tu tarjeta con fotos', 'Your photo card') : T('Haz tu tarjeta', 'Make your card');
-  $('t2').textContent = plus ? T('Elige tu diseño. Tus fotos las pones después de pagar.', 'Choose your design. You add your photos after paying.') : T('En un minuto. Es gratis.', 'It takes a minute. It’s free.');
+  $('t2').textContent = plus ? (tengo ? T('Tus fotos y tu mensaje ya están guardados en este teléfono. Después de pagar los vas a ver en tu tarjeta.', 'Your photos and your message are saved on this phone. After paying, you’ll see them in your card.') : T('Elige tu diseño. Tus fotos las pones después de pagar.', 'Choose your design. You add your photos after paying.')) : T('En un minuto. Es gratis.', 'It takes a minute. It’s free.');
   $('priv').textContent = plus ? '' : T('No guardamos tus nombres ni tu mensaje: viajan solo dentro de la tarjeta que envías.', 'We don’t save your names or your message: they travel only inside the card you send.');
   $('listo').textContent = T('Enviar', 'Send'); $('ir').textContent = T('Ver mi tarjeta', 'See my card');
   // message

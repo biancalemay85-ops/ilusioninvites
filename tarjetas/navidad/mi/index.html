@@ -39,7 +39,7 @@
 <div id="enviar" hidden><div class="panel" id="env" role="dialog" aria-modal="true" aria-labelledby="et"><h2 id="et" data-en="Your card is ready">Tu tarjeta está lista</h2><p id="ep"></p><div id="lis"></div>
   <div class="guarda"><span data-en="Want to change something later? Open this page again with your private link. Don’t share that one.">¿Quieres cambiar algo después? Vuelve a esta página con tu enlace privado. Ese no lo compartas.</span><br><button type="button" class="link" id="priv2"></button></div>
   <button type="button" class="link" id="cerrar" data-en="Back to my card">Volver a mi tarjeta</button></div></div>
-<script src="../kit.js?v=7"></script><script src="../pasos.js?v=1"></script>
+<script src="../kit.js?v=7"></script><script src="../pasos.js?v=2"></script><script src="../fotos.js?v=1"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); }, k = location.hash.slice(1).replace(/[^a-z0-9]/g, ''), R = null, F = [], dis = 'cabana', sel = 0, T = KIT.T;
@@ -66,10 +66,12 @@
     dis = r.dis; KIT.VER.forEach(function (d) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<img alt="" src="../img/' + d + '-m.webp">'; b.appendChild(document.createTextNode(KIT.DIS[d].n[KIT.L === 'en' ? 1 : 0])); b.setAttribute('aria-pressed', d === dis); b.onclick = function () { dis = d; [].forEach.call($('dis').children, function (x) { x.setAttribute('aria-pressed', x === b); }); }; $('dis').appendChild(b); });
     var bo = {}; try { bo = JSON.parse(localStorage.getItem('ilu-borrador') || '{}'); if (bo.ref !== r.ref || r.listo) bo = {}; } catch (e) {}
     if (r.plan === 'p5') { $('fnom').hidden = false; (KIT.L === 'en' ? ['Grandma Rose', 'Aunt Mary', 'The Smiths', 'Uncle Joe', 'My godmother'] : ['Abuelita Lupe', 'Tía Carmen', 'Los primos', 'Tío Beto', 'Mi madrina']).forEach(function (x, i) { var c = document.createElement('input'); c.type = 'text'; c.maxLength = 32; c.placeholder = x; c.value = (bo.nombres || [])[i] || r.cartas[i].nombre; c.setAttribute('aria-label', T('Nombre ', 'Name ') + (i + 1)); $('fnom').appendChild(c); }); }
-    $('fd').value = bo.familia || r.familia; $('fm').setAttribute('aria-label', T('Tu mensaje', 'Your message'));
+    var gr = {}; try { if (!r.listo) gr = JSON.parse(localStorage.getItem('ilu-gratis') || '{}'); } catch (e) {} // what they wrote on the free page
+    $('fd').value = bo.familia || r.familia || gr.d || ''; $('fm').setAttribute('aria-label', T('Tu mensaje', 'Your message'));
     KIT.MSJ[KIT.L].concat([T('Escribir mi propio mensaje', 'Write my own message')]).forEach(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'op'; b.textContent = t; b.onclick = function () { pick(i); if (i === 3) $('fm').focus(); }; $('ops').appendChild(b); });
-    var ms = bo.mensaje || r.mensaje, im = KIT.MSJ[KIT.L].indexOf(ms); if (ms && im < 0) { $('fm').value = ms; im = 3; } pick(Math.max(0, im)); cuenta(); $('fm').oninput = cuenta;
+    var ms = bo.mensaje || r.mensaje || gr.m, im = KIT.MSJ[KIT.L].indexOf(ms); if (ms && im < 0) { $('fm').value = ms; im = 3; } pick(Math.max(0, im)); cuenta(); $('fm').oninput = cuenta;
     (bo.fotos || r.fotos).forEach(function (f) { F.push({ id: f, src: '/api/t/f/' + f }); }); pinta(); $('form').addEventListener('input', borrador);
+    if (!F.length && !r.listo) FOTOS.lee().then(function (bs) { if (F.length) return; bs.slice(0, 6).forEach(function (b) { sumar(b); }); pinta(); }); // the ones they already tried on the free page
   }
   function pick(i) { sel = i; [].forEach.call($('ops').children, function (b, j) { b.setAttribute('aria-pressed', j === i); }); $('propio').hidden = i !== 3; borrador(); }
   function cuenta() { $('cnt').textContent = $('fm').value.length + ' / 450'; }
@@ -84,7 +86,8 @@
     if (F.length < 6) { var a = document.createElement('button'); a.type = 'button'; a.className = 'mas'; a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'; a.appendChild(document.createTextNode(F.length ? T('Otra foto', 'Another') : T('Poner foto', 'Add photo'))); a.onclick = function () { $('arch').click(); }; $('fs').appendChild(a); }
   }
   function mal(t) { $('mal').textContent = t || ''; $('mal').hidden = !t; }
-  $('arch').onchange = function () { var fs = [].slice.call(this.files); this.value = ''; mal(); if (fs.length > 6 - F.length) mal(T('Caben hasta 6 fotos.', 'Up to 6 photos fit.')); fs.slice(0, 6 - F.length).forEach(function (a) { var f = { id: '', src: URL.createObjectURL(a) }; F.push(f); cola = cola.then(function () { return f.fuera ? 0 : manda(f); }); }); pinta(); };
+  $('arch').onchange = function () { var fs = [].slice.call(this.files); this.value = ''; mal(); if (fs.length > 6 - F.length) mal(T('Caben hasta 6 fotos.', 'Up to 6 photos fit.')); fs.slice(0, 6 - F.length).forEach(sumar); pinta(); };
+  function sumar(a) { var f = { id: '', src: URL.createObjectURL(a) }; F.push(f); cola = cola.then(function () { return f.fuera ? 0 : manda(f); }); }
   var cola = Promise.resolve();
   function chica(f) { return new Promise(function (ok, no) { var i = new Image(); i.onerror = function () { no('foto'); }; i.onload = function () { var e = Math.min(1, 1600 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * e); c.height = Math.round(i.naturalHeight * e); var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); c.toBlob(function (b) { b ? ok(b) : no('foto'); }, 'image/jpeg', .85); }; i.src = f.src; }); }
   function manda(f) {
@@ -96,7 +99,7 @@
     if (!F.length) { mal(T('Pon por lo menos una foto.', 'Add at least one photo.')); $('ffo').scrollIntoView({ behavior: 'smooth' }); return; } if (!$('fd').value.trim()) { mal(T('Escribe de parte de quién es.', 'Write who it’s from.')); $('fd').focus(); return; } if (!mensaje()) { mal(T('Escribe tu mensaje.', 'Write your message.')); $('fm').focus(); return; }
     b.disabled = true; b.textContent = T('Guardando…', 'Saving…');
     cola.then(function () { if (!F.length) throw 'foto'; return api('guardar', { m: dis, familia: $('fd').value, mensaje: mensaje(), nombres: nombres(), fotos: F.map(function (f) { return f.id; }) }); }).then(function (r) {
-      if (!r.ok) throw r; R = r; PASO.da('lista', dis); try { localStorage.removeItem('ilu-borrador'); } catch (e) {}
+      if (!r.ok) throw r; R = r; PASO.da('lista', dis); try { localStorage.removeItem('ilu-borrador'); localStorage.removeItem('ilu-gratis'); FOTOS.borra(); } catch (e) {}
       var f = document.createElement('iframe'); f.title = T('Tu tarjeta', 'Your card'); f.allow = 'camera; microphone; web-share'; f.src = '../t/?c=' + r.cartas[0].id; $('ver').appendChild(f); $('ver').hidden = false; document.body.style.overflow = 'hidden';
     }).catch(function (e) { if (e !== 'foto') mal(T('No se pudo guardar. Revisa tu conexión e inténtalo otra vez.', 'It couldn’t be saved. Check your connection and try again.')); }).then(function () { b.disabled = false; b.textContent = T('Ver mi tarjeta', 'See my card'); });
   };

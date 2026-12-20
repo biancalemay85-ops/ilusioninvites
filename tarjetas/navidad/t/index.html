@@ -152,8 +152,8 @@ section{display:grid;position:relative}
     <ol class="tres6"><li data-en="Pick your design and pay">Eliges tu diseño y pagas</li><li data-en="Add your photos and your message">Pones tus fotos y tu mensaje</li><li data-en="Send it to everyone you want">La mandas a todos los que quieras</li></ol>
     <p><b id="precio6"></b><br><span data-en="One payment, no subscription.">Un solo pago, sin suscripción.</span></p></div></section>
   <footer id="fin"><p class="firma" id="firma"></p><button type="button" class="link" id="otra" data-en="Open it again">Abrirla otra vez</button>
-    <p id="elige" hidden><a href="../crear/" data-en="Try a free one, without photos">Probar una gratis, sin fotos</a></p>
-    <p id="gratis"><span data-en="Want to send a card like this to your family?">¿Quieres mandarle una tarjeta así a tu familia?</span> <a id="tuya" href="../?de=tarjeta-navidad" data-en="Make yours free">Haz la tuya gratis</a></p>
+    <p id="elige" hidden><a href="../gratis/" data-en="Try a free one, without photos">Probar una gratis, sin fotos</a></p>
+    <p id="gratis"><span data-en="Want to send a card like this to your family?">¿Quieres mandarle una tarjeta así a tu familia?</span> <a id="tuya" href="../gratis/?de=tarjeta-navidad" data-en="Make yours free">Haz la tuya gratis</a></p>
     <p class="marca" id="marca"><span data-en="Made with">Hecha con</span> <a href="https://ilusioninvites.com/?de=tarjeta-navidad">Ilusión Invites</a></p></footer>
 </main>
 <div id="tienda" hidden><div class="cu"><button type="button" id="tA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="tN"></b><span id="tP" aria-hidden="true"></span></div><button type="button" id="tS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -281,7 +281,7 @@ function TARJETA_VA(dada) {
   function mas(src, f) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = f || null; document.body.appendChild(s); }
   if (!c) { // our samples count visits; a free card with names in its link is never recorded
     if (location.hash.length > 1) window.ILU_PRIVADO = 1;
-    return mas('../pasos.js?v=1', function () { TARJETA_VA(null); mas('/ruta.js'); });
+    return mas('../pasos.js?v=2', function () { TARJETA_VA(null); mas('/ruta.js'); });
   }
   // the card of a real family: no counters of any kind
   function pide(n) {

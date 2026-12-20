@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haz tu tarjeta de Navidad gratis · Ilusión Invites</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Haz tu tarjeta de Navidad gratis en un minuto y mándasela a los que quieres. Si quieres, ponle las fotos de tu familia.">
+<meta property="og:title" content="Haz tu tarjeta de Navidad gratis 🎄">
+<meta property="og:description" content="La haces en un minuto y la mandas por WhatsApp.">
+<meta property="og:image" content="https://ilusioninvites.com/tarjetas/navidad/img/compartir-hacer.jpg">
+<meta name="theme-color" content="#3a0608">
+<link rel="stylesheet" href="../kit.css?v=2">
+<link rel="stylesheet" href="../hacer.css?v=1">
+<style>
+/* the free card, and next to it the same card with photos. The top looks like the last scene of the videos that bring people here */
+html,body{overflow-x:hidden}#crear{padding:0 18px 54px}#crear .bg{filter:none;inset:0;background:radial-gradient(circle at 50% 30%,transparent 25%,rgba(20,0,0,.6)),#3a0608 url(../img/tela-vino.webp) center/cover}
+#crear>#luz{width:112%;max-width:640px;margin:-14px 0 -8px;pointer-events:none}
+#crear h1{font-size:clamp(42px,12vw,56px);line-height:1;text-wrap:balance}.sub{margin-bottom:6px;font-size:21px;line-height:1.25;text-wrap:balance}
+#crear>#tag{width:136px;margin:4px 0 -26px;z-index:2;transform-origin:50% 4%;animation:mece 5s ease-in-out infinite;filter:drop-shadow(0 12px 12px rgba(10,0,0,.6))}#tag img{display:block;width:100%}
+@keyframes mece{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+#n{position:absolute;left:9%;right:9%;top:34%;bottom:7%;display:flex;align-items:center;justify-content:center;text-align:center;font:600 27px/1 CV,cursive;color:#5A2413;white-space:pre-line;overflow:hidden}
+#form{padding-top:34px}
+/* with and without photos, side by side */
+#con{position:relative;padding:60px 18px 34px;text-align:center;background:#1c0d07}#con>*{max-width:460px;margin-left:auto;margin-right:auto}
+#con h2{margin-top:0;margin-bottom:0;font-size:clamp(44px,12.5vw,56px)}#con .in{margin-top:2px;margin-bottom:24px;font-size:21px;line-height:1.3;text-wrap:balance}
+.dosT{display:grid;grid-template-columns:.82fr 1fr;gap:14px;align-items:end}.dosT figure{margin:0}.dosT figcaption{font:600 20px/1.2 CG,serif;margin-top:10px}.dosT figcaption b{color:#F7D58C;display:block}
+.tel{container-type:inline-size;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:9/16;box-shadow:0 0 0 1.5px rgba(242,197,107,.75),0 20px 40px rgba(0,0,0,.55);display:block;width:100%}.tel>img.f{width:100%;height:100%;object-fit:cover;display:block}.tel::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(40,10,0,.6),transparent 45%)}
+.tel b{position:absolute;z-index:1;left:0;right:0;top:6%;font:400 17.5cqw/.95 GV,cursive;padding:.1em 0;white-space:nowrap}.tel i{position:absolute;z-index:1;left:6%;right:6%;top:21%;font:400 11.5cqw/1.05 GV,cursive;color:#FFEFD0;text-shadow:0 2px 6px #300c00}.tel .pf{position:absolute;z-index:1;left:50%;top:36%;width:76%;aspect-ratio:4/5;transform:translateX(-50%);object-fit:cover;object-position:50% 38%;border:4px solid #FFFDF8;box-shadow:0 12px 24px rgba(15,3,0,.6)}
+#con ul{list-style:none;padding:0;margin-top:24px;margin-bottom:22px;max-width:350px;text-align:left}#con li{padding:7px 0 7px 34px;position:relative;font-size:20px;line-height:1.3}#con li svg{position:absolute;left:0;top:9px;width:22px;height:22px;color:#F2C56B}#con .btn{max-width:360px}
+#pie{text-align:center;padding:8px 20px calc(34px + env(safe-area-inset-bottom));font-size:18px;background:#1c0d07}#pie a{color:#F0D6AC;display:inline-block;padding:10px 8px;text-underline-offset:4px}
+/* looking at the card: free, or with photos */
+#modo{background:#34100A;padding:10px 14px calc(10px + env(safe-area-inset-bottom));color:#FFEFD2}#modo>*{max-width:480px;margin:0 auto}
+.seg{display:flex;background:rgba(255,240,214,.12);border-radius:99px;padding:4px}.seg button{flex:1;min-height:46px;border-radius:99px;font:600 18px/1.1 CG,serif;padding:6px 10px;color:#FFEFD2}.seg button:last-child{flex:1.45}.seg button[aria-pressed=true]{background:#FFF3DF;color:#7A1E22}
+#conF{padding-top:9px;display:flex;align-items:center;gap:8px}#conF .d{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 1.5px rgba(255,236,200,.5);opacity:.8}#conF .d img{width:100%;height:100%;object-fit:cover;display:block}#conF .d[aria-pressed=true]{box-shadow:0 0 0 3px #F2C56B;opacity:1}
+#ej{flex:1;font-size:17px;line-height:1.15;margin:0 0 0 6px}.bot{display:flex;gap:9px;padding-top:10px}.bot .btn{min-height:50px;font-size:18px;padding:8px 10px;white-space:nowrap}.bot .btn.alt{flex:0 0 38%}#malF{margin:8px 0 0;color:#FFD9C9;text-align:center;font-size:17px;line-height:1.2}
+/* the invitation to add photos: what they share, and what comes back */
+#sube{position:fixed;inset:0;z-index:20;overflow:auto;background:radial-gradient(circle at 50% 35%,transparent 25%,rgba(20,0,0,.6)),#3a0608 url(../img/tela-vino.webp) center/cover;text-align:center}
+#sube .in{max-width:440px;min-height:100%;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center}
+#sube h2{white-space:pre-line;font-size:clamp(42px,12vw,54px);line-height:1}#sube p{margin:0 0 18px;font-size:21px;line-height:1.25;text-wrap:balance}
+.vuelta{display:grid;grid-template-columns:.8fr 1fr;gap:16px;align-items:center;margin-bottom:20px}.vuelta figure{margin:0}.vuelta figcaption{font:600 19px/1.15 CG,serif;margin-top:10px;text-wrap:balance}.vuelta canvas{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 20px 40px rgba(10,0,0,.6)}
+#sube .no{margin-top:10px;background:none;color:#FFEFD2;box-shadow:inset 0 0 0 1.5px rgba(255,232,196,.65)}#sube .chi{font-size:17px;margin:10px 0 4px}
+@media (max-height:700px){.vuelta{width:72%;margin-left:auto;margin-right:auto;margin-bottom:14px}#sube p{margin-bottom:12px}}
+@media (prefers-reduced-motion:reduce){#crear>#tag{animation:none}}
+</style>
+</head>
+<body>
+<section id="crear"><div class="bg"></div>
+  <img id="luz" src="../img/foquitos.webp" alt="">
+  <h1 class="foil" data-en="Make your Christmas card, free">Haz tu tarjeta de Navidad gratis</h1><p class="sub" data-en="It takes a minute, and you send it on WhatsApp.">La haces en un minuto y la mandas por WhatsApp.</p>
+  <div id="tag" aria-hidden="true"><img src="../img/etiqueta.webp" alt=""><div id="n"></div></div>
+  <form class="panel" id="form" autocomplete="off">
+    <div class="f"><label for="fp" data-en="Who is it for?">¿Para quién es?</label><input type="text" id="fp" maxlength="32" required placeholder="Abuelita Lupe" data-en-ph="Grandma Rose"></div>
+    <div class="f"><label for="fd" data-en="Who is it from?">¿De parte de quién?</label><input type="text" id="fd" maxlength="40" required placeholder="Familia Torres" data-en-ph="The Miller family"></div>
+    <div class="f"><div class="lab" data-en="Choose your message">Elige tu mensaje</div><div id="ops"></div>
+      <div id="propio" hidden><textarea id="fm" maxlength="220"></textarea><div class="cnt" id="cnt"></div></div></div>
+    <button class="btn" data-en="See my free card">Ver mi tarjeta gratis</button>
+  </form>
+  <p class="priv" data-en="We don’t save your names or your message: they travel only inside the card you send.">No guardamos tus nombres ni tu mensaje: viajan solo dentro de la tarjeta que envías.</p>
+</section>
+
+<section id="con"><h2 class="gv foil" data-en="And with your photos?">¿Y con tus fotos?</h2>
+  <p class="in"><span data-en="Your family inside the card.">Tu familia adentro de la tarjeta.</span> <span id="pr"></span></p>
+  <div class="dosT"><figure><div class="tel"><img class="f" src="../img/cabana-m.webp" alt=""><b class="foil" data-en="Merry Christmas">Feliz Navidad</b><i></i></div><figcaption><span data-en="No photos">Sin fotos</span><b data-en="Free">Gratis</b></figcaption></figure>
+    <figure><div class="tel"><img class="f" src="../img/cabana-m.webp" alt=""><b class="foil" data-en="Merry Christmas">Feliz Navidad</b><i></i><img class="pf" src="../img/s-cabana.webp" alt=""></div><figcaption><span data-en="With your photos">Con tus fotos</span><b class="pre"></b></figcaption></figure></div>
+  <ul id="li"></ul>
+  <button type="button" class="btn oro" id="verla" data-en="See how it looks">Ver cómo queda</button></section>
+
+<footer id="pie"><span data-en="Any questions?">¿Tienes dudas?</span> <a href="https://wa.me/16048391163" target="_blank" rel="noopener" data-en="Write to us on WhatsApp">Escríbenos por WhatsApp</a><br><a href="https://ilusioninvites.com/?de=tarjeta-gratis">Ilusión Invites</a></footer>
+
+<div id="ver" hidden><div id="barra"><button type="button" id="editar" data-en="Edit">Editar</button><span data-en="This is how they’ll see it">Así la van a ver</span><button type="button" id="listo" data-en="Send">Enviar</button></div>
+  <div id="modo"><div class="seg"><button type="button" id="mG" data-en="Free">Gratis</button><button type="button" id="mF"></button></div>
+    <div id="fotosM" hidden><div id="conF"><p id="ej"></p></div><p id="malF" role="alert" hidden></p><div class="bot"><button type="button" class="btn alt" id="pon"></button><a class="btn oro" id="quiero"></a></div></div></div></div>
+<div id="sube" hidden><div class="in"><h2 class="gv foil" data-en="Make it a gift&#10;with your photos">Hazla un regalo&#10;con tus fotos</h2><p data-en="You share your photos, and they answer you with theirs.">Tú compartes tus fotos, y ellos te contestan con la suya.</p>
+  <div class="vuelta"><figure><div class="tel"><img class="f" src="../img/cabana-m.webp" alt=""><b class="foil" data-en="Merry Christmas">Feliz Navidad</b><i></i><img class="pf" src="../img/s-cabana.webp" alt=""></div><figcaption data-en="Your card, with your photos">Tu tarjeta, con tus fotos</figcaption></figure><figure><canvas id="mv" width="648" height="810"></canvas><figcaption data-en="Their answer, in a Christmas frame">Su respuesta, en un marco de Navidad</figcaption></figure></div>
+  <button type="button" class="btn oro" id="pruebo" data-en="Try it with my photos">Probar con mis fotos</button><p class="chi" id="chi"></p><button type="button" class="btn no" id="no" data-en="No thanks, keep my free one">No, me quedo con la gratis</button></div></div>
+<input type="file" id="arch" accept="image/*" multiple hidden>
+<div id="enviar" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="et"><h2 id="et" data-en="Your card is ready">Tu tarjeta está lista</h2><p id="ep"></p>
+  <button type="button" class="btn" id="mas" hidden data-en="Choose how to send it">Elegir cómo mandarla</button><a class="btn wa" id="wa" target="_blank" rel="noopener" data-en="On WhatsApp">Por WhatsApp</a><a class="btn alt" id="correo" hidden data-en="By email">Por correo</a><button type="button" class="btn alt" id="copiar"></button>
+  <button type="button" class="btn alt" id="baja"></button>
+  <button type="button" class="link" id="cerrar" data-en="Back to my card">Volver a mi tarjeta</button></div></div>
+<script src="../kit.js?v=7"></script><script src="../pasos.js?v=2"></script><script src="../marco.js?v=5"></script><script src="../fotos.js?v=1"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, all = function (s) { return [].slice.call(document.querySelectorAll(s)); }, sel = 0, dis = 'cabana', card = null, conFotos = false, mias = [], visto = false;
+  PASO.gratis(); PASO.da('llego'); KIT.lang(KIT.auto()); var T = KIT.T, PRE = KIT.precio();
+  // prices and what the photo card brings
+  all('.pre').forEach(function (e) { e.textContent = PRE; }); $('pr').textContent = T('Un solo pago de ' + PRE + '.', 'One payment of ' + PRE + '.'); $('mF').textContent = T('Con mis fotos', 'With my photos'); $('quiero').textContent = T('La quiero', 'I want it') + ' · ' + PRE;
+  $('chi').textContent = T('Verla con tus fotos es gratis. Si te gusta, es un solo pago de ' + PRE + '.', 'Seeing it with your photos is free. If you love it, it’s one payment of ' + PRE + '.');
+  $('li').innerHTML = [T('Hasta 6 fotos de tu familia', 'Up to 6 photos of your family'), T('Tres diseños para escoger', 'Three designs to choose from'), T('Ellos te contestan con una foto o un video', 'They answer you with a photo or a video'), T('La misma tarjeta para todos los que quieras', 'The same card for everyone you want')].map(function (t) { return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>' + t + '</li>'; }).join('');
+  // the message
+  $('fm').setAttribute('aria-label', T('Tu mensaje', 'Your message'));
+  KIT.MSJ[KIT.L].concat([T('Escribir mi propio mensaje', 'Write my own message')]).forEach(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'op'; b.textContent = t; b.onclick = function () { pick(i); if (i === 3) $('fm').focus(); }; $('ops').appendChild(b); });
+  function pick(i) { sel = i; [].forEach.call($('ops').children, function (b, k) { b.setAttribute('aria-pressed', k === i); }); $('propio').hidden = i !== 3; $('fm').required = i === 3; }
+  function cuenta() { $('cnt').textContent = $('fm').value.length + ' / 220'; } pick(0); cuenta(); $('fm').oninput = cuenta;
+  // the tag and the two small cards fill in while they type
+  function vivo() { var n = $('n'), s = 27; n.textContent = T('Para', 'For') + '\n' + ($('fp').value.trim() || '…'); n.style.fontSize = s + 'px'; while (s > 13 && (n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1)) n.style.fontSize = --s + 'px'; all('.tel i').forEach(function (e) { e.textContent = $('fd').value.trim() || $('fd').placeholder; }); }
+  $('fp').oninput = $('fd').oninput = vivo; vivo(); if (document.fonts) document.fonts.ready.then(vivo);
+  function lee() { return { p: $('fp').value.trim(), d: $('fd').value.trim(), m: sel === 3 ? $('fm').value.trim() : sel, l: KIT.L }; }
+
+  // the real card inside a window. With photos it opens by itself, with sample photos and their own names and message
+  function muestra() {
+    var v = $('ver'), f = v.querySelector('iframe'), c = card || lee(); if (f) f.remove();
+    window.TARJETA = conFotos ? { dis: dis, plus: true, p: '', d: c.d || $('fd').placeholder, m: c.m === '' ? 0 : c.m, l: KIT.L, fotos: mias.length ? mias.map(function (f) { return f.u; }) : [1, 2, 3].map(function (n) { return '../img/m-' + dis + '-' + n + '.webp'; }) } : { dis: 'cabana', plus: false, fotos: [], p: c.p, d: c.d, m: c.m, l: c.l };
+    f = document.createElement('iframe'); f.title = T('Tu tarjeta', 'Your card'); f.allow = 'camera; microphone; web-share'; if (conFotos) f.onload = function () { setTimeout(function () { try { f.contentDocument.getElementById('abrir').click(); } catch (e) {} }, 700); }; f.src = '../t/?previa=1'; v.insertBefore(f, $('modo'));
+    $('ej').textContent = mias.length ? T('Así queda con tus fotos. Escoge el diseño.', 'This is how yours looks. Pick a design.') : T('Fotos de ejemplo. Aquí van las tuyas.', 'Sample photos. Yours go here.'); $('pon').textContent = mias.length ? T('Otras fotos', 'Other photos') : T('Poner mis fotos', 'Add my photos'); mal();
+    $('mG').setAttribute('aria-pressed', !conFotos); $('mF').setAttribute('aria-pressed', conFotos); $('fotosM').hidden = !conFotos; $('listo').style.visibility = conFotos ? 'hidden' : ''; $('quiero').href = '../crear/?plan=fotos&m=' + dis;
+    all('#conF .d').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === dis); }); v.hidden = false; document.body.style.overflow = 'hidden'; PASO.da(conFotos ? 'fotos' : 'abrio', conFotos ? dis : '');
+  }
+  KIT.VER.slice().reverse().forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'd'; b.dataset.k = k; b.setAttribute('aria-label', KIT.DIS[k].n[KIT.L === 'en' ? 1 : 0]); b.innerHTML = '<img alt="" src="../img/' + k + '-m.webp">'; b.onclick = function () { if (dis !== k) { dis = k; muestra(); } }; $('conF').prepend(b); });
+  function cierra() { $('ver').hidden = true; var f = $('ver').querySelector('iframe'); if (f) f.remove(); document.body.style.overflow = ''; }
+  $('form').onsubmit = function (e) { e.preventDefault(); var c = lee(); if (!c.p || !c.d || c.m === '') return; card = c; conFotos = false; document.activeElement.blur(); muestra(); };
+  $('editar').onclick = function () { cierra(); if (!card) $('con').scrollIntoView(); };
+  $('mF').onclick = function () { if (!conFotos) { conFotos = true; muestra(); } };
+  $('mG').onclick = function () { if (!conFotos) return; conFotos = false; if (card) return muestra(); cierra(); scrollTo(0, 0); $('fp').focus(); }; // they looked at the photos first: the free one still needs the names
+  $('verla').onclick = function () { card = null; conFotos = true; muestra(); };
+  // their own photos, tried on right here: nothing is uploaded
+  function mal(t) { $('malF').textContent = t || ''; $('malF').hidden = !t; }
+  $('pon').onclick = $('pruebo').onclick = function () { $('arch').click(); };
+  $('arch').onchange = function () {
+    var fs = [].slice.call(this.files, 0, 6); this.value = ''; if (!fs.length) return;
+    Promise.all(fs.map(function (a) { return FOTOS.chica(a).catch(function () { return null; }); })).then(function (bs) {
+      var l = bs.filter(Boolean); if (l.length) { mias.forEach(function (f) { URL.revokeObjectURL(f.u); }); mias = l.map(function (b) { return { b: b, u: URL.createObjectURL(b) }; }); FOTOS.guarda(l); }
+      $('sube').hidden = true; conFotos = true; muestra(); if (l.length < fs.length) mal(T('Una de las fotos no se pudo leer. Prueba con otra.', 'One photo couldn’t be read. Try another one.'));
+    }); };
+  // what they already wrote waits for them, in this phone only, after paying
+  $('quiero').onclick = function () { var c = card || lee(); try { localStorage.setItem('ilu-gratis', JSON.stringify({ f: mias.length, d: c.d, p: c.p, m: typeof c.m === 'number' ? KIT.MSJ[KIT.L][c.m] : c.m })); } catch (e) {} };
+
+  // sending the free one
+  var COPIA = T('Copiarla para pegarla donde quieras', 'Copy it to paste anywhere'); $('copiar').textContent = COPIA;
+  function link() { return new URL('../t/', location.href).href + '#' + KIT.pack(card); }
+  // first time: what the photos add, with an easy way to say no
+  $('listo').onclick = function () {
+    if (visto) return manda(); visto = true; $('sube').hidden = false; $('sube').scrollTop = 0; $('no').focus({ preventScroll: true });
+    var i = new Image(); Promise.all([MARCO.lista('cabana', '../img/'), new Promise(function (r) { i.onload = i.onerror = r; i.src = '../img/m-cabana-1.webp'; })]).then(function () { MARCO.crear($('mv'), 'cabana')(i, false, 1.2); }); };
+  $('no').onclick = function () { $('sube').hidden = true; manda(); };
+  function manda() {
+    var u = link(), t = T('¡Hola, ' + card.p + '! 🎄 Te mandé una tarjeta de Navidad. Ábrela aquí:', 'Hi ' + card.p + '! 🎄 I sent you a Christmas card. Open it here:');
+    $('ep').textContent = T('Mándasela a ', 'Send it to ') + card.p + T(' como tú quieras.', ' any way you like.'); $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(t + '\n' + u);
+    $('mas').hidden = !navigator.share; $('correo').hidden = !!navigator.share; $('correo').href = 'mailto:?subject=' + encodeURIComponent(T('Una tarjeta de Navidad para ti', 'A Christmas card for you')) + '&body=' + encodeURIComponent(t + '\n\n' + u); $('mas').onclick = function () { PASO.da('mando'); navigator.share({ text: t, url: u }).catch(function () {}); };
+    $('enviar').hidden = false; }
+  $('wa').onclick = $('correo').onclick = function () { PASO.da('mando'); };
+  $('copiar').onclick = function () { var b = this; PASO.da('mando'); navigator.clipboard.writeText(link()).then(function () { b.textContent = T('¡Copiada! Ya la puedes pegar', 'Copied! Now paste it anywhere'); }, function () { prompt(COPIA, link()); }); setTimeout(function () { b.textContent = COPIA; }, 2200); };
+  // the free card as a picture, to keep or print
+  var BAJA = T('Descargarla como imagen', 'Download it as a picture'); $('baja').textContent = BAJA;
+  function carga(u) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = u; }); }
+  function imagen() {
+    return Promise.all([carga('../img/casa.webp'), carga('../img/lino.webp'), carga('../img/pino.webp'), document.fonts.load('100px GV'), document.fonts.load('600 50px CV')]).then(function (r) {
+      var W = 1080, H = 1920, c = document.createElement('canvas'), x = c.getContext('2d'), i = r[0], e = Math.max(W / i.naturalWidth, H / i.naturalHeight), g; c.width = W; c.height = H;
+      x.drawImage(i, (W - i.naturalWidth * e) / 2, (H - i.naturalHeight * e) / 2, i.naturalWidth * e, i.naturalHeight * e); g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(45,12,2,.72)'); g.addColorStop(.42, 'rgba(45,12,2,.15)'); g.addColorStop(1, 'rgba(30,8,2,.55)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+      function cabe(t, f, s, w) { do x.font = f.replace('#', s); while (x.measureText(t).width > w && --s > 24); return s; }
+      function oro(t, y, s) { s = cabe(t, '#px GV', s, 920); var o = x.createLinearGradient(0, y - s * .8, 0, y + s * .2); o.addColorStop(0, '#FFFDF4'); o.addColorStop(.5, '#FFEDBE'); o.addColorStop(.75, '#F2C56B'); o.addColorStop(1, '#FFF3D2'); x.fillStyle = o; x.shadowColor = 'rgba(40,10,0,.8)'; x.shadowBlur = 22; x.shadowOffsetY = 6; x.fillText(t, W / 2, y); x.shadowColor = 'transparent'; }
+      oro(T('Feliz Navidad', 'Merry Christmas'), 270, 190); x.fillStyle = '#FFF3DF'; x.font = '600 46px CG'; x.shadowColor = 'rgba(30,8,0,.9)'; x.shadowBlur = 12; x.fillText(T('de parte de', 'from'), W / 2, 350); x.shadowColor = 'transparent'; oro(card.d, 450, 96);
+      // the letter, as tall as the message needs
+      var m = typeof card.m === 'number' ? KIT.MSJ[KIT.L][card.m] : card.m, s = 62, L; do { x.font = '600 ' + s + 'px CV'; L = []; m.split('\n').forEach(function (p) { var a = ''; p.split(' ').forEach(function (w) { var n = a ? a + ' ' + w : w; if (a && x.measureText(n).width > 700) { L.push(a); a = w; } else a = n; }); L.push(a); }); } while (L.length * s * 1.16 > 640 && --s);
+      var h = 430 + L.length * s * 1.16, y = Math.max(620, 1790 - h), q; x.shadowColor = 'rgba(20,4,0,.65)'; x.shadowBlur = 60; x.shadowOffsetY = 24; x.fillStyle = '#FBF0DC'; x.fillRect(120, y, 840, h); x.shadowColor = 'transparent'; x.globalAlpha = .55; x.drawImage(r[1], 0, 0, r[1].naturalWidth, Math.min(r[1].naturalHeight, r[1].naturalWidth * h / 840), 120, y, 840, h); x.globalAlpha = 1;
+      x.strokeStyle = '#C98F3C'; x.lineWidth = 4; x.strokeRect(146, y + 26, 788, h - 52); q = r[2].naturalHeight / r[2].naturalWidth * 900; x.drawImage(r[2], 90, y - q * .55, 900, q);
+      x.fillStyle = '#8C1F23'; cabe(T('Para ', 'For ') + card.p, '#px GV', 88, 720); x.fillText(T('Para ', 'For ') + card.p, W / 2, y + 190); x.fillStyle = '#4A2414'; x.font = '600 ' + s + 'px CV'; L.forEach(function (l, n) { x.fillText(l, W / 2, y + 285 + n * s * 1.16); });
+      x.fillStyle = '#8C1F23'; cabe(card.d, '#px GV', 78, 720); x.fillText(card.d, W / 2, y + h - 80);
+      return new Promise(function (ok) { c.toBlob(ok, 'image/jpeg', .92); });
+    });
+  }
+  $('baja').onclick = function () {
+    var b = this; if (b.disabled) return; b.disabled = true; b.textContent = T('Un momento…', 'One moment…'); PASO.da('mando');
+    imagen().then(function (j) {
+      var n = T('tarjeta-de-navidad.jpg', 'christmas-card.jpg'), f = null; try { f = new File([j], n, { type: 'image/jpeg' }); } catch (e) {}
+      if (f && /iPhone|iPad|Android/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).catch(function (e) { if (e.name !== 'AbortError') return guarda(j, n); }); return guarda(j, n);
+    }).catch(function () {}).then(function () { b.disabled = false; b.textContent = BAJA; });
+  };
+  function guarda(j, n) { var a = document.createElement('a'); a.href = URL.createObjectURL(j); a.download = n; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000); }
+  $('cerrar').onclick = function () { $('enviar').hidden = true; };
+})();
+</script>
+<script src="/ruta.js" defer></script>
+</body>
+</html>
