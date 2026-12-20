@@ -117,6 +117,8 @@ section{display:grid;position:relative}
  .p1>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.p1>img.pf{position:relative;inset:auto;width:3.3in;height:4.1in;margin-top:.25in;object-position:50% 38%;border:7pt solid #FFFDF8;box-shadow:0 3pt 14pt rgba(20,4,0,.6)}.p1 div{position:relative;margin-top:.38in;font:400 56pt/1 GV,cursive;color:#FFF0C4;text-shadow:0 2px 10px #300}
  .p2{padding:.5in .5in;background:#FDF6E9;color:#4A2414;justify-content:center}.p2::before{content:'';position:absolute;inset:.2in;border:1.2pt solid #C98F3C}.p2 h2{font:400 30pt/1.1 GV,cursive;color:#8C1F23;margin:0 0 .1in}.p2 p{font:600 15pt/1.3 CV,cursive;margin:0 0 .12in;white-space:pre-line}.p2 .d{font:400 24pt/1.1 GV,cursive;color:#8C1F23;margin:0}
  .p2 .tres{display:flex;gap:.1in;justify-content:center;margin-bottom:.18in}.p2 .tres img{width:1.24in;height:1.55in;object-fit:cover;border:3pt solid #fff;box-shadow:0 1pt 5pt rgba(60,20,0,.4)}}
+#musica{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));right:12px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(40,12,4,.62);box-shadow:inset 0 0 0 1.5px rgba(242,197,107,.75),0 4px 12px rgba(0,0,0,.35);color:#F7D58C;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}#musica svg{width:24px;height:24px}#musica .no{display:none}#musica.apagada .si{display:none}#musica.apagada .no{display:block}#musica.apagada{opacity:.75}
+.tienda #musica{top:calc(12px + env(safe-area-inset-top))}
 </style>
 </head>
 <body class="cerrado">
@@ -158,6 +160,7 @@ section{display:grid;position:relative}
 </main>
 <div id="tienda" hidden><div class="cu"><button type="button" id="tA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="tN"></b><span id="tP" aria-hidden="true"></span></div><button type="button" id="tS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="ac"><a class="btn alt" id="tF" target="_blank" rel="noopener"></a><a class="btn oro" id="tQ"></a></div></div>
+<button type="button" id="musica" hidden><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg></button>
 <canvas id="polvo"></canvas>
 <div id="grande" hidden><img alt=""></div>
 <div id="impresa"></div>
@@ -220,7 +223,7 @@ function TARJETA_VA(dada) {
   var A = $('abrir'), abierta = 0, ts = [];
   function en(ms, f) { ts.push(setTimeout(f, quiet ? Math.min(ms, 50) : ms)); }
   function abrir() {
-    if (abierta) return; abierta = 1; if (muestra && plus) { PASO.da('abrio', id); document.body.classList.remove('solo'); } resto(); if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
+    if (abierta) return; abierta = 1; suena(); if (muestra && plus) { PASO.da('abrio', id); document.body.classList.remove('solo'); } resto(); if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
     A.classList.add('abierto'); M.style.transform = 'scale(1.1)';
     en(60, function () { A.classList.add('levanta'); }); en(1050, function () { A.classList.add('atras'); }); en(1150, function () { A.classList.add('sale'); });
     en(2500, function () {
@@ -230,6 +233,12 @@ function TARJETA_VA(dada) {
       var an = v.animate([{ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', padding: pad + 'px' }, { left: c.left + 'px', top: '0px', width: c.width + 'px', height: H + 'px', padding: '0px' }], { duration: quiet ? 1 : 1300, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }); an.onfinish = fin; M.style.filter = 'brightness(.5)';
     });
   }
+  // music: Silent Night (US Air Force Band, public domain). It starts with the tap that opens the envelope; the button turns it off
+  var au = null, bm = $('musica'), quiere = true;
+  function etiqueta() { bm.classList.toggle('apagada', !quiere); bm.setAttribute('aria-label', quiere ? T('Apagar la música', 'Turn the music off') : T('Prender la música', 'Turn the music on')); }
+  function suena() { if (!au) { au = new Audio('../musica/noche-de-paz.m4a'); au.loop = true; au.volume = .7; } bm.hidden = false; etiqueta(); if (quiere) au.play().catch(function () { quiere = false; etiqueta(); }); }
+  bm.onclick = function () { quiere = !quiere; etiqueta(); if (quiere) au.play().catch(function () {}); else au.pause(); };
+  document.addEventListener('visibilitychange', function () { if (!au || !quiere) return; if (document.hidden) au.pause(); else au.play().catch(function () {}); });
   function ver1() { all('#s1 .sube').forEach(function (e, i) { setTimeout(function () { e.classList.add('ya'); }, 150 + i * 350); }); }
   A.onclick = abrir;
   $('otra').onclick = function () { abierta = 0; ts.forEach(clearTimeout); ts = []; scrollTo(0, 0); document.body.classList.add('cerrado'); A.className = ''; A.hidden = false; $('postal').style.opacity = ''; M.style.transform = M.style.filter = ''; all('#s1 .sube').forEach(function (e) { e.classList.remove('ya'); }); medir(); };
