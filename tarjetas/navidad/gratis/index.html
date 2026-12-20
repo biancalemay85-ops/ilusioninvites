@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="Haz tu tarjeta de Navidad gratis en un minuto y mándasela a los que quieres. Si quieres, ponle las fotos de tu familia.">
 <meta property="og:title" content="Haz tu tarjeta de Navidad gratis 🎄">
-<meta property="og:description" content="La haces en un minuto y la mandas por WhatsApp.">
+<meta property="og:description" content="La haces en un minuto y la mandas a quien quieras.">
 <meta property="og:image" content="https://ilusioninvites.com/tarjetas/navidad/img/compartir-hacer.jpg">
 <meta name="theme-color" content="#3a0608">
 <link rel="stylesheet" href="../kit.css?v=2">
@@ -47,7 +47,7 @@ html,body{overflow-x:hidden}#crear{padding:0 18px 54px}#crear .bg{filter:none;in
 <body>
 <section id="crear"><div class="bg"></div>
   <img id="luz" src="../img/foquitos.webp" alt="">
-  <h1 class="foil" data-en="Make your Christmas card, free">Haz tu tarjeta de Navidad gratis</h1><p class="sub" data-en="It takes a minute, and you send it on WhatsApp.">La haces en un minuto y la mandas por WhatsApp.</p>
+  <h1 class="foil" data-en="Make your Christmas card, free">Haz tu tarjeta de Navidad gratis</h1><p class="sub" data-en="It takes a minute, and you can send it to anyone.">La haces en un minuto y la mandas a quien quieras.</p>
   <div id="tag" aria-hidden="true"><img src="../img/etiqueta.webp" alt=""><div id="n"></div></div>
   <form class="panel" id="form" autocomplete="off">
     <div class="f"><label for="fp" data-en="Who is it for?">¿Para quién es?</label><input type="text" id="fp" maxlength="32" required placeholder="Abuelita Lupe" data-en-ph="Grandma Rose"></div>
@@ -128,7 +128,7 @@ html,body{overflow-x:hidden}#crear{padding:0 18px 54px}#crear .bg{filter:none;in
 
   // sending the free one
   var COPIA = T('Copiarla para pegarla donde quieras', 'Copy it to paste anywhere'); $('copiar').textContent = COPIA;
-  function link() { return new URL('../t/', location.href).href + '#' + KIT.pack(card); }
+  function link() { return new URL('../t/' + (KIT.L === 'en' ? '?l=en' : ''), location.href).href + '#' + KIT.pack(card); } // ?l=en: the preview in chats comes out in English
   // first time: what the photos add, with an easy way to say no
   $('listo').onclick = function () {
     if (visto) return manda(); visto = true; $('sube').hidden = false; $('sube').scrollTop = 0; $('no').focus({ preventScroll: true });
