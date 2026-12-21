@@ -85,7 +85,7 @@ section{display:grid;position:relative}
 .pista2{font:500 13px/1.5 CZ,serif;letter-spacing:.14em;text-transform:uppercase;margin:0}
 
 #s4 .cont{padding-top:128px}#s4:not([hidden])+#s3 .tela{transform:scaleY(-1)}
-.fotos{width:min(100%,420px);display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;margin-top:18px}
+.frase{max-width:min(100%,400px);margin:26px auto 0;font:italic 500 1.36rem/1.45 CG,Georgia,serif;text-align:center}.fotos{width:min(100%,420px);display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;margin-top:18px}
 .fo{background:#FFFDF8;padding:9px 9px 34px;box-shadow:0 16px 30px rgba(10,2,0,.55);border-radius:2px;width:100%;display:block}.fo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .fo.g{grid-column:1/-1}.fo.g img{aspect-ratio:1/1.05;object-position:50% 40%}
 .fo:nth-child(3n+1){rotate:-1.6deg}.fo:nth-child(3n+2){rotate:2deg}.fo:nth-child(3n){rotate:-2.4deg}
@@ -195,6 +195,8 @@ function TARJETA_VA(dada) {
     var F = (card.fotos || []).slice(0, 6), P1 = F.shift(); $('s4').hidden = !F.length;
     if (P1) { document.body.classList.add('conF'); $('fh').hidden = false; $('fad').src = img(E.top); if (E.top !== 'pino') $('fad').classList.add('foco'); $('fp').alt = card.d; $('fp').onload = function () { if (this.naturalWidth > this.naturalHeight * 1.1) this.parentNode.classList.add('h'); }; $('fp').src = P1; document.querySelector('.marcoF').onclick = function () { $('grande').querySelector('img').src = P1; $('grande').hidden = false; }; }
     F.forEach(function (u, i) { var b = document.createElement('button'), im = new Image(); b.type = 'button'; b.className = 'fo sube' + ((F.length % 2 && !i) || F.length === 1 ? ' g' : ''); b.setAttribute('aria-label', T('Ver la foto grande', 'See the photo larger')); im.src = u; im.alt = ''; b.appendChild(im); b.onclick = function () { $('grande').querySelector('img').src = u; $('grande').hidden = false; }; $('fotos').appendChild(b); });
+    if (card.f && F.length) { var fr = document.createElement('p'); fr.className = 'frase sube'; fr.textContent = card.f; $('fotos').after(fr); $('s2').before($('s4')); } // a line under the photos: then the photos come before the letter
+    if (card.y && !muestra && !previa) { $('gratis').hidden = $('marca').hidden = false; $('tuya').href = '../gratis/?de=tarjeta-amigos'; } // the studio's own cards may invite friends to make theirs
     $('grande').onclick = function () { this.hidden = true; }; addEventListener('keydown', function (e) { if (e.key === 'Escape') $('grande').hidden = true; });
   }
   if (!document.body.classList.contains('conF')) { // no photo: greeting and letter share the first picture, so nothing looks empty
@@ -300,7 +302,7 @@ function TARJETA_VA(dada) {
   // the card of a real family: no counters of any kind
   function pide(n) {
     caja.hidden = true; fetch('/api/t/c/' + encodeURIComponent(c), { credentials: 'omit' }).then(function (r) { if (r.status === 404) throw 404; if (!r.ok) throw r.status; return r.json(); }).then(function (j) {
-      j.fotos = j.fotos.map(function (f) { return '/api/t/f/' + f; }); if (j.fotos[0]) new Image().src = j.fotos[0]; TARJETA_VA({ dis: j.dis, plus: 1, p: j.p, d: j.d, m: j.m, l: j.l, fotos: j.fotos });
+      j.fotos = j.fotos.map(function (f) { return '/api/t/f/' + f; }); if (j.fotos[0]) new Image().src = j.fotos[0]; TARJETA_VA({ dis: j.dis, plus: 1, p: j.p, d: j.d, m: j.m, l: j.l, fotos: j.fotos, f: j.f, y: j.y });
     }).catch(function (e) {
       if (e !== 404 && n < 2) return setTimeout(function () { pide(n + 1); }, 900 * (n + 1)); KIT.lang(KIT.auto());
       var b = caja.querySelector('button'); caja.hidden = false; caja.querySelector('p').textContent = e === 404 ? KIT.T('Esta tarjeta todavía no está lista, o el enlace llegó incompleto.', 'This card isn’t ready yet, or the link is incomplete.') : KIT.T('La conexión está lenta. Tu tarjeta sigue aquí.', 'The connection is slow. Your card is still here.');
