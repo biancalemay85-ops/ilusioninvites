@@ -223,14 +223,16 @@ function TARJETA_VA(dada) {
   var A = $('abrir'), abierta = 0, ts = [];
   function en(ms, f) { ts.push(setTimeout(f, quiet ? Math.min(ms, 50) : ms)); }
   function abrir() {
-    if (abierta) return; abierta = 1; suena(); if (muestra && plus) { PASO.da('abrio', id); document.body.classList.remove('solo'); } resto(); if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
+    if (abierta) return; abierta = 1; ts.push(setTimeout(function () { if (document.body.classList.contains('cerrado')) { document.body.classList.remove('cerrado'); A.hidden = true; ver1(); var v = $('vuelo'); if (v) v.remove(); } }, 7000)); suena(); if (muestra && plus) { PASO.da('abrio', id); document.body.classList.remove('solo'); } resto(); if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
     A.classList.add('abierto'); M.style.transform = 'scale(1.1)';
     en(60, function () { A.classList.add('levanta'); }); en(1050, function () { A.classList.add('atras'); }); en(1150, function () { A.classList.add('sale'); });
     en(2500, function () {
       var r = $('postal').getBoundingClientRect(), c = $('movil').getBoundingClientRect(), v = document.createElement('div'), pad = parseFloat(getComputedStyle($('postal')).paddingTop) * 1.1, H = innerHeight;
       v.id = 'vuelo'; v.innerHTML = '<img alt="" src="' + $('ip').src + '">'; document.body.appendChild(v); $('postal').style.opacity = 0; window.scrollTo(0, 0);
-      function fin() { document.body.classList.remove('cerrado'); A.hidden = true; ver1(); v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 1 : 500, fill: 'forwards' }).onfinish = function () { v.remove(); }; }
-      var an = v.animate([{ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', padding: pad + 'px' }, { left: c.left + 'px', top: '0px', width: c.width + 'px', height: H + 'px', padding: '0px' }], { duration: quiet ? 1 : 1300, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }); an.onfinish = fin; M.style.filter = 'brightness(.5)';
+      var hecho = 0; // some phones (battery saver, in-app browsers) never report the end of an animation: the card must open anyway
+      function fin() { if (hecho) return; hecho = 1; document.body.classList.remove('cerrado'); A.hidden = true; ver1(); try { v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 1 : 500, fill: 'forwards' }).onfinish = function () { v.remove(); }; } catch (e) {} setTimeout(function () { if (v.parentNode) v.remove(); }, 900); }
+      try { var an = v.animate([{ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', padding: pad + 'px' }, { left: c.left + 'px', top: '0px', width: c.width + 'px', height: H + 'px', padding: '0px' }], { duration: quiet ? 1 : 1300, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }); an.onfinish = fin; } catch (e) { fin(); }
+      ts.push(setTimeout(fin, quiet ? 60 : 1900)); M.style.filter = 'brightness(.5)';
     });
   }
   // music: Silent Night (US Air Force Band, public domain). It starts with the tap that opens the envelope; the button turns it off
