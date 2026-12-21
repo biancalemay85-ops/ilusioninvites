@@ -48,10 +48,10 @@ section{display:grid;position:relative}
 #s1 .cont{justify-content:flex-start;padding:calc(4.5vh + env(safe-area-inset-top)) 8px 0}
 /* with photos: greeting + the family's picture fill the first screen */
 .conF #s1 .cont{height:100vh;height:100svh;min-height:560px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.fh{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding-top:38px}
+.fh{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding-top:38px}.conF .fh{padding-top:clamp(70px,21vw,112px)}
 .marcoF{position:relative;display:block;height:100%;max-height:min(112vw,600px);aspect-ratio:4/5;max-width:min(84%,430px);padding:10px;background:linear-gradient(160deg,#FFFDF8,#F3E6CF);border-radius:3px;box-shadow:0 26px 50px rgba(15,3,0,.7),inset 0 0 0 1px #fff}
 .marcoF #fp{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;box-shadow:0 0 0 1.5px #C98F3C}.marcoF.h{height:auto;width:min(90%,460px);max-width:none;aspect-ratio:5/4}
-.marcoF .ad{position:absolute;left:50%;top:-34px;width:114%;max-width:none;margin-left:-57%;filter:drop-shadow(0 10px 8px rgba(30,8,0,.5));pointer-events:none}.marcoF .ad.foco{top:-30px;width:110%;margin-left:-55%}.btn[hidden]{display:none}
+.marcoF .ad{position:absolute;left:50%;bottom:calc(100% - 9px);width:92%;max-width:none;margin-left:-46%;filter:drop-shadow(0 10px 8px rgba(30,8,0,.5));pointer-events:none}.btn[hidden]{display:none}
 /* free: the letter starts right under the greeting */
 #s1 .carta{margin:70px 14px 110px;width:min(100% - 28px,410px)}
 #s1 .fam{font-size:clamp(30px,9.4vw,46px);line-height:1.05;text-wrap:balance;margin:0 10px;padding:.1em .1em}#s1 .fam.l{font-size:clamp(25px,7.2vw,36px);line-height:1.2}
@@ -167,7 +167,7 @@ section{display:grid;position:relative}
 <div id="impresa"></div>
 
 <div id="cargando" hidden><p></p><button type="button" class="btn oro" hidden></button></div>
-<script src="../luces.js?v=2"></script><script src="../kit.js?v=7"></script><script src="../marco.js?v=5"></script>
+<script src="../luces.js?v=2"></script><script src="../kit.js?v=7"></script><script src="../marco.js?v=6"></script>
 <script>
 function TARJETA_VA(dada) {
   var $ = function (i) { return document.getElementById(i); }, all = function (s) { return [].slice.call(document.querySelectorAll(s)); }, T = KIT.T, quiet = KIT.quiet;

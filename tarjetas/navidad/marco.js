@@ -2,7 +2,7 @@
    and 'reel' (the picture fills the whole phone, 1080x1920, words kept above the buttons of stories/reels).
    No family name on it: the photo belongs to whoever takes it, so they can share it as their own */
 var MARCO = (function () {
-  var M = {}, A = {}, W = 1080, H = 1350, V = { x: 58, y: 92, w: 964, h: 968 };
+  var M = {}, A = {}, W = 1080, H = 1350, V = { x: 58, y: 210, w: 964, h: 860 };
   function load(n, base) { return A[n] ? Promise.resolve(A[n]) : new Promise(function (r) { var i = new Image(); i.onload = function () { A[n] = i; r(i); }; i.onerror = function () { r(null); }; i.src = base + n + '.webp'; }); }
   M.lista = function (dis, base) { var d = KIT.DIS[dis]; return Promise.all([d.tela, 'pino', 'foquitos', 'esquina'].concat(d.props).map(function (n) { return load(n, base); }).concat(D.fonts ? [D.fonts.load('400 120px GV', 'Feliz Navidad'), D.fonts.load('500 30px CZ', '2026')] : [])); };
   var D = document;
@@ -14,8 +14,9 @@ var MARCO = (function () {
     c.lineWidth = 12; c.strokeStyle = oro(c, 0, W); rr(c, V); c.stroke(); c.lineWidth = 2; c.strokeStyle = 'rgba(90,50,10,.55)'; rr(c, { x: V.x + 6, y: V.y + 6, w: V.w - 12, h: V.h - 12 }, 12); c.stroke();
     c.lineWidth = 3; c.strokeStyle = oro(c, 0, W); rr(c, { x: 24, y: 24, w: W - 48, h: H - 48 }, 14); c.stroke();
     [[18, 0], [W - 18, 1]].forEach(function (p) { var i = A.esquina; if (!i) return; c.save(); c.translate(p[0], H - 18); c.scale(p[1] ? -1 : 1, -1); c.drawImage(i, 0, 0, 120, 120 * i.height / i.width); c.restore(); });
-    if (d.top === 'pino') put(c, 'pino', 1150, W / 2, 96, 0); else { put(c, 'foquitos', 1080, W / 2, 138, 0); put(c, d.props[0], 190, 100, 100, -.25); put(c, d.props[1], 170, W - 96, 104, .25); }
-    put(c, d.props[2], 190, 112, V.y + V.h + 6, -.2); put(c, d.props[1], 180, W - 112, V.y + V.h + 4, .22); put(c, d.props[0], 130, 224, V.y + V.h + 62, .35);
+    // every decoration stays outside the window: nothing ever covers the photo
+    if (d.top === 'pino') put(c, 'pino', 900, W / 2, 92, 0); else { put(c, 'foquitos', 940, W / 2, 75, 0); put(c, d.props[0], 150, 96, 100, -.25); put(c, d.props[1], 140, W - 92, 102, .25); }
+    put(c, d.props[2], 150, 106, V.y + V.h + 112, -.2); put(c, d.props[1], 140, W - 106, V.y + V.h + 110, .22);
     c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = '400 124px GV'; var tx = KIT.T('Feliz Navidad', 'Merry Christmas'), w = c.measureText(tx).width;
     c.shadowColor = d.claro ? 'rgba(255,255,255,.8)' : 'rgba(20,0,0,.65)'; c.shadowBlur = 8; c.shadowOffsetY = 3; c.fillStyle = d.claro ? '#7A1E22' : oro(c, W / 2 - w / 2, W / 2 + w / 2); c.fillText(tx, W / 2, 1204);
     c.shadowColor = 'transparent'; c.fillStyle = d.claro ? '#6A4415' : '#F6DDAE'; if ('letterSpacing' in c) c.letterSpacing = '14px'; c.font = '500 46px CZ'; c.fillText('2026', W / 2 + 7, 1276);
