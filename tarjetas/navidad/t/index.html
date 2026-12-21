@@ -100,6 +100,7 @@ section{display:grid;position:relative}
 #fin p{margin:0 auto;max-width:330px;font-size:18px}#fin .firma{font:400 34px/1.2 GV,cursive;color:#F2D9A4;margin-bottom:6px}
 #gratis{margin-bottom:14px!important}#gratis a{color:#FFE7BC;white-space:nowrap;text-underline-offset:4px;display:inline-block;padding:6px}
 #fin .marca{font-size:15px;opacity:.75;margin-top:4px}#fin .marca a{color:inherit}
+#vermas{display:inline-block;margin-top:6px;color:#F0D6AC}
 #otra{color:#E9D2AE}#elige a{color:#F0D6AC;display:inline-block;padding:10px;text-underline-offset:4px}
 #tienda{position:fixed;z-index:25;bottom:0;left:0;right:0;margin:0 auto;max-width:540px;padding:6px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(36,12,6,.94);box-shadow:0 -1px 0 rgba(242,197,107,.55),0 -14px 30px rgba(10,2,0,.45);color:#FFEFD2}
 #tienda .cu{display:flex;align-items:center;justify-content:space-between}#tienda .cu button{width:56px;height:48px;display:flex;align-items:center;justify-content:center;color:#F7D58C}#tienda .cu svg{width:28px;height:28px}#tienda .cu div{text-align:center}#tN{display:block;font:600 20px/1.15 CG,serif}#tP{display:flex;gap:7px;justify-content:center;margin-top:5px}#tP i{width:7px;height:7px;border-radius:50%;background:rgba(255,236,200,.35)}#tP i.s{background:#F2C56B}
@@ -152,14 +153,14 @@ section{display:grid;position:relative}
       <a class="btn oro" id="irFoto" data-en="Take our photo">Tomarnos la foto</a></div></section>
   <section id="s6" hidden><div class="cont"><h2 class="gv foil sube" data-en="Send yours today">Manda la tuya hoy</h2>
     <ol class="tres6"><li data-en="Pick your design and pay">Eliges tu diseño y pagas</li><li data-en="Add your photos and your message">Pones tus fotos y tu mensaje</li><li data-en="Send it to everyone you want">La mandas a todos los que quieras</li></ol>
-    <p><b id="precio6"></b><br><span data-en="One payment, no subscription.">Un solo pago, sin suscripción.</span></p></div></section>
+    <p><b id="precio6"></b><br><span data-en="One payment, no subscription.">Un solo pago, sin suscripción.</span></p><p><a class="link" id="vermas" href="../?ver=fotos#opciones" data-en="See all the details and the pack of 5">Ver todos los detalles y el paquete de 5</a></p></div></section>
   <footer id="fin"><p class="firma" id="firma"></p><button type="button" class="link" id="otra" data-en="Open it again">Abrirla otra vez</button>
     <p id="elige" hidden><a href="../gratis/" data-en="Try a free one, without photos">Probar una gratis, sin fotos</a></p>
     <p id="gratis"><span data-en="Want to send a card like this to your family?">¿Quieres mandarle una tarjeta así a tu familia?</span> <a id="tuya" href="../gratis/?de=tarjeta-navidad" data-en="Make yours free">Haz la tuya gratis</a></p>
     <p class="marca" id="marca"><span data-en="Made with">Hecha con</span> <a href="https://ilusioninvites.com/?de=tarjeta-navidad">Ilusión Invites</a></p></footer>
 </main>
 <div id="tienda" hidden><div class="cu"><button type="button" id="tA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="tN"></b><span id="tP" aria-hidden="true"></span></div><button type="button" id="tS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="ac"><a class="btn alt" id="tF" target="_blank" rel="noopener"></a><a class="btn oro" id="tQ"></a></div></div>
+  <div class="ac"><a class="btn oro" id="tQ" style="flex:1"></a></div></div>
 <button type="button" id="musica" hidden><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg></button>
 <canvas id="polvo"></canvas>
 <div id="grande" hidden><img alt=""></div>
@@ -203,11 +204,11 @@ function TARJETA_VA(dada) {
   // our samples are the shop window: slide to the next design, ask, or take this one, without going back
   if (muestra && plus) {
     var KS = KIT.VER, ix = KS.indexOf(id), ir = function (k) { location.replace('?m=' + k + '&va=1' + (q.get('yo') ? '&yo=1' : '')); }, pasa = function (d) { ir(KS[(ix + d + KS.length) % KS.length]); };
-    document.body.classList.add('tienda'); $('tienda').hidden = $('elige').hidden = $('s6').hidden = false; $('precio6').textContent = KIT.precio(); PASO.da('llego');
+    document.body.classList.add('tienda'); $('tienda').hidden = $('s6').hidden = false; $('precio6').textContent = KIT.precio(); PASO.da('llego');
     if (B) { document.body.classList.add('solo'); $('llega').hidden = false; } // page B: first only the envelope
-    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting && A.hidden) { o.disconnect(); PASO.da('final', id); } }, { threshold: .4 }).observe($('s6')); $('tN').textContent = E.n[KIT.L === 'en' ? 1 : 0]; $('tP').innerHTML = KS.map(function (k) { return '<i' + (k === id ? ' class="s"' : '') + '></i>'; }).join('');
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting && A.hidden) { o.disconnect(); PASO.da('final', id); } }, { threshold: .4 }).observe($('s6')); $('tN').textContent = T('Ejemplo', 'Example') + ' · ' + E.n[KIT.L === 'en' ? 1 : 0]; $('tP').innerHTML = KS.map(function (k) { return '<i' + (k === id ? ' class="s"' : '') + '></i>'; }).join('');
     $('tA').setAttribute('aria-label', T('Diseño anterior', 'Previous design')); $('tS').setAttribute('aria-label', T('Diseño siguiente', 'Next design')); $('tA').onclick = function () { pasa(-1); }; $('tS').onclick = function () { pasa(1); };
-    $('tQ').textContent = T('Quiero esta', 'I want this') + ' · ' + KIT.precio(); $('tQ').href = '../crear/?plan=fotos&m=' + id; $('tF').textContent = T('Pregunta', 'Question'); $('tF').href = 'https://wa.me/16048391163?text=' + encodeURIComponent(T('¡Hola! Tengo una pregunta sobre la tarjeta de Navidad ', 'Hi! I have a question about the Christmas card ') + E.n[KIT.L === 'en' ? 1 : 0] + '.');
+    $('tQ').textContent = T('Quiero esta', 'I want this') + ' · ' + KIT.precio(); $('tQ').href = '../crear/?plan=fotos&m=' + id;
     var x0 = null, y0 = 0; addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 && $('grande').hidden ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
     addEventListener('touchend', function (e) { if (x0 === null) return; var c = e.changedTouches[0], dx = c.clientX - x0, dy = c.clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dx) > 2.2 * Math.abs(dy)) pasa(dx < 0 ? 1 : -1); }, { passive: true });
     var listo = function () { if (q.get('va')) setTimeout(function () { if (!A.hidden) abrir(); }, 900); setTimeout(function () { [1, KS.length - 1].forEach(function (d) { var v = KS[(ix + d) % KS.length]; [img(KIT.DIS[v].f[0]), img(KIT.DIS[v].f[1]), '../img/m-' + v + '-1.webp'].forEach(function (u) { new Image().src = u; }); }); }, 2500); }; if (document.readyState === 'complete') listo(); else addEventListener('load', listo);
