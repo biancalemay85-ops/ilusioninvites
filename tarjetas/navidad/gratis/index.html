@@ -147,7 +147,7 @@ html,body{overflow-x:hidden}#crear{padding:0 18px 54px}#crear .bg{filter:none;in
   function pide() { $('pide').hidden = false; }
   $('pv').onclick = function () { $('pide').hidden = true; }; $('pc').oninput = function () { this.setCustomValidity(''); };
   $('pf').onsubmit = function (e) { e.preventDefault(); var c = $('pc').value.trim(), b = $('pb'), y = 0; if (!/^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/.test(c)) { $('pc').setCustomValidity(T('Revisa tu correo', 'Please check your email')); $('pc').reportValidity(); return; }
-    b.disabled = true; var sigue = function () { if (y++) return; try { localStorage.setItem('ilu-correo', '1'); } catch (x) {} $('pide').hidden = true; b.disabled = false; manda(); };
+    b.disabled = true; PASO.meta('Lead', { content_name: 'tarjeta gratis' }); var sigue = function () { if (y++) return; try { localStorage.setItem('ilu-correo', '1'); } catch (x) {} $('pide').hidden = true; b.disabled = false; manda(); };
     fetch('/api/t/correo', { method: 'POST', credentials: 'omit', body: JSON.stringify({ correo: c, acepta: $('pa').checked, l: KIT.L, de: PASO.de, yo: PASO.yo }) }).then(sigue, sigue); setTimeout(sigue, 6000); };
   function manda() {
     var yaC = ''; try { yaC = localStorage.getItem('ilu-correo'); } catch (x) {} if (!yaC) return pide();
