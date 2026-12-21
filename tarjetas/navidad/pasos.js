@@ -2,7 +2,7 @@
    Bianca's own devices are never counted (?yo=1). PIXEL = the Meta Pixel number; empty = nothing is sent to Meta.
    These pages carry no family data; the card of a real family never loads this. */
 var PASO = (function () {
-  var PIXEL = '', w = window, q = new URLSearchParams(location.search), hechos = {};
+  var PIXEL = '1144890151875492', w = window, q = new URLSearchParams(location.search), hechos = {};
   function L(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
   if (q.get('yo') === '1') L('ilu-yo', '1'); if (q.get('yo') === '0') try { localStorage.removeItem('ilu-yo'); } catch (e) {}
   var yo = L('ilu-yo') === '1', v = L('ilu-vid'); if (!v) { v = Math.random().toString(36).slice(2, 10); L('ilu-vid', v); }

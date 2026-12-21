@@ -292,7 +292,7 @@ function TARJETA_VA(dada) {
   function mas(src, f) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = f || null; document.body.appendChild(s); }
   if (!c) { // our samples count visits; a free card with names in its link is never recorded
     if (location.hash.length > 1) window.ILU_PRIVADO = 1;
-    return mas('../pasos.js?v=2', function () { TARJETA_VA(null); mas('/ruta.js'); });
+    return mas('../pasos.js?v=3', function () { TARJETA_VA(null); mas('/ruta.js'); });
   }
   // the card of a real family: no counters of any kind
   function pide(n) {
