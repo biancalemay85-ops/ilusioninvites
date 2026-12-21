@@ -10,7 +10,7 @@
 <meta property="og:description" content="Ábrela: hay un mensaje para ti.">
 <meta property="og:image" content="https://ilusioninvites.com/tarjetas/navidad/img/compartir.jpg">
 <meta name="theme-color" content="#2A120A">
-<link rel="stylesheet" href="../kit.css?v=3">
+<link rel="stylesheet" href="../kit.css?v=4">
 <style>
 /* one opening (the envelope), then a page you simply scroll: picture → letter → (more photos, only if there are) → something to touch → photo frame */
 body.cerrado{overflow:hidden;height:100vh;height:100dvh}
@@ -230,7 +230,7 @@ function TARJETA_VA(dada) {
       var r = $('postal').getBoundingClientRect(), c = $('movil').getBoundingClientRect(), v = document.createElement('div'), pad = parseFloat(getComputedStyle($('postal')).paddingTop) * 1.1, H = innerHeight;
       v.id = 'vuelo'; v.innerHTML = '<img alt="" src="' + $('ip').src + '">'; document.body.appendChild(v); $('postal').style.opacity = 0; window.scrollTo(0, 0);
       var hecho = 0; // some phones (battery saver, in-app browsers) never report the end of an animation: the card must open anyway
-      function fin() { if (hecho) return; hecho = 1; document.body.classList.remove('cerrado'); A.hidden = true; ver1(); try { v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 1 : 500, fill: 'forwards' }).onfinish = function () { v.remove(); }; } catch (e) {} setTimeout(function () { if (v.parentNode) v.remove(); }, 900); }
+      function fin() { if (hecho) return; hecho = 1; sinZoom(); document.body.classList.remove('cerrado'); A.hidden = true; ver1(); try { v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 1 : 500, fill: 'forwards' }).onfinish = function () { v.remove(); }; } catch (e) {} setTimeout(function () { if (v.parentNode) v.remove(); }, 900); }
       try { var an = v.animate([{ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', padding: pad + 'px' }, { left: c.left + 'px', top: '0px', width: c.width + 'px', height: H + 'px', padding: '0px' }], { duration: quiet ? 1 : 1300, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }); an.onfinish = fin; } catch (e) { fin(); }
       ts.push(setTimeout(fin, quiet ? 60 : 1900)); M.style.filter = 'brightness(.5)';
     });
@@ -241,6 +241,8 @@ function TARJETA_VA(dada) {
   function suena() { if (!au) { au = new Audio('../musica/noche-de-paz.m4a'); au.loop = true; au.volume = .7; } bm.hidden = false; etiqueta(); if (quiere) au.play().catch(function () { quiere = false; etiqueta(); }); }
   bm.onclick = function () { quiere = !quiere; etiqueta(); if (quiere) au.play().catch(function () {}); else au.pause(); };
   document.addEventListener('visibilitychange', function () { if (!au || !quiere) return; if (document.hidden) au.pause(); else au.play().catch(function () {}); });
+  // if the phone got zoomed in (a quick double tap on the envelope), put the card back to its normal size
+  function sinZoom() { var vv = window.visualViewport, mt = document.querySelector('meta[name=viewport]'); if (!vv || !mt || vv.scale < 1.03) return; var c = mt.content; mt.content = c + ', maximum-scale=1'; setTimeout(function () { mt.content = c; }, 400); }
   function ver1() { all('#s1 .sube').forEach(function (e, i) { setTimeout(function () { e.classList.add('ya'); }, 150 + i * 350); }); }
   A.onclick = abrir;
   $('otra').onclick = function () { abierta = 0; ts.forEach(clearTimeout); ts = []; scrollTo(0, 0); document.body.classList.add('cerrado'); A.className = ''; A.hidden = false; $('postal').style.opacity = ''; M.style.transform = M.style.filter = ''; all('#s1 .sube').forEach(function (e) { e.classList.remove('ya'); }); medir(); };

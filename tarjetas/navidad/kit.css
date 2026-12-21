@@ -5,7 +5,7 @@
 @font-face{font-family:CV;font-weight:600;src:url(/fuentes/Caveat-600-latin.woff2);font-display:swap}
 @font-face{font-family:CZ;font-weight:500;src:url(/fuentes/Cinzel-500-latin.woff2);font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
 body{margin:0;background:#1c0d07;color:#FFF3DF;font:500 20px/1.4 CG,Georgia,serif;-webkit-font-smoothing:antialiased}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
 [hidden]{display:none!important}img{max-width:100%}
