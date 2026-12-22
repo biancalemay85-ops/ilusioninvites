@@ -16,7 +16,7 @@
 #fprueba .nota{margin:0 0 10px}#fprueba .fs{margin-bottom:12px}#fprueba .btn{margin-top:2px}
 #modo{background:#34100A;padding:10px 14px calc(10px + env(safe-area-inset-bottom));color:#FFEFD2}#modo>*{max-width:480px;margin:0 auto}
 #conF{display:flex;align-items:center;gap:8px}#conF .d{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 1.5px rgba(255,236,200,.5);opacity:.8}#conF .d img{width:100%;height:100%;object-fit:cover;display:block}#conF .d[aria-pressed=true]{box-shadow:0 0 0 3px #F2C56B;opacity:1}
-#ej{flex:1;font-size:17px;line-height:1.15;margin:0 0 0 6px}.bot{display:flex;gap:9px;padding-top:10px}.bot .btn{min-height:50px;font-size:18px;padding:8px 10px;white-space:nowrap}.bot .btn.alt{flex:0 0 38%}
+#ej{flex:1;font-size:17px;line-height:1.15;margin:0 0 0 6px}.bot{display:flex;gap:9px;padding-top:10px}.bot .btn{min-height:50px;font-size:18px;padding:8px 10px;white-space:nowrap}.bot .btn.alt{flex:0 0 38%}.seg2{margin:8px 0 0!important;text-align:center;font-size:15.5px;line-height:1.25;color:#F6DDB6}
 </style>
 </head>
 <body>
@@ -33,7 +33,7 @@
     <div class="f" id="fde"><label for="fd" data-en="Who is it from?">¿De parte de quién?</label><input type="text" id="fd" maxlength="40" required placeholder="Familia Torres" data-en-ph="The Miller family"></div>
     <div class="f" id="fmsj"><div class="lab" data-en="Choose your message">Elige tu mensaje</div><div id="ops"></div>
       <div id="propio" hidden><textarea id="fm"></textarea><div class="cnt" id="cnt"></div></div></div>
-    <p class="luego" id="luego" hidden><b data-en="No photos at hand right now?">¿No tienes tus fotos a la mano?</b> <span data-en="No problem. After paying, we email you your private link: you add your photos and message whenever you want, even if you close this page.">No pasa nada. Al pagar te mandamos por correo tu enlace privado: pones tus fotos y tu mensaje cuando quieras, aunque cierres esta página.</span></p>
+    <p class="luego" id="luego" hidden><b data-en="Your card is yours, to use whenever you want">Tu tarjeta es tuya, para usarla cuando quieras</b> <span data-en="When you pay, you get an email with your private link. Add or change your photos and your message any time, even if you close this page. No photos at hand right now? No problem.">Al pagar te llega un correo con tu enlace privado. Pones o cambias tus fotos y tu mensaje cuando quieras, aunque cierres esta página. ¿No tienes tus fotos ahorita? No pasa nada.</span></p>
     <button class="btn" id="ir"></button>
     <p class="mal" id="mal" role="alert" hidden></p><p class="seguro" id="seg" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-en="Secure payment with Stripe. One payment, no subscription.">Pago seguro con Stripe. Un solo pago, sin suscripción.</span></p>
     <ol class="pasos" id="fpas" hidden><li data-en="Add your photos and see how it looks">Pones tus fotos y ves cómo queda</li><li data-en="Pay for your card">Pagas tu tarjeta</li><li data-en="Write your message and send it to everyone you want">Escribes tu mensaje y la mandas a todos los que quieras</li></ol>
@@ -41,7 +41,7 @@
   <p class="priv" id="priv"></p>
 </section>
 <div id="ver" hidden><div id="barra"><button type="button" id="editar" data-en="Edit">Editar</button><span data-en="This is how they’ll see it">Así la van a ver</span><button type="button" id="listo"></button></div>
-  <div id="modo" hidden><div id="conF"><p id="ej"></p></div><div class="bot"><button type="button" class="btn alt" id="otras" data-en="Other photos">Otras fotos</button><button type="button" class="btn oro" id="pagaV"></button></div></div></div>
+  <div id="modo" hidden><div id="conF"><p id="ej"></p></div><div class="bot"><button type="button" class="btn alt" id="otras" data-en="Other photos">Otras fotos</button><button type="button" class="btn oro" id="pagaV"></button></div><p class="seg2" data-en="When you pay, we email you your private link: use it whenever you want.">Al pagar te llega por correo tu enlace privado: úsala cuando quieras.</p></div></div>
 <input type="file" id="arch" accept="image/*" multiple hidden>
 <div id="enviar" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="et"><h2 id="et"></h2><ul id="ped" hidden></ul><p id="ep"></p>
   <button type="button" class="btn" id="mas" hidden data-en="Choose how to send it">Elegir cómo mandarla</button><a class="btn wa" id="wa" target="_blank" rel="noopener"></a><a class="btn alt" id="correo" hidden data-en="By email">Por correo</a><button type="button" class="btn alt" id="copiar"></button><button type="button" class="link" id="cerrar" data-en="Back to my card">Volver a mi tarjeta</button></div></div>
@@ -70,7 +70,7 @@
   // their own photos, tried on right here before paying: they stay in this phone, and mi/ picks them up after paying
   var mias = [], conFotos = false;
   function pinta() {
-    var g = $('mias'); g.textContent = ''; g.hidden = !mias.length; $('luego').hidden = !!mias.length;
+    var g = $('mias'); g.textContent = ''; g.hidden = !mias.length; 
     mias.forEach(function (f) { var d = document.createElement('div'), i = document.createElement('img'); i.alt = ''; i.src = f.u; d.appendChild(i); g.appendChild(d); });
     $('pnota').textContent = mias.length ? T('Tus fotos se quedan en tu teléfono. Al pagar ya van a estar en tu tarjeta.', 'Your photos stay on your phone. When you pay, they’ll already be in your card.') : T('Es gratis probar. Escoge hasta 6 fotos de tu familia.', 'Trying is free. Choose up to 6 photos of your family.');
     $('pruebo').textContent = mias.length ? T('Ver cómo queda', 'See how it looks') : T('Probar con mis fotos', 'Try it with my photos');
