@@ -56,7 +56,7 @@ section{display:grid;position:relative}
 #s1 .carta{margin:70px 14px 110px;width:min(100% - 28px,410px)}
 #s1 .fam{font-size:clamp(30px,9.4vw,46px);line-height:1.05;text-wrap:balance;margin:0 10px;padding:.1em .1em}#s1 .fam.l{font-size:clamp(25px,7.2vw,36px);line-height:1.2}
 #s1 .para{font:600 clamp(20px,5.4vw,26px)/1.1 CG,serif;margin:0;text-shadow:0 2px 12px rgba(40,8,0,.95)}
-#s1 .fn{white-space:nowrap;font-size:clamp(40px,14.6vw,80px);max-width:100%;line-height:1;padding-bottom:.06em}
+#s1 .fn{white-space:nowrap;font-size:clamp(40px,14.6vw,80px);max-width:100%;line-height:1;padding-bottom:.06em}#s1 .fn.largo{white-space:normal;font-size:clamp(34px,10.5vw,58px);line-height:1.08;max-width:min(92%,440px);margin-left:auto;margin-right:auto;text-wrap:balance}
 #s1 .baja{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:0;right:0;text-shadow:0 2px 8px #200800;display:flex;flex-direction:column;align-items:center;gap:6px}
 #s1 .baja svg{width:30px;height:30px;animation:baj 1.8s ease-in-out infinite}@keyframes baj{50%{transform:translateY(8px)}}
 
@@ -192,10 +192,11 @@ function TARJETA_VA(dada) {
   function resto() { $('i2').src = img(E.f[2]); all('.tela').forEach(function (e) { e.src = img(E.tela); }); $('i5').src = img(E.f[1]); if (plus) MARCO.lista(id, '../img/').then(function () { var pintar = MARCO.crear($('marcoV'), id), ej = new Image(); pintar(null); ej.onload = function () { pintar(ej, false, 1.2); }; ej.src = (card.fotos && card.fotos[0]) || img(E.f[1]); }); }
   if (plus) {
     $('gratis').hidden = $('marca').hidden = true; $('s5').hidden = false; $('irFoto').hidden = muestra; $('irFoto').href = '../foto/?m=' + id + '&l=' + KIT.L; if (previa) $('irFoto').target = '_blank';
+    if (card.t) { var h1 = document.querySelector('#s1 .fn'); h1.textContent = card.t; h1.removeAttribute('data-en'); h1.classList.add('largo'); } // its own title instead of Feliz Navidad
     var F = (card.fotos || []).slice(0, 6), P1 = F.shift(); $('s4').hidden = !F.length;
     if (P1) { document.body.classList.add('conF'); $('fh').hidden = false; $('fad').src = img(E.top); if (E.top !== 'pino') $('fad').classList.add('foco'); $('fp').alt = card.d; $('fp').onload = function () { if (this.naturalWidth > this.naturalHeight * 1.1) this.parentNode.classList.add('h'); }; $('fp').src = P1; document.querySelector('.marcoF').onclick = function () { $('grande').querySelector('img').src = P1; $('grande').hidden = false; }; }
     F.forEach(function (u, i) { var b = document.createElement('button'), im = new Image(); b.type = 'button'; b.className = 'fo sube' + ((F.length % 2 && !i) || F.length === 1 ? ' g' : ''); b.setAttribute('aria-label', T('Ver la foto grande', 'See the photo larger')); im.src = u; im.alt = ''; b.appendChild(im); b.onclick = function () { $('grande').querySelector('img').src = u; $('grande').hidden = false; }; $('fotos').appendChild(b); });
-    if (card.f && F.length) { var fr = document.createElement('p'); fr.className = 'frase sube'; fr.textContent = card.f; $('fotos').after(fr); if (card.f.charAt(0) !== '«') $('s2').before($('s4')); } // a line under the photos: then the photos come before the letter (a quote «…» keeps them after it, to close the card)
+    if (card.f && F.length) { var fr = document.createElement('p'); fr.className = 'frase sube'; fr.textContent = card.f; $('fotos').after(fr); if (!card.fin) $('s2').before($('s4')); } // a line under the photos: then the photos come before the letter (fin = the card keeps them after it, to close)
     if (card.y && !muestra && !previa) { $('gratis').hidden = $('marca').hidden = false; $('tuya').href = '../gratis/?de=tarjeta-amigos'; } // the studio's own cards may invite friends to make theirs
     $('grande').onclick = function () { this.hidden = true; }; addEventListener('keydown', function (e) { if (e.key === 'Escape') $('grande').hidden = true; });
   }
@@ -302,7 +303,7 @@ function TARJETA_VA(dada) {
   // the card of a real family: no counters of any kind
   function pide(n) {
     caja.hidden = true; fetch('/api/t/c/' + encodeURIComponent(c), { credentials: 'omit' }).then(function (r) { if (r.status === 404) throw 404; if (!r.ok) throw r.status; return r.json(); }).then(function (j) {
-      j.fotos = j.fotos.map(function (f) { return '/api/t/f/' + f; }); if (j.fotos[0]) new Image().src = j.fotos[0]; TARJETA_VA({ dis: j.dis, plus: 1, p: j.p, d: j.d, m: j.m, l: j.l, fotos: j.fotos, f: j.f, y: j.y });
+      j.fotos = j.fotos.map(function (f) { return '/api/t/f/' + f; }); if (j.fotos[0]) new Image().src = j.fotos[0]; TARJETA_VA({ dis: j.dis, plus: 1, p: j.p, d: j.d, m: j.m, l: j.l, fotos: j.fotos, f: j.f, y: j.y, t: j.t, fin: j.fin });
     }).catch(function (e) {
       if (e !== 404 && n < 2) return setTimeout(function () { pide(n + 1); }, 900 * (n + 1)); KIT.lang(KIT.auto());
       var b = caja.querySelector('button'); caja.hidden = false; caja.querySelector('p').textContent = e === 404 ? KIT.T('Esta tarjeta todavía no está lista, o el enlace llegó incompleto.', 'This card isn’t ready yet, or the link is incomplete.') : KIT.T('La conexión está lenta. Tu tarjeta sigue aquí.', 'The connection is slow. Your card is still here.');
